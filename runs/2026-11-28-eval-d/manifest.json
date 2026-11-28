@@ -1,0 +1,5213 @@
+{
+ "protocol_version": 1,
+ "kind": "eval (accuracy only, no timing)",
+ "campaign": {
+  "commit": "908a9b565406f9788a8a783f780804159e8db911",
+  "dirty": false
+ },
+ "measured_pin": "8560122a75c740b15483b51b3209537a52db8d8b",
+ "inputs_manifest_sha256": "eda029a98061d31961c0ee5927f05b8264a72af4ca3f8750113333804c3ce896",
+ "oracle_manifest_sha256": "09d5943d92007001a3dfe3a69e50d835d097a5a46d9e37dd68b6c2096dd6bf1e",
+ "host": {
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+  "cpu": "AMD Ryzen 9 6900HX with Radeon Graphics",
+  "nproc": 16
+ },
+ "jobs": 6,
+ "sets": [
+  "R",
+  "B"
+ ],
+ "arms": {
+  "julia-specialfunctions": {
+   "build_info": {
+    "arm": "julia-specialfunctions",
+    "library": "SpecialFunctions.jl (JuliaMath)",
+    "version": "SpecialFunctions 2.9.2",
+    "licence": "MIT (SpecialFunctions.jl LICENSE.md); AMOS via OpenSpecFun_jll (public domain), OpenLibm (BSD-style, MIT, ISC)",
+    "language": "Julia",
+    "compiler": "Julia 1.12.7 (commit 6d172b025e4), LLVM 18.1.7, JIT for znver3",
+    "flags": "/root/.julia/juliaup/julia-1.12.7+0.x64.linux.gnu/bin/julia --startup-file=no --history-file=no --color=no --threads=1,0 --gcthreads=1 -O2 --check-bounds=auto --compiled-modules=yes --pkgimages=yes --project=arms/julia-specialfunctions -e 'using ArmSpecialFunctions; exit(ArmSpecialFunctions.main(ARGS))'",
+    "julia": {
+     "version": "1.12.7",
+     "commit": "6d172b025e4befc4d274d9fbc9339917a8a86b65",
+     "home": "/root/.julia/juliaup/julia-1.12.7+0.x64.linux.gnu",
+     "binaries_sha256": {
+      "bin/julia": "582718c20c563d824b88a08e2a9d0afcf5015b3053f425697cecc79ec4e9ea36",
+      "lib/libjulia.so.1.12.7": "59edaa8de00fcac7309a3589e387cde9d44d9a741c4cbc0a055be209883e3ded",
+      "lib/julia/libjulia-internal.so.1.12.7": "e36f5186f293ebc66ee8a5ebf0ee29cd6bf5e72ccf091f5a58ab44b59fdf52c5",
+      "lib/julia/libjulia-codegen.so.1.12.7": "eb3f37c97b141619fb08a4fb933c8f7d4fe64b41f0c1804717e04054913feda2",
+      "lib/julia/sys.so": "03041fa63edac21123a7d4ced06364243c5b9653f4ceb6ba618f69876eefa66f"
+     },
+     "versioninfo": "Julia Version 1.12.7\nCommit 6d172b025e4 (2026-08-15 08:05 UTC)\nBuild Info:\n  Official https://julialang.org release\nPlatform Info:\n  OS: Linux (x86_64-linux-gnu)\n  CPU: 16 \u00d7 AMD Ryzen 9 6900HX with Radeon Graphics\n  WORD_SIZE: 64\n  LLVM: libLLVM-18.1.7 (ORCJIT, znver3)\n  GC: Built with stock GC\nThreads: 1 default, 0 interactive, 1 GC (on 16 virtual cores)\nEnvironment:\n  JULIA_DEPOT_PATH = /root/projects/tensor4all-rust/tenferro-sci-benchmark/arms/_deps/julia-depot:/root/.julia/juliaup/julia-1.12.7+0.x64.linux.gnu/share/julia\n  JULIA_LOAD_PATH = @:@stdlib\n  JULIA_PKG_PRECOMPILE_AUTO = 0\n  JULIA_FLAGS_STR = --startup-file=no --history-file=no --color=no --threads=1,0 --gcthreads=1 -O2 --check-bounds=auto --compiled-modules=yes --pkgimages=yes\n  JULIA_HOME = /root/.julia/juliaup/julia-1.12.7+0.x64.linux.gnu\n",
+     "cpu_name": "znver3",
+     "cpu_target": "native",
+     "opt_level": 2,
+     "check_bounds": 0,
+     "threads": 1,
+     "interactive_threads": 0,
+     "gc_threads": 1,
+     "depot": "arms/_deps/julia-depot (gitignored) : /root/.julia/juliaup/julia-1.12.7+0.x64.linux.gnu/share/julia",
+     "load_path": "@:@stdlib",
+     "env": "OPENBLAS_NUM_THREADS=1 JULIA_PKG_OFFLINE=true JULIA_PKG_PRECOMPILE_AUTO=0",
+     "note": "default compilation (protocol \u00a76): the JIT and the package images target the host CPU (znver3), so muladd may become an FMA; the Rust and C/C++ arms are built for generic x86-64"
+    },
+    "deps": [
+     {
+      "name": "Artifacts",
+      "uuid": "56f22d72-fd6d-98f1-02f0-08ddc0907c33",
+      "version": "1.11.0",
+      "tree_hash": null,
+      "is_direct_dep": false,
+      "source": "stdlib (the Julia installation)",
+      "licence_file": null
+     },
+     {
+      "name": "BenchHarness",
+      "uuid": "6013aa77-cf00-4c7d-a6d2-c1383a784f2c",
+      "version": "0.1.0",
+      "tree_hash": null,
+      "is_direct_dep": true,
+      "source": "arms/julia-harness",
+      "licence_file": null
+     },
+     {
+      "name": "CompilerSupportLibraries_jll",
+      "uuid": "e66e0078-7015-5450-92f7-15fbd957f2ae",
+      "version": "1.3.1+2",
+      "tree_hash": null,
+      "is_direct_dep": false,
+      "source": "stdlib (the Julia installation)",
+      "licence_file": null
+     },
+     {
+      "name": "Dates",
+      "uuid": "ade2ca70-3891-5945-98fb-dc099432e06a",
+      "version": "1.11.0",
+      "tree_hash": null,
+      "is_direct_dep": false,
+      "source": "stdlib (the Julia installation)",
+      "licence_file": null
+     },
+     {
+      "name": "DocStringExtensions",
+      "uuid": "ffbed154-4ef7-542d-bbb7-c09d3a79fcae",
+      "version": "0.10.2",
+      "tree_hash": "38ef52f18cbdfa783ec6c25acc23fb1e8525ec16",
+      "is_direct_dep": false,
+      "source": "registry General",
+      "licence_file": {
+       "file": "LICENSE.md",
+       "first_line": "The DocStringExtensions.jl package is licensed under the MIT \"Expat\" License:",
+       "sha256": "82cc9268050cd569aeee6f9c1309d965ff70e624197930de568bccf058636539"
+      }
+     },
+     {
+      "name": "IrrationalConstants",
+      "uuid": "92d709cd-6900-40b7-9082-c6be49f344b6",
+      "version": "0.2.7",
+      "tree_hash": "d22e8bdb3f03c300a103ff23c0dd5a654c6701de",
+      "is_direct_dep": false,
+      "source": "registry General",
+      "licence_file": {
+       "file": "LICENSE",
+       "first_line": "MIT License",
+       "sha256": "357f48f4d10a999c84941f50bafd0e64fc52f52814f6fcc62c2076212c5bc807"
+      }
+     },
+     {
+      "name": "JLLWrappers",
+      "uuid": "692b3bcd-3c85-4b1f-b108-f13ce0eb3210",
+      "version": "1.8.0",
+      "tree_hash": "7204148362dafe5fe6a273f855b8ccbe4df8173e",
+      "is_direct_dep": false,
+      "source": "registry General",
+      "licence_file": {
+       "file": "LICENSE",
+       "first_line": "Copyright (c) 2020 Mos\u00e8 Giordano, Elliot Saba and Contributors",
+       "sha256": "635797d3a208b78972d17784e87f1349d00a3bd5c3c8e56c6db7758616a8f891"
+      }
+     },
+     {
+      "name": "Libdl",
+      "uuid": "8f399da3-3557-5675-b5ff-fb832c97cbdb",
+      "version": "1.11.0",
+      "tree_hash": null,
+      "is_direct_dep": false,
+      "source": "stdlib (the Julia installation)",
+      "licence_file": null
+     },
+     {
+      "name": "LinearAlgebra",
+      "uuid": "37e2e46d-f89d-539d-b4ee-838fcccc9c8e",
+      "version": "1.12.0",
+      "tree_hash": null,
+      "is_direct_dep": false,
+      "source": "stdlib (the Julia installation)",
+      "licence_file": {
+       "file": "LICENSE.md",
+       "first_line": "MIT License",
+       "sha256": "571e45e1593e1ff8fd2d193fd7289c4cfad65aa58c216a26e90ebf54c4c28b7e"
+      }
+     },
+     {
+      "name": "LogExpFunctions",
+      "uuid": "2ab3a3ac-af41-5b50-aa03-7779005ae688",
+      "version": "1.0.6",
+      "tree_hash": "52847246e86dd3dd88c39716748c57fd2bc43dce",
+      "is_direct_dep": false,
+      "source": "registry General",
+      "licence_file": {
+       "file": "LICENSE.md",
+       "first_line": "The LogExpFunctions.jl package is licensed under the MIT \"Expat\" License:",
+       "sha256": "82abb46c8b9d879f62cbd8da8a1b801f5f524ff8ed5d0186bd284c98acb85ccd"
+      }
+     },
+     {
+      "name": "OpenBLAS_jll",
+      "uuid": "4536629a-c528-5b80-bd46-f80d51c5b363",
+      "version": "0.3.29+0",
+      "tree_hash": null,
+      "is_direct_dep": false,
+      "source": "stdlib (the Julia installation)",
+      "licence_file": null
+     },
+     {
+      "name": "OpenLibm_jll",
+      "uuid": "05823500-19ac-5b8b-9628-191a04bc5112",
+      "version": "0.8.7+0",
+      "tree_hash": null,
+      "is_direct_dep": false,
+      "source": "stdlib (the Julia installation)",
+      "licence_file": null
+     },
+     {
+      "name": "OpenSpecFun_jll",
+      "uuid": "efe28fd5-8261-553b-a9e1-b2916fc3738e",
+      "version": "0.5.6+0",
+      "tree_hash": "1346c9208249809840c91b26703912dff463d335",
+      "is_direct_dep": false,
+      "source": "registry General",
+      "licence_file": {
+       "file": "LICENSE",
+       "first_line": "The Julia source code within this repository (all files under `src/`) are",
+       "sha256": "cd83767fb765937d1afc23a40d6c94f11cb7f02d38065e8c84c5f628a69f7f29"
+      }
+     },
+     {
+      "name": "Preferences",
+      "uuid": "21216c6a-2e73-6563-6e65-726566657250",
+      "version": "1.6.1",
+      "tree_hash": "aef1987d90dcc2e2cbd919ad10b2d25bcce4f418",
+      "is_direct_dep": false,
+      "source": "registry General",
+      "licence_file": {
+       "file": "LICENSE.md",
+       "first_line": "The Preferences.jl package is licensed under the MIT \"Expat\" License:",
+       "sha256": "7d20d9825893f292496271edd11fda1e39dacacf64d6c0fb8c8b10bdf66cf0fb"
+      }
+     },
+     {
+      "name": "Printf",
+      "uuid": "de0858da-6303-5e67-8744-51eddeeeb8d7",
+      "version": "1.11.0",
+      "tree_hash": null,
+      "is_direct_dep": false,
+      "source": "stdlib (the Julia installation)",
+      "licence_file": null
+     },
+     {
+      "name": "SHA",
+      "uuid": "ea8e919c-243c-51af-8825-aaa63cd721ce",
+      "version": "0.7.0",
+      "tree_hash": null,
+      "is_direct_dep": false,
+      "source": "stdlib (the Julia installation)",
+      "licence_file": {
+       "file": "LICENSE.md",
+       "first_line": "The SHA.jl package is licensed under the MIT \"Expat\" License:",
+       "sha256": "29d4764dc739aa94990bff4d95cae9fab7525c5c80313968a55b7efa41d0b41e"
+      }
+     },
+     {
+      "name": "SpecialFunctions",
+      "uuid": "276daf66-3868-5448-9aa4-cd146d93841b",
+      "version": "2.9.2",
+      "tree_hash": "d1a08b3cb5d1470a2b6dc98ba644f1436d5a740f",
+      "is_direct_dep": true,
+      "source": "registry General",
+      "licence_file": {
+       "file": "LICENSE",
+       "first_line": "The MIT License (MIT)",
+       "sha256": "b43f5c5145a40c8dd0af3092a0ff944688d6468f0682f12c358e422142867042"
+      }
+     },
+     {
+      "name": "TOML",
+      "uuid": "fa267f1f-6049-4f14-aa54-33bafae1ed76",
+      "version": "1.0.3",
+      "tree_hash": null,
+      "is_direct_dep": false,
+      "source": "stdlib (the Julia installation)",
+      "licence_file": {
+       "file": "LICENSE",
+       "first_line": "MIT License",
+       "sha256": "76c364e599ccecb6a7e1c45aba2304589a01014851cf07a124f3d28c6858ab05"
+      }
+     },
+     {
+      "name": "Unicode",
+      "uuid": "4ec0a83e-493e-50e2-b9ac-8f72acf5a8f5",
+      "version": "1.11.0",
+      "tree_hash": null,
+      "is_direct_dep": false,
+      "source": "stdlib (the Julia installation)",
+      "licence_file": null
+     },
+     {
+      "name": "libblastrampoline_jll",
+      "uuid": "8e850b90-86db-534c-a0d3-1478176c7d93",
+      "version": "5.15.0+0",
+      "tree_hash": null,
+      "is_direct_dep": false,
+      "source": "stdlib (the Julia installation)",
+      "licence_file": null
+     }
+    ],
+    "shared_libraries": [
+     {
+      "path": "/root/.julia/juliaup/julia-1.12.7+0.x64.linux.gnu/bin/../lib/julia/libgfortran.so.5",
+      "realpath_sha256": "9ef2443f986b752e189a3d5b5dc1f987161e0d8bb3a6f0d78ff7a9480230bd36"
+     },
+     {
+      "path": "/root/.julia/juliaup/julia-1.12.7+0.x64.linux.gnu/bin/../lib/julia/libgomp.so.1",
+      "realpath_sha256": "7626e1975f0bed37947c5538e72b043c37676497f2a0ddbe1ff90f91d8f1992a"
+     },
+     {
+      "path": "/root/.julia/juliaup/julia-1.12.7+0.x64.linux.gnu/bin/../lib/julia/libopenlibm.so",
+      "realpath_sha256": "38395d1ab83bf1ef2a42ffd97ea7c00274c3da9a75c5db9f03d6c3003fb17751"
+     },
+     {
+      "path": "/root/.julia/juliaup/julia-1.12.7+0.x64.linux.gnu/bin/../lib/julia/libquadmath.so.0",
+      "realpath_sha256": "56b78da2940e73b707b05e5e1b8d2011fc298589a2f2e96d15b3df74271bb338"
+     },
+     {
+      "path": "/root/.julia/juliaup/julia-1.12.7+0.x64.linux.gnu/bin/../lib/julia/libssp.so.0",
+      "realpath_sha256": "6cb514ffbfb163605787979f6ccf14734a1ba3544c30b671ca8ac999fb4c5888"
+     },
+     {
+      "path": "arms/_deps/julia-depot/artifacts/09b351e89a85e07e957194a647765403d4ee1bcb/lib/libopenspecfun.so",
+      "realpath_sha256": "12c3a3b62eb99ea6c67e0a1e3f0210e16e6fd0c7b55ce468a5639ecc23b0cb83"
+     }
+    ],
+    "sources_sha256": {
+     "arms/julia-specialfunctions/Project.toml": "972acfbf37c67b87e2ef0f93b65d18cf5d82b4756eb7a6465fd6486fb59a9dd6",
+     "arms/julia-specialfunctions/Manifest.toml": "a86019f0542b08dd4d88a64198833bbb9ddf7e53fd71333517605462e173d7be",
+     "arms/julia-specialfunctions/src/ArmSpecialFunctions.jl": "0473967b0b0939a01d5e98f05941c361f3f4c8b943c39d3a4ea96417017e75b0",
+     "arms/julia-harness/Project.toml": "b31b1a7cfbdb20bc083d6132ccebe7002b616b83cb13ac18b252bb16004b0bce",
+     "arms/julia-harness/src/BenchHarness.jl": "583cc4fcb0c2f50ed5f44b636ef73c83b2a6db0eb7b4904b150cf4466bdb60f7"
+    },
+    "campaign": {
+     "commit": "908a9b565406f9788a8a783f780804159e8db911",
+     "dirty": false
+    },
+    "harness": "arms/julia-harness",
+    "extra": {}
+   },
+   "binary": "arms/julia-specialfunctions/bin/julia-specialfunctions",
+   "binary_sha256": "99d9c57923c75fc7df7da35b78c41ea9daa4813a08af00852a12639675206c40",
+   "panic_probe_sha256": null,
+   "list": [
+    {
+     "function": "j0",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "j1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "y0",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "y1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "i0",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "i1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "i0e",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "i1e",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "k0",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "k1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "k0e",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "k1e",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "kn",
+     "type": "f64",
+     "derived": false,
+     "order": true,
+     "status": true
+    },
+    {
+     "function": "yn",
+     "type": "f64",
+     "derived": false,
+     "order": true,
+     "status": true
+    },
+    {
+     "function": "exp1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "expi",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "expn",
+     "type": "f64",
+     "derived": false,
+     "order": true,
+     "status": true
+    },
+    {
+     "function": "si",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "ci",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    }
+   ]
+  },
+  "julia-bessels": {
+   "build_info": {
+    "arm": "julia-bessels",
+    "library": "Bessels.jl (JuliaMath)",
+    "version": "Bessels 0.2.8",
+    "licence": "MIT (Bessels.jl LICENSE)",
+    "language": "Julia",
+    "compiler": "Julia 1.12.7 (commit 6d172b025e4), LLVM 18.1.7, JIT for znver3",
+    "flags": "/root/.julia/juliaup/julia-1.12.7+0.x64.linux.gnu/bin/julia --startup-file=no --history-file=no --color=no --threads=1,0 --gcthreads=1 -O2 --check-bounds=auto --compiled-modules=yes --pkgimages=yes --project=arms/julia-bessels -e 'using ArmBessels; exit(ArmBessels.main(ARGS))'",
+    "julia": {
+     "version": "1.12.7",
+     "commit": "6d172b025e4befc4d274d9fbc9339917a8a86b65",
+     "home": "/root/.julia/juliaup/julia-1.12.7+0.x64.linux.gnu",
+     "binaries_sha256": {
+      "bin/julia": "582718c20c563d824b88a08e2a9d0afcf5015b3053f425697cecc79ec4e9ea36",
+      "lib/libjulia.so.1.12.7": "59edaa8de00fcac7309a3589e387cde9d44d9a741c4cbc0a055be209883e3ded",
+      "lib/julia/libjulia-internal.so.1.12.7": "e36f5186f293ebc66ee8a5ebf0ee29cd6bf5e72ccf091f5a58ab44b59fdf52c5",
+      "lib/julia/libjulia-codegen.so.1.12.7": "eb3f37c97b141619fb08a4fb933c8f7d4fe64b41f0c1804717e04054913feda2",
+      "lib/julia/sys.so": "03041fa63edac21123a7d4ced06364243c5b9653f4ceb6ba618f69876eefa66f"
+     },
+     "versioninfo": "Julia Version 1.12.7\nCommit 6d172b025e4 (2026-08-15 08:05 UTC)\nBuild Info:\n  Official https://julialang.org release\nPlatform Info:\n  OS: Linux (x86_64-linux-gnu)\n  CPU: 16 \u00d7 AMD Ryzen 9 6900HX with Radeon Graphics\n  WORD_SIZE: 64\n  LLVM: libLLVM-18.1.7 (ORCJIT, znver3)\n  GC: Built with stock GC\nThreads: 1 default, 0 interactive, 1 GC (on 16 virtual cores)\nEnvironment:\n  JULIA_DEPOT_PATH = /root/projects/tensor4all-rust/tenferro-sci-benchmark/arms/_deps/julia-depot:/root/.julia/juliaup/julia-1.12.7+0.x64.linux.gnu/share/julia\n  JULIA_LOAD_PATH = @:@stdlib\n  JULIA_PKG_PRECOMPILE_AUTO = 0\n  JULIA_FLAGS_STR = --startup-file=no --history-file=no --color=no --threads=1,0 --gcthreads=1 -O2 --check-bounds=auto --compiled-modules=yes --pkgimages=yes\n  JULIA_HOME = /root/.julia/juliaup/julia-1.12.7+0.x64.linux.gnu\n",
+     "cpu_name": "znver3",
+     "cpu_target": "native",
+     "opt_level": 2,
+     "check_bounds": 0,
+     "threads": 1,
+     "interactive_threads": 0,
+     "gc_threads": 1,
+     "depot": "arms/_deps/julia-depot (gitignored) : /root/.julia/juliaup/julia-1.12.7+0.x64.linux.gnu/share/julia",
+     "load_path": "@:@stdlib",
+     "env": "OPENBLAS_NUM_THREADS=1 JULIA_PKG_OFFLINE=true JULIA_PKG_PRECOMPILE_AUTO=0",
+     "note": "default compilation (protocol \u00a76): the JIT and the package images target the host CPU (znver3), so muladd may become an FMA; the Rust and C/C++ arms are built for generic x86-64"
+    },
+    "deps": [
+     {
+      "name": "BenchHarness",
+      "uuid": "6013aa77-cf00-4c7d-a6d2-c1383a784f2c",
+      "version": "0.1.0",
+      "tree_hash": null,
+      "is_direct_dep": true,
+      "source": "arms/julia-harness",
+      "licence_file": null
+     },
+     {
+      "name": "Bessels",
+      "uuid": "0e736298-9ec6-45e8-9647-e4fc86a2fe38",
+      "version": "0.2.8",
+      "tree_hash": "4435559dc39793d53a9e3d278e185e920b4619ef",
+      "is_direct_dep": true,
+      "source": "registry General",
+      "licence_file": {
+       "file": "LICENSE",
+       "first_line": "MIT License",
+       "sha256": "123fbabb6881cd01da95b467eae722fd8cd3d2a98905aa356a2485047664aa3f"
+      }
+     },
+     {
+      "name": "SHA",
+      "uuid": "ea8e919c-243c-51af-8825-aaa63cd721ce",
+      "version": "0.7.0",
+      "tree_hash": null,
+      "is_direct_dep": false,
+      "source": "stdlib (the Julia installation)",
+      "licence_file": {
+       "file": "LICENSE.md",
+       "first_line": "The SHA.jl package is licensed under the MIT \"Expat\" License:",
+       "sha256": "29d4764dc739aa94990bff4d95cae9fab7525c5c80313968a55b7efa41d0b41e"
+      }
+     }
+    ],
+    "shared_libraries": [
+     {
+      "path": "/root/.julia/juliaup/julia-1.12.7+0.x64.linux.gnu/bin/../lib/julia/libgfortran.so.5",
+      "realpath_sha256": "9ef2443f986b752e189a3d5b5dc1f987161e0d8bb3a6f0d78ff7a9480230bd36"
+     },
+     {
+      "path": "/root/.julia/juliaup/julia-1.12.7+0.x64.linux.gnu/bin/../lib/julia/libopenlibm.so",
+      "realpath_sha256": "38395d1ab83bf1ef2a42ffd97ea7c00274c3da9a75c5db9f03d6c3003fb17751"
+     },
+     {
+      "path": "/root/.julia/juliaup/julia-1.12.7+0.x64.linux.gnu/bin/../lib/julia/libquadmath.so.0",
+      "realpath_sha256": "56b78da2940e73b707b05e5e1b8d2011fc298589a2f2e96d15b3df74271bb338"
+     }
+    ],
+    "sources_sha256": {
+     "arms/julia-bessels/Project.toml": "cc2d69955bd56ef1941de3904ddd8c4eb04704aff570302d8d11d0bb4e8e7ed6",
+     "arms/julia-bessels/Manifest.toml": "7801b9ba7ade073f2fae17ced95f01105a4dba1c50a458d581793865e0003a26",
+     "arms/julia-bessels/src/ArmBessels.jl": "7e8fa269488c784fa3016f080898a6dc0dae58705e7d1d548ff244c3af039d39",
+     "arms/julia-harness/Project.toml": "b31b1a7cfbdb20bc083d6132ccebe7002b616b83cb13ac18b252bb16004b0bce",
+     "arms/julia-harness/src/BenchHarness.jl": "583cc4fcb0c2f50ed5f44b636ef73c83b2a6db0eb7b4904b150cf4466bdb60f7"
+    },
+    "campaign": {
+     "commit": "908a9b565406f9788a8a783f780804159e8db911",
+     "dirty": false
+    },
+    "harness": "arms/julia-harness",
+    "extra": {}
+   },
+   "binary": "arms/julia-bessels/bin/julia-bessels",
+   "binary_sha256": "66cf2f13a9a8d2959928c9d91e8447b50f5ca34966ff452a3012902b105554ed",
+   "panic_probe_sha256": null,
+   "list": [
+    {
+     "function": "j0",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "j1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "y0",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "y1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "i0",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "i1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "i0e",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "i1e",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "k0",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "k1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "k0e",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "k1e",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "kn",
+     "type": "f64",
+     "derived": false,
+     "order": true,
+     "status": true
+    },
+    {
+     "function": "yn",
+     "type": "f64",
+     "derived": false,
+     "order": true,
+     "status": true
+    }
+   ]
+  },
+  "julia-lambertw": {
+   "build_info": {
+    "arm": "julia-lambertw",
+    "library": "LambertW.jl (J. Lapeyre)",
+    "version": "LambertW 1.0.0",
+    "licence": "MIT (LambertW.jl LICENSE)",
+    "language": "Julia",
+    "compiler": "Julia 1.12.7 (commit 6d172b025e4), LLVM 18.1.7, JIT for znver3",
+    "flags": "/root/.julia/juliaup/julia-1.12.7+0.x64.linux.gnu/bin/julia --startup-file=no --history-file=no --color=no --threads=1,0 --gcthreads=1 -O2 --check-bounds=auto --compiled-modules=yes --pkgimages=yes --project=arms/julia-lambertw -e 'using ArmLambertW; exit(ArmLambertW.main(ARGS))'",
+    "julia": {
+     "version": "1.12.7",
+     "commit": "6d172b025e4befc4d274d9fbc9339917a8a86b65",
+     "home": "/root/.julia/juliaup/julia-1.12.7+0.x64.linux.gnu",
+     "binaries_sha256": {
+      "bin/julia": "582718c20c563d824b88a08e2a9d0afcf5015b3053f425697cecc79ec4e9ea36",
+      "lib/libjulia.so.1.12.7": "59edaa8de00fcac7309a3589e387cde9d44d9a741c4cbc0a055be209883e3ded",
+      "lib/julia/libjulia-internal.so.1.12.7": "e36f5186f293ebc66ee8a5ebf0ee29cd6bf5e72ccf091f5a58ab44b59fdf52c5",
+      "lib/julia/libjulia-codegen.so.1.12.7": "eb3f37c97b141619fb08a4fb933c8f7d4fe64b41f0c1804717e04054913feda2",
+      "lib/julia/sys.so": "03041fa63edac21123a7d4ced06364243c5b9653f4ceb6ba618f69876eefa66f"
+     },
+     "versioninfo": "Julia Version 1.12.7\nCommit 6d172b025e4 (2026-08-15 08:05 UTC)\nBuild Info:\n  Official https://julialang.org release\nPlatform Info:\n  OS: Linux (x86_64-linux-gnu)\n  CPU: 16 \u00d7 AMD Ryzen 9 6900HX with Radeon Graphics\n  WORD_SIZE: 64\n  LLVM: libLLVM-18.1.7 (ORCJIT, znver3)\n  GC: Built with stock GC\nThreads: 1 default, 0 interactive, 1 GC (on 16 virtual cores)\nEnvironment:\n  JULIA_DEPOT_PATH = /root/projects/tensor4all-rust/tenferro-sci-benchmark/arms/_deps/julia-depot:/root/.julia/juliaup/julia-1.12.7+0.x64.linux.gnu/share/julia\n  JULIA_LOAD_PATH = @:@stdlib\n  JULIA_PKG_PRECOMPILE_AUTO = 0\n  JULIA_FLAGS_STR = --startup-file=no --history-file=no --color=no --threads=1,0 --gcthreads=1 -O2 --check-bounds=auto --compiled-modules=yes --pkgimages=yes\n  JULIA_HOME = /root/.julia/juliaup/julia-1.12.7+0.x64.linux.gnu\n",
+     "cpu_name": "znver3",
+     "cpu_target": "native",
+     "opt_level": 2,
+     "check_bounds": 0,
+     "threads": 1,
+     "interactive_threads": 0,
+     "gc_threads": 1,
+     "depot": "arms/_deps/julia-depot (gitignored) : /root/.julia/juliaup/julia-1.12.7+0.x64.linux.gnu/share/julia",
+     "load_path": "@:@stdlib",
+     "env": "OPENBLAS_NUM_THREADS=1 JULIA_PKG_OFFLINE=true JULIA_PKG_PRECOMPILE_AUTO=0",
+     "note": "default compilation (protocol \u00a76): the JIT and the package images target the host CPU (znver3), so muladd may become an FMA; the Rust and C/C++ arms are built for generic x86-64"
+    },
+    "deps": [
+     {
+      "name": "BenchHarness",
+      "uuid": "6013aa77-cf00-4c7d-a6d2-c1383a784f2c",
+      "version": "0.1.0",
+      "tree_hash": null,
+      "is_direct_dep": true,
+      "source": "arms/julia-harness",
+      "licence_file": null
+     },
+     {
+      "name": "IrrationalConstants",
+      "uuid": "92d709cd-6900-40b7-9082-c6be49f344b6",
+      "version": "0.2.7",
+      "tree_hash": "d22e8bdb3f03c300a103ff23c0dd5a654c6701de",
+      "is_direct_dep": false,
+      "source": "registry General",
+      "licence_file": {
+       "file": "LICENSE",
+       "first_line": "MIT License",
+       "sha256": "357f48f4d10a999c84941f50bafd0e64fc52f52814f6fcc62c2076212c5bc807"
+      }
+     },
+     {
+      "name": "LambertW",
+      "uuid": "984bce1d-4616-540c-a9ee-88d1112d94c9",
+      "version": "1.0.0",
+      "tree_hash": "c6cd4fe119e21ebb1ca8adfaf32c989465c8d920",
+      "is_direct_dep": true,
+      "source": "registry General",
+      "licence_file": {
+       "file": "LICENSE.md",
+       "first_line": "The LambertW.jl package is licensed under the MIT \"Expat\" License:",
+       "sha256": "031b3734b6441a9a477a2f2229aeff2bea5e40794518de31526ad6fa952ef225"
+      }
+     },
+     {
+      "name": "SHA",
+      "uuid": "ea8e919c-243c-51af-8825-aaa63cd721ce",
+      "version": "0.7.0",
+      "tree_hash": null,
+      "is_direct_dep": false,
+      "source": "stdlib (the Julia installation)",
+      "licence_file": {
+       "file": "LICENSE.md",
+       "first_line": "The SHA.jl package is licensed under the MIT \"Expat\" License:",
+       "sha256": "29d4764dc739aa94990bff4d95cae9fab7525c5c80313968a55b7efa41d0b41e"
+      }
+     }
+    ],
+    "shared_libraries": [
+     {
+      "path": "/root/.julia/juliaup/julia-1.12.7+0.x64.linux.gnu/bin/../lib/julia/libgfortran.so.5",
+      "realpath_sha256": "9ef2443f986b752e189a3d5b5dc1f987161e0d8bb3a6f0d78ff7a9480230bd36"
+     },
+     {
+      "path": "/root/.julia/juliaup/julia-1.12.7+0.x64.linux.gnu/bin/../lib/julia/libopenlibm.so",
+      "realpath_sha256": "38395d1ab83bf1ef2a42ffd97ea7c00274c3da9a75c5db9f03d6c3003fb17751"
+     },
+     {
+      "path": "/root/.julia/juliaup/julia-1.12.7+0.x64.linux.gnu/bin/../lib/julia/libquadmath.so.0",
+      "realpath_sha256": "56b78da2940e73b707b05e5e1b8d2011fc298589a2f2e96d15b3df74271bb338"
+     }
+    ],
+    "sources_sha256": {
+     "arms/julia-lambertw/Project.toml": "5c8d9bc2902b3169304ff9b9a06458ad5f2569544b24c92ec976bd983ac750ec",
+     "arms/julia-lambertw/Manifest.toml": "0dd9bbd223ee36b0b3ad345e42b446758ff101c49db7d6225f81ab83c9e46295",
+     "arms/julia-lambertw/src/ArmLambertW.jl": "2e93a8bab85f0598a49d8c069e545f11a4921df3509094d829e7dcbdf4dfe74c",
+     "arms/julia-harness/Project.toml": "b31b1a7cfbdb20bc083d6132ccebe7002b616b83cb13ac18b252bb16004b0bce",
+     "arms/julia-harness/src/BenchHarness.jl": "583cc4fcb0c2f50ed5f44b636ef73c83b2a6db0eb7b4904b150cf4466bdb60f7"
+    },
+    "campaign": {
+     "commit": "908a9b565406f9788a8a783f780804159e8db911",
+     "dirty": false
+    },
+    "harness": "arms/julia-harness",
+    "extra": {}
+   },
+   "binary": "arms/julia-lambertw/bin/julia-lambertw",
+   "binary_sha256": "e798f2371b9142d78a786360daed52fb3dff2d6c01556661737819654e59b747",
+   "panic_probe_sha256": null,
+   "list": [
+    {
+     "function": "lambertw0",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "lambertwm1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    }
+   ]
+  },
+  "scipy": {
+   "build_info": {
+    "arm": "scipy",
+    "library": "SciPy (scipy.special ufuncs)",
+    "version": "1.16.3",
+    "licence": "BSD-3-Clause (SciPy; bundled code per LICENSES_bundled.txt; the wheels bundle libgfortran and libquadmath, GPL-3.0 with the GCC runtime exception, and OpenBLAS, BSD-3-Clause)",
+    "language": "Python (ufunc over an array)",
+    "compiler": "CPython 3.12.16 (3.12.16 (main, Nov 24 2026, 16:58:06) [Clang 23.1.3 ]); SciPy wheel built with c gcc 10.2.1, cython cython 3.1.6, c++ gcc 10.2.1, fortran gcc 10.2.1, pythran  0.18.0",
+    "flags": "env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 arms/scipy/.venv/bin/python -I arms/scipy/arm.py",
+    "python": {
+     "version": "3.12.16",
+     "executable": "/root/projects/tensor4all-rust/tenferro-sci-benchmark/arms/scipy/.venv/bin/python",
+     "implementation": "3.12.16 (main, Nov 24 2026, 16:58:06) [Clang 23.1.3 ]",
+     "platform": "linux-x86_64"
+    },
+    "deps": [
+     {
+      "name": "numpy",
+      "version": "2.5.5",
+      "licence": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0",
+      "wheel_tags": [
+       "cp312-cp312-manylinux_2_27_x86_64",
+       "cp312-cp312-manylinux_2_28_x86_64"
+      ],
+      "wheel": [
+       {
+        "file": "numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+        "url": "https://files.pythonhosted.org/packages/99/61/522b973ba38987b22a4a71beaed2ea6ac9fd4f687baaa2bc9a45100625e0/numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+        "sha256": "704d819265e5d1064d932968e9ee85fff2103ccc78c05b878c06943ba27b8507"
+       }
+      ],
+      "sdist": {
+       "url": "https://files.pythonhosted.org/packages/4e/3a/8770c288c47f0b5c2a786d3c20e79f66fd245f2d42cd232d7cd5e00e83e5/numpy-2.5.5.tar.gz",
+       "sha256": "5cddc243c75114ba845f01b1f87aca1572dbf7b6c2d88636ed3e1d2bccd7f1bf"
+      },
+      "bundled_libraries": [
+       {
+        "file": "numpy.libs/libscipy_openblas64_-4b78795a.so",
+        "sha256": "ad494a874a8241624183202c0313c67605d648c3b3d6807d899bd6b350347472"
+       }
+      ]
+     },
+     {
+      "name": "scipy",
+      "version": "1.16.3",
+      "licence": "BSD-3-Clause (the wheel's LICENSE.txt; no License-Expression in its metadata)",
+      "wheel_tags": [
+       "cp312-cp312-manylinux_2_17_x86_64",
+       "cp312-cp312-manylinux2014_x86_64"
+      ],
+      "wheel": [
+       {
+        "file": "scipy-1.16.3-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+        "url": "https://files.pythonhosted.org/packages/79/2e/415119c9ab3e62249e18c2b082c07aff907a273741b3f8160414b0e9193c/scipy-1.16.3-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+        "sha256": "72d1717fd3b5e6ec747327ce9bda32d5463f472c9dce9f54499e81fbd50245a1"
+       }
+      ],
+      "sdist": {
+       "url": "https://files.pythonhosted.org/packages/0a/ca/d8ace4f98322d01abcd52d381134344bf7b431eba7ed8b42bdea5a3c2ac9/scipy-1.16.3.tar.gz",
+       "sha256": "01e87659402762f43bd2fee13370553a17ada367d42e7487800bf2916535aecb"
+      },
+      "bundled_libraries": [
+       {
+        "file": "scipy.libs/libgfortran-040039e1-0352e75f.so.5.0.0",
+        "sha256": "c6090048eccc763522c12ef016f81da6b627cb3a044f55cf0479a839c41c0980"
+       },
+       {
+        "file": "scipy.libs/libgfortran-040039e1.so.5.0.0",
+        "sha256": "14afb3129b1a8b50bc40a3b0820c7f1152ea9bc10121aab152943f7057472886"
+       },
+       {
+        "file": "scipy.libs/libquadmath-96973f99-934c22de.so.0.0.0",
+        "sha256": "6ed5137f412781ad7863439fb543613f620b43c32b63292a0029246162f5bbc6"
+       },
+       {
+        "file": "scipy.libs/libquadmath-96973f99.so.0.0.0",
+        "sha256": "934c22ded0e7d169c4d4678876c96051adf3d94545da962f60b41659b075da3b"
+       },
+       {
+        "file": "scipy.libs/libscipy_openblas-b75cc656.so",
+        "sha256": "fa75c980087c08189e30c0d8110aab96783e3664425ba5bf32a73d7345fc8d3d"
+       }
+      ]
+     }
+    ],
+    "scipy_build": {
+     "compilers": {
+      "c": {
+       "name": "gcc",
+       "linker": "ld.bfd",
+       "version": "10.2.1",
+       "commands": "cc"
+      },
+      "cython": {
+       "name": "cython",
+       "linker": "cython",
+       "version": "3.1.6",
+       "commands": "cython"
+      },
+      "c++": {
+       "name": "gcc",
+       "linker": "ld.bfd",
+       "version": "10.2.1",
+       "commands": "c++"
+      },
+      "fortran": {
+       "name": "gcc",
+       "linker": "ld.bfd",
+       "version": "10.2.1",
+       "commands": "gfortran"
+      },
+      "pythran": {
+       "version": "0.18.0",
+       "include directory": "../../tmp/build-env-99e64tom/lib/python3.12/site-packages/pythran"
+      }
+     },
+     "machine": {
+      "host": {
+       "cpu": "x86_64",
+       "family": "x86_64",
+       "endian": "little",
+       "system": "linux"
+      },
+      "build": {
+       "cpu": "x86_64",
+       "family": "x86_64",
+       "endian": "little",
+       "system": "linux"
+      },
+      "cross-compiled": false
+     },
+     "build_dependencies": {
+      "blas": {
+       "name": "scipy-openblas",
+       "found": true,
+       "version": "0.3.29.dev",
+       "detection method": "pkgconfig",
+       "include directory": "/opt/_internal/cpython-3.12.11/lib/python3.12/site-packages/scipy_openblas32/include",
+       "lib directory": "/opt/_internal/cpython-3.12.11/lib/python3.12/site-packages/scipy_openblas32/lib",
+       "openblas configuration": "OpenBLAS 0.3.29.dev DYNAMIC_ARCH NO_AFFINITY Haswell MAX_THREADS=64",
+       "pc file directory": "/project"
+      },
+      "lapack": {
+       "name": "scipy-openblas",
+       "found": true,
+       "version": "0.3.29.dev",
+       "detection method": "pkgconfig",
+       "include directory": "/opt/_internal/cpython-3.12.11/lib/python3.12/site-packages/scipy_openblas32/include",
+       "lib directory": "/opt/_internal/cpython-3.12.11/lib/python3.12/site-packages/scipy_openblas32/lib",
+       "openblas configuration": "OpenBLAS 0.3.29.dev DYNAMIC_ARCH NO_AFFINITY Haswell MAX_THREADS=64",
+       "pc file directory": "/project"
+      },
+      "pybind11": {
+       "name": "pybind11",
+       "version": "3.0.1",
+       "detection method": "config-tool",
+       "include directory": "unknown"
+      }
+     }
+    },
+    "numpy_build": {
+     "blas": {
+      "name": "scipy-openblas",
+      "found": true,
+      "version": "0.3.34.237.2",
+      "detection method": "pkgconfig",
+      "include directory": "/opt/_internal/cpython-3.12.16/lib/python3.12/site-packages/scipy_openblas64/include",
+      "lib directory": "/opt/_internal/cpython-3.12.16/lib/python3.12/site-packages/scipy_openblas64/lib",
+      "openblas configuration": "OpenBLAS 0.3.34.237.2  USE64BITINT DYNAMIC_ARCH NO_AFFINITY SkylakeX MAX_THREADS=64",
+      "pc file directory": "/project/.openblas"
+     },
+     "simd": {
+      "baseline": [
+       "X86_V2"
+      ],
+      "found": [
+       "X86_V3"
+      ],
+      "not found": [
+       "X86_V4",
+       "AVX512_ICL",
+       "AVX512_SPR"
+      ]
+     }
+    },
+    "blas": "irrelevant: scipy.special's ufuncs (cephes, AMOS, specfun, xsf) call no BLAS or LAPACK routine; OPENBLAS_NUM_THREADS=1 is set so that importing numpy/scipy starts no BLAS threads",
+    "xsf_vendored": {
+     "commit": "33768a09623689efdf7bcaf0afa167341dda0758",
+     "source": "scipy v1.16.3 submodule subprojects/xsf (GitHub tree API)",
+     "check": "all 111 files of subprojects/xsf/include in the pinned sdist equal the commit's files",
+     "xsf_arm_commit": "31177fd9a458539cf05c04d215341245d0245e53"
+    },
+    "env": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1, python -I",
+    "uv_lock_sha256": "0b579045c10195c7c11de57774aed2edd7ebc53723945f28b5e77503828d897a",
+    "pyproject_sha256": "3204cb6815e8d603ff2abf6b5ddcfccf70b8d8bbd40a38fa50281dbd340cf4e3",
+    "arm_py_sha256": "97bd38b05d02bbe9d3444b9ca9aff3789d2a377440b903e8ba222d6ad7836241",
+    "campaign": {
+     "commit": "908a9b565406f9788a8a783f780804159e8db911",
+     "dirty": false
+    },
+    "harness": "arms/scipy/arm.py (ufunc over the array; no compiled harness)"
+   },
+   "binary": "arms/scipy/bin/scipy",
+   "binary_sha256": "b171b4d4f5cb76be298e7df17fa5fe26067d1a9c841a9f626485e2304352a67f",
+   "panic_probe_sha256": null,
+   "list": [
+    {
+     "function": "j0",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "j1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "y0",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "y1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "i0",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "i0e",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "i1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "i1e",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "k0",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "k0e",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "k1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "k1e",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "exp1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "expi",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "spence",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "exprel",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "kn",
+     "type": "f64",
+     "derived": false,
+     "order": true,
+     "status": true
+    },
+    {
+     "function": "yn",
+     "type": "f64",
+     "derived": false,
+     "order": true,
+     "status": true
+    },
+    {
+     "function": "expn",
+     "type": "f64",
+     "derived": false,
+     "order": true,
+     "status": true
+    },
+    {
+     "function": "si",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "ci",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "shi",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "chi",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "lambertw0",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "lambertwm1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    }
+   ]
+  }
+ },
+ "files": [
+  {
+   "arm": "julia-specialfunctions",
+   "set": "R",
+   "stem": "kn.n1000.f64",
+   "function": "kn",
+   "type": "f64",
+   "order": 1000,
+   "exit": 0,
+   "stderr": "eval: 1037811 input(s) threw an exception in the library, written as NaN with status 1. First: AmosException with id 2: overflow.\n",
+   "output_sha256": "dfbd62f9ef56c26d0017cce15e55d6d7fd65b79f0914e1a69eb6f62e8bd0172b",
+   "status_errors": 1037811
+  },
+  {
+   "arm": "julia-specialfunctions",
+   "set": "R",
+   "stem": "yn.n1000.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 1000,
+   "exit": 0,
+   "output_sha256": "e95f046457c5483c83c0b3796e33aadb46ddad4fa4cde8a1ad96914797750466",
+   "status_errors": 0
+  },
+  {
+   "arm": "julia-specialfunctions",
+   "set": "R",
+   "stem": "expn.n1000.f64",
+   "function": "expn",
+   "type": "f64",
+   "order": 1000,
+   "exit": 0,
+   "output_sha256": "27ad31cbe5b15959e5a1b05c88a010e028c690ded7015a1a0941ec7668d1b7bc",
+   "status_errors": 0
+  },
+  {
+   "arm": "julia-bessels",
+   "set": "R",
+   "stem": "kn.n1000.f64",
+   "function": "kn",
+   "type": "f64",
+   "order": 1000,
+   "exit": 0,
+   "output_sha256": "24348c958977ee23f2532c9db97d071567e1eb44b84d4522a205e7d757f30c63",
+   "status_errors": 0
+  },
+  {
+   "arm": "julia-bessels",
+   "set": "R",
+   "stem": "yn.n1000.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 1000,
+   "exit": 0,
+   "output_sha256": "f39f96ae8b76f3ca71abc084be9d52c7c883e4867950ef634136cdd98c141c0a",
+   "status_errors": 0
+  },
+  {
+   "arm": "scipy",
+   "set": "R",
+   "stem": "kn.n1000.f64",
+   "function": "kn",
+   "type": "f64",
+   "order": 1000,
+   "exit": 0,
+   "stderr": "eval: 546140 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/kv:: overflow\n",
+   "output_sha256": "5622cc2ac40b899d1142217054b06db73fb7e6a853bb7403b5b1fa35da6a06b7",
+   "status_errors": 546140
+  },
+  {
+   "arm": "scipy",
+   "set": "R",
+   "stem": "yn.n1000.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 1000,
+   "exit": 0,
+   "stderr": "eval: 798234 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/yn: (underflow) floating point underflow\n",
+   "output_sha256": "c2f1aa79451065b2e98a6cd9162424d53890322c21c69a2d2b6b5d79a7aeb1a1",
+   "status_errors": 798234
+  },
+  {
+   "arm": "scipy",
+   "set": "R",
+   "stem": "expn.n1000.f64",
+   "function": "expn",
+   "type": "f64",
+   "order": 1000,
+   "exit": 0,
+   "stderr": "eval: 30785 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/expn: (overflow) floating point overflow\n",
+   "output_sha256": "97ba6f322f9a00d2144530d8be0f68f0cc644d795572710627d2f407679c5776",
+   "status_errors": 30785
+  },
+  {
+   "arm": "julia-specialfunctions",
+   "set": "R",
+   "stem": "kn.n500.f64",
+   "function": "kn",
+   "type": "f64",
+   "order": 500,
+   "exit": 0,
+   "stderr": "eval: 1036754 input(s) threw an exception in the library, written as NaN with status 1. First: AmosException with id 4: input argument magnitude too large, complete loss of accuracy by argument reduction.\n",
+   "output_sha256": "1ab3d6604aa406b3d4a16aaf4eca44eedb55e0e3473a23183b01196d16f530d9",
+   "status_errors": 1036754
+  },
+  {
+   "arm": "julia-specialfunctions",
+   "set": "R",
+   "stem": "yn.n500.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 500,
+   "exit": 0,
+   "output_sha256": "b01f6c4f5f8d2bc3b53da48a6b1fe2b915c8e74f56eeffd40aa8d146b008d66c",
+   "status_errors": 0
+  },
+  {
+   "arm": "julia-specialfunctions",
+   "set": "R",
+   "stem": "expn.n500.f64",
+   "function": "expn",
+   "type": "f64",
+   "order": 500,
+   "exit": 0,
+   "output_sha256": "f47033a217f517f59cfd318e7d74681b34b9555fb2528b2f833546457e8d7566",
+   "status_errors": 0
+  },
+  {
+   "arm": "julia-bessels",
+   "set": "R",
+   "stem": "kn.n500.f64",
+   "function": "kn",
+   "type": "f64",
+   "order": 500,
+   "exit": 0,
+   "output_sha256": "ba6ea081452609fe14a1d9c47c62c85a0b0820f49af840a892909e99da18413e",
+   "status_errors": 0
+  },
+  {
+   "arm": "julia-bessels",
+   "set": "R",
+   "stem": "yn.n500.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 500,
+   "exit": 0,
+   "output_sha256": "9980310550408fbc86b54f9ee392c76a75015ae074cf4cd2c3d92795eb3b06de",
+   "status_errors": 0
+  },
+  {
+   "arm": "scipy",
+   "set": "R",
+   "stem": "kn.n500.f64",
+   "function": "kn",
+   "type": "f64",
+   "order": 500,
+   "exit": 0,
+   "stderr": "eval: 547110 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/kv:: overflow\n",
+   "output_sha256": "da62e7ff4fc59398b76b8b47d838d17f35d99169e16f58d700ac15a14956947a",
+   "status_errors": 547110
+  },
+  {
+   "arm": "scipy",
+   "set": "R",
+   "stem": "yn.n500.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 500,
+   "exit": 0,
+   "stderr": "eval: 798521 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/yn: (underflow) floating point underflow\n",
+   "output_sha256": "1bf0b90e0f06f6549629ced618f89159e303a4dbb13dc8506d0eaf164cac6c60",
+   "status_errors": 798521
+  },
+  {
+   "arm": "scipy",
+   "set": "R",
+   "stem": "expn.n500.f64",
+   "function": "expn",
+   "type": "f64",
+   "order": 500,
+   "exit": 0,
+   "stderr": "eval: 30427 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/expn: (overflow) floating point overflow\n",
+   "output_sha256": "1bd338b1a211e743e826a018e8328f73f19a139ab734d247d89b01b237df58cc",
+   "status_errors": 30427
+  },
+  {
+   "arm": "julia-specialfunctions",
+   "set": "R",
+   "stem": "kn.n200.f64",
+   "function": "kn",
+   "type": "f64",
+   "order": 200,
+   "exit": 0,
+   "stderr": "eval: 1034647 input(s) threw an exception in the library, written as NaN with status 1. First: AmosException with id 4: input argument magnitude too large, complete loss of accuracy by argument reduction.\n",
+   "output_sha256": "469e8209ba01fe67afb001bd1b34a431a8aa021777ebbb824e1b8bce86e03adf",
+   "status_errors": 1034647
+  },
+  {
+   "arm": "julia-specialfunctions",
+   "set": "R",
+   "stem": "yn.n200.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 200,
+   "exit": 0,
+   "output_sha256": "2a46650e086ae2dce39d9540fb91facdad86a84fea1b8967ec75db8409c67953",
+   "status_errors": 0
+  },
+  {
+   "arm": "julia-specialfunctions",
+   "set": "R",
+   "stem": "expn.n200.f64",
+   "function": "expn",
+   "type": "f64",
+   "order": 200,
+   "exit": 0,
+   "output_sha256": "4704dd17ae1e5c53883fed95b1bd3dee2fef44b3038ebe473c21a4172920c8eb",
+   "status_errors": 0
+  },
+  {
+   "arm": "julia-bessels",
+   "set": "R",
+   "stem": "kn.n200.f64",
+   "function": "kn",
+   "type": "f64",
+   "order": 200,
+   "exit": 0,
+   "output_sha256": "22296bd93beb1aac9960c1f4df98a574183fc41251fdf35ab635e98647e56bd2",
+   "status_errors": 0
+  },
+  {
+   "arm": "julia-bessels",
+   "set": "R",
+   "stem": "yn.n200.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 200,
+   "exit": 0,
+   "output_sha256": "7e24c9ffd9de2bfa02a0dabbae2f819a2da86fcbe3d3ecffae10e00d65a135e0",
+   "status_errors": 0
+  },
+  {
+   "arm": "scipy",
+   "set": "R",
+   "stem": "kn.n200.f64",
+   "function": "kn",
+   "type": "f64",
+   "order": 200,
+   "exit": 0,
+   "stderr": "eval: 545415 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/kv:: overflow\n",
+   "output_sha256": "9c027029f9038b4bb8c3eb71c928343473dfa138e9b921aedb88b7dae3660d6b",
+   "status_errors": 545415
+  },
+  {
+   "arm": "scipy",
+   "set": "R",
+   "stem": "yn.n200.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 200,
+   "exit": 0,
+   "stderr": "eval: 795986 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/yn: (underflow) floating point underflow\n",
+   "output_sha256": "4140050c04ba041433e532dd056f39bade5314e2a2edb4c69f6ae6ee92641b16",
+   "status_errors": 795986
+  },
+  {
+   "arm": "scipy",
+   "set": "R",
+   "stem": "expn.n200.f64",
+   "function": "expn",
+   "type": "f64",
+   "order": 200,
+   "exit": 0,
+   "stderr": "eval: 29399 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/expn: (overflow) floating point overflow\n",
+   "output_sha256": "4ec31526df998d029bdfdcfadfd7c26676cddd89820e37230ff06e7ef769edd1",
+   "status_errors": 29399
+  },
+  {
+   "arm": "julia-specialfunctions",
+   "set": "R",
+   "stem": "kn.n100.f64",
+   "function": "kn",
+   "type": "f64",
+   "order": 100,
+   "exit": 0,
+   "stderr": "eval: 1031404 input(s) threw an exception in the library, written as NaN with status 1. First: AmosException with id 2: overflow.\n",
+   "output_sha256": "57d8f4379dcc7ae246703bdaf0f7618617ef39bddb4865bd1ac4f3b83a7caa91",
+   "status_errors": 1031404
+  },
+  {
+   "arm": "julia-specialfunctions",
+   "set": "R",
+   "stem": "yn.n100.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 100,
+   "exit": 0,
+   "output_sha256": "e7537b268917f40c8e84d9a8334f2f73ca76188d5deaf5c0faa74e559eb91f3a",
+   "status_errors": 0
+  },
+  {
+   "arm": "julia-specialfunctions",
+   "set": "R",
+   "stem": "expn.n100.f64",
+   "function": "expn",
+   "type": "f64",
+   "order": 100,
+   "exit": 0,
+   "output_sha256": "b52cf408e6f126d3a791fbce835b091325e032e6d807fc3b1ab8af4372fd9bad",
+   "status_errors": 0
+  },
+  {
+   "arm": "julia-bessels",
+   "set": "R",
+   "stem": "kn.n100.f64",
+   "function": "kn",
+   "type": "f64",
+   "order": 100,
+   "exit": 0,
+   "output_sha256": "7f9dbd734804710fcc59557214189a9e96180ab003c85c729f0f486fb27da00f",
+   "status_errors": 0
+  },
+  {
+   "arm": "julia-bessels",
+   "set": "R",
+   "stem": "yn.n100.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 100,
+   "exit": 0,
+   "output_sha256": "65d551783cdca121ed5301ef31dae10a8d5a5c6bf0381c60fa1d33ea9bea4907",
+   "status_errors": 0
+  },
+  {
+   "arm": "scipy",
+   "set": "R",
+   "stem": "kn.n100.f64",
+   "function": "kn",
+   "type": "f64",
+   "order": 100,
+   "exit": 0,
+   "stderr": "eval: 544542 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/kv:: overflow\n",
+   "output_sha256": "81ea11b7344a6eb7f035a3facc9f6cd2e1dbfc158c753241efd74d0c54867f68",
+   "status_errors": 544542
+  },
+  {
+   "arm": "scipy",
+   "set": "R",
+   "stem": "yn.n100.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 100,
+   "exit": 0,
+   "stderr": "eval: 792702 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/yn: (underflow) floating point underflow\n",
+   "output_sha256": "d95f266f3f1dc0aa45f0a76dfcd06c2e923db248ceb1e5e2e9518ee4ab6ac4d1",
+   "status_errors": 792702
+  },
+  {
+   "arm": "scipy",
+   "set": "R",
+   "stem": "expn.n100.f64",
+   "function": "expn",
+   "type": "f64",
+   "order": 100,
+   "exit": 0,
+   "stderr": "eval: 28995 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/expn: (overflow) floating point overflow\n",
+   "output_sha256": "b5cef83106944715da5893b43580a4f2f44c6d0570f6c8eba5c5b0712d82f054",
+   "status_errors": 28995
+  },
+  {
+   "arm": "julia-specialfunctions",
+   "set": "R",
+   "stem": "kn.n51.f64",
+   "function": "kn",
+   "type": "f64",
+   "order": 51,
+   "exit": 0,
+   "stderr": "eval: 1026334 input(s) threw an exception in the library, written as NaN with status 1. First: AmosException with id 2: overflow.\n",
+   "output_sha256": "ae9a9f5228de2d46ab82d2227bc0e3254556a1178f2fb4487b0d15373ed116c1",
+   "status_errors": 1026334
+  },
+  {
+   "arm": "julia-specialfunctions",
+   "set": "R",
+   "stem": "yn.n51.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 51,
+   "exit": 0,
+   "output_sha256": "6b73b00a82deb2fea354762294d73344bd8579f8523cbf24609d30f3f7d31f4e",
+   "status_errors": 0
+  },
+  {
+   "arm": "julia-specialfunctions",
+   "set": "R",
+   "stem": "expn.n51.f64",
+   "function": "expn",
+   "type": "f64",
+   "order": 51,
+   "exit": 0,
+   "output_sha256": "6dc5f668e6e7e0ccdaca7e33aeb52eb4ddde9e657a875e3986ccfaf51bc73b4e",
+   "status_errors": 0
+  },
+  {
+   "arm": "julia-bessels",
+   "set": "R",
+   "stem": "kn.n51.f64",
+   "function": "kn",
+   "type": "f64",
+   "order": 51,
+   "exit": 0,
+   "output_sha256": "6619e3a038cd93fb8acb8fe3f5a5426bc540fdf0be1eab4c2c97925e7f392c18",
+   "status_errors": 0
+  },
+  {
+   "arm": "julia-bessels",
+   "set": "R",
+   "stem": "yn.n51.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 51,
+   "exit": 0,
+   "output_sha256": "d3799281de9cfbe1ea5f8c9411c89fb23acc776c7ece58736a4a57e489ed6413",
+   "status_errors": 0
+  },
+  {
+   "arm": "scipy",
+   "set": "R",
+   "stem": "kn.n51.f64",
+   "function": "kn",
+   "type": "f64",
+   "order": 51,
+   "exit": 0,
+   "stderr": "eval: 532136 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/kv:: overflow\n",
+   "output_sha256": "9a866ada7c4129de0b75a60117fe797c38336617f6a5384bd74e0a373d739fd0",
+   "status_errors": 532136
+  },
+  {
+   "arm": "scipy",
+   "set": "R",
+   "stem": "yn.n51.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 51,
+   "exit": 0,
+   "stderr": "eval: 787120 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/yn: (underflow) floating point underflow\n",
+   "output_sha256": "e7494efb32c096fed0ca595fb9732ee03219c8bef3b9ccb442f12563e5a62e7c",
+   "status_errors": 787120
+  },
+  {
+   "arm": "scipy",
+   "set": "R",
+   "stem": "expn.n51.f64",
+   "function": "expn",
+   "type": "f64",
+   "order": 51,
+   "exit": 0,
+   "stderr": "eval: 28367 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/expn: (overflow) floating point overflow\n",
+   "output_sha256": "32072440b7365b433e47cfcb3516bc4f84e1e4b96d1a82c1154704836b7405a7",
+   "status_errors": 28367
+  },
+  {
+   "arm": "julia-specialfunctions",
+   "set": "R",
+   "stem": "kn.n50.f64",
+   "function": "kn",
+   "type": "f64",
+   "order": 50,
+   "exit": 0,
+   "stderr": "eval: 1026149 input(s) threw an exception in the library, written as NaN with status 1. First: AmosException with id 4: input argument magnitude too large, complete loss of accuracy by argument reduction.\n",
+   "output_sha256": "8e871623b9c1fb19fff98d9f1dca0d89b6b5d0ab6c078495e5e03c056f22f0ab",
+   "status_errors": 1026149
+  },
+  {
+   "arm": "julia-specialfunctions",
+   "set": "R",
+   "stem": "yn.n50.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 50,
+   "exit": 0,
+   "output_sha256": "47ac2591a286da204937284d3295bdf24ca422d65ffcf490c45b8ab2ef17ef68",
+   "status_errors": 0
+  },
+  {
+   "arm": "julia-specialfunctions",
+   "set": "R",
+   "stem": "expn.n50.f64",
+   "function": "expn",
+   "type": "f64",
+   "order": 50,
+   "exit": 0,
+   "output_sha256": "53aeae237f62a144b2c5e0d6f9f910d9cd19338efc77e5c025bc1acaade5351d",
+   "status_errors": 0
+  },
+  {
+   "arm": "julia-bessels",
+   "set": "R",
+   "stem": "kn.n50.f64",
+   "function": "kn",
+   "type": "f64",
+   "order": 50,
+   "exit": 0,
+   "output_sha256": "3b4b908edaad49faff17adad70d324a0cbf9a903794ed6c41049f351fd5a4ad9",
+   "status_errors": 0
+  },
+  {
+   "arm": "julia-bessels",
+   "set": "R",
+   "stem": "yn.n50.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 50,
+   "exit": 0,
+   "output_sha256": "8ddd9758f252d866fe1aebdb46a91bee20baef8bef0c6c06ed859fabccb0cec3",
+   "status_errors": 0
+  },
+  {
+   "arm": "scipy",
+   "set": "R",
+   "stem": "kn.n50.f64",
+   "function": "kn",
+   "type": "f64",
+   "order": 50,
+   "exit": 0,
+   "stderr": "eval: 530890 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/kv:: overflow\n",
+   "output_sha256": "b97a2e7ae9a7893d1da444a2be5ccb3da81b67685512731e5a76df846a87c536",
+   "status_errors": 530890
+  },
+  {
+   "arm": "scipy",
+   "set": "R",
+   "stem": "yn.n50.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 50,
+   "exit": 0,
+   "stderr": "eval: 787250 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/yn: (underflow) floating point underflow\n",
+   "output_sha256": "26651d4e2097f39a16b6806be798893cec3bc52b65987598f249098400042eab",
+   "status_errors": 787250
+  },
+  {
+   "arm": "scipy",
+   "set": "R",
+   "stem": "expn.n50.f64",
+   "function": "expn",
+   "type": "f64",
+   "order": 50,
+   "exit": 0,
+   "stderr": "eval: 528242 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/expn: (overflow) floating point overflow\n",
+   "output_sha256": "2cc80a3cae98c74e0cad93359dea31c1177e3d97a8730ffc24ad51a81df1208d",
+   "status_errors": 528242
+  },
+  {
+   "arm": "julia-specialfunctions",
+   "set": "R",
+   "stem": "kn.n32.f64",
+   "function": "kn",
+   "type": "f64",
+   "order": 32,
+   "exit": 0,
+   "stderr": "eval: 1020030 input(s) threw an exception in the library, written as NaN with status 1. First: AmosException with id 4: input argument magnitude too large, complete loss of accuracy by argument reduction.\n",
+   "output_sha256": "525e274a51961a1f1412c0373c4e7afbdf6df75ed459900ccd0141d3f7dbf5ff",
+   "status_errors": 1020030
+  },
+  {
+   "arm": "julia-specialfunctions",
+   "set": "R",
+   "stem": "yn.n32.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 32,
+   "exit": 0,
+   "output_sha256": "34cc17ac90aa94d080ffd2edf50bd62e7d41f2e61968f73006c686620125111f",
+   "status_errors": 0
+  },
+  {
+   "arm": "julia-specialfunctions",
+   "set": "R",
+   "stem": "expn.n32.f64",
+   "function": "expn",
+   "type": "f64",
+   "order": 32,
+   "exit": 0,
+   "output_sha256": "e50503a448a484bef781c17245471a367f14f7b39a0339402cbeb21baa66e736",
+   "status_errors": 0
+  },
+  {
+   "arm": "julia-bessels",
+   "set": "R",
+   "stem": "kn.n32.f64",
+   "function": "kn",
+   "type": "f64",
+   "order": 32,
+   "exit": 0,
+   "output_sha256": "13db42886b904899239221dc15a3ec03afdcb224e70278c7b1893f9bfc3c78aa",
+   "status_errors": 0
+  },
+  {
+   "arm": "julia-bessels",
+   "set": "R",
+   "stem": "yn.n32.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 32,
+   "exit": 0,
+   "output_sha256": "2ace858ba6b569ed2d16b0f3f10cf78a38e1e2f03917e0851ff7f3503d65baf9",
+   "status_errors": 0
+  },
+  {
+   "arm": "scipy",
+   "set": "R",
+   "stem": "kn.n32.f64",
+   "function": "kn",
+   "type": "f64",
+   "order": 32,
+   "exit": 0,
+   "stderr": "eval: 525820 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/kv:: overflow\n",
+   "output_sha256": "a29097e5404e0d916187ff88fb1869a1be81e0d23f79cebb07dfd051ebc9aee3",
+   "status_errors": 525820
+  },
+  {
+   "arm": "scipy",
+   "set": "R",
+   "stem": "yn.n32.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 32,
+   "exit": 0,
+   "stderr": "eval: 781786 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/yn: (underflow) floating point underflow\n",
+   "output_sha256": "80ed2b115ddd376c2f8ad4f28b342d740ca7e8a92867e145aca934aa0c01b381",
+   "status_errors": 781786
+  },
+  {
+   "arm": "scipy",
+   "set": "R",
+   "stem": "expn.n32.f64",
+   "function": "expn",
+   "type": "f64",
+   "order": 32,
+   "exit": 0,
+   "stderr": "eval: 521826 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/expn: (overflow) floating point overflow\n",
+   "output_sha256": "9a9df5f9ce3449aba6fa8987d5c3f085840ff5c912a36bf84298d0bbf75b5429",
+   "status_errors": 521826
+  },
+  {
+   "arm": "julia-specialfunctions",
+   "set": "R",
+   "stem": "kn.n31.f64",
+   "function": "kn",
+   "type": "f64",
+   "order": 31,
+   "exit": 0,
+   "stderr": "eval: 1019559 input(s) threw an exception in the library, written as NaN with status 1. First: AmosException with id 2: overflow.\n",
+   "output_sha256": "4b17b473aa9e464d076a539d97e92fba6d9c3deeabd32629a189b33b2f670e21",
+   "status_errors": 1019559
+  },
+  {
+   "arm": "julia-specialfunctions",
+   "set": "R",
+   "stem": "yn.n31.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 31,
+   "exit": 0,
+   "output_sha256": "3f7797330577d9ab9f74d9f78c5c11124f265bdb47b211dd2f96a07983b76502",
+   "status_errors": 0
+  },
+  {
+   "arm": "julia-specialfunctions",
+   "set": "R",
+   "stem": "expn.n31.f64",
+   "function": "expn",
+   "type": "f64",
+   "order": 31,
+   "exit": 0,
+   "output_sha256": "e2bc2103bfe354f48e7947b0c4d72b33631c0acbe2c9f950d286eb45339c7b37",
+   "status_errors": 0
+  },
+  {
+   "arm": "julia-bessels",
+   "set": "R",
+   "stem": "kn.n31.f64",
+   "function": "kn",
+   "type": "f64",
+   "order": 31,
+   "exit": 0,
+   "output_sha256": "b37935121b8c4031518dbdf322e2333351a0e917d5aa399d4567c2cfa64f9ec9",
+   "status_errors": 0
+  },
+  {
+   "arm": "julia-bessels",
+   "set": "R",
+   "stem": "yn.n31.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 31,
+   "exit": 0,
+   "output_sha256": "eb271aab321a0d9ee1941fa6aeedfa733cf96d0a7935fae1a971841c61fb1cab",
+   "status_errors": 0
+  },
+  {
+   "arm": "scipy",
+   "set": "R",
+   "stem": "kn.n31.f64",
+   "function": "kn",
+   "type": "f64",
+   "order": 31,
+   "exit": 0,
+   "stderr": "eval: 525465 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/kv:: overflow\n",
+   "output_sha256": "8e5a5e58251fe62d614e0eef82a833958564a4f4f7d85f5a990504423911b515",
+   "status_errors": 525465
+  },
+  {
+   "arm": "scipy",
+   "set": "R",
+   "stem": "yn.n31.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 31,
+   "exit": 0,
+   "stderr": "eval: 780460 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/yn: (underflow) floating point underflow\n",
+   "output_sha256": "1b9ccd65fef3d1bfaab5722de13e7b9a8575bf2d5e89ba887d11496bfbc073f3",
+   "status_errors": 780460
+  },
+  {
+   "arm": "scipy",
+   "set": "R",
+   "stem": "expn.n31.f64",
+   "function": "expn",
+   "type": "f64",
+   "order": 31,
+   "exit": 0,
+   "stderr": "eval: 521332 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/expn: (overflow) floating point overflow\n",
+   "output_sha256": "667e68298193a866dbdfe70015d38556481d961669598d6942b5a435fa016c03",
+   "status_errors": 521332
+  },
+  {
+   "arm": "julia-specialfunctions",
+   "set": "R",
+   "stem": "kn.n20.f64",
+   "function": "kn",
+   "type": "f64",
+   "order": 20,
+   "exit": 0,
+   "stderr": "eval: 1010443 input(s) threw an exception in the library, written as NaN with status 1. First: AmosException with id 2: overflow.\n",
+   "output_sha256": "438b46ef898316bd8057ecea6ffe0c3b8bfa7e48ff44cb6714c66ce71abf0cda",
+   "status_errors": 1010443
+  },
+  {
+   "arm": "julia-specialfunctions",
+   "set": "R",
+   "stem": "yn.n20.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 20,
+   "exit": 0,
+   "output_sha256": "2dcc8a7c7bf5faddbd4ca34a0bf002d5168c13f73addd10a1ab4b03340fb419f",
+   "status_errors": 0
+  },
+  {
+   "arm": "julia-specialfunctions",
+   "set": "R",
+   "stem": "expn.n20.f64",
+   "function": "expn",
+   "type": "f64",
+   "order": 20,
+   "exit": 0,
+   "output_sha256": "80eb99b6b877cd5ff8fdd1ceb67801b6ed95426558743d753d7c26224989734d",
+   "status_errors": 0
+  },
+  {
+   "arm": "julia-bessels",
+   "set": "R",
+   "stem": "kn.n20.f64",
+   "function": "kn",
+   "type": "f64",
+   "order": 20,
+   "exit": 0,
+   "output_sha256": "1dadcda130cdcc70b01d99b0218736aa54514bf713d72750bb6e1aa39d8e641c",
+   "status_errors": 0
+  },
+  {
+   "arm": "julia-bessels",
+   "set": "R",
+   "stem": "yn.n20.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 20,
+   "exit": 0,
+   "output_sha256": "1c120ec8683e2bebe045cdd5decd4a43f62657de46dd1708c654888eaf0df82b",
+   "status_errors": 0
+  },
+  {
+   "arm": "scipy",
+   "set": "R",
+   "stem": "kn.n20.f64",
+   "function": "kn",
+   "type": "f64",
+   "order": 20,
+   "exit": 0,
+   "stderr": "eval: 515386 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/kv:: overflow\n",
+   "output_sha256": "7d3cb2a5b42baaa6b751093556f51d4cb6d746f1bbbf9cf9d28e7dfbc399c57b",
+   "status_errors": 515386
+  },
+  {
+   "arm": "scipy",
+   "set": "R",
+   "stem": "yn.n20.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 20,
+   "exit": 0,
+   "stderr": "eval: 771779 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/yn: (underflow) floating point underflow\n",
+   "output_sha256": "351bf6e3b22d3c9153076ba49ca4cae2e3a994b30da9d831c8b9600789e74349",
+   "status_errors": 771779
+  },
+  {
+   "arm": "scipy",
+   "set": "R",
+   "stem": "expn.n20.f64",
+   "function": "expn",
+   "type": "f64",
+   "order": 20,
+   "exit": 0,
+   "stderr": "eval: 511001 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/expn: (overflow) floating point overflow\n",
+   "output_sha256": "edef1abcb98819891372418d16f81ef91eecc1981dbcd03e9e3c700ef6542f3f",
+   "status_errors": 511001
+  },
+  {
+   "arm": "julia-specialfunctions",
+   "set": "R",
+   "stem": "kn.n10.f64",
+   "function": "kn",
+   "type": "f64",
+   "order": 10,
+   "exit": 0,
+   "stderr": "eval: 984501 input(s) threw an exception in the library, written as NaN with status 1. First: AmosException with id 2: overflow.\n",
+   "output_sha256": "53091037c91d600509c54261cf3caeb0046ffd58a7a930ab812631d1c0915e83",
+   "status_errors": 984501
+  },
+  {
+   "arm": "julia-specialfunctions",
+   "set": "R",
+   "stem": "yn.n10.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 10,
+   "exit": 0,
+   "output_sha256": "97838f98a278efd9f4bf988104e986e7617a66249d642f0eb09ba2fec435bd25",
+   "status_errors": 0
+  },
+  {
+   "arm": "julia-specialfunctions",
+   "set": "R",
+   "stem": "expn.n10.f64",
+   "function": "expn",
+   "type": "f64",
+   "order": 10,
+   "exit": 0,
+   "output_sha256": "2695b7993de0aba1eddd7df91fa82fe172f6eebab8be0885abacc876698afe4a",
+   "status_errors": 0
+  },
+  {
+   "arm": "julia-bessels",
+   "set": "R",
+   "stem": "kn.n10.f64",
+   "function": "kn",
+   "type": "f64",
+   "order": 10,
+   "exit": 0,
+   "output_sha256": "993612ad6b9df3de366297ba01df076962f97ea7965e7f11b137be480ce388dc",
+   "status_errors": 0
+  },
+  {
+   "arm": "julia-bessels",
+   "set": "R",
+   "stem": "yn.n10.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 10,
+   "exit": 0,
+   "output_sha256": "cd7be1be660a5338e02ae430fe71609793abd6f654b1ec0302dd6ba108e7984d",
+   "status_errors": 0
+  },
+  {
+   "arm": "scipy",
+   "set": "R",
+   "stem": "kn.n10.f64",
+   "function": "kn",
+   "type": "f64",
+   "order": 10,
+   "exit": 0,
+   "stderr": "eval: 489442 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/kv:: overflow\n",
+   "output_sha256": "25fc8b3e9e7851ebe35e4d6325e0f409a23fe194852eb879dd1010bc098a32ad",
+   "status_errors": 489442
+  },
+  {
+   "arm": "scipy",
+   "set": "R",
+   "stem": "yn.n10.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 10,
+   "exit": 0,
+   "stderr": "eval: 745262 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/yn: (underflow) floating point underflow\n",
+   "output_sha256": "586673c0e21ce630db3dc6753be278419ec1ad16a686f63ced4a22fba1242174",
+   "status_errors": 745262
+  },
+  {
+   "arm": "scipy",
+   "set": "R",
+   "stem": "expn.n10.f64",
+   "function": "expn",
+   "type": "f64",
+   "order": 10,
+   "exit": 0,
+   "stderr": "eval: 480947 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/expn: (overflow) floating point overflow\n",
+   "output_sha256": "e990117e68d8326243dbdf3bec7d8566b80a0d80d7f9cd39c299278d2b18f92b",
+   "status_errors": 480947
+  },
+  {
+   "arm": "julia-specialfunctions",
+   "set": "R",
+   "stem": "kn.n5.f64",
+   "function": "kn",
+   "type": "f64",
+   "order": 5,
+   "exit": 0,
+   "stderr": "eval: 933424 input(s) threw an exception in the library, written as NaN with status 1. First: AmosException with id 4: input argument magnitude too large, complete loss of accuracy by argument reduction.\n",
+   "output_sha256": "82ab9d7542745cba3efb5cc09d862dfb49b956f54dd3ab72f4ec81300cee910b",
+   "status_errors": 933424
+  },
+  {
+   "arm": "julia-specialfunctions",
+   "set": "R",
+   "stem": "yn.n5.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 5,
+   "exit": 0,
+   "output_sha256": "cfafc834a43e46017df4eb866d00839acc3f81f715a572d53301e793e565bbf4",
+   "status_errors": 0
+  },
+  {
+   "arm": "julia-specialfunctions",
+   "set": "R",
+   "stem": "expn.n5.f64",
+   "function": "expn",
+   "type": "f64",
+   "order": 5,
+   "exit": 0,
+   "output_sha256": "5b64f513badec1d9f00ec11dc9a5c6b7e4000c404cc703b9858641c3ba44da5d",
+   "status_errors": 0
+  },
+  {
+   "arm": "julia-bessels",
+   "set": "R",
+   "stem": "kn.n5.f64",
+   "function": "kn",
+   "type": "f64",
+   "order": 5,
+   "exit": 0,
+   "output_sha256": "34bcede24e29340142d2524d2e485451f9acf42928e17a27c9b29976c44aaee9",
+   "status_errors": 0
+  },
+  {
+   "arm": "julia-bessels",
+   "set": "R",
+   "stem": "yn.n5.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 5,
+   "exit": 0,
+   "output_sha256": "c229a7dc8d5dbccae2a715e55da6426c58ecfed160b2d7bb95c57453cd038cd9",
+   "status_errors": 0
+  },
+  {
+   "arm": "scipy",
+   "set": "R",
+   "stem": "kn.n5.f64",
+   "function": "kn",
+   "type": "f64",
+   "order": 5,
+   "exit": 0,
+   "stderr": "eval: 437778 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/kv:: overflow\n",
+   "output_sha256": "80da858c86263f549293f5d58a94a50317d8c290d3797c95a6135e0d31a57aa4",
+   "status_errors": 437778
+  },
+  {
+   "arm": "scipy",
+   "set": "R",
+   "stem": "yn.n5.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 5,
+   "exit": 0,
+   "stderr": "eval: 693016 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/yn: (underflow) floating point underflow\n",
+   "output_sha256": "ca3b83ec74bc31d448d4a526adffb628f304d4474e2df86201df71527cf61396",
+   "status_errors": 693016
+  },
+  {
+   "arm": "scipy",
+   "set": "R",
+   "stem": "expn.n5.f64",
+   "function": "expn",
+   "type": "f64",
+   "order": 5,
+   "exit": 0,
+   "stderr": "eval: 408545 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/expn: (overflow) floating point overflow\n",
+   "output_sha256": "5188b6dd0905c3328fc1d2128747f72247b9ded43c203d1b98732601e232ab77",
+   "status_errors": 408545
+  },
+  {
+   "arm": "julia-specialfunctions",
+   "set": "R",
+   "stem": "kn.n3.f64",
+   "function": "kn",
+   "type": "f64",
+   "order": 3,
+   "exit": 0,
+   "stderr": "eval: 865445 input(s) threw an exception in the library, written as NaN with status 1. First: AmosException with id 4: input argument magnitude too large, complete loss of accuracy by argument reduction.\n",
+   "output_sha256": "9905bbb6850e596c6d2e5bb72ca7de71be21388ba4d15b710a4dff2d564109d7",
+   "status_errors": 865445
+  },
+  {
+   "arm": "julia-specialfunctions",
+   "set": "R",
+   "stem": "yn.n3.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 3,
+   "exit": 0,
+   "output_sha256": "12437a31273aba74839894d76a855502d59e3f46c43001cf3b96fc05e69c0f8a",
+   "status_errors": 0
+  },
+  {
+   "arm": "julia-specialfunctions",
+   "set": "R",
+   "stem": "expn.n3.f64",
+   "function": "expn",
+   "type": "f64",
+   "order": 3,
+   "exit": 0,
+   "output_sha256": "ceb5dafedcab5d6875d8e40e53f6be0277a5a6bea89d4b9957fafcc4e06ac9d5",
+   "status_errors": 0
+  },
+  {
+   "arm": "julia-bessels",
+   "set": "R",
+   "stem": "kn.n3.f64",
+   "function": "kn",
+   "type": "f64",
+   "order": 3,
+   "exit": 0,
+   "output_sha256": "fd090a9d5ec4c73c34f170b4e96e66d3617b6ac50dc66cadf029f5e0701331fd",
+   "status_errors": 0
+  },
+  {
+   "arm": "julia-bessels",
+   "set": "R",
+   "stem": "yn.n3.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 3,
+   "exit": 0,
+   "output_sha256": "17864387e02062432e611398723ab695196cea392698b0eaff64a82fbac2681e",
+   "status_errors": 0
+  },
+  {
+   "arm": "scipy",
+   "set": "R",
+   "stem": "kn.n3.f64",
+   "function": "kn",
+   "type": "f64",
+   "order": 3,
+   "exit": 0,
+   "stderr": "eval: 370112 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/kv:: overflow\n",
+   "output_sha256": "de50c5442cfa8762f4e60d60dc174ee82c49e4ee0cc1ad281c21b31d9a61e6f9",
+   "status_errors": 370112
+  },
+  {
+   "arm": "scipy",
+   "set": "R",
+   "stem": "yn.n3.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 3,
+   "exit": 0,
+   "stderr": "eval: 624041 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/yn: (underflow) floating point underflow\n",
+   "output_sha256": "b3dc1ccea04a6ff270be1aaf865f36776551184ff65bbd97ee6a5809759cd08c",
+   "status_errors": 624041
+  },
+  {
+   "arm": "scipy",
+   "set": "R",
+   "stem": "expn.n3.f64",
+   "function": "expn",
+   "type": "f64",
+   "order": 3,
+   "exit": 0,
+   "stderr": "eval: 281029 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/expn: (overflow) floating point overflow\n",
+   "output_sha256": "533ff48177dd731845570e488b413d392711640048b2fb3332c43527ecc522c3",
+   "status_errors": 281029
+  },
+  {
+   "arm": "julia-specialfunctions",
+   "set": "R",
+   "stem": "kn.n2.f64",
+   "function": "kn",
+   "type": "f64",
+   "order": 2,
+   "exit": 0,
+   "stderr": "eval: 781947 input(s) threw an exception in the library, written as NaN with status 1. First: AmosException with id 4: input argument magnitude too large, complete loss of accuracy by argument reduction.\n",
+   "output_sha256": "ad406603c8895df35185bbf83a97fb04f974c081087cd3e693afba7d241fe18e",
+   "status_errors": 781947
+  },
+  {
+   "arm": "julia-specialfunctions",
+   "set": "R",
+   "stem": "yn.n2.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 2,
+   "exit": 0,
+   "output_sha256": "f7bb3d99ba03fd300fbeec56396a561848c0b33e86533cc2d0ef176d15e4b069",
+   "status_errors": 0
+  },
+  {
+   "arm": "julia-specialfunctions",
+   "set": "R",
+   "stem": "expn.n2.f64",
+   "function": "expn",
+   "type": "f64",
+   "order": 2,
+   "exit": 0,
+   "output_sha256": "0a043f834549a8fa0d6556694e226a718d64b1aa5ee8b588e4a57d5e5d89e93d",
+   "status_errors": 0
+  },
+  {
+   "arm": "julia-bessels",
+   "set": "R",
+   "stem": "kn.n2.f64",
+   "function": "kn",
+   "type": "f64",
+   "order": 2,
+   "exit": 0,
+   "output_sha256": "49a430ca8eb3414a9cabea95c180667f053c06789dcee307a08c97e350d9fa3f",
+   "status_errors": 0
+  },
+  {
+   "arm": "julia-bessels",
+   "set": "R",
+   "stem": "yn.n2.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 2,
+   "exit": 0,
+   "output_sha256": "b537215ac7cf443e6fdbcc27b7d0ee446ba0ce474f7be27474fdf157093e7de4",
+   "status_errors": 0
+  },
+  {
+   "arm": "scipy",
+   "set": "R",
+   "stem": "kn.n2.f64",
+   "function": "kn",
+   "type": "f64",
+   "order": 2,
+   "exit": 0,
+   "stderr": "eval: 285127 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/kv:: overflow\n",
+   "output_sha256": "984b78047d7fcd98938afdd3962a626e44b38bf58daa99b756de8496b065c134",
+   "status_errors": 285127
+  },
+  {
+   "arm": "scipy",
+   "set": "R",
+   "stem": "yn.n2.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 2,
+   "exit": 0,
+   "stderr": "eval: 539359 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/yn: (underflow) floating point underflow\n",
+   "output_sha256": "b6b4c0c66ec004aff3e1034bca8af7bfb4afcf306d50a1a7ca0dc571e3b0da31",
+   "status_errors": 539359
+  },
+  {
+   "arm": "scipy",
+   "set": "R",
+   "stem": "expn.n2.f64",
+   "function": "expn",
+   "type": "f64",
+   "order": 2,
+   "exit": 0,
+   "stderr": "eval: 25959 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/expn: (overflow) floating point overflow\n",
+   "output_sha256": "0dcf4bc2893edeedc6a7eebc1343e8e03603bcfd9da3ebeeeb70d331cb813af5",
+   "status_errors": 25959
+  },
+  {
+   "arm": "julia-specialfunctions",
+   "set": "R",
+   "stem": "kn.n1.f64",
+   "function": "kn",
+   "type": "f64",
+   "order": 1,
+   "exit": 0,
+   "stderr": "eval: 527660 input(s) threw an exception in the library, written as NaN with status 1. First: AmosException with id 4: input argument magnitude too large, complete loss of accuracy by argument reduction.\n",
+   "output_sha256": "69d5049bc0a9138c05c15bc9f89d6da81d7dc45e991a28e89c59b19860169346",
+   "status_errors": 527660
+  },
+  {
+   "arm": "julia-specialfunctions",
+   "set": "R",
+   "stem": "yn.n1.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 1,
+   "exit": 0,
+   "output_sha256": "c40b0a50c8d3b480aa3c7f9aa55deb3e508f41e55ee99d0ee28b373ee4e8ff17",
+   "status_errors": 0
+  },
+  {
+   "arm": "julia-specialfunctions",
+   "set": "R",
+   "stem": "expn.n1.f64",
+   "function": "expn",
+   "type": "f64",
+   "order": 1,
+   "exit": 0,
+   "output_sha256": "413b563be0aa25d6d4d2285a25330ee3a3dbc9875bb8221a79f39d5d73570517",
+   "status_errors": 0
+  },
+  {
+   "arm": "julia-bessels",
+   "set": "R",
+   "stem": "kn.n1.f64",
+   "function": "kn",
+   "type": "f64",
+   "order": 1,
+   "exit": 0,
+   "output_sha256": "5a301adc000a4dba8e968d05872d20f56b6dcb7d99d2afaf1b519957f70b7b00",
+   "status_errors": 0
+  },
+  {
+   "arm": "julia-bessels",
+   "set": "R",
+   "stem": "yn.n1.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 1,
+   "exit": 0,
+   "output_sha256": "183e56e646117e0a20cd0b80cffb1cbf9a7630cc353729ff7e27c5ecfbd8aece",
+   "status_errors": 0
+  },
+  {
+   "arm": "scipy",
+   "set": "R",
+   "stem": "kn.n1.f64",
+   "function": "kn",
+   "type": "f64",
+   "order": 1,
+   "exit": 0,
+   "stderr": "eval: 31845 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/kv:: overflow\n",
+   "output_sha256": "e7df658bf46c91f12b4265216d2988ea170d8a04afc776fa3ec680b65a5bac6a",
+   "status_errors": 31845
+  },
+  {
+   "arm": "scipy",
+   "set": "R",
+   "stem": "yn.n1.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 1,
+   "exit": 0,
+   "stderr": "eval: 539009 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/yn: (overflow) floating point overflow\n",
+   "output_sha256": "08de0af2f339a5f628075b5e90a6cd928bc08ff78e229e24ec9e361a780bfcca",
+   "status_errors": 539009
+  },
+  {
+   "arm": "scipy",
+   "set": "R",
+   "stem": "expn.n1.f64",
+   "function": "expn",
+   "type": "f64",
+   "order": 1,
+   "exit": 0,
+   "stderr": "eval: 281949 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/expn: (overflow) floating point overflow\n",
+   "output_sha256": "19e0810b4f259735a55ef3d95bb1b7dc335972fd20fc1f37ab6dd8eadebfebb6",
+   "status_errors": 281949
+  },
+  {
+   "arm": "julia-specialfunctions",
+   "set": "R",
+   "stem": "j0.f64",
+   "function": "j0",
+   "type": "f64",
+   "order": null,
+   "exit": 0,
+   "output_sha256": "6e511b88f3b8827cfc631a0a8a0956ee9c3ecba9438ae9085635444ff0a0ecca",
+   "status_errors": 0
+  },
+  {
+   "arm": "julia-specialfunctions",
+   "set": "R",
+   "stem": "j1.f64",
+   "function": "j1",
+   "type": "f64",
+   "order": null,
+   "exit": 0,
+   "output_sha256": "8a5aa631e9455b42129dc655a5afa57be10190e47954c7b697ad1c35e5fb5acb",
+   "status_errors": 0
+  },
+  {
+   "arm": "julia-specialfunctions",
+   "set": "R",
+   "stem": "y0.f64",
+   "function": "y0",
+   "type": "f64",
+   "order": null,
+   "exit": 0,
+   "output_sha256": "bd323891220b666e204ed29463a64775dd87d4ca7b7b58f2d5906c556088c4de",
+   "status_errors": 0
+  },
+  {
+   "arm": "julia-specialfunctions",
+   "set": "R",
+   "stem": "y1.f64",
+   "function": "y1",
+   "type": "f64",
+   "order": null,
+   "exit": 0,
+   "output_sha256": "d54f95eb92593be31cf264400c665b93a21197aac5c39a429080ccaa17cf8772",
+   "status_errors": 0
+  },
+  {
+   "arm": "julia-specialfunctions",
+   "set": "R",
+   "stem": "i0.f64",
+   "function": "i0",
+   "type": "f64",
+   "order": null,
+   "exit": 0,
+   "stderr": "eval: 507117 input(s) threw an exception in the library, written as NaN with status 1. First: AmosException with id 4: input argument magnitude too large, complete loss of accuracy by argument reduction.\n",
+   "output_sha256": "69275d70cd927738f7547d7444bda69664998d13bab0b34939170826ad1d00c4",
+   "status_errors": 507117
+  },
+  {
+   "arm": "julia-specialfunctions",
+   "set": "R",
+   "stem": "i1.f64",
+   "function": "i1",
+   "type": "f64",
+   "order": null,
+   "exit": 0,
+   "stderr": "eval: 507125 input(s) threw an exception in the library, written as NaN with status 1. First: AmosException with id 4: input argument magnitude too large, complete loss of accuracy by argument reduction.\n",
+   "output_sha256": "c3e4c008280dbafc54ed98bc6c709d063b158cd0cc484a169edf3fe9b7ef6a33",
+   "status_errors": 507125
+  },
+  {
+   "arm": "julia-specialfunctions",
+   "set": "R",
+   "stem": "i0e.f64",
+   "function": "i0e",
+   "type": "f64",
+   "order": null,
+   "exit": 0,
+   "stderr": "eval: 496295 input(s) threw an exception in the library, written as NaN with status 1. First: AmosException with id 4: input argument magnitude too large, complete loss of accuracy by argument reduction.\n",
+   "output_sha256": "7354392b5f64721735be2883c80ba811e839818ab618270840556d6072a8525d",
+   "status_errors": 496295
+  },
+  {
+   "arm": "julia-specialfunctions",
+   "set": "R",
+   "stem": "i1e.f64",
+   "function": "i1e",
+   "type": "f64",
+   "order": null,
+   "exit": 0,
+   "stderr": "eval: 496921 input(s) threw an exception in the library, written as NaN with status 1. First: AmosException with id 4: input argument magnitude too large, complete loss of accuracy by argument reduction.\n",
+   "output_sha256": "e9df373e3e2b6be4072401e1a561a480a7db7522673238d7d71ea7d1bdd4cac7",
+   "status_errors": 496921
+  },
+  {
+   "arm": "julia-specialfunctions",
+   "set": "R",
+   "stem": "k0.f64",
+   "function": "k0",
+   "type": "f64",
+   "order": null,
+   "exit": 0,
+   "stderr": "eval: 527628 input(s) threw an exception in the library, written as NaN with status 1. First: AmosException with id 4: input argument magnitude too large, complete loss of accuracy by argument reduction.\n",
+   "output_sha256": "a57d3f064602cf8fcb319cd4c2869439f8fe2970361a9c61875781e3e4abb63f",
+   "status_errors": 527628
+  },
+  {
+   "arm": "julia-specialfunctions",
+   "set": "R",
+   "stem": "k1.f64",
+   "function": "k1",
+   "type": "f64",
+   "order": null,
+   "exit": 0,
+   "stderr": "eval: 528420 input(s) threw an exception in the library, written as NaN with status 1. First: AmosException with id 4: input argument magnitude too large, complete loss of accuracy by argument reduction.\n",
+   "output_sha256": "634c22c4c5cce8c19fcb786811ad57f431aba9f6194fb3e5bb2b4f046aa0f63f",
+   "status_errors": 528420
+  },
+  {
+   "arm": "julia-specialfunctions",
+   "set": "R",
+   "stem": "k0e.f64",
+   "function": "k0e",
+   "type": "f64",
+   "order": null,
+   "exit": 0,
+   "stderr": "eval: 528255 input(s) threw an exception in the library, written as NaN with status 1. First: AmosException with id 4: input argument magnitude too large, complete loss of accuracy by argument reduction.\n",
+   "output_sha256": "0ff7b525f64d3fe1d465901e90b548402e4fea4bb543b4f85a7f5376fd4b9bc6",
+   "status_errors": 528255
+  },
+  {
+   "arm": "julia-specialfunctions",
+   "set": "R",
+   "stem": "k1e.f64",
+   "function": "k1e",
+   "type": "f64",
+   "order": null,
+   "exit": 0,
+   "stderr": "eval: 527685 input(s) threw an exception in the library, written as NaN with status 1. First: AmosException with id 4: input argument magnitude too large, complete loss of accuracy by argument reduction.\n",
+   "output_sha256": "1b7830930710866f8764f07d7ceaf9a1cc633445198c28812cd47f843da60866",
+   "status_errors": 527685
+  },
+  {
+   "arm": "julia-specialfunctions",
+   "set": "R",
+   "stem": "kn.n0.f64",
+   "function": "kn",
+   "type": "f64",
+   "order": 0,
+   "exit": 0,
+   "stderr": "eval: 528421 input(s) threw an exception in the library, written as NaN with status 1. First: AmosException with id 4: input argument magnitude too large, complete loss of accuracy by argument reduction.\n",
+   "output_sha256": "f590f0e56b01db7b1eafa0b5bc248d219cd161c669eae8fc00bf66793c30d8b3",
+   "status_errors": 528421
+  },
+  {
+   "arm": "julia-specialfunctions",
+   "set": "R",
+   "stem": "yn.n0.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 0,
+   "exit": 0,
+   "output_sha256": "cc7f2b818723e487d3873e388a738df94a5aaa48f91b01edff74e2239528b758",
+   "status_errors": 0
+  },
+  {
+   "arm": "julia-specialfunctions",
+   "set": "R",
+   "stem": "exp1.f64",
+   "function": "exp1",
+   "type": "f64",
+   "order": null,
+   "exit": 0,
+   "output_sha256": "02185892ba3bb3327c61520578e3781ce78f4fffb38f72128ca6e6dc3695b3e1",
+   "status_errors": 0
+  },
+  {
+   "arm": "julia-specialfunctions",
+   "set": "R",
+   "stem": "expi.f64",
+   "function": "expi",
+   "type": "f64",
+   "order": null,
+   "exit": 0,
+   "output_sha256": "dd781073788e4092d54499dbc9c2da1f1512069badef79f57a13c3a187c6edf1",
+   "status_errors": 0
+  },
+  {
+   "arm": "julia-specialfunctions",
+   "set": "R",
+   "stem": "expn.n0.f64",
+   "function": "expn",
+   "type": "f64",
+   "order": 0,
+   "exit": 0,
+   "output_sha256": "3a421020c0853250320f645de2da3cfaf3422a00b7ba7eb75f011d801b67b045",
+   "status_errors": 0
+  },
+  {
+   "arm": "julia-specialfunctions",
+   "set": "R",
+   "stem": "si.f64",
+   "function": "si",
+   "type": "f64",
+   "order": null,
+   "exit": 0,
+   "output_sha256": "75189954cedd59c659811c86602c39eafb4da11ff33d5bf7792f054f71011b18",
+   "status_errors": 0
+  },
+  {
+   "arm": "julia-specialfunctions",
+   "set": "R",
+   "stem": "ci.f64",
+   "function": "ci",
+   "type": "f64",
+   "order": null,
+   "exit": 0,
+   "stderr": "eval: 524743 input(s) threw an exception in the library, written as NaN with status 1. First: DomainError with -4.2890323750172673e167: `x` must be nonnegative.\n",
+   "output_sha256": "fdace0c0c8877a44901c233a39ddee0b7019e59d6517bbd613b1e5181658e209",
+   "status_errors": 524743
+  },
+  {
+   "arm": "julia-bessels",
+   "set": "R",
+   "stem": "j0.f64",
+   "function": "j0",
+   "type": "f64",
+   "order": null,
+   "exit": 0,
+   "output_sha256": "f9ddb4704fc87f232dbf5e28a1aa5af2f6c217fe37c25dcbe2d228f66649f2ed",
+   "status_errors": 0
+  },
+  {
+   "arm": "julia-bessels",
+   "set": "R",
+   "stem": "j1.f64",
+   "function": "j1",
+   "type": "f64",
+   "order": null,
+   "exit": 0,
+   "output_sha256": "5cb51888f4b7244e985f5e550dafb4d1e74f49d16003405bf231fc551bb9c890",
+   "status_errors": 0
+  },
+  {
+   "arm": "julia-bessels",
+   "set": "R",
+   "stem": "y0.f64",
+   "function": "y0",
+   "type": "f64",
+   "order": null,
+   "exit": 0,
+   "output_sha256": "08095d7b2b77eafc87e8dcf7a7f926a56f6d9105b4f62734a73d409dee79872b",
+   "status_errors": 0
+  },
+  {
+   "arm": "julia-bessels",
+   "set": "R",
+   "stem": "y1.f64",
+   "function": "y1",
+   "type": "f64",
+   "order": null,
+   "exit": 0,
+   "output_sha256": "ae1d13fca1db92f4dc4c9b91cbaad82fd898a6ac96ff23f2617354a62d4b9284",
+   "status_errors": 0
+  },
+  {
+   "arm": "julia-bessels",
+   "set": "R",
+   "stem": "i0.f64",
+   "function": "i0",
+   "type": "f64",
+   "order": null,
+   "exit": 0,
+   "output_sha256": "6523dbb5ede1578a98e0abcdccbaa648712a0a7ec02a8979d48d6d72c7bfd376",
+   "status_errors": 0
+  },
+  {
+   "arm": "julia-bessels",
+   "set": "R",
+   "stem": "i1.f64",
+   "function": "i1",
+   "type": "f64",
+   "order": null,
+   "exit": 0,
+   "output_sha256": "a190f78d3c0176f778c7bd794ac180d293d44925f81ac4f3531e86042a3a4df8",
+   "status_errors": 0
+  },
+  {
+   "arm": "julia-bessels",
+   "set": "R",
+   "stem": "i0e.f64",
+   "function": "i0e",
+   "type": "f64",
+   "order": null,
+   "exit": 0,
+   "output_sha256": "c40f151863a56479e97741f10381dfbd8d90c261c29277c3e651f0851171d394",
+   "status_errors": 0
+  },
+  {
+   "arm": "julia-bessels",
+   "set": "R",
+   "stem": "i1e.f64",
+   "function": "i1e",
+   "type": "f64",
+   "order": null,
+   "exit": 0,
+   "output_sha256": "fa669c0b885c9f4204d66d492bf8abfb7400bcf032186e1f9709ebfb6ade9ee9",
+   "status_errors": 0
+  },
+  {
+   "arm": "julia-bessels",
+   "set": "R",
+   "stem": "k0.f64",
+   "function": "k0",
+   "type": "f64",
+   "order": null,
+   "exit": 0,
+   "output_sha256": "19019064cdb2e64f6a006d580b64f60ced969d416d9755395613c8a4b290d38e",
+   "status_errors": 0
+  },
+  {
+   "arm": "julia-bessels",
+   "set": "R",
+   "stem": "k1.f64",
+   "function": "k1",
+   "type": "f64",
+   "order": null,
+   "exit": 0,
+   "output_sha256": "38de96cf0b5b5cca7ce741c8dbfc8917a94b727179f1bf68159cb936179fe2e5",
+   "status_errors": 0
+  },
+  {
+   "arm": "julia-bessels",
+   "set": "R",
+   "stem": "k0e.f64",
+   "function": "k0e",
+   "type": "f64",
+   "order": null,
+   "exit": 0,
+   "output_sha256": "c5c1b6a70b20fb7ffd7eafdc5138d02837d30eec4c37a34aabacf68f4b841bb7",
+   "status_errors": 0
+  },
+  {
+   "arm": "julia-bessels",
+   "set": "R",
+   "stem": "k1e.f64",
+   "function": "k1e",
+   "type": "f64",
+   "order": null,
+   "exit": 0,
+   "output_sha256": "044c6d9c570150287247803d3bf233097d322adef2cb7c0cc2499dff60a47fc6",
+   "status_errors": 0
+  },
+  {
+   "arm": "julia-bessels",
+   "set": "R",
+   "stem": "kn.n0.f64",
+   "function": "kn",
+   "type": "f64",
+   "order": 0,
+   "exit": 0,
+   "output_sha256": "24bef80e07dad3a3a6ce77a6c3b76f1d394a23cf8415bc1d7dbfa683bfbc665d",
+   "status_errors": 0
+  },
+  {
+   "arm": "julia-bessels",
+   "set": "R",
+   "stem": "yn.n0.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 0,
+   "exit": 0,
+   "output_sha256": "af4fe5a37da556ab51cec2183d764ff8bf96af1f0761cae60491c67ef6deca89",
+   "status_errors": 0
+  },
+  {
+   "arm": "julia-lambertw",
+   "set": "R",
+   "stem": "lambertw0.f64",
+   "function": "lambertw0",
+   "type": "f64",
+   "order": null,
+   "exit": 0,
+   "output_sha256": "cc2b976c6e7c6ad8643a6f37230394205249cda0c9dd47c056c8a74fb4c23ec3",
+   "status_errors": 0
+  },
+  {
+   "arm": "julia-lambertw",
+   "set": "R",
+   "stem": "lambertwm1.f64",
+   "function": "lambertwm1",
+   "type": "f64",
+   "order": null,
+   "exit": 0,
+   "output_sha256": "823c7670a99284d20c0ffe806b91e65441259d2cc6021d96c076bb8aa4b0f195",
+   "status_errors": 0
+  },
+  {
+   "arm": "scipy",
+   "set": "R",
+   "stem": "j0.f64",
+   "function": "j0",
+   "type": "f64",
+   "order": null,
+   "exit": 0,
+   "stderr": "eval: 539582 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/j0: (underflow) floating point underflow\n",
+   "output_sha256": "7f519b922590eea069074ac88c8da7b96796a7adcb2d8e5696b35f2132b0da54",
+   "status_errors": 539582
+  },
+  {
+   "arm": "scipy",
+   "set": "R",
+   "stem": "j1.f64",
+   "function": "j1",
+   "type": "f64",
+   "order": null,
+   "exit": 0,
+   "stderr": "eval: 539858 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/j1: (overflow) floating point overflow\n",
+   "output_sha256": "2ddef4127af3e1e203c9ac3c4c2ddbf00ec9fa131fc2c9ed283cc4a0ae19681a",
+   "status_errors": 539858
+  },
+  {
+   "arm": "scipy",
+   "set": "R",
+   "stem": "y0.f64",
+   "function": "y0",
+   "type": "f64",
+   "order": null,
+   "exit": 0,
+   "stderr": "eval: 540093 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/y0: (underflow) floating point underflow\n",
+   "output_sha256": "a3b8c1b375b961b6ef4c945c9431fbb562b7ed23c0cfa602c851e43dd14863e7",
+   "status_errors": 540093
+  },
+  {
+   "arm": "scipy",
+   "set": "R",
+   "stem": "y1.f64",
+   "function": "y1",
+   "type": "f64",
+   "order": null,
+   "exit": 0,
+   "stderr": "eval: 539189 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/y1: (overflow) floating point overflow\n",
+   "output_sha256": "ed818b48a1715253d6055e18409886333c1f8d8ac02959ab8d642dbc2374e056",
+   "status_errors": 539189
+  },
+  {
+   "arm": "scipy",
+   "set": "R",
+   "stem": "i0.f64",
+   "function": "i0",
+   "type": "f64",
+   "order": null,
+   "exit": 0,
+   "stderr": "eval: 520020 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/i0: (underflow) floating point underflow\n",
+   "output_sha256": "45c1705b3e49f74457f7c9c6234607fcb85605372907506e065c47b7e5e8722a",
+   "status_errors": 520020
+  },
+  {
+   "arm": "scipy",
+   "set": "R",
+   "stem": "i0e.f64",
+   "function": "i0e",
+   "type": "f64",
+   "order": null,
+   "exit": 0,
+   "stderr": "eval: 13089 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/i0e: (overflow) floating point overflow\n",
+   "output_sha256": "e8712a355c256c1bf7b9fe1eb5062fc8f5d95ff6b1febd1eb6bc41d91df39275",
+   "status_errors": 13089
+  },
+  {
+   "arm": "scipy",
+   "set": "R",
+   "stem": "i1.f64",
+   "function": "i1",
+   "type": "f64",
+   "order": null,
+   "exit": 0,
+   "stderr": "eval: 533687 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/i1: (underflow) floating point underflow\n",
+   "output_sha256": "e909fc3358dc7eaa76ae327c03a62fd0e5443ac5e256bf8c1f39f913d97d1fd4",
+   "status_errors": 533687
+  },
+  {
+   "arm": "scipy",
+   "set": "R",
+   "stem": "i1e.f64",
+   "function": "i1e",
+   "type": "f64",
+   "order": null,
+   "exit": 0,
+   "stderr": "eval: 26317 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/i1e: (overflow) floating point overflow\n",
+   "output_sha256": "43fcf10a5746c4a32d0c4a4ae55e3a62972a80386ec1a080fbb45ce2bc083e47",
+   "status_errors": 26317
+  },
+  {
+   "arm": "scipy",
+   "set": "R",
+   "stem": "k0.f64",
+   "function": "k0",
+   "type": "f64",
+   "order": null,
+   "exit": 0,
+   "stderr": "eval: 788411 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/k0: (overflow) floating point overflow\n",
+   "output_sha256": "2d6d3c97f2c0d908dc8821829bbe0cf89293db85df794a2c819152c03352055d",
+   "status_errors": 788411
+  },
+  {
+   "arm": "scipy",
+   "set": "R",
+   "stem": "k0e.f64",
+   "function": "k0e",
+   "type": "f64",
+   "order": null,
+   "exit": 0,
+   "stderr": "eval: 280984 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/k0e: (overflow) floating point overflow\n",
+   "output_sha256": "7bd96ae04680b17dedfb1f2f0aefad24c40136f011a27e8cb10ddfe7ff9bb9fb",
+   "status_errors": 280984
+  },
+  {
+   "arm": "scipy",
+   "set": "R",
+   "stem": "k1.f64",
+   "function": "k1",
+   "type": "f64",
+   "order": null,
+   "exit": 0,
+   "stderr": "eval: 788581 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/k1: (overflow) floating point overflow\n",
+   "output_sha256": "1d663f81baa952524658b8203708db78e7b6ce1bf2b7000c638bb3baff6ef316",
+   "status_errors": 788581
+  },
+  {
+   "arm": "scipy",
+   "set": "R",
+   "stem": "k1e.f64",
+   "function": "k1e",
+   "type": "f64",
+   "order": null,
+   "exit": 0,
+   "stderr": "eval: 281311 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/k1e: (overflow) floating point overflow\n",
+   "output_sha256": "b23c14b0d84205d5c4f4cb08b25ff47ffbb2216f1b2c2d5de66705eeddc2d929",
+   "status_errors": 281311
+  },
+  {
+   "arm": "scipy",
+   "set": "R",
+   "stem": "exp1.f64",
+   "function": "exp1",
+   "type": "f64",
+   "order": null,
+   "exit": 0,
+   "stderr": "eval: 526933 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/exp1: (overflow) floating point overflow\n",
+   "output_sha256": "54d8d87442280001d5d030caf0df25615339af120d12d7e3e0863e6d6bc3bac5",
+   "status_errors": 526933
+  },
+  {
+   "arm": "scipy",
+   "set": "R",
+   "stem": "expi.f64",
+   "function": "expi",
+   "type": "f64",
+   "order": null,
+   "exit": 0,
+   "stderr": "eval: 527323 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/expi: (overflow) floating point overflow\n",
+   "output_sha256": "bfeb78d050c69c0c99f2f9c5c8d1d711dae291e4d9916fdfaa65d5fb548928d7",
+   "status_errors": 527323
+  },
+  {
+   "arm": "scipy",
+   "set": "R",
+   "stem": "spence.f64",
+   "function": "spence",
+   "type": "f64",
+   "order": null,
+   "exit": 0,
+   "stderr": "eval: 40863 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/spence: (overflow) floating point overflow\n",
+   "output_sha256": "caee0169cad95ba028af186a7104c2277aa234a209d12bf5b540b260c835516b",
+   "status_errors": 40863
+  },
+  {
+   "arm": "scipy",
+   "set": "R",
+   "stem": "exprel.f64",
+   "function": "exprel",
+   "type": "f64",
+   "order": null,
+   "exit": 0,
+   "stderr": "eval: 492 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/exprel: (overflow) floating point overflow\n",
+   "output_sha256": "69ab9caefccf654cb1eb7f9d455c327ab12c5a76d6c30d037513d016e6a47758",
+   "status_errors": 492
+  },
+  {
+   "arm": "scipy",
+   "set": "R",
+   "stem": "kn.n0.f64",
+   "function": "kn",
+   "type": "f64",
+   "order": 0,
+   "exit": 0,
+   "stderr": "eval: 31159 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/kv:: overflow\n",
+   "output_sha256": "5027af3fdad64fee80b811e07460fe93f396d426a6d8330496078a22c7a11850",
+   "status_errors": 31159
+  },
+  {
+   "arm": "scipy",
+   "set": "R",
+   "stem": "yn.n0.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 0,
+   "exit": 0,
+   "stderr": "eval: 539265 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/yn: (underflow) floating point underflow\n",
+   "output_sha256": "21ce1c2f53d0af221463683b1a61fe176a500eedf96d2b3efae025c714916513",
+   "status_errors": 539265
+  },
+  {
+   "arm": "scipy",
+   "set": "R",
+   "stem": "expn.n0.f64",
+   "function": "expn",
+   "type": "f64",
+   "order": 0,
+   "exit": 0,
+   "stderr": "eval: 25058 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/expn: (underflow) floating point underflow\n",
+   "output_sha256": "e04ee82355512676a038b9fde337f2b7dfcf2ce620a981dcb9c2155ae7114c88",
+   "status_errors": 25058
+  },
+  {
+   "arm": "scipy",
+   "set": "R",
+   "stem": "si.f64",
+   "function": "si",
+   "type": "f64",
+   "order": null,
+   "exit": 0,
+   "stderr": "eval: 559625 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/sici: (underflow) floating point underflow\n",
+   "output_sha256": "98f3c69ef396298d9f1a9e98c18ed97e3cf24452681cad3d7147415de8f0e2e5",
+   "status_errors": 559625
+  },
+  {
+   "arm": "scipy",
+   "set": "R",
+   "stem": "ci.f64",
+   "function": "ci",
+   "type": "f64",
+   "order": null,
+   "exit": 0,
+   "stderr": "eval: 558516 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/sici: (underflow) floating point underflow\n",
+   "output_sha256": "aeb7e3fb6be6eb6ffc8a21ddecd3b81e65f81317790a9629daed16341979082e",
+   "status_errors": 558516
+  },
+  {
+   "arm": "scipy",
+   "set": "R",
+   "stem": "shi.f64",
+   "function": "shi",
+   "type": "f64",
+   "order": null,
+   "exit": 0,
+   "stderr": "eval: 282707 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/shichi: (overflow) floating point overflow\n",
+   "output_sha256": "39730b44247e8604eb91f82508478a01a2865611a9bff6c2788a7862ab0a3aa3",
+   "status_errors": 282707
+  },
+  {
+   "arm": "scipy",
+   "set": "R",
+   "stem": "chi.f64",
+   "function": "chi",
+   "type": "f64",
+   "order": null,
+   "exit": 0,
+   "stderr": "eval: 282321 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/shichi: (overflow) floating point overflow\n",
+   "output_sha256": "3589fb494794d15aacda561056579abff38180b08bc411c27c5a40c6e9432ed8",
+   "status_errors": 282321
+  },
+  {
+   "arm": "scipy",
+   "set": "R",
+   "stem": "lambertw0.f64",
+   "function": "lambertw0",
+   "type": "f64",
+   "order": null,
+   "exit": 0,
+   "stderr": "eval: 140772 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/_lambertw: (overflow) floating point overflow\n",
+   "output_sha256": "3dc359a01852b7e3a9a2d09502bac98b4b016b7218445050ade219fe791beccf",
+   "status_errors": 140772
+  },
+  {
+   "arm": "scipy",
+   "set": "R",
+   "stem": "lambertwm1.f64",
+   "function": "lambertwm1",
+   "type": "f64",
+   "order": null,
+   "exit": 0,
+   "output_sha256": "07c4c525b97c0afcd5bfbed7fa55f7ad15f14e04b55779ae755c104195dae819",
+   "status_errors": 0
+  },
+  {
+   "arm": "julia-specialfunctions",
+   "set": "B",
+   "stem": "kn.n1000.f64",
+   "function": "kn",
+   "type": "f64",
+   "order": 1000,
+   "exit": 0,
+   "stderr": "eval: 23 input(s) threw an exception in the library, written as NaN with status 1. First: AmosException with id 2: overflow.\n",
+   "output_sha256": "b5ca8e221679a785d1a3b040c4fe976d67e13eb7e5f2a7a66655f85cabadb1a9",
+   "status_errors": 23
+  },
+  {
+   "arm": "julia-specialfunctions",
+   "set": "B",
+   "stem": "yn.n1000.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 1000,
+   "exit": 0,
+   "stderr": "eval: 4 input(s) threw an exception in the library, written as NaN with status 1. First: DomainError with -Inf: `x` must be nonnegative.\n",
+   "output_sha256": "725f8a2800316aa4d6d9771d5eaacaebc65b472f303148f50460f62de292e7ad",
+   "status_errors": 4
+  },
+  {
+   "arm": "julia-specialfunctions",
+   "set": "B",
+   "stem": "expn.n1000.f64",
+   "function": "expn",
+   "type": "f64",
+   "order": 1000,
+   "exit": 0,
+   "stderr": "eval: 4 input(s) threw an exception in the library, written as NaN with status 1. First: DomainError with -Inf: En will only return a complex result if called with a complex argument\n",
+   "output_sha256": "18603749663a943ecaf2f7df0b1760a9bb06c62af7e83658566a9cb4ac00c9d7",
+   "status_errors": 4
+  },
+  {
+   "arm": "julia-bessels",
+   "set": "B",
+   "stem": "kn.n1000.f64",
+   "function": "kn",
+   "type": "f64",
+   "order": 1000,
+   "exit": 0,
+   "stderr": "eval: 5 input(s) threw an exception in the library, written as NaN with status 1. First: DomainError with -Inf: Complex result returned for real arguments. Complex arguments are currently not supported\n",
+   "output_sha256": "a62fac2baa6cc0c124cee63ebb2f169875565f8dc27a80ebac7a1fe44e9eae7e",
+   "status_errors": 5
+  },
+  {
+   "arm": "julia-bessels",
+   "set": "B",
+   "stem": "yn.n1000.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 1000,
+   "exit": 0,
+   "stderr": "eval: 6 input(s) threw an exception in the library, written as NaN with status 1. First: DomainError with Inf: sincos(x) is only defined for finite x.\n",
+   "output_sha256": "d06555482758cb24851cbb892d09a83aa85ac71e850c8db156723de99516b0cd",
+   "status_errors": 6
+  },
+  {
+   "arm": "scipy",
+   "set": "B",
+   "stem": "kn.n1000.f64",
+   "function": "kn",
+   "type": "f64",
+   "order": 1000,
+   "exit": 0,
+   "stderr": "eval: 30 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/kv:: overflow\n",
+   "output_sha256": "619b0d5d4fe10da0a4ef9849440b081a10d2bc3956dc5ecc4c9bd52dc6b2c502",
+   "status_errors": 30
+  },
+  {
+   "arm": "scipy",
+   "set": "B",
+   "stem": "yn.n1000.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 1000,
+   "exit": 0,
+   "stderr": "eval: 37 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/yn: (underflow) floating point underflow\n",
+   "output_sha256": "3f3a79f2082209e822cfc6bc2485ccfb9a139faa1ba71a512d40372da53dd629",
+   "status_errors": 37
+  },
+  {
+   "arm": "scipy",
+   "set": "B",
+   "stem": "expn.n1000.f64",
+   "function": "expn",
+   "type": "f64",
+   "order": 1000,
+   "exit": 0,
+   "stderr": "eval: 13 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/expn: (overflow) floating point overflow\n",
+   "output_sha256": "72f1622d1860445c476e4a655835c4961b2a95a13f7055c214a4bad4d6f95b22",
+   "status_errors": 13
+  },
+  {
+   "arm": "julia-specialfunctions",
+   "set": "B",
+   "stem": "kn.n500.f64",
+   "function": "kn",
+   "type": "f64",
+   "order": 500,
+   "exit": 0,
+   "stderr": "eval: 23 input(s) threw an exception in the library, written as NaN with status 1. First: AmosException with id 2: overflow.\n",
+   "output_sha256": "d3ff13fbfab0114379f5d7c341fcee2688573dcbbe22eb4da6f3686ee119c58b",
+   "status_errors": 23
+  },
+  {
+   "arm": "julia-specialfunctions",
+   "set": "B",
+   "stem": "yn.n500.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 500,
+   "exit": 0,
+   "stderr": "eval: 4 input(s) threw an exception in the library, written as NaN with status 1. First: DomainError with -Inf: `x` must be nonnegative.\n",
+   "output_sha256": "725f8a2800316aa4d6d9771d5eaacaebc65b472f303148f50460f62de292e7ad",
+   "status_errors": 4
+  },
+  {
+   "arm": "julia-specialfunctions",
+   "set": "B",
+   "stem": "expn.n500.f64",
+   "function": "expn",
+   "type": "f64",
+   "order": 500,
+   "exit": 0,
+   "stderr": "eval: 4 input(s) threw an exception in the library, written as NaN with status 1. First: DomainError with -Inf: En will only return a complex result if called with a complex argument\n",
+   "output_sha256": "522057abf7a68f618d660066bbd7e2531637283374ca2cd67471943bf54a95a5",
+   "status_errors": 4
+  },
+  {
+   "arm": "julia-bessels",
+   "set": "B",
+   "stem": "kn.n500.f64",
+   "function": "kn",
+   "type": "f64",
+   "order": 500,
+   "exit": 0,
+   "stderr": "eval: 5 input(s) threw an exception in the library, written as NaN with status 1. First: DomainError with -Inf: Complex result returned for real arguments. Complex arguments are currently not supported\n",
+   "output_sha256": "1f8a5037c1e0593bbe7b3b58e37a35d2f06bb0ca0ca5a524cbdc1df8afb3381d",
+   "status_errors": 5
+  },
+  {
+   "arm": "julia-bessels",
+   "set": "B",
+   "stem": "yn.n500.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 500,
+   "exit": 0,
+   "stderr": "eval: 6 input(s) threw an exception in the library, written as NaN with status 1. First: DomainError with Inf: sincos(x) is only defined for finite x.\n",
+   "output_sha256": "6b7bcb6e99343bd011a80d9d1b1655c2b7df439560e1df219b52bf5a1d1d2bee",
+   "status_errors": 6
+  },
+  {
+   "arm": "scipy",
+   "set": "B",
+   "stem": "kn.n500.f64",
+   "function": "kn",
+   "type": "f64",
+   "order": 500,
+   "exit": 0,
+   "stderr": "eval: 30 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/kv:: overflow\n",
+   "output_sha256": "1fac057b947ca55e8c599df262bfe5b117175e2f1156f5cd3e14b26c1b712694",
+   "status_errors": 30
+  },
+  {
+   "arm": "scipy",
+   "set": "B",
+   "stem": "yn.n500.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 500,
+   "exit": 0,
+   "stderr": "eval: 37 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/yn: (underflow) floating point underflow\n",
+   "output_sha256": "3f3a79f2082209e822cfc6bc2485ccfb9a139faa1ba71a512d40372da53dd629",
+   "status_errors": 37
+  },
+  {
+   "arm": "scipy",
+   "set": "B",
+   "stem": "expn.n500.f64",
+   "function": "expn",
+   "type": "f64",
+   "order": 500,
+   "exit": 0,
+   "stderr": "eval: 13 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/expn: (overflow) floating point overflow\n",
+   "output_sha256": "afa238982adf947f4695730998612cd22d7d97ba09a79f18821b19fe0ada3368",
+   "status_errors": 13
+  },
+  {
+   "arm": "julia-specialfunctions",
+   "set": "B",
+   "stem": "kn.n200.f64",
+   "function": "kn",
+   "type": "f64",
+   "order": 200,
+   "exit": 0,
+   "stderr": "eval: 20 input(s) threw an exception in the library, written as NaN with status 1. First: AmosException with id 2: overflow.\n",
+   "output_sha256": "fb6d48f53e21b61a448eb049714999b521868aa0bf1fbe14afd681374cba6457",
+   "status_errors": 20
+  },
+  {
+   "arm": "julia-specialfunctions",
+   "set": "B",
+   "stem": "yn.n200.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 200,
+   "exit": 0,
+   "stderr": "eval: 4 input(s) threw an exception in the library, written as NaN with status 1. First: DomainError with -Inf: `x` must be nonnegative.\n",
+   "output_sha256": "54c2f7d529ebae86572d41f721fefc499891b010449e622f97b66bfa57c7f3b2",
+   "status_errors": 4
+  },
+  {
+   "arm": "julia-specialfunctions",
+   "set": "B",
+   "stem": "expn.n200.f64",
+   "function": "expn",
+   "type": "f64",
+   "order": 200,
+   "exit": 0,
+   "stderr": "eval: 4 input(s) threw an exception in the library, written as NaN with status 1. First: DomainError with -Inf: En will only return a complex result if called with a complex argument\n",
+   "output_sha256": "a47a7b786c638786bda7b077ed39a6edabe2746a9766a5d223ddcac9e3baa485",
+   "status_errors": 4
+  },
+  {
+   "arm": "julia-bessels",
+   "set": "B",
+   "stem": "kn.n200.f64",
+   "function": "kn",
+   "type": "f64",
+   "order": 200,
+   "exit": 0,
+   "stderr": "eval: 5 input(s) threw an exception in the library, written as NaN with status 1. First: DomainError with -Inf: Complex result returned for real arguments. Complex arguments are currently not supported\n",
+   "output_sha256": "c85fd3bd0d19d24e459333163882c5008a55dd1d902df5fa275a0e67712395b8",
+   "status_errors": 5
+  },
+  {
+   "arm": "julia-bessels",
+   "set": "B",
+   "stem": "yn.n200.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 200,
+   "exit": 0,
+   "stderr": "eval: 5 input(s) threw an exception in the library, written as NaN with status 1. First: DomainError with -Inf: Complex result returned for real arguments. Complex arguments are currently not supported\n",
+   "output_sha256": "5b876f47bf48b31f190bed1f9d3968d044f267e1b340fe5ed25214e6839692fc",
+   "status_errors": 5
+  },
+  {
+   "arm": "scipy",
+   "set": "B",
+   "stem": "kn.n200.f64",
+   "function": "kn",
+   "type": "f64",
+   "order": 200,
+   "exit": 0,
+   "stderr": "eval: 30 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/kv:: overflow\n",
+   "output_sha256": "4089ddd965ba2da99b5cc8d52abe7fc18ca71539ff64194c9d053930e221c363",
+   "status_errors": 30
+  },
+  {
+   "arm": "scipy",
+   "set": "B",
+   "stem": "yn.n200.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 200,
+   "exit": 0,
+   "stderr": "eval: 28 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/yn: (underflow) floating point underflow\n",
+   "output_sha256": "94d0f9b17f56c242b7fa20c08d8926c1a3141d5e8e55a0831b0b676dfcd9b139",
+   "status_errors": 28
+  },
+  {
+   "arm": "scipy",
+   "set": "B",
+   "stem": "expn.n200.f64",
+   "function": "expn",
+   "type": "f64",
+   "order": 200,
+   "exit": 0,
+   "stderr": "eval: 13 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/expn: (overflow) floating point overflow\n",
+   "output_sha256": "ff2b1ae19534a5f3530b3ddb1fee202dd53410f0e392fe78282e332843996e36",
+   "status_errors": 13
+  },
+  {
+   "arm": "julia-specialfunctions",
+   "set": "B",
+   "stem": "kn.n100.f64",
+   "function": "kn",
+   "type": "f64",
+   "order": 100,
+   "exit": 0,
+   "stderr": "eval: 14 input(s) threw an exception in the library, written as NaN with status 1. First: AmosException with id 2: overflow.\n",
+   "output_sha256": "b9b8fb2be4eab3e87d3d1e88d3117a498c8e6898531c0a81189c1deca8e8086a",
+   "status_errors": 14
+  },
+  {
+   "arm": "julia-specialfunctions",
+   "set": "B",
+   "stem": "yn.n100.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 100,
+   "exit": 0,
+   "stderr": "eval: 4 input(s) threw an exception in the library, written as NaN with status 1. First: DomainError with -Inf: `x` must be nonnegative.\n",
+   "output_sha256": "031fcfba5d0a9adf991a11b628d89bbbaaa705426adff07abf1f7b817d51ac88",
+   "status_errors": 4
+  },
+  {
+   "arm": "julia-specialfunctions",
+   "set": "B",
+   "stem": "expn.n100.f64",
+   "function": "expn",
+   "type": "f64",
+   "order": 100,
+   "exit": 0,
+   "stderr": "eval: 4 input(s) threw an exception in the library, written as NaN with status 1. First: DomainError with -Inf: En will only return a complex result if called with a complex argument\n",
+   "output_sha256": "a74c68b55ac88b6bb1f871c16b716b4d15eb7ed7860ed11cf82ba4c91a77fc8c",
+   "status_errors": 4
+  },
+  {
+   "arm": "julia-bessels",
+   "set": "B",
+   "stem": "kn.n100.f64",
+   "function": "kn",
+   "type": "f64",
+   "order": 100,
+   "exit": 0,
+   "stderr": "eval: 5 input(s) threw an exception in the library, written as NaN with status 1. First: DomainError with -Inf: Complex result returned for real arguments. Complex arguments are currently not supported\n",
+   "output_sha256": "fb9913c725fe0eb121795b778b978ff748cc63a293af6d9a8198991bb0a1b042",
+   "status_errors": 5
+  },
+  {
+   "arm": "julia-bessels",
+   "set": "B",
+   "stem": "yn.n100.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 100,
+   "exit": 0,
+   "stderr": "eval: 5 input(s) threw an exception in the library, written as NaN with status 1. First: DomainError with -Inf: Complex result returned for real arguments. Complex arguments are currently not supported\n",
+   "output_sha256": "1e43d39256f610bde238e9f5e7a12b92d5900d6fa71f504b29d041d4a6ee66ae",
+   "status_errors": 5
+  },
+  {
+   "arm": "scipy",
+   "set": "B",
+   "stem": "kn.n100.f64",
+   "function": "kn",
+   "type": "f64",
+   "order": 100,
+   "exit": 0,
+   "stderr": "eval: 30 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/kn: (overflow) floating point overflow\n",
+   "output_sha256": "4a8e0ff2c29d7f00e26290455694c0cd541144202af5531d796896873491cc93",
+   "status_errors": 30
+  },
+  {
+   "arm": "scipy",
+   "set": "B",
+   "stem": "yn.n100.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 100,
+   "exit": 0,
+   "stderr": "eval: 25 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/yn: (underflow) floating point underflow\n",
+   "output_sha256": "0a239f0a7845e9bb0c23309fbf57ef85e868f94922ce04423f4fa280b3dddac1",
+   "status_errors": 25
+  },
+  {
+   "arm": "scipy",
+   "set": "B",
+   "stem": "expn.n100.f64",
+   "function": "expn",
+   "type": "f64",
+   "order": 100,
+   "exit": 0,
+   "stderr": "eval: 13 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/expn: (overflow) floating point overflow\n",
+   "output_sha256": "f0a448a7149a19a1812fbefd891a8d45e291b9aafce008826515cad477445b0e",
+   "status_errors": 13
+  },
+  {
+   "arm": "julia-specialfunctions",
+   "set": "B",
+   "stem": "kn.n51.f64",
+   "function": "kn",
+   "type": "f64",
+   "order": 51,
+   "exit": 0,
+   "stderr": "eval: 14 input(s) threw an exception in the library, written as NaN with status 1. First: AmosException with id 2: overflow.\n",
+   "output_sha256": "808701baa4126abf3ef3a19c5c5668983a41bda8c39e9fe9cc9f70981a73bc29",
+   "status_errors": 14
+  },
+  {
+   "arm": "julia-specialfunctions",
+   "set": "B",
+   "stem": "yn.n51.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 51,
+   "exit": 0,
+   "stderr": "eval: 4 input(s) threw an exception in the library, written as NaN with status 1. First: DomainError with -Inf: `x` must be nonnegative.\n",
+   "output_sha256": "12120a3269163e98823a7e1c114da2099e570f8042157dec56171a05ef4f112f",
+   "status_errors": 4
+  },
+  {
+   "arm": "julia-specialfunctions",
+   "set": "B",
+   "stem": "expn.n51.f64",
+   "function": "expn",
+   "type": "f64",
+   "order": 51,
+   "exit": 0,
+   "stderr": "eval: 4 input(s) threw an exception in the library, written as NaN with status 1. First: DomainError with -Inf: En will only return a complex result if called with a complex argument\n",
+   "output_sha256": "ad07d9b15e9bfce5e075d66b3fc4e062e6c0363849fadb611df9bb46c22ccffb",
+   "status_errors": 4
+  },
+  {
+   "arm": "julia-bessels",
+   "set": "B",
+   "stem": "kn.n51.f64",
+   "function": "kn",
+   "type": "f64",
+   "order": 51,
+   "exit": 0,
+   "stderr": "eval: 5 input(s) threw an exception in the library, written as NaN with status 1. First: DomainError with -Inf: Complex result returned for real arguments. Complex arguments are currently not supported\n",
+   "output_sha256": "7811d8f51474efa4a9c06c0e6869479e72fd04d4a45f721ff6303f22d520df14",
+   "status_errors": 5
+  },
+  {
+   "arm": "julia-bessels",
+   "set": "B",
+   "stem": "yn.n51.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 51,
+   "exit": 0,
+   "stderr": "eval: 5 input(s) threw an exception in the library, written as NaN with status 1. First: DomainError with -Inf: Complex result returned for real arguments. Complex arguments are currently not supported\n",
+   "output_sha256": "f75a29b192c8cf32b9a20004ad284ee1ba3a823eed5798886f13bca0c45faaae",
+   "status_errors": 5
+  },
+  {
+   "arm": "scipy",
+   "set": "B",
+   "stem": "kn.n51.f64",
+   "function": "kn",
+   "type": "f64",
+   "order": 51,
+   "exit": 0,
+   "stderr": "eval: 21 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/kv:: underflow\n",
+   "output_sha256": "033b6bbf4eeffe781ba713523725103546f02666dd8614c54a251b1101da3bdd",
+   "status_errors": 21
+  },
+  {
+   "arm": "scipy",
+   "set": "B",
+   "stem": "yn.n51.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 51,
+   "exit": 0,
+   "stderr": "eval: 25 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/yn: (underflow) floating point underflow\n",
+   "output_sha256": "3eb64b6657eee3a852e81e1f93349f12bf1d3926e1464cc55b2a0aae479722c9",
+   "status_errors": 25
+  },
+  {
+   "arm": "scipy",
+   "set": "B",
+   "stem": "expn.n51.f64",
+   "function": "expn",
+   "type": "f64",
+   "order": 51,
+   "exit": 0,
+   "stderr": "eval: 13 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/expn: (overflow) floating point overflow\n",
+   "output_sha256": "395af3d70e2e9adaec5a604999914e194073154e2862a2a212ee0a8cac31c714",
+   "status_errors": 13
+  },
+  {
+   "arm": "julia-specialfunctions",
+   "set": "B",
+   "stem": "kn.n50.f64",
+   "function": "kn",
+   "type": "f64",
+   "order": 50,
+   "exit": 0,
+   "stderr": "eval: 14 input(s) threw an exception in the library, written as NaN with status 1. First: AmosException with id 2: overflow.\n",
+   "output_sha256": "dc7b6225bd98e7879b7954686ab409e1fe724e7a517b274a01e4344b6e0113d0",
+   "status_errors": 14
+  },
+  {
+   "arm": "julia-specialfunctions",
+   "set": "B",
+   "stem": "yn.n50.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 50,
+   "exit": 0,
+   "stderr": "eval: 4 input(s) threw an exception in the library, written as NaN with status 1. First: DomainError with -Inf: `x` must be nonnegative.\n",
+   "output_sha256": "857d5e02f2101e4318d6517cb4244e807aeead5624ad0e094f9863f138e25a7b",
+   "status_errors": 4
+  },
+  {
+   "arm": "julia-specialfunctions",
+   "set": "B",
+   "stem": "expn.n50.f64",
+   "function": "expn",
+   "type": "f64",
+   "order": 50,
+   "exit": 0,
+   "stderr": "eval: 4 input(s) threw an exception in the library, written as NaN with status 1. First: DomainError with -Inf: En will only return a complex result if called with a complex argument\n",
+   "output_sha256": "e8ca24fdae908b217e2c59599d49a862683b6872950b8c01ea53b4817b83ba0d",
+   "status_errors": 4
+  },
+  {
+   "arm": "julia-bessels",
+   "set": "B",
+   "stem": "kn.n50.f64",
+   "function": "kn",
+   "type": "f64",
+   "order": 50,
+   "exit": 0,
+   "stderr": "eval: 5 input(s) threw an exception in the library, written as NaN with status 1. First: DomainError with -Inf: Complex result returned for real arguments. Complex arguments are currently not supported\n",
+   "output_sha256": "519a99344940ab66c0a9330dfc849b7b7c37bf955abbaa878810da1e91e5bf80",
+   "status_errors": 5
+  },
+  {
+   "arm": "julia-bessels",
+   "set": "B",
+   "stem": "yn.n50.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 50,
+   "exit": 0,
+   "stderr": "eval: 5 input(s) threw an exception in the library, written as NaN with status 1. First: DomainError with -Inf: Complex result returned for real arguments. Complex arguments are currently not supported\n",
+   "output_sha256": "3dab2bea12e09ed7c32a900d1424fff04b5514b326f353bea6bde87464286488",
+   "status_errors": 5
+  },
+  {
+   "arm": "scipy",
+   "set": "B",
+   "stem": "kn.n50.f64",
+   "function": "kn",
+   "type": "f64",
+   "order": 50,
+   "exit": 0,
+   "stderr": "eval: 21 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/kv:: underflow\n",
+   "output_sha256": "c5597d36e2d4e4f6cc6c9c70779bebb0b0deae2b3f4a0264875de8183465b1b6",
+   "status_errors": 21
+  },
+  {
+   "arm": "scipy",
+   "set": "B",
+   "stem": "yn.n50.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 50,
+   "exit": 0,
+   "stderr": "eval: 25 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/yn: (underflow) floating point underflow\n",
+   "output_sha256": "432dcd8e613c445e78fb089b731ff7c1e0c48a04426f28859267cb9eed847d23",
+   "status_errors": 25
+  },
+  {
+   "arm": "scipy",
+   "set": "B",
+   "stem": "expn.n50.f64",
+   "function": "expn",
+   "type": "f64",
+   "order": 50,
+   "exit": 0,
+   "stderr": "eval: 11 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/expn: (overflow) floating point overflow\n",
+   "output_sha256": "568f2aee5461b7e3fae5c07b481f420d44e9fbbc6c95eace078705a3ef35f8a7",
+   "status_errors": 11
+  },
+  {
+   "arm": "julia-specialfunctions",
+   "set": "B",
+   "stem": "kn.n32.f64",
+   "function": "kn",
+   "type": "f64",
+   "order": 32,
+   "exit": 0,
+   "stderr": "eval: 14 input(s) threw an exception in the library, written as NaN with status 1. First: AmosException with id 2: overflow.\n",
+   "output_sha256": "8f4289349cf29471197895093f91f532255b5ec08f90d978a1bdbb3ac3d5f1bf",
+   "status_errors": 14
+  },
+  {
+   "arm": "julia-specialfunctions",
+   "set": "B",
+   "stem": "yn.n32.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 32,
+   "exit": 0,
+   "stderr": "eval: 4 input(s) threw an exception in the library, written as NaN with status 1. First: DomainError with -Inf: `x` must be nonnegative.\n",
+   "output_sha256": "5aece500cb49f6908a331fa21b641e65dd9748ca1d89b4b0e6eea70441a54f06",
+   "status_errors": 4
+  },
+  {
+   "arm": "julia-specialfunctions",
+   "set": "B",
+   "stem": "expn.n32.f64",
+   "function": "expn",
+   "type": "f64",
+   "order": 32,
+   "exit": 0,
+   "stderr": "eval: 4 input(s) threw an exception in the library, written as NaN with status 1. First: DomainError with -Inf: En will only return a complex result if called with a complex argument\n",
+   "output_sha256": "011b04cb5f3a8a6a180ed2093a511c8ff52ecaeccb628934ad2a7c0ca1123084",
+   "status_errors": 4
+  },
+  {
+   "arm": "julia-bessels",
+   "set": "B",
+   "stem": "kn.n32.f64",
+   "function": "kn",
+   "type": "f64",
+   "order": 32,
+   "exit": 0,
+   "stderr": "eval: 5 input(s) threw an exception in the library, written as NaN with status 1. First: DomainError with -Inf: Complex result returned for real arguments. Complex arguments are currently not supported\n",
+   "output_sha256": "deb2047ca42c82fb805b1cfe36669b2bf8c5002cd0ecf34db98cf148e20186f7",
+   "status_errors": 5
+  },
+  {
+   "arm": "julia-bessels",
+   "set": "B",
+   "stem": "yn.n32.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 32,
+   "exit": 0,
+   "stderr": "eval: 5 input(s) threw an exception in the library, written as NaN with status 1. First: DomainError with -Inf: Complex result returned for real arguments. Complex arguments are currently not supported\n",
+   "output_sha256": "3737dbf40af61b4e21f8d3e900b7dd867ab17c66c48011771ed1349bc0e281ff",
+   "status_errors": 5
+  },
+  {
+   "arm": "scipy",
+   "set": "B",
+   "stem": "kn.n32.f64",
+   "function": "kn",
+   "type": "f64",
+   "order": 32,
+   "exit": 0,
+   "stderr": "eval: 21 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/kv:: underflow\n",
+   "output_sha256": "7654660db598f94fb54120bd321843e9c09755f773ef1d4b87fc432d693ed117",
+   "status_errors": 21
+  },
+  {
+   "arm": "scipy",
+   "set": "B",
+   "stem": "yn.n32.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 32,
+   "exit": 0,
+   "stderr": "eval: 13 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/yn: (underflow) floating point underflow\n",
+   "output_sha256": "978d62a148850a94602676c43cc7c948af037f988756880894dd51d4ca2e7911",
+   "status_errors": 13
+  },
+  {
+   "arm": "scipy",
+   "set": "B",
+   "stem": "expn.n32.f64",
+   "function": "expn",
+   "type": "f64",
+   "order": 32,
+   "exit": 0,
+   "stderr": "eval: 11 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/expn: (overflow) floating point overflow\n",
+   "output_sha256": "c2f1739440b89eaf58c48509e43edccc0c9dc098d544cd179212bea5296aa04c",
+   "status_errors": 11
+  },
+  {
+   "arm": "julia-specialfunctions",
+   "set": "B",
+   "stem": "kn.n31.f64",
+   "function": "kn",
+   "type": "f64",
+   "order": 31,
+   "exit": 0,
+   "stderr": "eval: 14 input(s) threw an exception in the library, written as NaN with status 1. First: AmosException with id 2: overflow.\n",
+   "output_sha256": "b88f9701fba515548d731031d63be06fa79280ae8f42b7112c54aaf05e02d162",
+   "status_errors": 14
+  },
+  {
+   "arm": "julia-specialfunctions",
+   "set": "B",
+   "stem": "yn.n31.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 31,
+   "exit": 0,
+   "stderr": "eval: 4 input(s) threw an exception in the library, written as NaN with status 1. First: DomainError with -Inf: `x` must be nonnegative.\n",
+   "output_sha256": "b8f691ec428cf3847688aa3b820518c2660ea18507c3d8801829670d1e7df659",
+   "status_errors": 4
+  },
+  {
+   "arm": "julia-specialfunctions",
+   "set": "B",
+   "stem": "expn.n31.f64",
+   "function": "expn",
+   "type": "f64",
+   "order": 31,
+   "exit": 0,
+   "stderr": "eval: 4 input(s) threw an exception in the library, written as NaN with status 1. First: DomainError with -Inf: En will only return a complex result if called with a complex argument\n",
+   "output_sha256": "ea9f2f1471ef41e37cfc725738a5642045f283134c717c0e9355de63c0350bb2",
+   "status_errors": 4
+  },
+  {
+   "arm": "julia-bessels",
+   "set": "B",
+   "stem": "kn.n31.f64",
+   "function": "kn",
+   "type": "f64",
+   "order": 31,
+   "exit": 0,
+   "stderr": "eval: 5 input(s) threw an exception in the library, written as NaN with status 1. First: DomainError with -Inf: Complex result returned for real arguments. Complex arguments are currently not supported\n",
+   "output_sha256": "233ddf3683c52408b40a8e22841c3651a8e5532cf013390697804d503833e5c8",
+   "status_errors": 5
+  },
+  {
+   "arm": "julia-bessels",
+   "set": "B",
+   "stem": "yn.n31.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 31,
+   "exit": 0,
+   "stderr": "eval: 5 input(s) threw an exception in the library, written as NaN with status 1. First: DomainError with -Inf: Complex result returned for real arguments. Complex arguments are currently not supported\n",
+   "output_sha256": "52877dd79745446b8e0407cab65f1b727be5844695ab4773c3c0b61abd72164d",
+   "status_errors": 5
+  },
+  {
+   "arm": "scipy",
+   "set": "B",
+   "stem": "kn.n31.f64",
+   "function": "kn",
+   "type": "f64",
+   "order": 31,
+   "exit": 0,
+   "stderr": "eval: 21 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/kv:: underflow\n",
+   "output_sha256": "021523ed83231d00d7f175381cc9543e66788df55f4e2179dfaa1ba7b8459d52",
+   "status_errors": 21
+  },
+  {
+   "arm": "scipy",
+   "set": "B",
+   "stem": "yn.n31.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 31,
+   "exit": 0,
+   "stderr": "eval: 13 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/yn: (underflow) floating point underflow\n",
+   "output_sha256": "873426304ecf983ca1c49f181dc510d576e64063d73a50cac26ef987c0744fc6",
+   "status_errors": 13
+  },
+  {
+   "arm": "scipy",
+   "set": "B",
+   "stem": "expn.n31.f64",
+   "function": "expn",
+   "type": "f64",
+   "order": 31,
+   "exit": 0,
+   "stderr": "eval: 11 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/expn: (overflow) floating point overflow\n",
+   "output_sha256": "3117e689ca958ff6d83ba2f3623125e9bddebf1b60add33fa24e3204cefb3466",
+   "status_errors": 11
+  },
+  {
+   "arm": "julia-specialfunctions",
+   "set": "B",
+   "stem": "kn.n20.f64",
+   "function": "kn",
+   "type": "f64",
+   "order": 20,
+   "exit": 0,
+   "stderr": "eval: 14 input(s) threw an exception in the library, written as NaN with status 1. First: AmosException with id 2: overflow.\n",
+   "output_sha256": "f04c0c359d2063d04d4cca930ecf44ea4c50a3a751a23e6f75f5c32f442315d4",
+   "status_errors": 14
+  },
+  {
+   "arm": "julia-specialfunctions",
+   "set": "B",
+   "stem": "yn.n20.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 20,
+   "exit": 0,
+   "stderr": "eval: 4 input(s) threw an exception in the library, written as NaN with status 1. First: DomainError with -Inf: `x` must be nonnegative.\n",
+   "output_sha256": "574179aa6c119a2467b130a994ca8b6a9140edb11eeb62f082facec948b8b13d",
+   "status_errors": 4
+  },
+  {
+   "arm": "julia-specialfunctions",
+   "set": "B",
+   "stem": "expn.n20.f64",
+   "function": "expn",
+   "type": "f64",
+   "order": 20,
+   "exit": 0,
+   "stderr": "eval: 4 input(s) threw an exception in the library, written as NaN with status 1. First: DomainError with -Inf: En will only return a complex result if called with a complex argument\n",
+   "output_sha256": "0f8318ae577a0ef5dfce4c543ae05ffa46385772d3d10817d51429f55daebb77",
+   "status_errors": 4
+  },
+  {
+   "arm": "julia-bessels",
+   "set": "B",
+   "stem": "kn.n20.f64",
+   "function": "kn",
+   "type": "f64",
+   "order": 20,
+   "exit": 0,
+   "stderr": "eval: 5 input(s) threw an exception in the library, written as NaN with status 1. First: DomainError with -Inf: Complex result returned for real arguments. Complex arguments are currently not supported\n",
+   "output_sha256": "30691696aaf27fee96da390d546f8c9adbf41601f778186b16026dbb3f7b0992",
+   "status_errors": 5
+  },
+  {
+   "arm": "julia-bessels",
+   "set": "B",
+   "stem": "yn.n20.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 20,
+   "exit": 0,
+   "stderr": "eval: 5 input(s) threw an exception in the library, written as NaN with status 1. First: DomainError with -Inf: Complex result returned for real arguments. Complex arguments are currently not supported\n",
+   "output_sha256": "d27578012599dd9c633e92c0a796af941db6cdd518f6bdcacb7d697cdd6215b4",
+   "status_errors": 5
+  },
+  {
+   "arm": "scipy",
+   "set": "B",
+   "stem": "kn.n20.f64",
+   "function": "kn",
+   "type": "f64",
+   "order": 20,
+   "exit": 0,
+   "stderr": "eval: 21 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/kv:: underflow\n",
+   "output_sha256": "1c6049a678d66f52873218447f829102bf46813589cfcdc76d5a2b97990dac3b",
+   "status_errors": 21
+  },
+  {
+   "arm": "scipy",
+   "set": "B",
+   "stem": "yn.n20.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 20,
+   "exit": 0,
+   "stderr": "eval: 13 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/yn: (underflow) floating point underflow\n",
+   "output_sha256": "9dbe29aa433b6d8b3e74245aa6180de237ff654a473f6dfea36eade93f91e64e",
+   "status_errors": 13
+  },
+  {
+   "arm": "scipy",
+   "set": "B",
+   "stem": "expn.n20.f64",
+   "function": "expn",
+   "type": "f64",
+   "order": 20,
+   "exit": 0,
+   "stderr": "eval: 11 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/expn: (overflow) floating point overflow\n",
+   "output_sha256": "dd2ee68036b19309d50c8dd38b0264d2f92f202e0424e11aedc4a8be3b52208d",
+   "status_errors": 11
+  },
+  {
+   "arm": "julia-specialfunctions",
+   "set": "B",
+   "stem": "kn.n10.f64",
+   "function": "kn",
+   "type": "f64",
+   "order": 10,
+   "exit": 0,
+   "stderr": "eval: 14 input(s) threw an exception in the library, written as NaN with status 1. First: AmosException with id 2: overflow.\n",
+   "output_sha256": "200108cce59cf3b39e48a9e5952625acc3ba13bf0be3cdf4db8d5065ea14e59f",
+   "status_errors": 14
+  },
+  {
+   "arm": "julia-specialfunctions",
+   "set": "B",
+   "stem": "yn.n10.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 10,
+   "exit": 0,
+   "stderr": "eval: 4 input(s) threw an exception in the library, written as NaN with status 1. First: DomainError with -Inf: `x` must be nonnegative.\n",
+   "output_sha256": "72b5ccfb1b5c46c9e8fbdffd12608eb5b6cab413d9704d117df74ddd7bb1470e",
+   "status_errors": 4
+  },
+  {
+   "arm": "julia-specialfunctions",
+   "set": "B",
+   "stem": "expn.n10.f64",
+   "function": "expn",
+   "type": "f64",
+   "order": 10,
+   "exit": 0,
+   "stderr": "eval: 4 input(s) threw an exception in the library, written as NaN with status 1. First: DomainError with -Inf: En will only return a complex result if called with a complex argument\n",
+   "output_sha256": "0a857b55e872c8adce41856830dd1062f21d4ee5335b5fbdde1f99a8c1b79d91",
+   "status_errors": 4
+  },
+  {
+   "arm": "julia-bessels",
+   "set": "B",
+   "stem": "kn.n10.f64",
+   "function": "kn",
+   "type": "f64",
+   "order": 10,
+   "exit": 0,
+   "stderr": "eval: 5 input(s) threw an exception in the library, written as NaN with status 1. First: DomainError with -Inf: Complex result returned for real arguments. Complex arguments are currently not supported\n",
+   "output_sha256": "2f0fe78dde577e6ac0be8db5c212caf48c96f405d53d66b8f6c92bda4dbef571",
+   "status_errors": 5
+  },
+  {
+   "arm": "julia-bessels",
+   "set": "B",
+   "stem": "yn.n10.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 10,
+   "exit": 0,
+   "stderr": "eval: 5 input(s) threw an exception in the library, written as NaN with status 1. First: DomainError with -Inf: Complex result returned for real arguments. Complex arguments are currently not supported\n",
+   "output_sha256": "bcb529274719325f04c591bb817d6a5515f6821b8c55d617f1fdeaaaa58aa72c",
+   "status_errors": 5
+  },
+  {
+   "arm": "scipy",
+   "set": "B",
+   "stem": "kn.n10.f64",
+   "function": "kn",
+   "type": "f64",
+   "order": 10,
+   "exit": 0,
+   "stderr": "eval: 21 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/kv:: underflow\n",
+   "output_sha256": "40835ddf96242ddc798d846a55c89a93b22e4c2bc1abdd96efac9d11cd87af5b",
+   "status_errors": 21
+  },
+  {
+   "arm": "scipy",
+   "set": "B",
+   "stem": "yn.n10.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 10,
+   "exit": 0,
+   "stderr": "eval: 13 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/yn: (underflow) floating point underflow\n",
+   "output_sha256": "c29bfac035705740effcae98bab76deef42a78974479f854a9abe167ca74f775",
+   "status_errors": 13
+  },
+  {
+   "arm": "scipy",
+   "set": "B",
+   "stem": "expn.n10.f64",
+   "function": "expn",
+   "type": "f64",
+   "order": 10,
+   "exit": 0,
+   "stderr": "eval: 11 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/expn: (overflow) floating point overflow\n",
+   "output_sha256": "6215a26f11de0fc99d9d903270b25232561835765645ed36ffd41b8c28e9108d",
+   "status_errors": 11
+  },
+  {
+   "arm": "julia-specialfunctions",
+   "set": "B",
+   "stem": "kn.n5.f64",
+   "function": "kn",
+   "type": "f64",
+   "order": 5,
+   "exit": 0,
+   "stderr": "eval: 14 input(s) threw an exception in the library, written as NaN with status 1. First: AmosException with id 2: overflow.\n",
+   "output_sha256": "d6e9aa8b07f57124677b4d16366e1128592438f399fcf0c4dcb675d2139a4a86",
+   "status_errors": 14
+  },
+  {
+   "arm": "julia-specialfunctions",
+   "set": "B",
+   "stem": "yn.n5.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 5,
+   "exit": 0,
+   "stderr": "eval: 4 input(s) threw an exception in the library, written as NaN with status 1. First: DomainError with -Inf: `x` must be nonnegative.\n",
+   "output_sha256": "f3605c017c1dc0f916ee82ed4dad8ff8f89e8214d415ffffc0f1af403d28a8e1",
+   "status_errors": 4
+  },
+  {
+   "arm": "julia-specialfunctions",
+   "set": "B",
+   "stem": "expn.n5.f64",
+   "function": "expn",
+   "type": "f64",
+   "order": 5,
+   "exit": 0,
+   "stderr": "eval: 4 input(s) threw an exception in the library, written as NaN with status 1. First: DomainError with -Inf: En will only return a complex result if called with a complex argument\n",
+   "output_sha256": "1428f627b405086982dff5f15fa47f649294079c777a814fa7905f31be7f7314",
+   "status_errors": 4
+  },
+  {
+   "arm": "julia-bessels",
+   "set": "B",
+   "stem": "kn.n5.f64",
+   "function": "kn",
+   "type": "f64",
+   "order": 5,
+   "exit": 0,
+   "stderr": "eval: 5 input(s) threw an exception in the library, written as NaN with status 1. First: DomainError with -Inf: Complex result returned for real arguments. Complex arguments are currently not supported\n",
+   "output_sha256": "994ea71228d4fbbb214a7a71a6fdf6ce1c68f5df1611e2150ffb3c7e5eedd1ed",
+   "status_errors": 5
+  },
+  {
+   "arm": "julia-bessels",
+   "set": "B",
+   "stem": "yn.n5.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 5,
+   "exit": 0,
+   "stderr": "eval: 5 input(s) threw an exception in the library, written as NaN with status 1. First: DomainError with -Inf: Complex result returned for real arguments. Complex arguments are currently not supported\n",
+   "output_sha256": "e976b2491f28208be389e23c9faea5e07f0d21690fdfd6fe0dd85e498fb144ee",
+   "status_errors": 5
+  },
+  {
+   "arm": "scipy",
+   "set": "B",
+   "stem": "kn.n5.f64",
+   "function": "kn",
+   "type": "f64",
+   "order": 5,
+   "exit": 0,
+   "stderr": "eval: 21 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/kv:: underflow\n",
+   "output_sha256": "3d0f9a073ee9690d86bf3d0c3416670b091bfa1a08972c4a410cfb98f1aeffcd",
+   "status_errors": 21
+  },
+  {
+   "arm": "scipy",
+   "set": "B",
+   "stem": "yn.n5.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 5,
+   "exit": 0,
+   "stderr": "eval: 13 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/yn: (underflow) floating point underflow\n",
+   "output_sha256": "42294b199dcbbe31776a90c795be9f6a2511cbf0681d72a42fbaa2ab1aca520c",
+   "status_errors": 13
+  },
+  {
+   "arm": "scipy",
+   "set": "B",
+   "stem": "expn.n5.f64",
+   "function": "expn",
+   "type": "f64",
+   "order": 5,
+   "exit": 0,
+   "stderr": "eval: 11 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/expn: (overflow) floating point overflow\n",
+   "output_sha256": "3a6f976b717b2a79bf180bc05a46e5b884d24f90dd0bb461008dad987b2b0f1c",
+   "status_errors": 11
+  },
+  {
+   "arm": "julia-specialfunctions",
+   "set": "B",
+   "stem": "kn.n3.f64",
+   "function": "kn",
+   "type": "f64",
+   "order": 3,
+   "exit": 0,
+   "stderr": "eval: 14 input(s) threw an exception in the library, written as NaN with status 1. First: AmosException with id 2: overflow.\n",
+   "output_sha256": "b57c09fba7351afd53615ddc7270175562d702122f19f28cc79c55f952ed3a82",
+   "status_errors": 14
+  },
+  {
+   "arm": "julia-specialfunctions",
+   "set": "B",
+   "stem": "yn.n3.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 3,
+   "exit": 0,
+   "stderr": "eval: 4 input(s) threw an exception in the library, written as NaN with status 1. First: DomainError with -Inf: `x` must be nonnegative.\n",
+   "output_sha256": "76d45f8c3c8f1a5a199c99ed73699b37055e8804e721474ac19496c3d832b2b1",
+   "status_errors": 4
+  },
+  {
+   "arm": "julia-specialfunctions",
+   "set": "B",
+   "stem": "expn.n3.f64",
+   "function": "expn",
+   "type": "f64",
+   "order": 3,
+   "exit": 0,
+   "stderr": "eval: 4 input(s) threw an exception in the library, written as NaN with status 1. First: DomainError with -Inf: En will only return a complex result if called with a complex argument\n",
+   "output_sha256": "2dc79b4a485c84054273f92a1ccd0551f358761563bb60960a4ed1fb1964d0a9",
+   "status_errors": 4
+  },
+  {
+   "arm": "julia-bessels",
+   "set": "B",
+   "stem": "kn.n3.f64",
+   "function": "kn",
+   "type": "f64",
+   "order": 3,
+   "exit": 0,
+   "stderr": "eval: 5 input(s) threw an exception in the library, written as NaN with status 1. First: DomainError with -Inf: Complex result returned for real arguments. Complex arguments are currently not supported\n",
+   "output_sha256": "00500b19593d2b59638a11a7f09a17ad577946295538fcf7662d1222a6544b0d",
+   "status_errors": 5
+  },
+  {
+   "arm": "julia-bessels",
+   "set": "B",
+   "stem": "yn.n3.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 3,
+   "exit": 0,
+   "stderr": "eval: 5 input(s) threw an exception in the library, written as NaN with status 1. First: DomainError with -Inf: Complex result returned for real arguments. Complex arguments are currently not supported\n",
+   "output_sha256": "58702addc2ebc416a36bf50e98ec971acfc8d726efaf04c5ae89f514c8d0aa82",
+   "status_errors": 5
+  },
+  {
+   "arm": "scipy",
+   "set": "B",
+   "stem": "kn.n3.f64",
+   "function": "kn",
+   "type": "f64",
+   "order": 3,
+   "exit": 0,
+   "stderr": "eval: 21 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/kv:: underflow\n",
+   "output_sha256": "00d668509b0cce8ec7e66d5be2bc2951ad9880cf765a1e5d991372df203404eb",
+   "status_errors": 21
+  },
+  {
+   "arm": "scipy",
+   "set": "B",
+   "stem": "yn.n3.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 3,
+   "exit": 0,
+   "stderr": "eval: 13 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/yn: (underflow) floating point underflow\n",
+   "output_sha256": "f5129c2b709d728fff286ed837f53d50e628af04c6f5a8103aacb1c727b0e92d",
+   "status_errors": 13
+  },
+  {
+   "arm": "scipy",
+   "set": "B",
+   "stem": "expn.n3.f64",
+   "function": "expn",
+   "type": "f64",
+   "order": 3,
+   "exit": 0,
+   "stderr": "eval: 11 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/expn: (overflow) floating point overflow\n",
+   "output_sha256": "3e07ee87cc1eb1876ef532108d3d8b59bbd02e5250391c75af0db66793dcbd36",
+   "status_errors": 11
+  },
+  {
+   "arm": "julia-specialfunctions",
+   "set": "B",
+   "stem": "kn.n2.f64",
+   "function": "kn",
+   "type": "f64",
+   "order": 2,
+   "exit": 0,
+   "stderr": "eval: 13 input(s) threw an exception in the library, written as NaN with status 1. First: AmosException with id 2: overflow.\n",
+   "output_sha256": "965334cd15a4ae0a541515b10f85c07c84860a39c071a14de647e6bb331726f5",
+   "status_errors": 13
+  },
+  {
+   "arm": "julia-specialfunctions",
+   "set": "B",
+   "stem": "yn.n2.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 2,
+   "exit": 0,
+   "stderr": "eval: 4 input(s) threw an exception in the library, written as NaN with status 1. First: DomainError with -Inf: `x` must be nonnegative.\n",
+   "output_sha256": "92c7e1dcc045704922523fe48209d684e754831ae2707693a197fd58a262ece9",
+   "status_errors": 4
+  },
+  {
+   "arm": "julia-specialfunctions",
+   "set": "B",
+   "stem": "expn.n2.f64",
+   "function": "expn",
+   "type": "f64",
+   "order": 2,
+   "exit": 0,
+   "stderr": "eval: 4 input(s) threw an exception in the library, written as NaN with status 1. First: DomainError with -Inf: En will only return a complex result if called with a complex argument\n",
+   "output_sha256": "6996c3dec0be48ce48ade35c3940a778ebf391eb9777eec21874c5c7c4fa3a60",
+   "status_errors": 4
+  },
+  {
+   "arm": "julia-bessels",
+   "set": "B",
+   "stem": "kn.n2.f64",
+   "function": "kn",
+   "type": "f64",
+   "order": 2,
+   "exit": 0,
+   "stderr": "eval: 5 input(s) threw an exception in the library, written as NaN with status 1. First: DomainError with -Inf: Complex result returned for real arguments. Complex arguments are currently not supported\n",
+   "output_sha256": "489cd421dc5b0651d3abbe8125d7c6e957f856e4dff6bd0c2adae8452de9cc90",
+   "status_errors": 5
+  },
+  {
+   "arm": "julia-bessels",
+   "set": "B",
+   "stem": "yn.n2.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 2,
+   "exit": 0,
+   "stderr": "eval: 5 input(s) threw an exception in the library, written as NaN with status 1. First: DomainError with -Inf: Complex result returned for real arguments. Complex arguments are currently not supported\n",
+   "output_sha256": "82ed9bb69ca4ad086c64f0b9b322da8fe5780d4117b3ddf6278a5c1fcbf80c02",
+   "status_errors": 5
+  },
+  {
+   "arm": "scipy",
+   "set": "B",
+   "stem": "kn.n2.f64",
+   "function": "kn",
+   "type": "f64",
+   "order": 2,
+   "exit": 0,
+   "stderr": "eval: 21 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/kv:: underflow\n",
+   "output_sha256": "26201d767a45c0e3c3527c52814e5cbf5982808a6829aed890cd9e1114bc4cd5",
+   "status_errors": 21
+  },
+  {
+   "arm": "scipy",
+   "set": "B",
+   "stem": "yn.n2.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 2,
+   "exit": 0,
+   "stderr": "eval: 16 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/yn: (underflow) floating point underflow\n",
+   "output_sha256": "93191148a7e40674366df3b53c9b2769a08f1d0b7db5f15faeec3ed440b88d66",
+   "status_errors": 16
+  },
+  {
+   "arm": "scipy",
+   "set": "B",
+   "stem": "expn.n2.f64",
+   "function": "expn",
+   "type": "f64",
+   "order": 2,
+   "exit": 0,
+   "stderr": "eval: 10 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/expn: (overflow) floating point overflow\n",
+   "output_sha256": "76a6567908b85587f86e84b943502f7313a7eb76e41d68254c2ac39c170e020c",
+   "status_errors": 10
+  },
+  {
+   "arm": "julia-specialfunctions",
+   "set": "B",
+   "stem": "kn.n1.f64",
+   "function": "kn",
+   "type": "f64",
+   "order": 1,
+   "exit": 0,
+   "stderr": "eval: 13 input(s) threw an exception in the library, written as NaN with status 1. First: AmosException with id 2: overflow.\n",
+   "output_sha256": "122c0aebe03b9da76fd39437bc81fbb66eb8dbf2678ed24f11adaffab3ee18b8",
+   "status_errors": 13
+  },
+  {
+   "arm": "julia-specialfunctions",
+   "set": "B",
+   "stem": "yn.n1.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 1,
+   "exit": 0,
+   "stderr": "eval: 4 input(s) threw an exception in the library, written as NaN with status 1. First: DomainError with -Inf: `x` must be nonnegative.\n",
+   "output_sha256": "4717a4d2528483427a45339645b827867fb98c9b64ebb464f7bbab778df10f8c",
+   "status_errors": 4
+  },
+  {
+   "arm": "julia-specialfunctions",
+   "set": "B",
+   "stem": "expn.n1.f64",
+   "function": "expn",
+   "type": "f64",
+   "order": 1,
+   "exit": 0,
+   "stderr": "eval: 4 input(s) threw an exception in the library, written as NaN with status 1. First: DomainError with -Inf: En will only return a complex result if called with a complex argument\n",
+   "output_sha256": "4d07244fec7b0d0fbef824cc8cefc544cea3b994db7b2e89b95fb797bfc44e83",
+   "status_errors": 4
+  },
+  {
+   "arm": "julia-bessels",
+   "set": "B",
+   "stem": "kn.n1.f64",
+   "function": "kn",
+   "type": "f64",
+   "order": 1,
+   "exit": 0,
+   "stderr": "eval: 5 input(s) threw an exception in the library, written as NaN with status 1. First: DomainError with -Inf: Complex result returned for real arguments. Complex arguments are currently not supported\n",
+   "output_sha256": "7a607e917c9ac36a3952de722e89f202e0780360a66d32f032fcc363fc038cde",
+   "status_errors": 5
+  },
+  {
+   "arm": "julia-bessels",
+   "set": "B",
+   "stem": "yn.n1.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 1,
+   "exit": 0,
+   "stderr": "eval: 5 input(s) threw an exception in the library, written as NaN with status 1. First: DomainError with -Inf: Complex result returned for real arguments. Complex arguments are currently not supported\n",
+   "output_sha256": "b7c2a001e674939c79ed94d1856f44962770f12f5cec2daa7abb7502581b2682",
+   "status_errors": 5
+  },
+  {
+   "arm": "scipy",
+   "set": "B",
+   "stem": "kn.n1.f64",
+   "function": "kn",
+   "type": "f64",
+   "order": 1,
+   "exit": 0,
+   "stderr": "eval: 21 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/kv:: underflow\n",
+   "output_sha256": "69a1fd028fb5ca361742ef583cdffefac76221a23c87efd99f804094948e3d8b",
+   "status_errors": 21
+  },
+  {
+   "arm": "scipy",
+   "set": "B",
+   "stem": "yn.n1.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 1,
+   "exit": 0,
+   "stderr": "eval: 16 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/yn: (underflow) floating point underflow\n",
+   "output_sha256": "55a25af430c8f7d913cdf3d6463c9f849bdba948fb1865f55a34cdb078c8075a",
+   "status_errors": 16
+  },
+  {
+   "arm": "scipy",
+   "set": "B",
+   "stem": "expn.n1.f64",
+   "function": "expn",
+   "type": "f64",
+   "order": 1,
+   "exit": 0,
+   "stderr": "eval: 13 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/expn: (overflow) floating point overflow\n",
+   "output_sha256": "32fd3d3e770a506d05814147ad5ef3ed34a85561ca21513ff848f8ca218e329b",
+   "status_errors": 13
+  },
+  {
+   "arm": "julia-specialfunctions",
+   "set": "B",
+   "stem": "j0.f64",
+   "function": "j0",
+   "type": "f64",
+   "order": null,
+   "exit": 0,
+   "output_sha256": "62f257691431fb6f1118ebe01bc3d0ad3a034ce2d312c690c8cfe9ac688c1707",
+   "status_errors": 0
+  },
+  {
+   "arm": "julia-specialfunctions",
+   "set": "B",
+   "stem": "j1.f64",
+   "function": "j1",
+   "type": "f64",
+   "order": null,
+   "exit": 0,
+   "output_sha256": "1e2c5ca920edc8e635cb4baba6865520938f7667798d459ec28c8a09786b2ed2",
+   "status_errors": 0
+  },
+  {
+   "arm": "julia-specialfunctions",
+   "set": "B",
+   "stem": "y0.f64",
+   "function": "y0",
+   "type": "f64",
+   "order": null,
+   "exit": 0,
+   "stderr": "eval: 4 input(s) threw an exception in the library, written as NaN with status 1. First: DomainError with -Inf: NaN result for non-NaN input.\n",
+   "output_sha256": "61612fec30ace3579093405b597d0bd090a09f25a6ce8f88b57b3d3b3a635d92",
+   "status_errors": 4
+  },
+  {
+   "arm": "julia-specialfunctions",
+   "set": "B",
+   "stem": "y1.f64",
+   "function": "y1",
+   "type": "f64",
+   "order": null,
+   "exit": 0,
+   "stderr": "eval: 4 input(s) threw an exception in the library, written as NaN with status 1. First: DomainError with -Inf: NaN result for non-NaN input.\n",
+   "output_sha256": "e3aa7b01627a7595bfa61afecb4d550d24272876552037434fdc3f1220866cc6",
+   "status_errors": 4
+  },
+  {
+   "arm": "julia-specialfunctions",
+   "set": "B",
+   "stem": "i0.f64",
+   "function": "i0",
+   "type": "f64",
+   "order": null,
+   "exit": 0,
+   "stderr": "eval: 26 input(s) threw an exception in the library, written as NaN with status 1. First: AmosException with id 2: overflow.\n",
+   "output_sha256": "e28c2560ee6e21b0445c1bacd415afcea15a9c71a042e34f9caa8e19624fc945",
+   "status_errors": 26
+  },
+  {
+   "arm": "julia-specialfunctions",
+   "set": "B",
+   "stem": "i1.f64",
+   "function": "i1",
+   "type": "f64",
+   "order": null,
+   "exit": 0,
+   "stderr": "eval: 26 input(s) threw an exception in the library, written as NaN with status 1. First: AmosException with id 2: overflow.\n",
+   "output_sha256": "3913989032db5fd2acfe5d4f420757a83b0c71900270d854462c991162134070",
+   "status_errors": 26
+  },
+  {
+   "arm": "julia-specialfunctions",
+   "set": "B",
+   "stem": "i0e.f64",
+   "function": "i0e",
+   "type": "f64",
+   "order": null,
+   "exit": 0,
+   "stderr": "eval: 4 input(s) threw an exception in the library, written as NaN with status 1. First: AmosException with id 4: input argument magnitude too large, complete loss of accuracy by argument reduction.\n",
+   "output_sha256": "1180d0d0e25fa40e6621ad6add5aa4e2bd67a91c58cd15681c9d1904f5c1d969",
+   "status_errors": 4
+  },
+  {
+   "arm": "julia-specialfunctions",
+   "set": "B",
+   "stem": "i1e.f64",
+   "function": "i1e",
+   "type": "f64",
+   "order": null,
+   "exit": 0,
+   "stderr": "eval: 4 input(s) threw an exception in the library, written as NaN with status 1. First: AmosException with id 4: input argument magnitude too large, complete loss of accuracy by argument reduction.\n",
+   "output_sha256": "ba3a5e1cf0cd64b9cf83fc6a230c13457f290a588988d1c22a32a8dee00ba6fc",
+   "status_errors": 4
+  },
+  {
+   "arm": "julia-specialfunctions",
+   "set": "B",
+   "stem": "k0.f64",
+   "function": "k0",
+   "type": "f64",
+   "order": null,
+   "exit": 0,
+   "stderr": "eval: 8 input(s) threw an exception in the library, written as NaN with status 1. First: AmosException with id 4: input argument magnitude too large, complete loss of accuracy by argument reduction.\n",
+   "output_sha256": "2c196faacec3232076165369d75cf69a60516337e11ab858d3a0532c9ce87900",
+   "status_errors": 8
+  },
+  {
+   "arm": "julia-specialfunctions",
+   "set": "B",
+   "stem": "k1.f64",
+   "function": "k1",
+   "type": "f64",
+   "order": null,
+   "exit": 0,
+   "stderr": "eval: 13 input(s) threw an exception in the library, written as NaN with status 1. First: AmosException with id 2: overflow.\n",
+   "output_sha256": "122c0aebe03b9da76fd39437bc81fbb66eb8dbf2678ed24f11adaffab3ee18b8",
+   "status_errors": 13
+  },
+  {
+   "arm": "julia-specialfunctions",
+   "set": "B",
+   "stem": "k0e.f64",
+   "function": "k0e",
+   "type": "f64",
+   "order": null,
+   "exit": 0,
+   "stderr": "eval: 8 input(s) threw an exception in the library, written as NaN with status 1. First: AmosException with id 4: input argument magnitude too large, complete loss of accuracy by argument reduction.\n",
+   "output_sha256": "30171eb1a3a126c942f1e2ae14945c458c73b09e27c09e2ca0aaa76baaca488b",
+   "status_errors": 8
+  },
+  {
+   "arm": "julia-specialfunctions",
+   "set": "B",
+   "stem": "k1e.f64",
+   "function": "k1e",
+   "type": "f64",
+   "order": null,
+   "exit": 0,
+   "stderr": "eval: 13 input(s) threw an exception in the library, written as NaN with status 1. First: AmosException with id 2: overflow.\n",
+   "output_sha256": "7359747d10854d90365aa7cb5464fc3536bbc845e164921aa2c796d014caa862",
+   "status_errors": 13
+  },
+  {
+   "arm": "julia-specialfunctions",
+   "set": "B",
+   "stem": "kn.n0.f64",
+   "function": "kn",
+   "type": "f64",
+   "order": 0,
+   "exit": 0,
+   "stderr": "eval: 8 input(s) threw an exception in the library, written as NaN with status 1. First: AmosException with id 4: input argument magnitude too large, complete loss of accuracy by argument reduction.\n",
+   "output_sha256": "2c196faacec3232076165369d75cf69a60516337e11ab858d3a0532c9ce87900",
+   "status_errors": 8
+  },
+  {
+   "arm": "julia-specialfunctions",
+   "set": "B",
+   "stem": "yn.n0.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 0,
+   "exit": 0,
+   "stderr": "eval: 4 input(s) threw an exception in the library, written as NaN with status 1. First: DomainError with -Inf: `x` must be nonnegative.\n",
+   "output_sha256": "4df31551686c2cf527145901391a57ddd54970c3f1c025715dc23103c95af081",
+   "status_errors": 4
+  },
+  {
+   "arm": "julia-specialfunctions",
+   "set": "B",
+   "stem": "exp1.f64",
+   "function": "exp1",
+   "type": "f64",
+   "order": null,
+   "exit": 0,
+   "stderr": "eval: 4 input(s) threw an exception in the library, written as NaN with status 1. First: DomainError with -Inf: negative argument, convert to complex first\n",
+   "output_sha256": "79367436f6bf735098b3ce56727621a7db5c7b0e9431ef0661bb105be0cf9454",
+   "status_errors": 4
+  },
+  {
+   "arm": "julia-specialfunctions",
+   "set": "B",
+   "stem": "expi.f64",
+   "function": "expi",
+   "type": "f64",
+   "order": null,
+   "exit": 0,
+   "output_sha256": "35380fb12de192a2eef6b1ce793f613268aefa12d89242347bf146d06bd3628a",
+   "status_errors": 0
+  },
+  {
+   "arm": "julia-specialfunctions",
+   "set": "B",
+   "stem": "expn.n0.f64",
+   "function": "expn",
+   "type": "f64",
+   "order": 0,
+   "exit": 0,
+   "output_sha256": "3e7ab925d6f44ccd87d2459ce3dc4ab4838ef1f59be7db22b53dc017582da720",
+   "status_errors": 0
+  },
+  {
+   "arm": "julia-specialfunctions",
+   "set": "B",
+   "stem": "si.f64",
+   "function": "si",
+   "type": "f64",
+   "order": null,
+   "exit": 0,
+   "output_sha256": "d57fd9cbad54c2383cd239b2d2ea1af335228afd5af14ecdebf1144bf46acd8b",
+   "status_errors": 0
+  },
+  {
+   "arm": "julia-specialfunctions",
+   "set": "B",
+   "stem": "ci.f64",
+   "function": "ci",
+   "type": "f64",
+   "order": null,
+   "exit": 0,
+   "stderr": "eval: 21 input(s) threw an exception in the library, written as NaN with status 1. First: DomainError with -4.000000000000001: `x` must be nonnegative.\n",
+   "output_sha256": "07353bce5c0b34856de5c6a937ee5a3b2c6dda9e62bb945592f9c042c511ace0",
+   "status_errors": 21
+  },
+  {
+   "arm": "julia-bessels",
+   "set": "B",
+   "stem": "j0.f64",
+   "function": "j0",
+   "type": "f64",
+   "order": null,
+   "exit": 0,
+   "output_sha256": "b53b58897b8f769ce2484f2a968f727b27b4d78415ed366b7ae083b775d0de73",
+   "status_errors": 0
+  },
+  {
+   "arm": "julia-bessels",
+   "set": "B",
+   "stem": "j1.f64",
+   "function": "j1",
+   "type": "f64",
+   "order": null,
+   "exit": 0,
+   "output_sha256": "23cccbc19868e246527ee5d11475f076a022e789420508cb73f671d5ce9a4ea0",
+   "status_errors": 0
+  },
+  {
+   "arm": "julia-bessels",
+   "set": "B",
+   "stem": "y0.f64",
+   "function": "y0",
+   "type": "f64",
+   "order": null,
+   "exit": 0,
+   "stderr": "eval: 4 input(s) threw an exception in the library, written as NaN with status 1. First: DomainError with -Inf: NaN result for non-NaN input.\n",
+   "output_sha256": "bbd8423cec380abdd6be23a66b16de047d676487fad0777d5ce2f1bf896ac604",
+   "status_errors": 4
+  },
+  {
+   "arm": "julia-bessels",
+   "set": "B",
+   "stem": "y1.f64",
+   "function": "y1",
+   "type": "f64",
+   "order": null,
+   "exit": 0,
+   "stderr": "eval: 4 input(s) threw an exception in the library, written as NaN with status 1. First: DomainError with -Inf: NaN result for non-NaN input.\n",
+   "output_sha256": "cc4799c36ddd78af03356899c71e72773f09ac357270f8be4c07ce326095c78d",
+   "status_errors": 4
+  },
+  {
+   "arm": "julia-bessels",
+   "set": "B",
+   "stem": "i0.f64",
+   "function": "i0",
+   "type": "f64",
+   "order": null,
+   "exit": 0,
+   "output_sha256": "8a71e99e8aefca9f3b5dee0fc378154f098c19ee46626b8d6898233dabedf42b",
+   "status_errors": 0
+  },
+  {
+   "arm": "julia-bessels",
+   "set": "B",
+   "stem": "i1.f64",
+   "function": "i1",
+   "type": "f64",
+   "order": null,
+   "exit": 0,
+   "output_sha256": "4fbe85e552af9a09cbb10655e2b4bc144b8f624769abe7dd780f37a10d8f2d1b",
+   "status_errors": 0
+  },
+  {
+   "arm": "julia-bessels",
+   "set": "B",
+   "stem": "i0e.f64",
+   "function": "i0e",
+   "type": "f64",
+   "order": null,
+   "exit": 0,
+   "output_sha256": "098eb9bea12f98c58942d8dd36eaa9c0f903cf1493c19aff83bdc0d5eb8ec8e9",
+   "status_errors": 0
+  },
+  {
+   "arm": "julia-bessels",
+   "set": "B",
+   "stem": "i1e.f64",
+   "function": "i1e",
+   "type": "f64",
+   "order": null,
+   "exit": 0,
+   "output_sha256": "9c1a0b5ff71288cfe890889b3cd4758e3451687eb3fcd90ae66f2ba335839311",
+   "status_errors": 0
+  },
+  {
+   "arm": "julia-bessels",
+   "set": "B",
+   "stem": "k0.f64",
+   "function": "k0",
+   "type": "f64",
+   "order": null,
+   "exit": 0,
+   "stderr": "eval: 6 input(s) threw an exception in the library, written as NaN with status 1. First: DomainError with 0.0: `x` must be nonnegative.\n",
+   "output_sha256": "6dfe04822463bcbddc93d4570b9b9c88c5c3b754d0b044657a244834473a0782",
+   "status_errors": 6
+  },
+  {
+   "arm": "julia-bessels",
+   "set": "B",
+   "stem": "k1.f64",
+   "function": "k1",
+   "type": "f64",
+   "order": null,
+   "exit": 0,
+   "stderr": "eval: 6 input(s) threw an exception in the library, written as NaN with status 1. First: DomainError with 0.0: `x` must be nonnegative.\n",
+   "output_sha256": "b5577aa025a8b2564768a5a2e0277ed2ad934d9916f1201916416edba61041a3",
+   "status_errors": 6
+  },
+  {
+   "arm": "julia-bessels",
+   "set": "B",
+   "stem": "k0e.f64",
+   "function": "k0e",
+   "type": "f64",
+   "order": null,
+   "exit": 0,
+   "stderr": "eval: 6 input(s) threw an exception in the library, written as NaN with status 1. First: DomainError with 0.0: `x` must be nonnegative.\n",
+   "output_sha256": "ecb0b99609e216cae8ff378bff9a9d9b65737e69d1ba4f3a85ac37f2b6fe793f",
+   "status_errors": 6
+  },
+  {
+   "arm": "julia-bessels",
+   "set": "B",
+   "stem": "k1e.f64",
+   "function": "k1e",
+   "type": "f64",
+   "order": null,
+   "exit": 0,
+   "stderr": "eval: 6 input(s) threw an exception in the library, written as NaN with status 1. First: DomainError with 0.0: `x` must be nonnegative.\n",
+   "output_sha256": "c0114f6fe11b168b0c4f2331af050b79d1c6ac7cfc78b8f1e3480ee9d79eb659",
+   "status_errors": 6
+  },
+  {
+   "arm": "julia-bessels",
+   "set": "B",
+   "stem": "kn.n0.f64",
+   "function": "kn",
+   "type": "f64",
+   "order": 0,
+   "exit": 0,
+   "stderr": "eval: 5 input(s) threw an exception in the library, written as NaN with status 1. First: DomainError with -Inf: Complex result returned for real arguments. Complex arguments are currently not supported\n",
+   "output_sha256": "aaed686f7402388cdcf582b85450ace3b5c0a7cfdd44bac535667fa25d6b4ac1",
+   "status_errors": 5
+  },
+  {
+   "arm": "julia-bessels",
+   "set": "B",
+   "stem": "yn.n0.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 0,
+   "exit": 0,
+   "stderr": "eval: 5 input(s) threw an exception in the library, written as NaN with status 1. First: DomainError with -Inf: Complex result returned for real arguments. Complex arguments are currently not supported\n",
+   "output_sha256": "888ff86ee39ef9fa36b48003ff1146dfe7356dfcc6e986b4bc3caa6ab90246aa",
+   "status_errors": 5
+  },
+  {
+   "arm": "julia-lambertw",
+   "set": "B",
+   "stem": "lambertw0.f64",
+   "function": "lambertw0",
+   "type": "f64",
+   "order": null,
+   "exit": 0,
+   "stderr": "eval: 4 input(s) threw an exception in the library, written as NaN with status 1. First: DomainError with -0.3678794411714424: \n",
+   "output_sha256": "ca485f733d4270de4704764b935669c726f953e05c3e04fef97ba901c545f9bc",
+   "status_errors": 4
+  },
+  {
+   "arm": "julia-lambertw",
+   "set": "B",
+   "stem": "lambertwm1.f64",
+   "function": "lambertwm1",
+   "type": "f64",
+   "order": null,
+   "exit": 0,
+   "stderr": "eval: 9 input(s) threw an exception in the library, written as NaN with status 1. First: DomainError with -0.3678794411714424: \n",
+   "output_sha256": "099d305035467b4befe1de4b7e8f02f7255b76fbacdc98b8d3be768231233708",
+   "status_errors": 9
+  },
+  {
+   "arm": "scipy",
+   "set": "B",
+   "stem": "j0.f64",
+   "function": "j0",
+   "type": "f64",
+   "order": null,
+   "exit": 0,
+   "stderr": "eval: 9 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/j0: (domain error) floating point invalid value\n",
+   "output_sha256": "8761f85d8030876b2f260b16b30fde6a5e1ec6cc083423da774eedec8c3e3675",
+   "status_errors": 9
+  },
+  {
+   "arm": "scipy",
+   "set": "B",
+   "stem": "j1.f64",
+   "function": "j1",
+   "type": "f64",
+   "order": null,
+   "exit": 0,
+   "stderr": "eval: 19 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/j1: (overflow) floating point overflow\n",
+   "output_sha256": "18b7ca915bd809bee7c2629983e87dfa1c6f5232da4470fc72057b41f54a2a50",
+   "status_errors": 19
+  },
+  {
+   "arm": "scipy",
+   "set": "B",
+   "stem": "y0.f64",
+   "function": "y0",
+   "type": "f64",
+   "order": null,
+   "exit": 0,
+   "stderr": "eval: 11 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/y0: singularity\n",
+   "output_sha256": "5e512f5869fcd779f4834785259ce3828d44233b3310822bbc45af41374e9ba6",
+   "status_errors": 11
+  },
+  {
+   "arm": "scipy",
+   "set": "B",
+   "stem": "y1.f64",
+   "function": "y1",
+   "type": "f64",
+   "order": null,
+   "exit": 0,
+   "stderr": "eval: 16 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/y1: (underflow) floating point underflow\n",
+   "output_sha256": "1ee0b329c970fcb98bbc996a39bf88fdf34fbfa04e249b24c4b5498032d565f3",
+   "status_errors": 16
+  },
+  {
+   "arm": "scipy",
+   "set": "B",
+   "stem": "i0.f64",
+   "function": "i0",
+   "type": "f64",
+   "order": null,
+   "exit": 0,
+   "stderr": "eval: 25 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/i0: (underflow) floating point underflow\n",
+   "output_sha256": "f90cc740a7e093f66e1ebacb01c2868183bedaf4352d5b55030e4cd5031df12e",
+   "status_errors": 25
+  },
+  {
+   "arm": "scipy",
+   "set": "B",
+   "stem": "i0e.f64",
+   "function": "i0e",
+   "type": "f64",
+   "order": null,
+   "exit": 0,
+   "stderr": "eval: 3 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/i0e: (domain error) floating point invalid value\n",
+   "output_sha256": "a03a7ec2d1bacab4edfa4578fb4990dd69660d6d04518e65418172d3140a4504",
+   "status_errors": 3
+  },
+  {
+   "arm": "scipy",
+   "set": "B",
+   "stem": "i1.f64",
+   "function": "i1",
+   "type": "f64",
+   "order": null,
+   "exit": 0,
+   "stderr": "eval: 29 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/i1: (underflow) floating point underflow\n",
+   "output_sha256": "d65d6c313a63cff22557f6b2a560152423c732ed7350bc4b569ff744f19b1f27",
+   "status_errors": 29
+  },
+  {
+   "arm": "scipy",
+   "set": "B",
+   "stem": "i1e.f64",
+   "function": "i1e",
+   "type": "f64",
+   "order": null,
+   "exit": 0,
+   "stderr": "eval: 7 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/i1e: (overflow) floating point overflow\n",
+   "output_sha256": "5762a1391a50109f3e003a36fe141598279a6b228f1bb652582300abf59bff56",
+   "status_errors": 7
+  },
+  {
+   "arm": "scipy",
+   "set": "B",
+   "stem": "k0.f64",
+   "function": "k0",
+   "type": "f64",
+   "order": null,
+   "exit": 0,
+   "stderr": "eval: 21 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/k0: (overflow) floating point overflow\n",
+   "output_sha256": "b8ca0318271eb906780c4995d5da5a4890f7c995b932730b56e9ed37d156afdb",
+   "status_errors": 21
+  },
+  {
+   "arm": "scipy",
+   "set": "B",
+   "stem": "k0e.f64",
+   "function": "k0e",
+   "type": "f64",
+   "order": null,
+   "exit": 0,
+   "stderr": "eval: 9 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/k0e: singularity\n",
+   "output_sha256": "5d6a8aaea73ca11231b115afa2a44b72cbc0864df3f55da4af539fe7c4190ba6",
+   "status_errors": 9
+  },
+  {
+   "arm": "scipy",
+   "set": "B",
+   "stem": "k1.f64",
+   "function": "k1",
+   "type": "f64",
+   "order": null,
+   "exit": 0,
+   "stderr": "eval: 26 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/k1: (overflow) floating point overflow\n",
+   "output_sha256": "92ce8f36345dcd8739c0e78b5d93909515d186d281315e85c1946bc8b9314301",
+   "status_errors": 26
+  },
+  {
+   "arm": "scipy",
+   "set": "B",
+   "stem": "k1e.f64",
+   "function": "k1e",
+   "type": "f64",
+   "order": null,
+   "exit": 0,
+   "stderr": "eval: 14 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/k1e: (underflow) floating point underflow\n",
+   "output_sha256": "650ecb78f27875cc662c8a1b0680d9f0db946899da05409a9188bdd76225f5fd",
+   "status_errors": 14
+  },
+  {
+   "arm": "scipy",
+   "set": "B",
+   "stem": "exp1.f64",
+   "function": "exp1",
+   "type": "f64",
+   "order": null,
+   "exit": 0,
+   "stderr": "eval: 18 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/exp1: (overflow) floating point overflow\n",
+   "output_sha256": "341d62a8c5be7929df578f22e184ed9f0ffb90d56f24d65548bb2fd0a866352c",
+   "status_errors": 18
+  },
+  {
+   "arm": "scipy",
+   "set": "B",
+   "stem": "expi.f64",
+   "function": "expi",
+   "type": "f64",
+   "order": null,
+   "exit": 0,
+   "stderr": "eval: 25 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/expi: (underflow) floating point underflow\n",
+   "output_sha256": "c230cf2ce4d75b9d9b4b7032d2a2cebb5e15118f7df223bb1bfd2ee8459ecad6",
+   "status_errors": 25
+  },
+  {
+   "arm": "scipy",
+   "set": "B",
+   "stem": "spence.f64",
+   "function": "spence",
+   "type": "f64",
+   "order": null,
+   "exit": 0,
+   "stderr": "eval: 9 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/spence: (singularity) floating point division by zero\n",
+   "output_sha256": "1b2fe3f8707386a6ecf27ef925b4fee05c6be2ba36479f0f522c54aa1255aec7",
+   "status_errors": 9
+  },
+  {
+   "arm": "scipy",
+   "set": "B",
+   "stem": "exprel.f64",
+   "function": "exprel",
+   "type": "f64",
+   "order": null,
+   "exit": 0,
+   "stderr": "eval: 11 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/exprel: (underflow) floating point underflow\n",
+   "output_sha256": "e2224fdf23e4073d29831e84a8f275e9cb25313fbfdbd1aacf21464f18192f00",
+   "status_errors": 11
+  },
+  {
+   "arm": "scipy",
+   "set": "B",
+   "stem": "kn.n0.f64",
+   "function": "kn",
+   "type": "f64",
+   "order": 0,
+   "exit": 0,
+   "stderr": "eval: 8 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/kv:: underflow\n",
+   "output_sha256": "c4966e5b1a281ca0f663250bc289d87a4ca85a02932ea35013867c07beb4e2ec",
+   "status_errors": 8
+  },
+  {
+   "arm": "scipy",
+   "set": "B",
+   "stem": "yn.n0.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 0,
+   "exit": 0,
+   "stderr": "eval: 11 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/y0: singularity\n",
+   "output_sha256": "e0f441812e2a9b909e76c69e1e2f108c001060530c19a2d789e52e168a71eca3",
+   "status_errors": 11
+  },
+  {
+   "arm": "scipy",
+   "set": "B",
+   "stem": "expn.n0.f64",
+   "function": "expn",
+   "type": "f64",
+   "order": 0,
+   "exit": 0,
+   "stderr": "eval: 16 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/expn: (overflow) floating point overflow\n",
+   "output_sha256": "5852d0816c4779179cbde9af4dc2d1854e3549236532452c37c63ffd4164c808",
+   "status_errors": 16
+  },
+  {
+   "arm": "scipy",
+   "set": "B",
+   "stem": "si.f64",
+   "function": "si",
+   "type": "f64",
+   "order": null,
+   "exit": 0,
+   "stderr": "eval: 15 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/sici: (overflow) floating point overflow\n",
+   "output_sha256": "7bfb4adeed419a22e42cd64c4f8690123e7261a8c6a1dda75776174f135a8d3f",
+   "status_errors": 15
+  },
+  {
+   "arm": "scipy",
+   "set": "B",
+   "stem": "ci.f64",
+   "function": "ci",
+   "type": "f64",
+   "order": null,
+   "exit": 0,
+   "stderr": "eval: 17 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/sici: (underflow) floating point underflow\n",
+   "output_sha256": "835adc415f083319cab8ad0e4f67bafe6f833a9ed00d7a7fb9dd72c00762170d",
+   "status_errors": 17
+  },
+  {
+   "arm": "scipy",
+   "set": "B",
+   "stem": "shi.f64",
+   "function": "shi",
+   "type": "f64",
+   "order": null,
+   "exit": 0,
+   "stderr": "eval: 33 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/shichi: (underflow) floating point underflow\n",
+   "output_sha256": "425f921df6e0baac6e918d3b22fd3180758cf12e8529e46f5de2014ee24d7f15",
+   "status_errors": 33
+  },
+  {
+   "arm": "scipy",
+   "set": "B",
+   "stem": "chi.f64",
+   "function": "chi",
+   "type": "f64",
+   "order": null,
+   "exit": 0,
+   "stderr": "eval: 25 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/shichi: (underflow) floating point underflow\n",
+   "output_sha256": "e49a6f69bffd52d532232342d9ffde1e4370bfedd243199ca4c641c23efd2c58",
+   "status_errors": 25
+  },
+  {
+   "arm": "scipy",
+   "set": "B",
+   "stem": "lambertw0.f64",
+   "function": "lambertw0",
+   "type": "f64",
+   "order": null,
+   "exit": 0,
+   "stderr": "eval: 14 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/lambertw: (too slow convergence) iteration failed to converge: -0.367879 + 0j\n",
+   "output_sha256": "f9a26977061a6bfe4e44403bbb85df074c3f88b592807bc582b1755daf77f31b",
+   "status_errors": 14
+  },
+  {
+   "arm": "scipy",
+   "set": "B",
+   "stem": "lambertwm1.f64",
+   "function": "lambertwm1",
+   "type": "f64",
+   "order": null,
+   "exit": 0,
+   "stderr": "eval: 8 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/lambertw: (too slow convergence) iteration failed to converge: -0.367879 + 0j\n",
+   "output_sha256": "a683cebbfede1181a23b9dda9118bcbc4a58b8e5a1192f858e1c30d1caa7c5c3",
+   "status_errors": 8
+  }
+ ],
+ "files_failed": 0,
+ "files_skipped": [],
+ "output_bytes": 1443374224
+}
