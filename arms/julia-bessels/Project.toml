@@ -1,0 +1,14 @@
+name = "ArmBessels"
+uuid = "b52d1030-0f17-4227-ba02-eedca659123e"
+version = "0.1.0"
+
+[deps]
+BenchHarness = "6013aa77-cf00-4c7d-a6d2-c1383a784f2c"
+Bessels = "0e736298-9ec6-45e8-9647-e4fc86a2fe38"
+
+[sources]
+BenchHarness = {path = "../julia-harness"}
+
+[compat]
+Bessels = "=0.2.8"
+julia = "=1.12.7"

@@ -1,0 +1,26 @@
+# This file is machine-generated - editing it directly is not advised
+
+julia_version = "1.12.7"
+manifest_format = "2.0"
+project_hash = "61027c0aa8e611205344ef9b663df3fbf678d18c"
+
+[[deps.ArmBessels]]
+deps = ["BenchHarness", "Bessels"]
+path = "."
+uuid = "b52d1030-0f17-4227-ba02-eedca659123e"
+version = "0.1.0"
+
+[[deps.BenchHarness]]
+deps = ["SHA"]
+path = "../julia-harness"
+uuid = "6013aa77-cf00-4c7d-a6d2-c1383a784f2c"
+version = "0.1.0"
+
+[[deps.Bessels]]
+git-tree-sha1 = "4435559dc39793d53a9e3d278e185e920b4619ef"
+uuid = "0e736298-9ec6-45e8-9647-e4fc86a2fe38"
+version = "0.2.8"
+
+[[deps.SHA]]
+uuid = "ea8e919c-243c-51af-8825-aaa63cd721ce"
+version = "0.7.0"

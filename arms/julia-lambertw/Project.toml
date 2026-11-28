@@ -1,0 +1,14 @@
+name = "ArmLambertW"
+uuid = "771664af-1ac9-49df-88d2-1cb9d026600e"
+version = "0.1.0"
+
+[deps]
+BenchHarness = "6013aa77-cf00-4c7d-a6d2-c1383a784f2c"
+LambertW = "984bce1d-4616-540c-a9ee-88d1112d94c9"
+
+[sources]
+BenchHarness = {path = "../julia-harness"}
+
+[compat]
+LambertW = "=1.0.0"
+julia = "=1.12.7"

@@ -1,0 +1,32 @@
+# This file is machine-generated - editing it directly is not advised
+
+julia_version = "1.12.7"
+manifest_format = "2.0"
+project_hash = "6f7ed0e439f9db877e61a9abcaa78dad8b553f84"
+
+[[deps.ArmLambertW]]
+deps = ["BenchHarness", "LambertW"]
+path = "."
+uuid = "771664af-1ac9-49df-88d2-1cb9d026600e"
+version = "0.1.0"
+
+[[deps.BenchHarness]]
+deps = ["SHA"]
+path = "../julia-harness"
+uuid = "6013aa77-cf00-4c7d-a6d2-c1383a784f2c"
+version = "0.1.0"
+
+[[deps.IrrationalConstants]]
+git-tree-sha1 = "d22e8bdb3f03c300a103ff23c0dd5a654c6701de"
+uuid = "92d709cd-6900-40b7-9082-c6be49f344b6"
+version = "0.2.7"
+
+[[deps.LambertW]]
+deps = ["IrrationalConstants"]
+git-tree-sha1 = "c6cd4fe119e21ebb1ca8adfaf32c989465c8d920"
+uuid = "984bce1d-4616-540c-a9ee-88d1112d94c9"
+version = "1.0.0"
+
+[[deps.SHA]]
+uuid = "ea8e919c-243c-51af-8825-aaa63cd721ce"
+version = "0.7.0"

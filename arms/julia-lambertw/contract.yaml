@@ -1,0 +1,8 @@
+# LambertW.jl 1.0.0: the values its documentation states at special inputs where they differ from
+# the mathematical class (benchlib/functions.py). The docstring of `lambertw` (src/LambertW.jl:46-80,
+# jldoctest) gives `lambertw(-1/MathConstants.e, -1) == -1.0` and `lambertw(-1/MathConstants.e, 0)
+# == -1.0`; in Float64, -1/MathConstants.e is -0x1.78b56362cef38p-2 = RN(-1/e), which lies below
+# -1/e, where the mathematical class is NaN. `lambertw(0, -1) == -Inf` agrees with the class.
+
+- {function: lambertw0, type: f64, input: "-0x1.78b56362cef38p-2", expected: "-0x1p+0", source: "src/LambertW.jl:68-69 jldoctest: 'lambertw(-1/MathConstants.e, 0)' is -1.0"}
+- {function: lambertwm1, type: f64, input: "-0x1.78b56362cef38p-2", expected: "-0x1p+0", source: "src/LambertW.jl:65-66 jldoctest: 'lambertw(-1/MathConstants.e, -1)' is -1.0"}

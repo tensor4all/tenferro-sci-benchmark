@@ -1,0 +1,6 @@
+# SpecialFunctions.jl 2.9.2: its docstrings (src/bessel.jl, src/expint.jl, src/sincosint.jl) state
+# no value at a special input that differs from the mathematical class. Domains are stated in prose
+# and enforced by throwing (`cosint` "for x > 0", the `DomainError`s of the Bessel functions); domain
+# prose is not read as a value (workstream B, decision 6), and a call that throws is written as NaN
+# with status 1 by the harness. No rules.
+[]

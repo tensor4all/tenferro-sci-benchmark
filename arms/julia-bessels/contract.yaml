@@ -1,0 +1,4 @@
+# Bessels.jl 0.2.8: its docstrings state no value at a special input that differs from the
+# mathematical class (domains are stated in prose and enforced by a `DomainError`, which the harness
+# writes as NaN with status 1). No rules.
+[]
