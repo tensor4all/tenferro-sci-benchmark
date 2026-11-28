@@ -234,3 +234,12 @@ def test_score_cli_end_to_end(tmp_path):
     md = (tmp_path / "score" / "tables.md").read_text()
     assert "| armB | not provided |" in md
     assert "## j0, f64, set R" in md
+
+
+@pytest.mark.parametrize("e,low", [(-969, False), (-970, True), (-968, False)])
+def test_df64_group_boundary_is_2_minus_969(e, low):
+    """|y| in [2^-969, 2^-968) is in the main group, [2^-970, 2^-969) below it."""
+    rec = table([rec_exact((1 << 60) + 1, e - 60)])
+    r = scoring.score_df64(np.array([2.0**e]), np.array([0.0]), rec, ["x"])
+    assert r["rel_2^-106_below_2^-969"]["n"] == (1 if low else 0)
+    assert r["rel_2^-106"]["n"] == (0 if low else 1)
