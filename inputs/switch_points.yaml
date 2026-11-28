@@ -1,0 +1,1959 @@
+# Algorithm switch points of `specials` (tenferro-sci-rs) at the pinned commit, for set B
+# (docs/protocol.md §4). Transcribed by reading the pinned source; tests/test_switch_points.py
+# checks every file:line against the checkout and every value against its literal.
+#
+# A switch point is a comparison of x (or |x|, or a quantity computed from x alone) with a
+# constant that selects another formula, expansion, scaling, iteration cap or special-value
+# return. Not listed: loop-termination tests, term counts computed from x (for example
+# `20 + (80.0 / x) as i32` in xsf exp1), overflow guards on intermediates, comparisons with 0,
+# NaN and infinity tests (the special inputs of B cover those), and switches on the order
+# (n > 31 in kn, n > 50 in expn, n > 200 in psi_int), which the orders of R and B cover.
+#
+# Fields: `type` is the code path (f64: the xsf kernels; df64: the precision-adaptive generic
+# code). `compare` says what is compared: f64 (the f64 argument), hi (the double-double's high
+# word, `approx_f64`), full (the whole double-double). `value` is the switch point in x as an
+# exact f64 (hex) and `decimal` its shortest repr; `mirror: true` puts the point at -value too
+# (the comparison is on |x|). `orders` restricts a two-argument function's orders. `via` names
+# the callee whose comparison it is. Every B file uses the points of both code paths.
+pinned_commit: 8560122a75c740b15483b51b3209537a52db8d8b
+source: crates/specials/src
+entries:
+  - function: j0
+    type: f64
+    expr: "x <= 5.0 (x = |x|)"
+    threshold: "5.0"
+    value: "0x1.4000000000000p+2"
+    decimal: "5.0"
+    mirror: true
+    compare: f64
+    kind: branch
+    file: crates/specials/src/xsf/j0.rs
+    line: 113
+  - function: j0
+    type: f64
+    expr: "x < 3e-8"
+    threshold: "3e-8"
+    value: "0x1.01b2b29a4692bp-25"
+    decimal: "3e-08"
+    mirror: true
+    compare: f64
+    kind: branch
+    file: crates/specials/src/xsf/j0.rs
+    line: 114
+  - function: j0
+    type: f64
+    expr: "x < 1.0e-5"
+    threshold: "1.0e-5"
+    value: "0x1.4f8b588e368f1p-17"
+    decimal: "1e-05"
+    mirror: true
+    compare: f64
+    kind: branch
+    file: crates/specials/src/xsf/j0.rs
+    line: 118
+  - function: j0
+    type: f64
+    expr: "x < 10.0"
+    threshold: "10.0"
+    value: "0x1.4000000000000p+3"
+    decimal: "10.0"
+    mirror: true
+    compare: f64
+    kind: branch
+    file: crates/specials/src/xsf/j0.rs
+    line: 132
+  - function: y0
+    type: f64
+    expr: "x <= 5.0"
+    threshold: "5.0"
+    value: "0x1.4000000000000p+2"
+    decimal: "5.0"
+    mirror: false
+    compare: f64
+    kind: branch
+    file: crates/specials/src/xsf/j0.rs
+    line: 147
+  - function: y0
+    type: f64
+    expr: "x < 3e-8"
+    threshold: "3e-8"
+    value: "0x1.01b2b29a4692bp-25"
+    decimal: "3e-08"
+    mirror: false
+    compare: f64
+    kind: branch
+    file: crates/specials/src/xsf/j0.rs
+    line: 153
+  - function: y0
+    type: f64
+    expr: "x < 1.0e-5 (j0(x) inside y0 for x <= 5)"
+    threshold: "1.0e-5"
+    value: "0x1.4f8b588e368f1p-17"
+    decimal: "1e-05"
+    mirror: false
+    compare: f64
+    kind: branch
+    via: "j0"
+    file: crates/specials/src/xsf/j0.rs
+    line: 118
+  - function: y0
+    type: f64
+    expr: "x < 10.0"
+    threshold: "10.0"
+    value: "0x1.4000000000000p+3"
+    decimal: "10.0"
+    mirror: false
+    compare: f64
+    kind: branch
+    file: crates/specials/src/xsf/j0.rs
+    line: 167
+  - function: j1
+    type: f64
+    expr: "x < SQRT_EPS (x = |x|)"
+    threshold: "SQRT_EPS = 1.490116119384765625e-8"
+    value: "0x1.0000000000000p-26"
+    decimal: "1.4901161193847656e-08"
+    mirror: true
+    compare: f64
+    kind: branch
+    file: crates/specials/src/xsf/j1.rs
+    line: 106
+  - function: j1
+    type: f64
+    expr: "x <= 5.0"
+    threshold: "5.0"
+    value: "0x1.4000000000000p+2"
+    decimal: "5.0"
+    mirror: true
+    compare: f64
+    kind: branch
+    file: crates/specials/src/xsf/j1.rs
+    line: 109
+  - function: j1
+    type: f64
+    expr: "x < 10.0"
+    threshold: "10.0"
+    value: "0x1.4000000000000p+3"
+    decimal: "10.0"
+    mirror: true
+    compare: f64
+    kind: branch
+    file: crates/specials/src/xsf/j1.rs
+    line: 119
+  - function: y1
+    type: f64
+    expr: "x <= 5.0"
+    threshold: "5.0"
+    value: "0x1.4000000000000p+2"
+    decimal: "5.0"
+    mirror: false
+    compare: f64
+    kind: branch
+    file: crates/specials/src/xsf/j1.rs
+    line: 131
+  - function: y1
+    type: f64
+    expr: "x < SQRT_EPS (j1(x) inside y1 for x <= 5)"
+    threshold: "SQRT_EPS = 1.490116119384765625e-8"
+    value: "0x1.0000000000000p-26"
+    decimal: "1.4901161193847656e-08"
+    mirror: false
+    compare: f64
+    kind: branch
+    via: "j1"
+    file: crates/specials/src/xsf/j1.rs
+    line: 106
+  - function: y1
+    type: f64
+    expr: "x < 10.0"
+    threshold: "10.0"
+    value: "0x1.4000000000000p+3"
+    decimal: "10.0"
+    mirror: false
+    compare: f64
+    kind: branch
+    file: crates/specials/src/xsf/j1.rs
+    line: 146
+  - function: i0
+    type: f64
+    expr: "x <= 8.0 (x = |x|)"
+    threshold: "8.0"
+    value: "0x1.0000000000000p+3"
+    decimal: "8.0"
+    mirror: true
+    compare: f64
+    kind: branch
+    file: crates/specials/src/xsf/i0.rs
+    line: 92
+  - function: i0
+    type: f64
+    expr: "x > MAXLOG"
+    threshold: "MAXLOG = 7.097827128933839730962063185871E2"
+    value: "0x1.62e42fefa39efp+9"
+    decimal: "709.782712893384"
+    mirror: true
+    compare: f64
+    kind: branch
+    file: crates/specials/src/xsf/i0.rs
+    line: 97
+  - function: i0e
+    type: f64
+    expr: "x <= 8.0 (x = |x|)"
+    threshold: "8.0"
+    value: "0x1.0000000000000p+3"
+    decimal: "8.0"
+    mirror: true
+    compare: f64
+    kind: branch
+    file: crates/specials/src/xsf/i0.rs
+    line: 112
+  - function: i1
+    type: f64
+    expr: "z <= 8.0 (z = |x|)"
+    threshold: "8.0"
+    value: "0x1.0000000000000p+3"
+    decimal: "8.0"
+    mirror: true
+    compare: f64
+    kind: branch
+    file: crates/specials/src/xsf/i1.rs
+    line: 89
+  - function: i1
+    type: f64
+    expr: "z > MAXLOG"
+    threshold: "MAXLOG = 7.097827128933839730962063185871E2"
+    value: "0x1.62e42fefa39efp+9"
+    decimal: "709.782712893384"
+    mirror: true
+    compare: f64
+    kind: branch
+    file: crates/specials/src/xsf/i1.rs
+    line: 92
+  - function: i1e
+    type: f64
+    expr: "z <= 8.0 (z = |x|)"
+    threshold: "8.0"
+    value: "0x1.0000000000000p+3"
+    decimal: "8.0"
+    mirror: true
+    compare: f64
+    kind: branch
+    file: crates/specials/src/xsf/i1.rs
+    line: 109
+  - function: k0
+    type: f64
+    expr: "x <= 2.0"
+    threshold: "2.0"
+    value: "0x1.0000000000000p+1"
+    decimal: "2.0"
+    mirror: false
+    compare: f64
+    kind: branch
+    file: crates/specials/src/xsf/k0.rs
+    line: 75
+  - function: k0e
+    type: f64
+    expr: "x <= 2.0"
+    threshold: "2.0"
+    value: "0x1.0000000000000p+1"
+    decimal: "2.0"
+    mirror: false
+    compare: f64
+    kind: branch
+    file: crates/specials/src/xsf/k0.rs
+    line: 91
+  - function: k1
+    type: f64
+    expr: "x <= 2.0"
+    threshold: "2.0"
+    value: "0x1.0000000000000p+1"
+    decimal: "2.0"
+    mirror: false
+    compare: f64
+    kind: branch
+    file: crates/specials/src/xsf/k1.rs
+    line: 76
+  - function: k1e
+    type: f64
+    expr: "x <= 2.0"
+    threshold: "2.0"
+    value: "0x1.0000000000000p+1"
+    decimal: "2.0"
+    mirror: false
+    compare: f64
+    kind: branch
+    file: crates/specials/src/xsf/k1.rs
+    line: 92
+  - function: kn
+    type: f64
+    expr: "n > KN_MAXFAC || x > 2.0 (series for x <= 2, n <= 31)"
+    threshold: "2.0"
+    value: "0x1.0000000000000p+1"
+    decimal: "2.0"
+    mirror: false
+    compare: f64
+    kind: branch
+    orders: [0, 1, 2, 3, 5, 10, 20, 31]
+    file: crates/specials/src/xsf/kn.rs
+    line: 34
+  - function: kn
+    type: f64
+    expr: "x <= 2.0 in k0e (recurrence seed, every x for n > 31)"
+    threshold: "2.0"
+    value: "0x1.0000000000000p+1"
+    decimal: "2.0"
+    mirror: false
+    compare: f64
+    kind: branch
+    orders: [32, 50, 51, 100, 200, 500, 1000]
+    via: "k0e"
+    file: crates/specials/src/xsf/k0.rs
+    line: 91
+  - function: kn
+    type: f64
+    expr: "x <= 2.0 in k1e (recurrence seed, every x for n > 31)"
+    threshold: "2.0"
+    value: "0x1.0000000000000p+1"
+    decimal: "2.0"
+    mirror: false
+    compare: f64
+    kind: branch
+    orders: [32, 50, 51, 100, 200, 500, 1000]
+    via: "k1e"
+    file: crates/specials/src/xsf/k1.rs
+    line: 92
+  - function: yn
+    type: f64
+    expr: "x <= 5.0 in y0 (recurrence seed)"
+    threshold: "5.0"
+    value: "0x1.4000000000000p+2"
+    decimal: "5.0"
+    mirror: false
+    compare: f64
+    kind: branch
+    via: "y0"
+    file: crates/specials/src/xsf/j0.rs
+    line: 147
+  - function: yn
+    type: f64
+    expr: "x < 3e-8 in y0"
+    threshold: "3e-8"
+    value: "0x1.01b2b29a4692bp-25"
+    decimal: "3e-08"
+    mirror: false
+    compare: f64
+    kind: branch
+    via: "y0"
+    file: crates/specials/src/xsf/j0.rs
+    line: 153
+  - function: yn
+    type: f64
+    expr: "x < 1.0e-5 in j0 (inside y0)"
+    threshold: "1.0e-5"
+    value: "0x1.4f8b588e368f1p-17"
+    decimal: "1e-05"
+    mirror: false
+    compare: f64
+    kind: branch
+    via: "y0 -> j0"
+    file: crates/specials/src/xsf/j0.rs
+    line: 118
+  - function: yn
+    type: f64
+    expr: "x < 10.0 in y0"
+    threshold: "10.0"
+    value: "0x1.4000000000000p+3"
+    decimal: "10.0"
+    mirror: false
+    compare: f64
+    kind: branch
+    via: "y0"
+    file: crates/specials/src/xsf/j0.rs
+    line: 167
+  - function: yn
+    type: f64
+    expr: "x <= 5.0 in y1"
+    threshold: "5.0"
+    value: "0x1.4000000000000p+2"
+    decimal: "5.0"
+    mirror: false
+    compare: f64
+    kind: branch
+    via: "y1"
+    file: crates/specials/src/xsf/j1.rs
+    line: 131
+  - function: yn
+    type: f64
+    expr: "x < SQRT_EPS in j1 (inside y1)"
+    threshold: "SQRT_EPS = 1.490116119384765625e-8"
+    value: "0x1.0000000000000p-26"
+    decimal: "1.4901161193847656e-08"
+    mirror: false
+    compare: f64
+    kind: branch
+    via: "y1 -> j1"
+    file: crates/specials/src/xsf/j1.rs
+    line: 106
+  - function: yn
+    type: f64
+    expr: "x < 10.0 in y1"
+    threshold: "10.0"
+    value: "0x1.4000000000000p+3"
+    decimal: "10.0"
+    mirror: false
+    compare: f64
+    kind: branch
+    via: "y1"
+    file: crates/specials/src/xsf/j1.rs
+    line: 146
+  - function: exp1
+    type: f64
+    expr: "x <= 1.0"
+    threshold: "1.0"
+    value: "0x1.0000000000000p+0"
+    decimal: "1.0"
+    mirror: false
+    compare: f64
+    kind: branch
+    file: crates/specials/src/xsf/expint.rs
+    line: 22
+  - function: expi
+    type: f64
+    expr: "x <= 1.0 in exp1(-x) (x < 0)"
+    threshold: "1.0"
+    value: "-0x1.0000000000000p+0"
+    decimal: "-1.0"
+    mirror: false
+    compare: f64
+    kind: branch
+    via: "exp1"
+    file: crates/specials/src/xsf/expint.rs
+    line: 22
+  - function: expi
+    type: f64
+    expr: "x.abs() <= 40.0"
+    threshold: "40.0"
+    value: "0x1.4000000000000p+5"
+    decimal: "40.0"
+    mirror: false
+    compare: f64
+    kind: branch
+    file: crates/specials/src/xsf/expint.rs
+    line: 54
+  - function: expi
+    type: f64
+    expr: "x > MAXLOG"
+    threshold: "MAXLOG = 7.097827128933839730962063185871E2"
+    value: "0x1.62e42fefa39efp+9"
+    decimal: "709.782712893384"
+    mirror: false
+    compare: f64
+    kind: branch
+    file: crates/specials/src/xsf/expint.rs
+    line: 78
+  - function: scaled_exp1
+    type: f64
+    expr: "x <= 1.0"
+    threshold: "1.0"
+    value: "0x1.0000000000000p+0"
+    decimal: "1.0"
+    mirror: false
+    compare: f64
+    kind: branch
+    file: crates/specials/src/xsf/expint.rs
+    line: 110
+  - function: scaled_exp1
+    type: f64
+    expr: "x <= 1250.0"
+    threshold: "1250.0"
+    value: "0x1.3880000000000p+10"
+    decimal: "1250.0"
+    mirror: false
+    compare: f64
+    kind: branch
+    file: crates/specials/src/xsf/expint.rs
+    line: 114
+  - function: expn
+    type: f64
+    expr: "x > -MINLOG (result 0)"
+    threshold: "-MINLOG = 7.451332191019412076235E2"
+    value: "0x1.74910d52d3052p+9"
+    decimal: "745.1332191019412"
+    mirror: false
+    compare: f64
+    kind: special-return
+    file: crates/specials/src/xsf/expn.rs
+    line: 180
+  - function: expn
+    type: f64
+    expr: "x > MAXLOG (inside n == 0)"
+    threshold: "MAXLOG = 7.097827128933839730962063185871E2"
+    value: "0x1.62e42fefa39efp+9"
+    decimal: "709.782712893384"
+    mirror: false
+    compare: f64
+    kind: branch
+    orders: [0]
+    file: crates/specials/src/xsf/expn.rs
+    line: 193
+  - function: expn
+    type: f64
+    expr: "n > 50: x > MAXLOG in expn_large_n"
+    threshold: "MAXLOG = 7.097827128933839730962063185871E2"
+    value: "0x1.62e42fefa39efp+9"
+    decimal: "709.782712893384"
+    mirror: false
+    compare: f64
+    kind: branch
+    orders: [51, 100, 200, 500, 1000]
+    file: crates/specials/src/xsf/expn.rs
+    line: 162
+  - function: expn
+    type: f64
+    expr: "x > 1.0 (continued fraction above, series below; 1 <= n <= 50)"
+    threshold: "1.0"
+    value: "0x1.0000000000000p+0"
+    decimal: "1.0"
+    mirror: false
+    compare: f64
+    kind: branch
+    orders: [1, 2, 3, 5, 10, 20, 31, 32, 50]
+    file: crates/specials/src/xsf/expn.rs
+    line: 205
+  - function: expn
+    type: f64
+    expr: "x > MAXLOG in the continued fraction (1 <= n <= 50)"
+    threshold: "MAXLOG = 7.097827128933839730962063185871E2"
+    value: "0x1.62e42fefa39efp+9"
+    decimal: "709.782712893384"
+    mirror: false
+    compare: f64
+    kind: branch
+    orders: [1, 2, 3, 5, 10, 20, 31, 32, 50]
+    file: crates/specials/src/xsf/expn.rs
+    line: 251
+  - function: si
+    type: f64
+    expr: "x > 4.0 (x = |x|)"
+    threshold: "4.0"
+    value: "0x1.0000000000000p+2"
+    decimal: "4.0"
+    mirror: true
+    compare: f64
+    kind: branch
+    file: crates/specials/src/xsf/sici.rs
+    line: 160
+  - function: si
+    type: f64
+    expr: "x < 8.0 (x = |x|)"
+    threshold: "8.0"
+    value: "0x1.0000000000000p+3"
+    decimal: "8.0"
+    mirror: true
+    compare: f64
+    kind: branch
+    file: crates/specials/src/xsf/sici.rs
+    line: 176
+  - function: ci
+    type: f64
+    expr: "x > 4.0 (x = |x|)"
+    threshold: "4.0"
+    value: "0x1.0000000000000p+2"
+    decimal: "4.0"
+    mirror: true
+    compare: f64
+    kind: branch
+    file: crates/specials/src/xsf/sici.rs
+    line: 160
+  - function: ci
+    type: f64
+    expr: "x < 8.0 (x = |x|)"
+    threshold: "8.0"
+    value: "0x1.0000000000000p+3"
+    decimal: "8.0"
+    mirror: true
+    compare: f64
+    kind: branch
+    file: crates/specials/src/xsf/sici.rs
+    line: 176
+  - function: shi
+    type: f64
+    expr: "x >= 8.0 (x = |x|)"
+    threshold: "8.0"
+    value: "0x1.0000000000000p+3"
+    decimal: "8.0"
+    mirror: true
+    compare: f64
+    kind: branch
+    file: crates/specials/src/xsf/shichi.rs
+    line: 154
+  - function: shi
+    type: f64
+    expr: "x < 18.0"
+    threshold: "18.0"
+    value: "0x1.2000000000000p+4"
+    decimal: "18.0"
+    mirror: true
+    compare: f64
+    kind: branch
+    file: crates/specials/src/xsf/shichi.rs
+    line: 156
+  - function: shi
+    type: f64
+    expr: "x <= 88.0"
+    threshold: "88.0"
+    value: "0x1.6000000000000p+6"
+    decimal: "88.0"
+    mirror: true
+    compare: f64
+    kind: branch
+    file: crates/specials/src/xsf/shichi.rs
+    line: 161
+  - function: shi
+    type: f64
+    expr: "x > 1000.0 (result inf)"
+    threshold: "1000.0"
+    value: "0x1.f400000000000p+9"
+    decimal: "1000.0"
+    mirror: true
+    compare: f64
+    kind: special-return
+    file: crates/specials/src/xsf/shichi.rs
+    line: 170
+  - function: shi
+    type: f64
+    expr: "m < 50.0 with m = (4/(x*x)).powf(-1/3) in hyp3f0 (iteration cap)"
+    threshold: "m < 50.0"
+    value: "0x1.618dab0184068p+9"
+    decimal: "707.1067811865478"
+    mirror: true
+    compare: f64
+    kind: iteration-cap
+    file: crates/specials/src/xsf/shichi.rs
+    line: 123
+    note: "x value found by bisection on f64 with the kernel's own operations (glibc pow); the smallest x with m >= 50"
+  - function: chi
+    type: f64
+    expr: "x >= 8.0 (x = |x|)"
+    threshold: "8.0"
+    value: "0x1.0000000000000p+3"
+    decimal: "8.0"
+    mirror: true
+    compare: f64
+    kind: branch
+    file: crates/specials/src/xsf/shichi.rs
+    line: 154
+  - function: chi
+    type: f64
+    expr: "x < 18.0"
+    threshold: "18.0"
+    value: "0x1.2000000000000p+4"
+    decimal: "18.0"
+    mirror: true
+    compare: f64
+    kind: branch
+    file: crates/specials/src/xsf/shichi.rs
+    line: 156
+  - function: chi
+    type: f64
+    expr: "x <= 88.0"
+    threshold: "88.0"
+    value: "0x1.6000000000000p+6"
+    decimal: "88.0"
+    mirror: true
+    compare: f64
+    kind: branch
+    file: crates/specials/src/xsf/shichi.rs
+    line: 161
+  - function: chi
+    type: f64
+    expr: "x > 1000.0 (result inf)"
+    threshold: "1000.0"
+    value: "0x1.f400000000000p+9"
+    decimal: "1000.0"
+    mirror: true
+    compare: f64
+    kind: special-return
+    file: crates/specials/src/xsf/shichi.rs
+    line: 170
+  - function: chi
+    type: f64
+    expr: "m < 50.0 with m = (4/(x*x)).powf(-1/3) in hyp3f0 (iteration cap)"
+    threshold: "m < 50.0"
+    value: "0x1.618dab0184068p+9"
+    decimal: "707.1067811865478"
+    mirror: true
+    compare: f64
+    kind: iteration-cap
+    file: crates/specials/src/xsf/shichi.rs
+    line: 123
+    note: "x value found by bisection on f64 with the kernel's own operations (glibc pow); the smallest x with m >= 50"
+  - function: spence
+    type: f64
+    expr: "x == 1.0 (result 0)"
+    threshold: "1.0"
+    value: "0x1.0000000000000p+0"
+    decimal: "1.0"
+    mirror: false
+    compare: f64
+    kind: special-return
+    file: crates/specials/src/xsf/spence.rs
+    line: 45
+  - function: spence
+    type: f64
+    expr: "x > 2.0 (x -> 1/x)"
+    threshold: "2.0"
+    value: "0x1.0000000000000p+1"
+    decimal: "2.0"
+    mirror: false
+    compare: f64
+    kind: branch
+    file: crates/specials/src/xsf/spence.rs
+    line: 55
+  - function: spence
+    type: f64
+    expr: "x > 1.5"
+    threshold: "1.5"
+    value: "0x1.8000000000000p+0"
+    decimal: "1.5"
+    mirror: false
+    compare: f64
+    kind: branch
+    file: crates/specials/src/xsf/spence.rs
+    line: 61
+  - function: spence
+    type: f64
+    expr: "x < 0.5"
+    threshold: "0.5"
+    value: "0x1.0000000000000p-1"
+    decimal: "0.5"
+    mirror: false
+    compare: f64
+    kind: branch
+    file: crates/specials/src/xsf/spence.rs
+    line: 64
+  - function: exprel
+    type: f64
+    expr: "x.abs() < f64::EPSILON (result 1)"
+    threshold: "f64::EPSILON = 2^-52"
+    value: "0x1.0000000000000p-52"
+    decimal: "2.220446049250313e-16"
+    mirror: true
+    compare: f64
+    kind: special-return
+    file: crates/specials/src/xsf/log_exp.rs
+    line: 37
+  - function: exprel
+    type: f64
+    expr: "x > 717.0 (result inf)"
+    threshold: "717.0"
+    value: "0x1.6680000000000p+9"
+    decimal: "717.0"
+    mirror: false
+    compare: f64
+    kind: special-return
+    file: crates/specials/src/xsf/log_exp.rs
+    line: 41
+  - function: lambertw0
+    type: f64
+    expr: "z < Z0 (NaN below the f64 branch point)"
+    threshold: "Z0 = -0.36787944117144232160"
+    value: "-0x1.78b56362cef38p-2"
+    decimal: "-0.36787944117144233"
+    mirror: false
+    compare: f64
+    kind: special-return
+    file: crates/specials/src/xsf/lambertw.rs
+    line: 762
+  - function: lambertwm1
+    type: f64
+    expr: "z < Z0 (NaN below the f64 branch point)"
+    threshold: "Z0 = -0.36787944117144232160"
+    value: "-0x1.78b56362cef38p-2"
+    decimal: "-0.36787944117144233"
+    mirror: false
+    compare: f64
+    kind: special-return
+    file: crates/specials/src/xsf/lambertw.rs
+    line: 762
+  - function: lambertw0
+    type: f64
+    expr: "z.abs() < 0.055 (series)"
+    threshold: "0.055"
+    value: "0x1.c28f5c28f5c29p-5"
+    decimal: "0.055"
+    mirror: true
+    compare: f64
+    kind: branch
+    file: crates/specials/src/xsf/lambertw.rs
+    line: 767
+  - function: lambertw0
+    type: f64
+    expr: "z < 2.1820144653320312500"
+    threshold: "2.1820144653320312500"
+    value: "0x1.174c400000000p+1"
+    decimal: "2.1820144653320312"
+    mirror: false
+    compare: f64
+    kind: branch
+    file: crates/specials/src/xsf/lambertw.rs
+    line: 772
+  - function: lambertw0
+    type: f64
+    expr: "z < 4.3246045021497925573E+1"
+    threshold: "4.3246045021497925573E+1"
+    value: "0x1.59f7e673c56afp+5"
+    decimal: "43.24604502149793"
+    mirror: false
+    compare: f64
+    kind: branch
+    file: crates/specials/src/xsf/lambertw.rs
+    line: 775
+  - function: lambertw0
+    type: f64
+    expr: "z < 5.9808565427761132714E+2"
+    threshold: "5.9808565427761132714E+2"
+    value: "0x1.2b0af6b8288d3p+9"
+    decimal: "598.0856542776113"
+    mirror: false
+    compare: f64
+    kind: branch
+    file: crates/specials/src/xsf/lambertw.rs
+    line: 778
+  - function: lambertw0
+    type: f64
+    expr: "z < 8.0491241056345904686E+3"
+    threshold: "8.0491241056345904686E+3"
+    value: "0x1.f711fc56309d1p+12"
+    decimal: "8049.124105634591"
+    mirror: false
+    compare: f64
+    kind: branch
+    file: crates/specials/src/xsf/lambertw.rs
+    line: 781
+  - function: lambertw0
+    type: f64
+    expr: "z < 1.1112458624177664276E+5"
+    threshold: "1.1112458624177664276E+5"
+    value: "0x1.b2149613f0ea4p+16"
+    decimal: "111124.58624177665"
+    mirror: false
+    compare: f64
+    kind: branch
+    file: crates/specials/src/xsf/lambertw.rs
+    line: 784
+  - function: lambertw0
+    type: f64
+    expr: "z < 1.5870426133287885398E+6"
+    threshold: "1.5870426133287885398E+6"
+    value: "0x1.837629d031d90p+20"
+    decimal: "1587042.6133287884"
+    mirror: false
+    compare: f64
+    kind: branch
+    file: crates/specials/src/xsf/lambertw.rs
+    line: 787
+  - function: lambertw0
+    type: f64
+    expr: "z < 2.3414708033996018338E+7"
+    threshold: "2.3414708033996018338E+7"
+    value: "0x1.6547b408b3f69p+24"
+    decimal: "23414708.03399602"
+    mirror: false
+    compare: f64
+    kind: branch
+    file: crates/specials/src/xsf/lambertw.rs
+    line: 790
+  - function: lambertw0
+    type: f64
+    expr: "z < 3.5576474271222021108E+8"
+    threshold: "3.5576474271222021108E+8"
+    value: "0x1.5348a06b65410p+28"
+    decimal: "355764742.7122202"
+    mirror: false
+    compare: f64
+    kind: branch
+    file: crates/specials/src/xsf/lambertw.rs
+    line: 793
+  - function: lambertw0
+    type: f64
+    expr: "z < 5.5501716292484833443E+9"
+    threshold: "5.5501716292484833443E+9"
+    value: "0x1.4ad0e5ed3f9cap+32"
+    decimal: "5550171629.248484"
+    mirror: false
+    compare: f64
+    kind: branch
+    file: crates/specials/src/xsf/lambertw.rs
+    line: 796
+  - function: lambertw0
+    type: f64
+    expr: "z < 8.8674704839289895890E+10"
+    threshold: "8.8674704839289895890E+10"
+    value: "0x1.4a56c9dc74a37p+36"
+    decimal: "88674704839.2899"
+    mirror: false
+    compare: f64
+    kind: branch
+    file: crates/specials/src/xsf/lambertw.rs
+    line: 799
+  - function: lambertw0
+    type: f64
+    expr: "z < 1.4477791865269224022E+12"
+    threshold: "1.4477791865269224022E+12"
+    value: "0x1.51165d375eec2p+40"
+    decimal: "1447779186526.9224"
+    mirror: false
+    compare: f64
+    kind: branch
+    file: crates/specials/src/xsf/lambertw.rs
+    line: 802
+  - function: lambertw0
+    type: f64
+    expr: "z < 2.4111458632511484051E+13"
+    threshold: "2.4111458632511484051E+13"
+    value: "0x1.5ede2ed433f7cp+44"
+    decimal: "24111458632511.484"
+    mirror: false
+    compare: f64
+    kind: branch
+    file: crates/specials/src/xsf/lambertw.rs
+    line: 805
+  - function: lambertw0
+    type: f64
+    expr: "z < 4.0897036442600808776E+14"
+    threshold: "4.0897036442600808776E+14"
+    value: "0x1.73f4d54b97181p+48"
+    decimal: "408970364426008.06"
+    mirror: false
+    compare: f64
+    kind: branch
+    file: crates/specials/src/xsf/lambertw.rs
+    line: 808
+  - function: lambertw0
+    type: f64
+    expr: "z < 7.0555901476789968723E+15"
+    threshold: "7.0555901476789968723E+15"
+    value: "0x1.91105986ee315p+52"
+    decimal: "7055590147678997.0"
+    mirror: false
+    compare: f64
+    kind: branch
+    file: crates/specials/src/xsf/lambertw.rs
+    line: 811
+  - function: lambertw0
+    type: f64
+    expr: "z < 1.2366607557976727250E+17"
+    threshold: "1.2366607557976727250E+17"
+    value: "0x1.b759a3f9b2d9fp+56"
+    decimal: "1.2366607557976728e+17"
+    mirror: false
+    compare: f64
+    kind: branch
+    file: crates/specials/src/xsf/lambertw.rs
+    line: 814
+  - function: lambertw0
+    type: f64
+    expr: "z < 2.1999373487930999771E+18"
+    threshold: "2.1999373487930999771E+18"
+    value: "0x1.e87bf5ceaed67p+60"
+    decimal: "2.1999373487931e+18"
+    mirror: false
+    compare: f64
+    kind: branch
+    file: crates/specials/src/xsf/lambertw.rs
+    line: 817
+  - function: lambertw0
+    type: f64
+    expr: "z < 3.9685392198344016155E+19"
+    threshold: "3.9685392198344016155E+19"
+    value: "0x1.135f6af8992d4p+65"
+    decimal: "3.9685392198344016e+19"
+    mirror: false
+    compare: f64
+    kind: branch
+    file: crates/specials/src/xsf/lambertw.rs
+    line: 820
+  - function: lambertw0
+    type: f64
+    expr: "z < 1.4127075145274652069E+104"
+    threshold: "1.4127075145274652069E+104"
+    value: "0x1.f8988cd5946ddp+345"
+    decimal: "1.4127075145274652e+104"
+    mirror: false
+    compare: f64
+    kind: branch
+    file: crates/specials/src/xsf/lambertw.rs
+    line: 823
+  - function: lambertwm1
+    type: f64
+    expr: "z < -0.3542913309442164"
+    threshold: "-0.3542913309442164"
+    value: "-0x1.6acb58bea59a8p-2"
+    decimal: "-0.3542913309442164"
+    mirror: false
+    compare: f64
+    kind: branch
+    file: crates/specials/src/xsf/lambertw.rs
+    line: 831
+  - function: lambertwm1
+    type: f64
+    expr: "z < -1.8872688282289434049E-1"
+    threshold: "-1.8872688282289434049E-1"
+    value: "-0x1.82833d6ccd872p-3"
+    decimal: "-0.18872688282289435"
+    mirror: false
+    compare: f64
+    kind: branch
+    file: crates/specials/src/xsf/lambertw.rs
+    line: 834
+  - function: lambertwm1
+    type: f64
+    expr: "z < -6.0497597226958343647E-2"
+    threshold: "-6.0497597226958343647E-2"
+    value: "-0x1.ef98a8327197ep-5"
+    decimal: "-0.06049759722695834"
+    mirror: false
+    compare: f64
+    kind: branch
+    file: crates/specials/src/xsf/lambertw.rs
+    line: 837
+  - function: lambertwm1
+    type: f64
+    expr: "z < -1.7105334740676008194E-2"
+    threshold: "-1.7105334740676008194E-2"
+    value: "-0x1.1840f95317f05p-6"
+    decimal: "-0.01710533474067601"
+    mirror: false
+    compare: f64
+    kind: branch
+    file: crates/specials/src/xsf/lambertw.rs
+    line: 840
+  - function: lambertwm1
+    type: f64
+    expr: "z < -4.5954962127943706433E-3"
+    threshold: "-4.5954962127943706433E-3"
+    value: "-0x1.2d2ba1f15e341p-8"
+    decimal: "-0.004595496212794371"
+    mirror: false
+    compare: f64
+    kind: branch
+    file: crates/specials/src/xsf/lambertw.rs
+    line: 843
+  - function: lambertwm1
+    type: f64
+    expr: "z < -1.2001610672197724173E-3"
+    threshold: "-1.2001610672197724173E-3"
+    value: "-0x1.3a9d722272e2dp-10"
+    decimal: "-0.0012001610672197724"
+    mirror: false
+    compare: f64
+    kind: branch
+    file: crates/specials/src/xsf/lambertw.rs
+    line: 846
+  - function: lambertwm1
+    type: f64
+    expr: "z < -3.0728805932191499844E-4"
+    threshold: "-3.0728805932191499844E-4"
+    value: "-0x1.423702a4d1945p-12"
+    decimal: "-0.000307288059321915"
+    mirror: false
+    compare: f64
+    kind: branch
+    file: crates/specials/src/xsf/lambertw.rs
+    line: 849
+  - function: lambertwm1
+    type: f64
+    expr: "z < -7.7447159838062184354E-5"
+    threshold: "-7.7447159838062184354E-5"
+    value: "-0x1.44d64131ee668p-14"
+    decimal: "-7.744715983806218e-05"
+    mirror: false
+    compare: f64
+    kind: branch
+    file: crates/specials/src/xsf/lambertw.rs
+    line: 852
+  - function: lambertwm1
+    type: f64
+    expr: "z < -4.5808119698158173174E-17"
+    threshold: "-4.5808119698158173174E-17"
+    value: "-0x1.a6815d5357465p-55"
+    decimal: "-4.5808119698158175e-17"
+    mirror: false
+    compare: f64
+    kind: branch
+    file: crates/specials/src/xsf/lambertw.rs
+    line: 855
+  - function: lambertwm1
+    type: f64
+    expr: "z < -6.1073672236594792982E-79"
+    threshold: "-6.1073672236594792982E-79"
+    value: "-0x1.21a9b3b5c80afp-260"
+    decimal: "-6.107367223659479e-79"
+    mirror: false
+    compare: f64
+    kind: branch
+    file: crates/specials/src/xsf/lambertw.rs
+    line: 858
+  - function: j0
+    type: df64
+    expr: "af <= SERIES_JY (af = |x| hi word)"
+    threshold: "SERIES_JY = 2.0"
+    value: "0x1.0000000000000p+1"
+    decimal: "2.0"
+    mirror: true
+    compare: hi
+    kind: branch
+    file: crates/specials/src/generic/bessel.rs
+    line: 489
+  - function: j0
+    type: df64
+    expr: "af <= ASYMPTOTIC"
+    threshold: "ASYMPTOTIC = 40.0"
+    value: "0x1.4000000000000p+5"
+    decimal: "40.0"
+    mirror: true
+    compare: hi
+    kind: branch
+    file: crates/specials/src/generic/bessel.rs
+    line: 491
+  - function: j1
+    type: df64
+    expr: "af <= SERIES_JY (af = |x| hi word)"
+    threshold: "SERIES_JY = 2.0"
+    value: "0x1.0000000000000p+1"
+    decimal: "2.0"
+    mirror: true
+    compare: hi
+    kind: branch
+    file: crates/specials/src/generic/bessel.rs
+    line: 505
+  - function: j1
+    type: df64
+    expr: "af <= ASYMPTOTIC"
+    threshold: "ASYMPTOTIC = 40.0"
+    value: "0x1.4000000000000p+5"
+    decimal: "40.0"
+    mirror: true
+    compare: hi
+    kind: branch
+    file: crates/specials/src/generic/bessel.rs
+    line: 507
+  - function: y0
+    type: df64
+    expr: "xf <= SERIES_JY"
+    threshold: "SERIES_JY = 2.0"
+    value: "0x1.0000000000000p+1"
+    decimal: "2.0"
+    mirror: false
+    compare: hi
+    kind: branch
+    file: crates/specials/src/generic/bessel.rs
+    line: 528
+  - function: y0
+    type: df64
+    expr: "xf <= ASYMPTOTIC"
+    threshold: "ASYMPTOTIC = 40.0"
+    value: "0x1.4000000000000p+5"
+    decimal: "40.0"
+    mirror: false
+    compare: hi
+    kind: branch
+    file: crates/specials/src/generic/bessel.rs
+    line: 530
+  - function: y1
+    type: df64
+    expr: "xf <= SERIES_JY"
+    threshold: "SERIES_JY = 2.0"
+    value: "0x1.0000000000000p+1"
+    decimal: "2.0"
+    mirror: false
+    compare: hi
+    kind: branch
+    file: crates/specials/src/generic/bessel.rs
+    line: 546
+  - function: y1
+    type: df64
+    expr: "xf <= ASYMPTOTIC"
+    threshold: "ASYMPTOTIC = 40.0"
+    value: "0x1.4000000000000p+5"
+    decimal: "40.0"
+    mirror: false
+    compare: hi
+    kind: branch
+    file: crates/specials/src/generic/bessel.rs
+    line: 548
+  - function: i0
+    type: df64
+    expr: "xf <= ASYMPTOTIC in i_plain (x = |x|)"
+    threshold: "ASYMPTOTIC = 40.0"
+    value: "0x1.4000000000000p+5"
+    decimal: "40.0"
+    mirror: true
+    compare: hi
+    kind: branch
+    via: "i_plain"
+    file: crates/specials/src/generic/bessel.rs
+    line: 393
+  - function: i0
+    type: df64
+    expr: "xf > I_OVERFLOW in i_plain (result inf)"
+    threshold: "I_OVERFLOW = 720.0"
+    value: "0x1.6800000000000p+9"
+    decimal: "720.0"
+    mirror: true
+    compare: hi
+    kind: special-return
+    via: "i_plain"
+    file: crates/specials/src/generic/bessel.rs
+    line: 400
+  - function: i1
+    type: df64
+    expr: "xf <= ASYMPTOTIC in i_plain (x = |x|)"
+    threshold: "ASYMPTOTIC = 40.0"
+    value: "0x1.4000000000000p+5"
+    decimal: "40.0"
+    mirror: true
+    compare: hi
+    kind: branch
+    via: "i_plain"
+    file: crates/specials/src/generic/bessel.rs
+    line: 393
+  - function: i1
+    type: df64
+    expr: "xf > I_OVERFLOW in i_plain (result inf)"
+    threshold: "I_OVERFLOW = 720.0"
+    value: "0x1.6800000000000p+9"
+    decimal: "720.0"
+    mirror: true
+    compare: hi
+    kind: special-return
+    via: "i_plain"
+    file: crates/specials/src/generic/bessel.rs
+    line: 400
+  - function: i0e
+    type: df64
+    expr: "x.approx_f64() <= ASYMPTOTIC in i_scaled (x = |x|)"
+    threshold: "ASYMPTOTIC = 40.0"
+    value: "0x1.4000000000000p+5"
+    decimal: "40.0"
+    mirror: true
+    compare: hi
+    kind: branch
+    via: "i_scaled"
+    file: crates/specials/src/generic/bessel.rs
+    line: 375
+  - function: i1e
+    type: df64
+    expr: "x.approx_f64() <= ASYMPTOTIC in i_scaled (x = |x|)"
+    threshold: "ASYMPTOTIC = 40.0"
+    value: "0x1.4000000000000p+5"
+    decimal: "40.0"
+    mirror: true
+    compare: hi
+    kind: branch
+    via: "i_scaled"
+    file: crates/specials/src/generic/bessel.rs
+    line: 375
+  - function: k0
+    type: df64
+    expr: "xf <= SERIES_K in k_scaled"
+    threshold: "SERIES_K = 1.0"
+    value: "0x1.0000000000000p+0"
+    decimal: "1.0"
+    mirror: false
+    compare: hi
+    kind: branch
+    via: "k_scaled"
+    file: crates/specials/src/generic/bessel.rs
+    line: 410
+  - function: k0
+    type: df64
+    expr: "xf <= ASYMPTOTIC in k_scaled"
+    threshold: "ASYMPTOTIC = 40.0"
+    value: "0x1.4000000000000p+5"
+    decimal: "40.0"
+    mirror: false
+    compare: hi
+    kind: branch
+    via: "k_scaled"
+    file: crates/specials/src/generic/bessel.rs
+    line: 427
+  - function: k1
+    type: df64
+    expr: "xf <= SERIES_K in k_scaled"
+    threshold: "SERIES_K = 1.0"
+    value: "0x1.0000000000000p+0"
+    decimal: "1.0"
+    mirror: false
+    compare: hi
+    kind: branch
+    via: "k_scaled"
+    file: crates/specials/src/generic/bessel.rs
+    line: 410
+  - function: k1
+    type: df64
+    expr: "xf <= ASYMPTOTIC in k_scaled"
+    threshold: "ASYMPTOTIC = 40.0"
+    value: "0x1.4000000000000p+5"
+    decimal: "40.0"
+    mirror: false
+    compare: hi
+    kind: branch
+    via: "k_scaled"
+    file: crates/specials/src/generic/bessel.rs
+    line: 427
+  - function: k0e
+    type: df64
+    expr: "xf <= SERIES_K in k_scaled"
+    threshold: "SERIES_K = 1.0"
+    value: "0x1.0000000000000p+0"
+    decimal: "1.0"
+    mirror: false
+    compare: hi
+    kind: branch
+    via: "k_scaled"
+    file: crates/specials/src/generic/bessel.rs
+    line: 410
+  - function: k0e
+    type: df64
+    expr: "xf <= ASYMPTOTIC in k_scaled"
+    threshold: "ASYMPTOTIC = 40.0"
+    value: "0x1.4000000000000p+5"
+    decimal: "40.0"
+    mirror: false
+    compare: hi
+    kind: branch
+    via: "k_scaled"
+    file: crates/specials/src/generic/bessel.rs
+    line: 427
+  - function: k1e
+    type: df64
+    expr: "xf <= SERIES_K in k_scaled"
+    threshold: "SERIES_K = 1.0"
+    value: "0x1.0000000000000p+0"
+    decimal: "1.0"
+    mirror: false
+    compare: hi
+    kind: branch
+    via: "k_scaled"
+    file: crates/specials/src/generic/bessel.rs
+    line: 410
+  - function: k1e
+    type: df64
+    expr: "xf <= ASYMPTOTIC in k_scaled"
+    threshold: "ASYMPTOTIC = 40.0"
+    value: "0x1.4000000000000p+5"
+    decimal: "40.0"
+    mirror: false
+    compare: hi
+    kind: branch
+    via: "k_scaled"
+    file: crates/specials/src/generic/bessel.rs
+    line: 427
+  - function: kn
+    type: df64
+    expr: "xf <= SERIES_K in k_scaled"
+    threshold: "SERIES_K = 1.0"
+    value: "0x1.0000000000000p+0"
+    decimal: "1.0"
+    mirror: false
+    compare: hi
+    kind: branch
+    via: "k_scaled"
+    file: crates/specials/src/generic/bessel.rs
+    line: 410
+  - function: kn
+    type: df64
+    expr: "xf <= ASYMPTOTIC in k_scaled"
+    threshold: "ASYMPTOTIC = 40.0"
+    value: "0x1.4000000000000p+5"
+    decimal: "40.0"
+    mirror: false
+    compare: hi
+    kind: branch
+    via: "k_scaled"
+    file: crates/specials/src/generic/bessel.rs
+    line: 427
+  - function: k0
+    type: df64
+    expr: "x.approx_f64() > K_UNDERFLOW in k_unscale (result 0)"
+    threshold: "K_UNDERFLOW = 760.0"
+    value: "0x1.7c00000000000p+9"
+    decimal: "760.0"
+    mirror: false
+    compare: hi
+    kind: special-return
+    via: "k_unscale"
+    file: crates/specials/src/generic/bessel.rs
+    line: 474
+  - function: k1
+    type: df64
+    expr: "x.approx_f64() > K_UNDERFLOW in k_unscale (result 0)"
+    threshold: "K_UNDERFLOW = 760.0"
+    value: "0x1.7c00000000000p+9"
+    decimal: "760.0"
+    mirror: false
+    compare: hi
+    kind: special-return
+    via: "k_unscale"
+    file: crates/specials/src/generic/bessel.rs
+    line: 474
+  - function: kn
+    type: df64
+    expr: "x.approx_f64() > K_UNDERFLOW in k_unscale (result 0)"
+    threshold: "K_UNDERFLOW = 760.0"
+    value: "0x1.7c00000000000p+9"
+    decimal: "760.0"
+    mirror: false
+    compare: hi
+    kind: special-return
+    via: "k_unscale"
+    file: crates/specials/src/generic/bessel.rs
+    line: 474
+  - function: yn
+    type: df64
+    expr: "xf <= SERIES_JY in y0 and y1 (recurrence seeds)"
+    threshold: "SERIES_JY = 2.0"
+    value: "0x1.0000000000000p+1"
+    decimal: "2.0"
+    mirror: false
+    compare: hi
+    kind: branch
+    via: "y0, y1 (also line 546)"
+    file: crates/specials/src/generic/bessel.rs
+    line: 528
+  - function: yn
+    type: df64
+    expr: "xf <= ASYMPTOTIC in y0 and y1"
+    threshold: "ASYMPTOTIC = 40.0"
+    value: "0x1.4000000000000p+5"
+    decimal: "40.0"
+    mirror: false
+    compare: hi
+    kind: branch
+    via: "y0, y1 (also line 548)"
+    file: crates/specials/src/generic/bessel.rs
+    line: 530
+  - function: exp1
+    type: df64
+    expr: "x <= T::one() (series below, continued fraction above)"
+    threshold: "1.0"
+    value: "0x1.0000000000000p+0"
+    decimal: "1.0"
+    mirror: false
+    compare: full
+    kind: branch
+    file: crates/specials/src/generic/expint.rs
+    line: 105
+  - function: exp1
+    type: df64
+    expr: "x.approx_f64() > 746.0 (result 0)"
+    threshold: "746.0"
+    value: "0x1.7500000000000p+9"
+    decimal: "746.0"
+    mirror: false
+    compare: hi
+    kind: special-return
+    file: crates/specials/src/generic/expint.rs
+    line: 102
+  - function: exp1
+    type: df64
+    expr: "x.approx_f64() > 700.0 in exp_neg_over"
+    threshold: "700.0"
+    value: "0x1.5e00000000000p+9"
+    decimal: "700.0"
+    mirror: false
+    compare: hi
+    kind: branch
+    via: "exp_neg_over"
+    file: crates/specials/src/generic/expint.rs
+    line: 86
+  - function: expi
+    type: df64
+    expr: "x <= T::one() in exp1(-x) (x < 0)"
+    threshold: "1.0"
+    value: "-0x1.0000000000000p+0"
+    decimal: "-1.0"
+    mirror: false
+    compare: full
+    kind: branch
+    via: "exp1"
+    file: crates/specials/src/generic/expint.rs
+    line: 105
+  - function: expi
+    type: df64
+    expr: "x.approx_f64() > 746.0 in exp1(-x) (x < 0)"
+    threshold: "746.0"
+    value: "-0x1.7500000000000p+9"
+    decimal: "-746.0"
+    mirror: false
+    compare: hi
+    kind: special-return
+    via: "exp1"
+    file: crates/specials/src/generic/expint.rs
+    line: 102
+  - function: expi
+    type: df64
+    expr: "x.approx_f64() > 700.0 in exp_neg_over (x < 0)"
+    threshold: "700.0"
+    value: "-0x1.5e00000000000p+9"
+    decimal: "-700.0"
+    mirror: false
+    compare: hi
+    kind: branch
+    via: "exp1 -> exp_neg_over"
+    file: crates/specials/src/generic/expint.rs
+    line: 86
+  - function: expi
+    type: df64
+    expr: "xf > 717.0 (result inf)"
+    threshold: "717.0"
+    value: "0x1.6680000000000p+9"
+    decimal: "717.0"
+    mirror: false
+    compare: hi
+    kind: special-return
+    file: crates/specials/src/generic/expint.rs
+    line: 124
+  - function: expi
+    type: df64
+    expr: "xf <= 80.0 (series below, asymptotic above)"
+    threshold: "80.0"
+    value: "0x1.4000000000000p+6"
+    decimal: "80.0"
+    mirror: false
+    compare: hi
+    kind: branch
+    file: crates/specials/src/generic/expint.rs
+    line: 127
+  - function: expi
+    type: df64
+    expr: "xf > 700.0 (exp in halves)"
+    threshold: "700.0"
+    value: "0x1.5e00000000000p+9"
+    decimal: "700.0"
+    mirror: false
+    compare: hi
+    kind: branch
+    file: crates/specials/src/generic/expint.rs
+    line: 147
+  - function: scaled_exp1
+    type: df64
+    expr: "xf > 1e40 (result 1)"
+    threshold: "1e40"
+    value: "0x1.d6329f1c35ca5p+132"
+    decimal: "1e+40"
+    mirror: false
+    compare: hi
+    kind: special-return
+    file: crates/specials/src/generic/expint.rs
+    line: 164
+  - function: scaled_exp1
+    type: df64
+    expr: "xf <= 1.0"
+    threshold: "1.0"
+    value: "0x1.0000000000000p+0"
+    decimal: "1.0"
+    mirror: false
+    compare: hi
+    kind: branch
+    file: crates/specials/src/generic/expint.rs
+    line: 167
+  - function: scaled_exp1
+    type: df64
+    expr: "x <= T::one() in exp1 (x <= 1)"
+    threshold: "1.0"
+    value: "0x1.0000000000000p+0"
+    decimal: "1.0"
+    mirror: false
+    compare: full
+    kind: branch
+    via: "exp1"
+    file: crates/specials/src/generic/expint.rs
+    line: 105
+  - function: scaled_exp1
+    type: df64
+    expr: "xf <= 1e4"
+    threshold: "1e4"
+    value: "0x1.3880000000000p+13"
+    decimal: "10000.0"
+    mirror: false
+    compare: hi
+    kind: branch
+    file: crates/specials/src/generic/expint.rs
+    line: 170
+  - function: expn
+    type: df64
+    expr: "xf > 746.0 (result 0)"
+    threshold: "746.0"
+    value: "0x1.7500000000000p+9"
+    decimal: "746.0"
+    mirror: false
+    compare: hi
+    kind: special-return
+    file: crates/specials/src/generic/expint.rs
+    line: 206
+  - function: expn
+    type: df64
+    expr: "x.approx_f64() > 700.0 in exp_neg_over (n == 0, n >= 2)"
+    threshold: "700.0"
+    value: "0x1.5e00000000000p+9"
+    decimal: "700.0"
+    mirror: false
+    compare: hi
+    kind: branch
+    orders: [0, 2, 3, 5, 10, 20, 31, 32, 50, 51, 100, 200, 500, 1000]
+    via: "exp_neg_over"
+    file: crates/specials/src/generic/expint.rs
+    line: 86
+  - function: expn
+    type: df64
+    expr: "n == 1: x <= T::one() in exp1"
+    threshold: "1.0"
+    value: "0x1.0000000000000p+0"
+    decimal: "1.0"
+    mirror: false
+    compare: full
+    kind: branch
+    orders: [1]
+    via: "exp1"
+    file: crates/specials/src/generic/expint.rs
+    line: 105
+  - function: expn
+    type: df64
+    expr: "n == 1: x.approx_f64() > 700.0 in exp_neg_over"
+    threshold: "700.0"
+    value: "0x1.5e00000000000p+9"
+    decimal: "700.0"
+    mirror: false
+    compare: hi
+    kind: branch
+    orders: [1]
+    via: "exp1 -> exp_neg_over"
+    file: crates/specials/src/generic/expint.rs
+    line: 86
+  - function: expn
+    type: df64
+    expr: "xf > 1.0 (n >= 2: continued fraction above, series below)"
+    threshold: "1.0"
+    value: "0x1.0000000000000p+0"
+    decimal: "1.0"
+    mirror: false
+    compare: hi
+    kind: branch
+    orders: [2, 3, 5, 10, 20, 31, 32, 50, 51, 100, 200, 500, 1000]
+    file: crates/specials/src/generic/expint.rs
+    line: 222
+  - function: si
+    type: df64
+    expr: "ax.approx_f64() <= 4.0 (series below)"
+    threshold: "4.0"
+    value: "0x1.0000000000000p+2"
+    decimal: "4.0"
+    mirror: true
+    compare: hi
+    kind: branch
+    file: crates/specials/src/generic/expint.rs
+    line: 362
+  - function: si
+    type: df64
+    expr: "x.approx_f64() >= 80.0 in aux_fg (asymptotic above, continued fraction below)"
+    threshold: "80.0"
+    value: "0x1.4000000000000p+6"
+    decimal: "80.0"
+    mirror: true
+    compare: hi
+    kind: branch
+    via: "aux_fg"
+    file: crates/specials/src/generic/expint.rs
+    line: 276
+  - function: si
+    type: df64
+    expr: "x.abs().approx_f64() <= TWO_POW_50 in sin_cos (phase from the hi word above)"
+    threshold: "TWO_POW_50 = 2^50"
+    value: "0x1.0000000000000p+50"
+    decimal: "1125899906842624.0"
+    mirror: true
+    compare: hi
+    kind: branch
+    via: "sin_cos"
+    file: crates/specials/src/generic/expint.rs
+    line: 255
+  - function: ci
+    type: df64
+    expr: "ax.approx_f64() <= 4.0 (series below)"
+    threshold: "4.0"
+    value: "0x1.0000000000000p+2"
+    decimal: "4.0"
+    mirror: true
+    compare: hi
+    kind: branch
+    file: crates/specials/src/generic/expint.rs
+    line: 362
+  - function: ci
+    type: df64
+    expr: "x.approx_f64() >= 80.0 in aux_fg (asymptotic above, continued fraction below)"
+    threshold: "80.0"
+    value: "0x1.4000000000000p+6"
+    decimal: "80.0"
+    mirror: true
+    compare: hi
+    kind: branch
+    via: "aux_fg"
+    file: crates/specials/src/generic/expint.rs
+    line: 276
+  - function: ci
+    type: df64
+    expr: "x.abs().approx_f64() <= TWO_POW_50 in sin_cos (phase from the hi word above)"
+    threshold: "TWO_POW_50 = 2^50"
+    value: "0x1.0000000000000p+50"
+    decimal: "1125899906842624.0"
+    mirror: true
+    compare: hi
+    kind: branch
+    via: "sin_cos"
+    file: crates/specials/src/generic/expint.rs
+    line: 255
+  - function: shi
+    type: df64
+    expr: "ax.approx_f64() <= 40.0 (series below, Ei(x)/2 above)"
+    threshold: "40.0"
+    value: "0x1.4000000000000p+5"
+    decimal: "40.0"
+    mirror: true
+    compare: hi
+    kind: branch
+    file: crates/specials/src/generic/expint.rs
+    line: 400
+  - function: shi
+    type: df64
+    expr: "xf <= 80.0 in expi"
+    threshold: "80.0"
+    value: "0x1.4000000000000p+6"
+    decimal: "80.0"
+    mirror: true
+    compare: hi
+    kind: branch
+    via: "expi"
+    file: crates/specials/src/generic/expint.rs
+    line: 127
+  - function: shi
+    type: df64
+    expr: "xf > 700.0 in expi"
+    threshold: "700.0"
+    value: "0x1.5e00000000000p+9"
+    decimal: "700.0"
+    mirror: true
+    compare: hi
+    kind: branch
+    via: "expi"
+    file: crates/specials/src/generic/expint.rs
+    line: 147
+  - function: shi
+    type: df64
+    expr: "xf > 717.0 in expi (result inf)"
+    threshold: "717.0"
+    value: "0x1.6680000000000p+9"
+    decimal: "717.0"
+    mirror: true
+    compare: hi
+    kind: special-return
+    via: "expi"
+    file: crates/specials/src/generic/expint.rs
+    line: 124
+  - function: chi
+    type: df64
+    expr: "ax.approx_f64() <= 40.0 (series below, Ei(x)/2 above)"
+    threshold: "40.0"
+    value: "0x1.4000000000000p+5"
+    decimal: "40.0"
+    mirror: true
+    compare: hi
+    kind: branch
+    file: crates/specials/src/generic/expint.rs
+    line: 400
+  - function: chi
+    type: df64
+    expr: "xf <= 80.0 in expi"
+    threshold: "80.0"
+    value: "0x1.4000000000000p+6"
+    decimal: "80.0"
+    mirror: true
+    compare: hi
+    kind: branch
+    via: "expi"
+    file: crates/specials/src/generic/expint.rs
+    line: 127
+  - function: chi
+    type: df64
+    expr: "xf > 700.0 in expi"
+    threshold: "700.0"
+    value: "0x1.5e00000000000p+9"
+    decimal: "700.0"
+    mirror: true
+    compare: hi
+    kind: branch
+    via: "expi"
+    file: crates/specials/src/generic/expint.rs
+    line: 147
+  - function: chi
+    type: df64
+    expr: "xf > 717.0 in expi (result inf)"
+    threshold: "717.0"
+    value: "0x1.6680000000000p+9"
+    decimal: "717.0"
+    mirror: true
+    compare: hi
+    kind: special-return
+    via: "expi"
+    file: crates/specials/src/generic/expint.rs
+    line: 124
+  - function: spence
+    type: df64
+    expr: "xf > 2.0 (inversion)"
+    threshold: "2.0"
+    value: "0x1.0000000000000p+1"
+    decimal: "2.0"
+    mirror: false
+    compare: hi
+    kind: branch
+    file: crates/specials/src/generic/spence.rs
+    line: 53
+  - function: spence
+    type: df64
+    expr: "xf < 0.5 (reflection)"
+    threshold: "0.5"
+    value: "0x1.0000000000000p-1"
+    decimal: "0.5"
+    mirror: false
+    compare: hi
+    kind: branch
+    file: crates/specials/src/generic/spence.rs
+    line: 57
+  - function: spence
+    type: df64
+    expr: "x == T::one() in core (result 0)"
+    threshold: "1.0"
+    value: "0x1.0000000000000p+0"
+    decimal: "1.0"
+    mirror: false
+    compare: full
+    kind: special-return
+    via: "core"
+    file: crates/specials/src/generic/spence.rs
+    line: 23
+  - function: exprel
+    type: df64
+    expr: "xf.abs() < 1e-40 (1 + x/2)"
+    threshold: "1e-40"
+    value: "0x1.16c262777579cp-133"
+    decimal: "1e-40"
+    mirror: true
+    compare: hi
+    kind: branch
+    file: crates/specials/src/generic/elementary.rs
+    line: 572
+  - function: exprel
+    type: df64
+    expr: "xf < -80.0 (-1/x)"
+    threshold: "-80.0"
+    value: "-0x1.4000000000000p+6"
+    decimal: "-80.0"
+    mirror: false
+    compare: hi
+    kind: branch
+    file: crates/specials/src/generic/elementary.rs
+    line: 575
+  - function: exprel
+    type: df64
+    expr: "xf > 717.0 (result inf)"
+    threshold: "717.0"
+    value: "0x1.6680000000000p+9"
+    decimal: "717.0"
+    mirror: false
+    compare: hi
+    kind: special-return
+    file: crates/specials/src/generic/elementary.rs
+    line: 578
+  - function: exprel
+    type: df64
+    expr: "xf > 700.0 (exp in halves)"
+    threshold: "700.0"
+    value: "0x1.5e00000000000p+9"
+    decimal: "700.0"
+    mirror: false
+    compare: hi
+    kind: branch
+    file: crates/specials/src/generic/elementary.rs
+    line: 581
+  - function: lambertw0
+    type: df64
+    expr: "d < T::zero() with d = x + 1/e exact (NaN below -1/e)"
+    threshold: "-1/e"
+    value: "-0x1.78b56362cef38p-2"
+    decimal: "-0.36787944117144233"
+    mirror: false
+    compare: full
+    kind: special-return
+    file: crates/specials/src/generic/lambertw.rs
+    line: 176
+    note: "-1/e is not representable; the value is the f64 nearest -1/e (1.2e-17 below it); the double-double neighbours of -1/e are in the -1/e entries of B"
+  - function: lambertw0
+    type: df64
+    expr: "p2.approx_f64() <= 0.25 with p2 = 2 e (x + 1/e) (branch-point expansion)"
+    threshold: "0.25 (x = -7/(8e))"
+    value: "-0x1.499eb6f675151p-2"
+    decimal: "-0.32189451102501204"
+    mirror: false
+    compare: hi
+    kind: derived
+    file: crates/specials/src/generic/lambertw.rs
+    line: 181
+    note: "the x value is the f64 nearest -7/(8e), where 2 e (x + 1/e) = 1/4"
+  - function: lambertwm1
+    type: df64
+    expr: "d < T::zero() with d = x + 1/e exact (NaN below -1/e)"
+    threshold: "-1/e"
+    value: "-0x1.78b56362cef38p-2"
+    decimal: "-0.36787944117144233"
+    mirror: false
+    compare: full
+    kind: special-return
+    file: crates/specials/src/generic/lambertw.rs
+    line: 176
+    note: "-1/e is not representable; the value is the f64 nearest -1/e (1.2e-17 below it); the double-double neighbours of -1/e are in the -1/e entries of B"
+  - function: lambertwm1
+    type: df64
+    expr: "p2.approx_f64() <= 0.25 with p2 = 2 e (x + 1/e) (branch-point expansion)"
+    threshold: "0.25 (x = -7/(8e))"
+    value: "-0x1.499eb6f675151p-2"
+    decimal: "-0.32189451102501204"
+    mirror: false
+    compare: hi
+    kind: derived
+    file: crates/specials/src/generic/lambertw.rs
+    line: 181
+    note: "the x value is the f64 nearest -7/(8e), where 2 e (x + 1/e) = 1/4"
+  - function: lambertw0
+    type: df64
+    expr: "x.abs().approx_f64() < 0.01 (Taylor series)"
+    threshold: "0.01"
+    value: "0x1.47ae147ae147bp-7"
+    decimal: "0.01"
+    mirror: true
+    compare: hi
+    kind: branch
+    file: crates/specials/src/generic/lambertw.rs
+    line: 188
+  - function: lambertw0
+    type: df64
+    expr: "x.approx_f64() > 3.0 (Halley on w + ln w - ln x)"
+    threshold: "3.0"
+    value: "0x1.8000000000000p+1"
+    decimal: "3.0"
+    mirror: false
+    compare: hi
+    kind: branch
+    file: crates/specials/src/generic/lambertw.rs
+    line: 191
