@@ -1,0 +1,15 @@
+[project]
+name = "tenferro-sci-benchmark-scipy-arm"
+version = "0.1.0"
+description = "The SciPy arm of the specials benchmark (scipy.special ufuncs), its own pinned environment"
+requires-python = "==3.12.*"
+# Exact pins (docs/protocol.md §2: SciPy 1.16.3). numpy is the oracle environment's version
+# (../../pyproject.toml); SciPy 1.16.3 requires numpy >=1.25.2,<2.6. A separate project, so the
+# oracle's uv.lock is not changed (see the worklog, workstream D).
+dependencies = [
+    "scipy==1.16.3",
+    "numpy==2.5.5",
+]
+
+[tool.uv]
+package = false

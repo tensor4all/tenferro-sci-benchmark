@@ -1,0 +1,6 @@
+# SciPy 1.16.3 (scipy.special docstrings): the only stated values at special inputs are the real
+# parts of Ci and Chi for x < 0 (`sici`, `shichi`: "For real arguments with x < 0, ci is the real
+# part of ..."), which are the canonical convention (docs/arm-contract.md), so no rule differs from
+# the mathematical class. The Cephes ERROR MESSAGES tables of the xsf headers (arms/xsf/contract.yaml)
+# are not SciPy's documentation. No rules.
+[]
