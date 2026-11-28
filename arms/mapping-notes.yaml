@@ -220,3 +220,28 @@
   note: >-
     Library domain: arb_hypgeom_chi is documented "indeterminate if z < 0" (arb_hypgeom.rst),
     written as NaN with status 1; the four x > 0 points agree to 2.3e-32.
+
+# Workstream D (Julia and SciPy arms). Per-point values dumped with the check's own point
+# selection on 2026-11-28 (worklog, workstream D). Julia paths are in the packages' sources in
+# arms/_deps/julia-depot/packages; SciPy's in the vendored xsf of the pinned sdist.
+
+- arm: julia-specialfunctions
+  function: ci
+  note: >-
+    Library domain: SpecialFunctions.cosint is documented for x > 0 only (src/sincosint.jl:254-279,
+    "Ci(x) := gamma + log x + ... for x > 0") and throws DomainError("`x` must be nonnegative.")
+    for x < 0 (sincosint.jl:105-106), written as NaN with status 1, so the canonical real part
+    Ci(x < 0) is not provided; the four x > 0 points agree to 1.2e-15 (two bit-exact).
+
+- arm: scipy
+  function: kn
+  orders: [100, 200, 500, 1000]
+  note: >-
+    Status, not value: SciPy's ufunc loop maps the floating-point exception flags after the call
+    to sf_error (xsf/numpy.h:35-48 at 33768a0, set_error_check_fpe), and the AMOS K_v kernel
+    raises an exception flag at these orders, so every point is a SpecialFunctionError under
+    errstate(all='raise') and has status 1 ("(overflow) floating point overflow"; that label is the
+    UNDERFLOW flag: 33768a0 swaps the two labels, fixed in xsf 1a98056, #475). The values agree with
+    the oracle to 2.6e-13 at all 32 points (for example kn(100, 68.045) = 0.004760530985307312 against
+    0.004760530985307375) and are bit-identical to the xsf arm's AMOS entry point, whose status
+    (set_error only, no flag check) is 0 there.

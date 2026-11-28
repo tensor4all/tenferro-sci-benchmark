@@ -1,0 +1,18 @@
+name = "MappingControlsJulia"
+uuid = "a6f4c3a2-5b1e-4d2f-9c1a-7e3b2d9f0c41"
+version = "0.1.0"
+
+[deps]
+BenchHarness = "6013aa77-cf00-4c7d-a6d2-c1383a784f2c"
+Bessels = "0e736298-9ec6-45e8-9647-e4fc86a2fe38"
+LambertW = "984bce1d-4616-540c-a9ee-88d1112d94c9"
+SpecialFunctions = "276daf66-3868-5448-9aa4-cd146d93841b"
+
+[sources]
+BenchHarness = {path = "../../arms/julia-harness"}
+
+[compat]
+Bessels = "=0.2.8"
+LambertW = "=1.0.0"
+SpecialFunctions = "=2.9.2"
+julia = "=1.12.7"
