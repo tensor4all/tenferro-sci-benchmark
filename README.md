@@ -5,7 +5,7 @@ Accuracy and speed of the `specials` crate of
 with independent implementations of the same functions (Boost.Math, glibc,
 GSL, xsf, Julia, Rust crates, and others).
 
-**Status: being set up. There are no results yet.** The protocol was written
+**Status: being set up. There are no timing results yet; the first accuracy run of the Rust arms (`eval` only) is `runs/2026-11-28-eval-b`.** The protocol was written
 before any measurement. The oracle, the input sets R and B and the scorer
 exist, and so do the Rust arms (see the worklog); the other arms and the set W do not yet. The shape follows
 [tlinalg-benchmark](https://github.com/tensor4all/tlinalg-benchmark); moving
