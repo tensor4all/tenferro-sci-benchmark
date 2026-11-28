@@ -3,39 +3,84 @@ one or more score.json files (scripts/score.py), so arms scored in different run
 f64 in ulps with the condition-aware maximum in parentheses; df64 in units of 2^-106.
 
     python scripts/max_table.py f64|df64 runs/<run-a>/score/score.json runs/<run-b>/score/score.json
+    python scripts/max_table.py f64 <score.json>... --arms specials,xsf,scipy,julia-bessels \\
+        --best "best C/C++=boost,boost-nopromote,glibc,gsl,specfun,veberic-lambertw,voigt-li2,xsf,xsf-real"
+
+`--arms` selects and orders the columns (default: every arm with a value, in file order). `--best
+LABEL=ARM,...` (repeatable) adds a column with the smallest plain maximum among those arms for each
+function, with the arm's name and its condition-aware maximum. An arm scored in several files
+keeps the larger maximum.
 """
-# Compact max-error table per function and arm over R and B and all orders, from score.json files.
-import json, math, sys
+from __future__ import annotations
+
+import argparse
+import json
+import math
 from collections import defaultdict
-typ = sys.argv[1]; files = sys.argv[2:]
-agg = defaultdict(lambda: [-1.0, -1.0]); arms = []
-fns = []
-for f in files:
-    d = json.load(open(f))
-    for a in d["arms"]:
-        if a not in arms: arms.append(a)
-    for set_, cells in d["results"].items():
-        for st, cell in cells.items():
-            p = st.split("."); name, t = p[0], p[-1]
-            if t != typ: continue
-            if name not in fns: fns.append(name)
-            for arm, r in cell.items():
-                if not isinstance(r, dict) or "error" in r: continue
-                u = r["ulp"] if t == "f64" else r["rel_2^-106"]
-                if u.get("n"):
-                    m = u["max"]; m = math.inf if m is None or m != m else m
-                    agg[(name, arm)][0] = max(agg[(name, arm)][0], m)
-                ca = r.get("ulp_condition_aware")
-                if ca and ca.get("n"):
-                    m = ca["max"]; m = math.inf if m is None or m != m else m
-                    agg[(name, arm)][1] = max(agg[(name, arm)][1], m)
-use = [a for a in arms if any((fn, a) in agg for fn in fns)]
-def f(v): return f"{v:.3g}" if v < 1e3 else f"{v:.2e}"
-print("| function | " + " | ".join(use) + " |"); print("| --- |" + " ---: |" * len(use))
-for fn in fns:
-    row = []
-    for a in use:
-        if (fn, a) not in agg: row.append("–"); continue
-        m, c = agg[(fn, a)]
-        row.append((f(m) if m >= 0 else "?") + (f" ({f(c)})" if c >= 0 else ""))
-    print(f"| {fn} | " + " | ".join(row) + " |")
+
+
+def fmt(v: float) -> str:
+    return f"{v:.3g}" if v < 1e3 else f"{v:.2e}"
+
+
+def cell(m: float, c: float) -> str:
+    return (fmt(m) if m >= 0 else "?") + (f" ({fmt(c)})" if c >= 0 else "")
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap.add_argument("type", choices=["f64", "df64"])
+    ap.add_argument("files", nargs="+")
+    ap.add_argument("--arms", default=None)
+    ap.add_argument("--best", action="append", default=[], metavar="LABEL=ARM,...")
+    args = ap.parse_args()
+    typ = args.type
+    agg: dict = defaultdict(lambda: [-1.0, -1.0])
+    arms: list[str] = []
+    fns: list[str] = []
+    for f in args.files:
+        d = json.load(open(f))
+        for a in d["arms"]:
+            if a not in arms:
+                arms.append(a)
+        for set_, cells in d["results"].items():
+            for st, c in cells.items():
+                p = st.split(".")
+                name, t = p[0], p[-1]
+                if t != typ:
+                    continue
+                if name not in fns:
+                    fns.append(name)
+                for arm, r in c.items():
+                    if not isinstance(r, dict) or "error" in r:
+                        continue
+                    u = r["ulp"] if t == "f64" else r["rel_2^-106"]
+                    if u.get("n"):
+                        m = u["max"]
+                        m = math.inf if m is None or m != m else m
+                        agg[(name, arm)][0] = max(agg[(name, arm)][0], m)
+                    ca = r.get("ulp_condition_aware")
+                    if ca and ca.get("n"):
+                        m = ca["max"]
+                        m = math.inf if m is None or m != m else m
+                        agg[(name, arm)][1] = max(agg[(name, arm)][1], m)
+    use = args.arms.split(",") if args.arms else [a for a in arms if any((fn, a) in agg for fn in fns)]
+    best = [(lab, grp.split(",")) for lab, _, grp in (b.partition("=") for b in args.best)]
+    print("| function | " + " | ".join(use + [lab for lab, _ in best]) + " |")
+    print("| --- |" + " ---: |" * (len(use) + len(best)))
+    for fn in fns:
+        row = []
+        for a in use:
+            row.append(cell(*agg[(fn, a)]) if (fn, a) in agg else "–")
+        for _, grp in best:
+            have = [(agg[(fn, a)][0], a) for a in grp if (fn, a) in agg and agg[(fn, a)][0] >= 0]
+            if not have:
+                row.append("–")
+                continue
+            m, a = min(have, key=lambda t: t[0])  # ties: the first listed arm
+            row.append(f"{cell(m, agg[(fn, a)][1])} {a}")
+        print(f"| {fn} | " + " | ".join(row) + " |")
+
+
+if __name__ == "__main__":
+    main()
