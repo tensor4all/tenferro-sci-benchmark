@@ -11,3 +11,4 @@ arms/specials/src-pin/
 arms/_deps/
 arms/*/obj/
 tests/mapping-controls-cxx/bin/
+tests/mapping-controls-julia/bin/

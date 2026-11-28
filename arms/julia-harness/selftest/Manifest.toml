@@ -1,0 +1,21 @@
+# This file is machine-generated - editing it directly is not advised
+
+julia_version = "1.12.7"
+manifest_format = "2.0"
+project_hash = "27eecb19041f540fb81e539764b65c79856fb83f"
+
+[[deps.BenchHarness]]
+deps = ["SHA"]
+path = ".."
+uuid = "6013aa77-cf00-4c7d-a6d2-c1383a784f2c"
+version = "0.1.0"
+
+[[deps.HarnessSelftest]]
+deps = ["BenchHarness"]
+path = "."
+uuid = "9b116f47-9e04-4e27-84e8-fd5cb99382b6"
+version = "0.1.0"
+
+[[deps.SHA]]
+uuid = "ea8e919c-243c-51af-8825-aaa63cd721ce"
+version = "0.7.0"

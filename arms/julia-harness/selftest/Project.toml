@@ -1,0 +1,12 @@
+name = "HarnessSelftest"
+uuid = "9b116f47-9e04-4e27-84e8-fd5cb99382b6"
+version = "0.1.0"
+
+[deps]
+BenchHarness = "6013aa77-cf00-4c7d-a6d2-c1383a784f2c"
+
+[sources]
+BenchHarness = {path = ".."}
+
+[compat]
+julia = "=1.12.7"
