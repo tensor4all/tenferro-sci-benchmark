@@ -1,0 +1,178 @@
+"""Run every arm's `eval` on the input sets and write the run manifest (no timing).
+
+Usage (from the repository root, after the arms are built from a committed checkout):
+
+    ai-run build --mem 6G --jobs 6 -- uv run --python 3.12 python -I scripts/run_eval.py \\
+        --run runs/<run> --jobs 6
+    ai-run build --mem 6G --jobs 6 -- uv run --python 3.12 python -I scripts/run_eval.py \\
+        --run <scratch> --sample-points 65536 --allow-dirty      # cost estimate only
+
+For each arm, `<arm> list` gives the (function, type) pairs; each is evaluated on every file of
+each set (`inputs/data/<set>/<stem>.bin`, all orders) into
+`<run>/eval/<arm>/<set>/<stem>.out` (and `.out.status`), the layout `scripts/score.py` reads.
+Up to `--jobs` single-threaded arm processes run at once.
+
+`<run>/manifest.json` records the campaign commit, the measured pin, each arm's build-info,
+binary SHA-256 and `list`, the SHA-256 of `inputs/manifest.json` and `oracle/manifest.json`,
+the host, and per file the arm's exit status, the SHA-256 of its output and the number of status
+errors. With `--sample-points N` only the first N points of each R file are evaluated (B files
+whole), and the CPU time is scaled to the full set as an estimate; such a run is not a result.
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+import platform
+import resource
+import subprocess
+import sys
+import time
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from benchlib import meta  # noqa: E402
+from benchlib.functions import FUNCS, ORDERS, stem  # noqa: E402
+
+ARMS = "specials,libm,puruspe,lambert_w,scirs2-special,russell_lab"
+
+
+def host() -> dict:
+    cpu = ""
+    try:
+        for line in Path("/proc/cpuinfo").read_text().splitlines():
+            if line.startswith("model name"):
+                cpu = line.split(":", 1)[1].strip()
+                break
+    except OSError:
+        pass
+    return {"platform": platform.platform(), "cpu": cpu, "nproc": os.cpu_count()}
+
+
+def jobs_for(arm: str, exe: Path, sets: list[str], inputs: Path) -> tuple[list[dict], list[dict]]:
+    listed = [json.loads(l) for l in subprocess.run([str(exe), "list"], capture_output=True, text=True, check=True).stdout.splitlines()]
+    jobs = []
+    for e in listed:
+        orders = ORDERS if FUNCS[e["function"]].has_order else (None,)
+        for set_ in sets:
+            for n in orders:
+                st = stem(e["function"], n, e["type"])
+                if (inputs / set_ / f"{st}.bin").exists():
+                    jobs.append({"arm": arm, "set": set_, "stem": st, "function": e["function"], "type": e["type"], "order": n})
+    return listed, jobs
+
+
+def run_job(j: dict, exe: Path, inputs: Path, run: Path, sample: int | None, timeout: float) -> dict:
+    src = inputs / j["set"] / f"{j['stem']}.bin"
+    out = run / "eval" / j["arm"] / j["set"] / f"{j['stem']}.out"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    if sample is not None and j["set"] == "R":
+        words = 1 if j["type"] == "f64" else 2
+        tmp = out.with_suffix(".sample.bin")
+        tmp.write_bytes(src.read_bytes()[: sample * 8 * words])
+        src = tmp
+    cmd = [str(exe), "eval", "--function", j["function"], "--type", j["type"], "--input", str(src), "--output", str(out)]
+    if j["order"] is not None:
+        cmd += ["--order", str(j["order"])]
+    r0 = resource.getrusage(resource.RUSAGE_CHILDREN)
+    try:
+        p = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
+        code, err = p.returncode, p.stderr[-2000:]
+    except subprocess.TimeoutExpired:
+        code, err = "timeout", f"killed after {timeout} s"
+    r1 = resource.getrusage(resource.RUSAGE_CHILDREN)
+    res = {**j, "exit": code}
+    if err:
+        res["stderr"] = err
+    if code == 0 and out.exists():
+        h = hashlib.sha256(out.read_bytes()).hexdigest()
+        res["output_sha256"] = h
+        st = out.with_name(out.name + ".status")
+        if st.exists():
+            res["status_errors"] = sum(1 for b in st.read_bytes() if b)
+    else:
+        out.unlink(missing_ok=True)
+    # Children's CPU time is process-wide, so with several threads this is only a rough share;
+    # the estimate uses the total below.
+    res["_cpu_s"] = (r1.ru_utime - r0.ru_utime) + (r1.ru_stime - r0.ru_stime)
+    if sample is not None and j["set"] == "R":
+        src.unlink(missing_ok=True)
+    return res
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap.add_argument("--run", required=True)
+    ap.add_argument("--arms", default=ARMS)
+    ap.add_argument("--sets", default="R,B")
+    ap.add_argument("--jobs", type=int, default=6)
+    ap.add_argument("--timeout", type=float, default=1800.0, help="seconds per file")
+    ap.add_argument("--inputs", default=str(ROOT / "inputs" / "data"))
+    ap.add_argument("--sample-points", type=int, default=None)
+    ap.add_argument("--allow-dirty", action="store_true", help="only with --sample-points")
+    args = ap.parse_args()
+
+    state = meta.git_state()
+    if state["dirty"] and not (args.allow_dirty and args.sample_points):
+        sys.exit("refusing to run on a checkout with uncommitted changes (the manifest names the commit)")
+    if args.jobs > 6:
+        sys.exit("at most 6 parallel arm processes on this host")
+    run, inputs = Path(args.run), Path(args.inputs)
+    sets = args.sets.split(",")
+    arms, all_jobs = {}, []
+    for arm in args.arms.split(","):
+        exe = ROOT / "arms" / arm / "bin" / arm
+        info = json.loads((ROOT / "arms" / arm / "build-info.json").read_text())
+        if info["campaign"]["dirty"] and not args.allow_dirty:
+            sys.exit(f"{arm}: built from a dirty checkout; rebuild from the committed tree")
+        listed, jobs = jobs_for(arm, exe, sets, inputs)
+        probe = exe.with_name(exe.name + "-panic-probe")
+        arms[arm] = {"build_info": info, "binary": str(exe.relative_to(ROOT)), "binary_sha256": meta.sha256_file(exe),
+                     "panic_probe_sha256": meta.sha256_file(probe) if probe.exists() else None, "list": listed}
+        all_jobs += [(j, exe) for j in jobs]
+    # Longest first (the high orders and the Df64 files), so the pool ends together.
+    all_jobs.sort(key=lambda je: (je[0]["set"] != "R", je[0]["type"] != "df64", -(je[0]["order"] or 0)))
+    t0 = time.monotonic()
+    with ThreadPoolExecutor(max_workers=args.jobs) as ex:
+        results = list(ex.map(lambda je: run_job(je[0], je[1], inputs, run, args.sample_points, args.timeout), all_jobs))
+    wall = time.monotonic() - t0
+    cpu = resource.getrusage(resource.RUSAGE_CHILDREN)
+    cpu_s = cpu.ru_utime + cpu.ru_stime
+    for r in results:
+        r.pop("_cpu_s", None)
+    failed = [r for r in results if r["exit"] != 0]
+    out_bytes = sum((run / "eval" / r["arm"] / r["set"] / f"{r['stem']}.out").stat().st_size for r in results if r["exit"] == 0)
+    doc = {
+        "protocol_version": meta.PROTOCOL_VERSION,
+        "kind": "eval (accuracy only, no timing)" if args.sample_points is None else f"cost estimate, first {args.sample_points} points of each R file",
+        "campaign": state,
+        "measured_pin": meta.measured_pin(),
+        "inputs_manifest_sha256": meta.sha256_file(ROOT / "inputs" / "manifest.json"),
+        "oracle_manifest_sha256": meta.sha256_file(ROOT / "oracle" / "manifest.json"),
+        "host": host(),
+        "jobs": args.jobs,
+        "sets": sets,
+        "arms": arms,
+        "files": results,
+        "files_failed": len(failed),
+        "output_bytes": out_bytes,
+    }
+    if args.sample_points is not None:
+        doc["estimate"] = {"wall_s": wall, "cpu_s": cpu_s, "note": "R files scale by 2^20 / sample; B files are whole"}
+    run.mkdir(parents=True, exist_ok=True)
+    (run / "manifest.json").write_text(json.dumps(doc, indent=1) + "\n")
+    print(f"{len(results)} files, {len(failed)} failed, {out_bytes / 1e9:.2f} GB; wrote {run / 'manifest.json'}")
+    for r in failed:
+        print(f"FAILED {r['arm']} {r['set']} {r['stem']}: exit {r['exit']} {r.get('stderr', '')[:300]}")
+    if args.sample_points is not None:
+        print(f"sample: wall {wall:.1f} s, children CPU {cpu_s:.1f} s")
+    return 1 if failed else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
