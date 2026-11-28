@@ -1,0 +1,4877 @@
+{
+ "protocol_version": 1,
+ "campaign": {
+  "commit": "dc5ab83367cb0ad61d17535753272d0a8290742b",
+  "dirty": false
+ },
+ "binaries": {
+  "specials": "7480d7f08171482bf5469eff1c2e4b4f14e01dc992cbc62284cc1f23384faf44",
+  "libm": "73fccf2c2faa035f36cb7532d888e66746a1124805c549791d81beedafc39f4e",
+  "puruspe": "ee154c1c5f10556ec8a6fa32607bcd32c3110c87f0887c512cb6fa6ab0a9b9b3",
+  "lambert_w": "891661d8a73d844e7dbcaa46f9dec5d701ca28fd20d02735dad2940adba949ad",
+  "scirs2-special": "b003ca89a014512906986569df4c99ac85e9c48bea02f6df1ad8c019cca82574",
+  "russell_lab": "4130be63da486fd34df6075909db744e7e4a072446f713f4e90684904621ca8f"
+ },
+ "thresholds": {
+  "points": 8,
+  "ok_f64": 1e-10,
+  "ok_df64": 1e-25,
+  "wrong": 0.001
+ },
+ "rows": [
+  {
+   "arm": "specials",
+   "function": "j0",
+   "type": "f64",
+   "order": null,
+   "points": 8,
+   "max_rel": 5.110016737112494e-16,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 1024258,
+    "x": "-0x1.380f8e1c193e7p+2",
+    "arm": "-0x1.bcf4f19a70380p-3",
+    "oracle": "-0x1.bcf4f19a7037cp-3"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "specials",
+   "function": "j0",
+   "type": "df64",
+   "order": null,
+   "points": 8,
+   "max_rel": 1.4270966062759793e-31,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 820865,
+    "x": "0x1.df123ba7b2820p+4",
+    "arm": "-0x1.7d69e05533720p-4",
+    "oracle": "-0x1.7d69e05533720p-4"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "specials",
+   "function": "j1",
+   "type": "f64",
+   "order": null,
+   "points": 8,
+   "max_rel": 3.2229012538956775e-16,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 97228,
+    "x": "0x1.5b96c7789f55cp+2",
+    "arm": "-0x1.60bf33d7068dcp-2",
+    "oracle": "-0x1.60bf33d7068dap-2"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "specials",
+   "function": "j1",
+   "type": "df64",
+   "order": null,
+   "points": 8,
+   "max_rel": 1.4184259489829178e-31,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 734197,
+    "x": "0x1.dea4dc21e3308p+4",
+    "arm": "-0x1.c80b7f97d1101p-4",
+    "oracle": "-0x1.c80b7f97d1101p-4"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "specials",
+   "function": "y0",
+   "type": "f64",
+   "order": null,
+   "points": 8,
+   "max_rel": 2.552363166453798e-15,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 1022020,
+    "x": "0x1.367313610c53bp+2",
+    "arm": "-0x1.21858c2255136p-2",
+    "oracle": "-0x1.21858c2255143p-2"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "specials",
+   "function": "y0",
+   "type": "df64",
+   "order": null,
+   "points": 8,
+   "max_rel": 2.1797633496939824e-32,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 1022020,
+    "x": "0x1.367313610c53bp+2",
+    "arm": "-0x1.21858c2255143p-2",
+    "oracle": "-0x1.21858c2255143p-2"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "specials",
+   "function": "y1",
+   "type": "f64",
+   "order": null,
+   "points": 8,
+   "max_rel": 1.8198262831067884e-15,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 643136,
+    "x": "0x1.1f0159beae489p+2",
+    "arm": "0x1.385b35e828e18p-2",
+    "oracle": "0x1.385b35e828e0ep-2"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "specials",
+   "function": "y1",
+   "type": "df64",
+   "order": null,
+   "points": 8,
+   "max_rel": 6.2955689001427885e-31,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 577952,
+    "x": "0x1.de7b3ccf8dd27p+4",
+    "arm": "0x1.86f2ee1b81983p-4",
+    "oracle": "0x1.86f2ee1b81983p-4"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "specials",
+   "function": "i0",
+   "type": "f64",
+   "order": null,
+   "points": 8,
+   "max_rel": 2.21325362951571e-16,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 572245,
+    "x": "-0x1.d2ce1b72b2d4bp-4",
+    "arm": "0x1.00d4f8fd7de67p+0",
+    "oracle": "0x1.00d4f8fd7de66p+0"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "specials",
+   "function": "i0",
+   "type": "df64",
+   "order": null,
+   "points": 8,
+   "max_rel": 4.336916808409237e-32,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 889554,
+    "x": "-0x1.dffda513f70e4p+4",
+    "arm": "0x1.6bc9ef8994040p+39",
+    "oracle": "0x1.6bc9ef8994040p+39"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "specials",
+   "function": "i1",
+   "type": "f64",
+   "order": null,
+   "points": 8,
+   "max_rel": 4.1709352403289893e-16,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 172793,
+    "x": "-0x1.12f3b2b43137ap+2",
+    "arm": "-0x1.98da902c8e2f5p+3",
+    "oracle": "-0x1.98da902c8e2f8p+3"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "specials",
+   "function": "i1",
+   "type": "df64",
+   "order": null,
+   "points": 8,
+   "max_rel": 2.2402323032666045e-32,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 219482,
+    "x": "-0x1.dc1b82258c4ebp+4",
+    "arm": "-0x1.19b4f254770fcp+39",
+    "oracle": "-0x1.19b4f254770fcp+39"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "specials",
+   "function": "i0e",
+   "type": "f64",
+   "order": null,
+   "points": 8,
+   "max_rel": 3.712638279715396e-16,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 477718,
+    "x": "0x1.c976c43e17cf1p-4",
+    "arm": "0x1.cb52daba35b8bp-1",
+    "oracle": "0x1.cb52daba35b8ep-1"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "specials",
+   "function": "i0e",
+   "type": "df64",
+   "order": null,
+   "points": 8,
+   "max_rel": 2.1053402006986186e-32,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 459902,
+    "x": "-0x1.1340ccd1b0fb6p-3",
+    "arm": "0x1.c1a25ef587fafp-1",
+    "oracle": "0x1.c1a25ef587fafp-1"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "specials",
+   "function": "i1e",
+   "type": "f64",
+   "order": null,
+   "points": 8,
+   "max_rel": 2.64495219639101e-16,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 4742,
+    "x": "-0x1.e2c089e3745fdp-4",
+    "arm": "-0x1.add35fc900b41p-5",
+    "oracle": "-0x1.add35fc900b3fp-5"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "specials",
+   "function": "i1e",
+   "type": "df64",
+   "order": null,
+   "points": 8,
+   "max_rel": 6.959506406397166e-32,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 1003784,
+    "x": "-0x1.df874cff58ce5p+4",
+    "arm": "-0x1.26b5d77868533p-4",
+    "oracle": "-0x1.26b5d77868533p-4"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "specials",
+   "function": "k0",
+   "type": "f64",
+   "order": null,
+   "points": 8,
+   "max_rel": 6.234879565684391e-16,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 942333,
+    "x": "0x1.df009a216dd1ap+0",
+    "arm": "0x1.11829640ddc8bp-3",
+    "oracle": "0x1.11829640ddc88p-3"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "specials",
+   "function": "k0",
+   "type": "df64",
+   "order": null,
+   "points": 8,
+   "max_rel": 8.25620778240924e-32,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 455225,
+    "x": "0x1.25623aae028bbp+2",
+    "arm": "0x1.7e30c02a8b03dp-8",
+    "oracle": "0x1.7e30c02a8b03dp-8"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "specials",
+   "function": "k1",
+   "type": "f64",
+   "order": null,
+   "points": 8,
+   "max_rel": 2.1950273425280181e-16,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 452924,
+    "x": "0x1.09df807e60ad4p+1",
+    "arm": "0x1.02f6ea60e99b6p-3",
+    "oracle": "0x1.02f6ea60e99b7p-3"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "specials",
+   "function": "k1",
+   "type": "df64",
+   "order": null,
+   "points": 8,
+   "max_rel": 8.529394633747318e-32,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 452924,
+    "x": "0x1.09df807e60ad4p+1",
+    "arm": "0x1.02f6ea60e99b6p-3",
+    "oracle": "0x1.02f6ea60e99b6p-3"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "specials",
+   "function": "k0e",
+   "type": "f64",
+   "order": null,
+   "points": 8,
+   "max_rel": 3.5914225065898284e-16,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 392296,
+    "x": "0x1.323a172587c1bp-2",
+    "arm": "0x1.dad395444a42ep+0",
+    "oracle": "0x1.dad395444a42bp+0"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "specials",
+   "function": "k0e",
+   "type": "df64",
+   "order": null,
+   "points": 8,
+   "max_rel": 4.8734751141444827e-32,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 42448,
+    "x": "0x1.27816c580a7b5p+2",
+    "arm": "0x1.235ce426a35c9p-1",
+    "oracle": "0x1.235ce426a35c9p-1"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "specials",
+   "function": "k1e",
+   "type": "f64",
+   "order": null,
+   "points": 8,
+   "max_rel": 2.1294894632521378e-16,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 665489,
+    "x": "0x1.120b6ec48bf18p-3",
+    "arm": "0x1.0aef3ae2321f5p+3",
+    "oracle": "0x1.0aef3ae2321f4p+3"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "specials",
+   "function": "k1e",
+   "type": "df64",
+   "order": null,
+   "points": 8,
+   "max_rel": 9.698422981938738e-32,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 72661,
+    "x": "0x1.06bfe55c97a84p+1",
+    "arm": "0x1.0448fba50a9b5p+0",
+    "oracle": "0x1.0448fba50a9b5p+0"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "specials",
+   "function": "kn",
+   "type": "f64",
+   "order": 0,
+   "points": 8,
+   "max_rel": 2.793599532231351e-16,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 657150,
+    "x": "0x1.4a1d9a4ac086ep+2",
+    "arm": "0x1.96f46549987eep-9",
+    "oracle": "0x1.96f46549987f0p-9"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "specials",
+   "function": "kn",
+   "type": "f64",
+   "order": 1,
+   "points": 8,
+   "max_rel": 3.208486130735312e-16,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 403910,
+    "x": "0x1.d70c889d8141cp+0",
+    "arm": "0x1.6254eaf253ad0p-3",
+    "oracle": "0x1.6254eaf253acep-3"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "specials",
+   "function": "kn",
+   "type": "f64",
+   "order": 2,
+   "points": 8,
+   "max_rel": 1.904917497116003e-16,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 323348,
+    "x": "0x1.228b3428e7394p+2",
+    "arm": "0x1.2a675099f2a82p-7",
+    "oracle": "0x1.2a675099f2a83p-7"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "specials",
+   "function": "kn",
+   "type": "f64",
+   "order": 3,
+   "points": 8,
+   "max_rel": 3.4193970603758786e-16,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 695907,
+    "x": "0x1.99e8ad83fce2dp-5",
+    "arm": "0x1.f2b6e3286d648p+15",
+    "oracle": "0x1.f2b6e3286d64bp+15"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "specials",
+   "function": "kn",
+   "type": "f64",
+   "order": 5,
+   "points": 8,
+   "max_rel": 5.523770262382827e-16,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 933135,
+    "x": "0x1.e39d275d75bbfp+0",
+    "arm": "0x1.9ba0afd4fa1fep+3",
+    "oracle": "0x1.9ba0afd4fa202p+3"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "specials",
+   "function": "kn",
+   "type": "f64",
+   "order": 10,
+   "points": 8,
+   "max_rel": 1.1693624970664802e-15,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 149104,
+    "x": "0x1.e25b3de2ba308p+0",
+    "arm": "0x1.23a9e3cb8044dp+18",
+    "oracle": "0x1.23a9e3cb80453p+18"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "specials",
+   "function": "kn",
+   "type": "f64",
+   "order": 20,
+   "points": 8,
+   "max_rel": 8.872846776180338e-16,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 4698,
+    "x": "0x1.100aa5ab86704p-3",
+    "arm": "0x1.00420350d7611p+134",
+    "oracle": "0x1.00420350d7615p+134"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "specials",
+   "function": "kn",
+   "type": "f64",
+   "order": 31,
+   "points": 8,
+   "max_rel": 2.2644102357332857e-15,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 367586,
+    "x": "0x1.99f5214c8ebedp-5",
+    "arm": "0x1.91a5c2513e781p+271",
+    "oracle": "0x1.91a5c2513e771p+271"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "specials",
+   "function": "kn",
+   "type": "f64",
+   "order": 32,
+   "points": 8,
+   "max_rel": 1.6787833279469207e-15,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 560723,
+    "x": "0x1.827bb5d9d98cfp+1",
+    "arm": "0x1.747573479f29bp+92",
+    "oracle": "0x1.747573479f290p+92"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "specials",
+   "function": "kn",
+   "type": "f64",
+   "order": 50,
+   "points": 8,
+   "max_rel": 3.411018960583385e-15,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 832159,
+    "x": "0x1.4d4c8a5346e59p+0",
+    "arm": "0x1.6e9f475591d1ap+238",
+    "oracle": "0x1.6e9f475591d04p+238"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "specials",
+   "function": "kn",
+   "type": "f64",
+   "order": 51,
+   "points": 8,
+   "max_rel": 4.3004915388586046e-15,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 425371,
+    "x": "0x1.ae72c85cf846fp-2",
+    "arm": "0x1.f6479f3eea1edp+327",
+    "oracle": "0x1.f6479f3eea1c7p+327"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "specials",
+   "function": "kn",
+   "type": "f64",
+   "order": 100,
+   "points": 8,
+   "max_rel": 9.02928673348207e-15,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 136212,
+    "x": "0x1.d4c7e001398adp-4",
+    "arm": "0x1.cb915c561b521p+929",
+    "oracle": "0x1.cb915c561b4d8p+929"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "specials",
+   "function": "kn",
+   "type": "f64",
+   "order": 200,
+   "points": 8,
+   "max_rel": 1.3288069384963961e-14,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 971802,
+    "x": "0x1.df166d2e5f3adp+6",
+    "arm": "0x1.f480064f84bb6p+30",
+    "oracle": "0x1.f480064f84b41p+30"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "specials",
+   "function": "kn",
+   "type": "f64",
+   "order": 500,
+   "points": 8,
+   "max_rel": Infinity,
+   "wrong": 1,
+   "inaccurate": 0,
+   "worst": {
+    "index": 831131,
+    "x": "0x1.8fd7319f68ccbp+6",
+    "arm": "inf",
+    "oracle": "0x1.799e5371c285bp+928"
+   },
+   "verdict": "explained",
+   "note": "Library result: specials::kn returns +inf for finite K_n(x) below about 1e280 at high order (kn(500, 99.96) = inf against 3.35e279; kn(1000, x) = inf for x = 372..577, values 8e279 down to 2e69), in f64 and Df64. The other points of the same cells agree to 4e-14 or better, so the mapping kn(n, x) is right. Reported as an accuracy finding, not fixed here."
+  },
+  {
+   "arm": "specials",
+   "function": "kn",
+   "type": "f64",
+   "order": 1000,
+   "points": 8,
+   "max_rel": Infinity,
+   "wrong": 4,
+   "inaccurate": 0,
+   "worst": {
+    "index": 446360,
+    "x": "0x1.741126b566479p+8",
+    "arm": "inf",
+    "oracle": "0x1.d1e59dd40cdcbp+929"
+   },
+   "verdict": "explained",
+   "note": "Library result: specials::kn returns +inf for finite K_n(x) below about 1e280 at high order (kn(500, 99.96) = inf against 3.35e279; kn(1000, x) = inf for x = 372..577, values 8e279 down to 2e69), in f64 and Df64. The other points of the same cells agree to 4e-14 or better, so the mapping kn(n, x) is right. Reported as an accuracy finding, not fixed here."
+  },
+  {
+   "arm": "specials",
+   "function": "kn",
+   "type": "df64",
+   "order": 0,
+   "points": 8,
+   "max_rel": 6.26349352128698e-32,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 500929,
+    "x": "0x1.df3ebeea9860cp+4",
+    "arm": "0x1.9306d36de5024p-46",
+    "oracle": "0x1.9306d36de5024p-46"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "specials",
+   "function": "kn",
+   "type": "df64",
+   "order": 1,
+   "points": 8,
+   "max_rel": 1.068640552959847e-31,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 403910,
+    "x": "0x1.d70c889d8141cp+0",
+    "arm": "0x1.6254eaf253acep-3",
+    "oracle": "0x1.6254eaf253acep-3"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "specials",
+   "function": "kn",
+   "type": "df64",
+   "order": 2,
+   "points": 8,
+   "max_rel": 6.261195486986898e-32,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 108429,
+    "x": "0x1.ca9f369d15287p+0",
+    "arm": "0x1.6a3a279bc0c3ep-2",
+    "oracle": "0x1.6a3a279bc0c3ep-2"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "specials",
+   "function": "kn",
+   "type": "df64",
+   "order": 3,
+   "points": 8,
+   "max_rel": 5.825087266976137e-32,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 809217,
+    "x": "0x1.7f46c4e217aefp+3",
+    "arm": "0x1.b15bf19792d25p-19",
+    "oracle": "0x1.b15bf19792d25p-19"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "specials",
+   "function": "kn",
+   "type": "df64",
+   "order": 5,
+   "points": 8,
+   "max_rel": 1.292716587460366e-31,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 905280,
+    "x": "0x1.8a43ae058c112p-1",
+    "arm": "0x1.55bb4a181f106p+10",
+    "oracle": "0x1.55bb4a181f106p+10"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "specials",
+   "function": "kn",
+   "type": "df64",
+   "order": 10,
+   "points": 8,
+   "max_rel": 2.758787982799792e-31,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 149104,
+    "x": "0x1.e25b3de2ba308p+0",
+    "arm": "0x1.23a9e3cb80456p+18",
+    "oracle": "0x1.23a9e3cb80456p+18"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "specials",
+   "function": "kn",
+   "type": "df64",
+   "order": 20,
+   "points": 8,
+   "max_rel": 6.106189521381007e-32,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 64902,
+    "x": "0x1.03f1a93caed1fp+4",
+    "arm": "0x1.9d68c106d2f2ap-10",
+    "oracle": "0x1.9d68c106d2f2ap-10"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "specials",
+   "function": "kn",
+   "type": "df64",
+   "order": 31,
+   "points": 8,
+   "max_rel": 4.086853541414475e-31,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 324706,
+    "x": "0x1.69ac9a80a9f06p+1",
+    "arm": "0x1.1dacf0f30298cp+91",
+    "oracle": "0x1.1dacf0f30298cp+91"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "specials",
+   "function": "kn",
+   "type": "df64",
+   "order": 32,
+   "points": 8,
+   "max_rel": 4.574840491743185e-31,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 560723,
+    "x": "0x1.827bb5d9d98cfp+1",
+    "arm": "0x1.747573479f283p+92",
+    "oracle": "0x1.747573479f283p+92"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "specials",
+   "function": "kn",
+   "type": "df64",
+   "order": 50,
+   "points": 8,
+   "max_rel": 5.658970682416523e-31,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 832159,
+    "x": "0x1.4d4c8a5346e59p+0",
+    "arm": "0x1.6e9f475591cf1p+238",
+    "oracle": "0x1.6e9f475591cf1p+238"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "specials",
+   "function": "kn",
+   "type": "df64",
+   "order": 51,
+   "points": 8,
+   "max_rel": 5.391424805863158e-31,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 1016039,
+    "x": "0x1.2199b8714df6fp-3",
+    "arm": "0x1.18ee14152a052p+408",
+    "oracle": "0x1.18ee14152a052p+408"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "specials",
+   "function": "kn",
+   "type": "df64",
+   "order": 100,
+   "points": 8,
+   "max_rel": 1.1878371991435542e-30,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 136212,
+    "x": "0x1.d4c7e001398adp-4",
+    "arm": "0x1.cb915c561b4d0p+929",
+    "oracle": "0x1.cb915c561b4d0p+929"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "specials",
+   "function": "kn",
+   "type": "df64",
+   "order": 200,
+   "points": 8,
+   "max_rel": 3.242459537528937e-30,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 816046,
+    "x": "0x1.5b079d46c863ep+3",
+    "arm": "0x1.abb49574c38cep+748",
+    "oracle": "0x1.abb49574c38cep+748"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "specials",
+   "function": "kn",
+   "type": "df64",
+   "order": 500,
+   "points": 8,
+   "max_rel": Infinity,
+   "wrong": 2,
+   "inaccurate": 0,
+   "worst": {
+    "index": 831131,
+    "x": "0x1.8fd7319f68ccbp+6",
+    "arm": "inf",
+    "oracle": "0x1.799e5371c28f4p+928"
+   },
+   "verdict": "explained",
+   "note": "Library result: specials::kn returns +inf for finite K_n(x) below about 1e280 at high order (kn(500, 99.96) = inf against 3.35e279; kn(1000, x) = inf for x = 372..577, values 8e279 down to 2e69), in f64 and Df64. The other points of the same cells agree to 4e-14 or better, so the mapping kn(n, x) is right. Reported as an accuracy finding, not fixed here."
+  },
+  {
+   "arm": "specials",
+   "function": "kn",
+   "type": "df64",
+   "order": 1000,
+   "points": 8,
+   "max_rel": Infinity,
+   "wrong": 7,
+   "inaccurate": 0,
+   "worst": {
+    "index": 446360,
+    "x": "0x1.741126b566479p+8",
+    "arm": "inf",
+    "oracle": "0x1.d1e59dd40ce97p+929"
+   },
+   "verdict": "explained",
+   "note": "Library result: specials::kn returns +inf for finite K_n(x) below about 1e280 at high order (kn(500, 99.96) = inf against 3.35e279; kn(1000, x) = inf for x = 372..577, values 8e279 down to 2e69), in f64 and Df64. The other points of the same cells agree to 4e-14 or better, so the mapping kn(n, x) is right. Reported as an accuracy finding, not fixed here."
+  },
+  {
+   "arm": "specials",
+   "function": "yn",
+   "type": "f64",
+   "order": 0,
+   "points": 8,
+   "max_rel": 4.520092531060949e-15,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 975194,
+    "x": "0x1.1f14b04f42e30p+2",
+    "arm": "-0x1.85d8ea549022cp-3",
+    "oracle": "-0x1.85d8ea549024bp-3"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "specials",
+   "function": "yn",
+   "type": "f64",
+   "order": 1,
+   "points": 8,
+   "max_rel": 2.783629125074981e-16,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 429825,
+    "x": "0x1.3607fd339a89cp+2",
+    "arm": "0x1.98698c95a56eep-3",
+    "oracle": "0x1.98698c95a56ecp-3"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "specials",
+   "function": "yn",
+   "type": "f64",
+   "order": 2,
+   "points": 8,
+   "max_rel": 1.5305567666509677e-15,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 691624,
+    "x": "0x1.34b4b58e9ac74p+2",
+    "arm": "0x1.7363f57c54a26p-2",
+    "oracle": "0x1.7363f57c54a30p-2"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "specials",
+   "function": "yn",
+   "type": "f64",
+   "order": 3,
+   "points": 8,
+   "max_rel": 1.1814559731017744e-14,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 254974,
+    "x": "0x1.3911d33c79d75p+2",
+    "arm": "0x1.d781f3fc1724cp-4",
+    "oracle": "0x1.d781f3fc172aep-4"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "specials",
+   "function": "yn",
+   "type": "f64",
+   "order": 5,
+   "points": 8,
+   "max_rel": 1.2634135272846738e-15,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 136429,
+    "x": "0x1.38d8563341978p+2",
+    "arm": "-0x1.eee949b97687ap-2",
+    "oracle": "-0x1.eee949b97686fp-2"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "specials",
+   "function": "yn",
+   "type": "f64",
+   "order": 10,
+   "points": 8,
+   "max_rel": 1.24405199075727e-15,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 966127,
+    "x": "0x1.22e4a47bdbc11p+2",
+    "arm": "-0x1.c8ebec00a6d4cp+5",
+    "oracle": "-0x1.c8ebec00a6d56p+5"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "specials",
+   "function": "yn",
+   "type": "f64",
+   "order": 20,
+   "points": 8,
+   "max_rel": 4.947105134438226e-16,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 50842,
+    "x": "0x1.0f4d2fc5a7551p-3",
+    "arm": "-0x1.58b508800ab29p+133",
+    "oracle": "-0x1.58b508800ab26p+133"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "specials",
+   "function": "yn",
+   "type": "f64",
+   "order": 31,
+   "points": 8,
+   "max_rel": 9.569105888421745e-16,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 590976,
+    "x": "0x1.59d196bdf8ae4p+4",
+    "arm": "-0x1.9fd24969f8098p+5",
+    "oracle": "-0x1.9fd24969f809fp+5"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "specials",
+   "function": "yn",
+   "type": "f64",
+   "order": 32,
+   "points": 8,
+   "max_rel": 1.2789731107305806e-15,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 939740,
+    "x": "0x1.6698abb6a9392p+4",
+    "arm": "-0x1.bc721df654b95p+5",
+    "oracle": "-0x1.bc721df654b9fp+5"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "specials",
+   "function": "yn",
+   "type": "f64",
+   "order": 50,
+   "points": 8,
+   "max_rel": 7.04184380778232e-16,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 91529,
+    "x": "0x1.30c440ab79d71p-3",
+    "arm": "-0x1.42e3b00535323p+394",
+    "oracle": "-0x1.42e3b0053531fp+394"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "specials",
+   "function": "yn",
+   "type": "f64",
+   "order": 51,
+   "points": 8,
+   "max_rel": 1.8733256497073338e-15,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 671950,
+    "x": "0x1.02075286cc939p+2",
+    "arm": "-0x1.11179f8d9b1bcp+161",
+    "oracle": "-0x1.11179f8d9b1c5p+161"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "specials",
+   "function": "yn",
+   "type": "f64",
+   "order": 100,
+   "points": 8,
+   "max_rel": 1.2473282322364824e-15,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 978617,
+    "x": "0x1.12e382062534fp+6",
+    "arm": "-0x1.9a2636dda6dc8p+24",
+    "oracle": "-0x1.9a2636dda6dd1p+24"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "specials",
+   "function": "yn",
+   "type": "f64",
+   "order": 200,
+   "points": 8,
+   "max_rel": 2.426972071392638e-15,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 701711,
+    "x": "0x1.35a4cb0f255cfp+4",
+    "arm": "-0x1.d46e466e4e284p+581",
+    "oracle": "-0x1.d46e466e4e298p+581"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "specials",
+   "function": "yn",
+   "type": "f64",
+   "order": 500,
+   "points": 8,
+   "max_rel": 6.719454794782619e-15,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 114605,
+    "x": "0x1.042a50b532da3p+9",
+    "arm": "0x1.41764ae4bf77ap-7",
+    "oracle": "0x1.41764ae4bf7a0p-7"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "specials",
+   "function": "yn",
+   "type": "f64",
+   "order": 1000,
+   "points": 8,
+   "max_rel": 4.085216711888018e-14,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 862623,
+    "x": "0x1.90ccee169cf78p+10",
+    "arm": "-0x1.29c4c16851fd0p-10",
+    "oracle": "-0x1.29c4c16851efap-10"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "specials",
+   "function": "yn",
+   "type": "df64",
+   "order": 0,
+   "points": 8,
+   "max_rel": 2.78232957740024e-32,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 975194,
+    "x": "0x1.1f14b04f42e30p+2",
+    "arm": "-0x1.85d8ea5490247p-3",
+    "oracle": "-0x1.85d8ea5490247p-3"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "specials",
+   "function": "yn",
+   "type": "df64",
+   "order": 1,
+   "points": 8,
+   "max_rel": 7.77972757125788e-32,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 819173,
+    "x": "0x1.df5db1446f989p+4",
+    "arm": "0x1.6d09d43159a02p-4",
+    "oracle": "0x1.6d09d43159a02p-4"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "specials",
+   "function": "yn",
+   "type": "df64",
+   "order": 2,
+   "points": 8,
+   "max_rel": 4.5911403457079945e-32,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 69084,
+    "x": "0x1.dfbc890245733p+4",
+    "arm": "0x1.f248f97148fcbp-4",
+    "oracle": "0x1.f248f97148fcbp-4"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "specials",
+   "function": "yn",
+   "type": "df64",
+   "order": 3,
+   "points": 8,
+   "max_rel": 2.3796760433096074e-31,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 667180,
+    "x": "0x1.764f0c2819297p+3",
+    "arm": "0x1.16759b29165c7p-4",
+    "oracle": "0x1.16759b29165c7p-4"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "specials",
+   "function": "yn",
+   "type": "df64",
+   "order": 5,
+   "points": 8,
+   "max_rel": 1.1359353175807717e-30,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 142157,
+    "x": "0x1.df655da4d8274p+4",
+    "arm": "0x1.2ec8c66ccd2cbp-5",
+    "oracle": "0x1.2ec8c66ccd2cbp-5"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "specials",
+   "function": "yn",
+   "type": "df64",
+   "order": 10,
+   "points": 8,
+   "max_rel": 2.7296115142543383e-31,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 221964,
+    "x": "0x1.ddf584812c37bp+4",
+    "arm": "0x1.71ebe6c60e175p-4",
+    "oracle": "0x1.71ebe6c60e175p-4"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "specials",
+   "function": "yn",
+   "type": "df64",
+   "order": 20,
+   "points": 8,
+   "max_rel": 1.3298721890560632e-31,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 197985,
+    "x": "0x1.9a8e140a7920bp-5",
+    "arm": "-0x1.63e94b20fe0d3p+161",
+    "oracle": "-0x1.63e94b20fe0d3p+161"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "specials",
+   "function": "yn",
+   "type": "df64",
+   "order": 31,
+   "points": 8,
+   "max_rel": 4.717882482715526e-31,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 975438,
+    "x": "0x1.849a13dd42480p-2",
+    "arm": "-0x1.5015cedb88b12p+180",
+    "oracle": "-0x1.5015cedb88b12p+180"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "specials",
+   "function": "yn",
+   "type": "df64",
+   "order": 32,
+   "points": 8,
+   "max_rel": 7.907422753133252e-31,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 161959,
+    "x": "0x1.08de798a81deep+0",
+    "arm": "-0x1.5e2a35e3b6b1fp+141",
+    "oracle": "-0x1.5e2a35e3b6b1fp+141"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "specials",
+   "function": "yn",
+   "type": "df64",
+   "order": 50,
+   "points": 8,
+   "max_rel": 9.668035073557045e-31,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 716693,
+    "x": "0x1.08ac329df5462p+5",
+    "arm": "-0x1.18af99c5f2b82p+13",
+    "oracle": "-0x1.18af99c5f2b82p+13"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "specials",
+   "function": "yn",
+   "type": "df64",
+   "order": 51,
+   "points": 8,
+   "max_rel": 9.302146452879505e-31,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 525162,
+    "x": "0x1.be0b796e54a9ep-2",
+    "arm": "-0x1.a13c8fab2fc25p+324",
+    "oracle": "-0x1.a13c8fab2fc25p+324"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "specials",
+   "function": "yn",
+   "type": "df64",
+   "order": 100,
+   "points": 8,
+   "max_rel": 1.5297846749496051e-30,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 330473,
+    "x": "0x1.92a95847b578bp+4",
+    "arm": "-0x1.5ea77966eb0f4p+153",
+    "oracle": "-0x1.5ea77966eb0f4p+153"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "specials",
+   "function": "yn",
+   "type": "df64",
+   "order": 200,
+   "points": 8,
+   "max_rel": 2.169056620394752e-30,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 701711,
+    "x": "0x1.35a4cb0f255cfp+4",
+    "arm": "-0x1.d46e466e4e2c7p+581",
+    "oracle": "-0x1.d46e466e4e2c7p+581"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "specials",
+   "function": "yn",
+   "type": "df64",
+   "order": 500,
+   "points": 8,
+   "max_rel": 3.117533779115417e-29,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 114605,
+    "x": "0x1.042a50b532da3p+9",
+    "arm": "0x1.41764ae4bf9d4p-7",
+    "oracle": "0x1.41764ae4bf9d4p-7"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "specials",
+   "function": "yn",
+   "type": "df64",
+   "order": 1000,
+   "points": 8,
+   "max_rel": 4.8760616644175733e-29,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 862623,
+    "x": "0x1.90ccee169cf78p+10",
+    "arm": "-0x1.29c4c168538cep-10",
+    "oracle": "-0x1.29c4c168538cep-10"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "specials",
+   "function": "exp1",
+   "type": "f64",
+   "order": null,
+   "points": 8,
+   "max_rel": 3.51797903394917e-16,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 806339,
+    "x": "0x1.9518e0008627ap-1",
+    "arm": "0x1.4328d594a0706p-2",
+    "oracle": "0x1.4328d594a0708p-2"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "specials",
+   "function": "exp1",
+   "type": "df64",
+   "order": null,
+   "points": 8,
+   "max_rel": 1.0454654143843642e-30,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 690653,
+    "x": "0x1.e993dcadd5c05p+0",
+    "arm": "0x1.c47f3f2f06312p-5",
+    "oracle": "0x1.c47f3f2f06312p-5"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "specials",
+   "function": "expi",
+   "type": "f64",
+   "order": null,
+   "points": 8,
+   "max_rel": 5.609081023256601e-16,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 116717,
+    "x": "0x1.ddf86243dfad8p+4",
+    "arm": "0x1.30067a5a5ad59p+38",
+    "oracle": "0x1.30067a5a5ad5cp+38"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "specials",
+   "function": "expi",
+   "type": "df64",
+   "order": null,
+   "points": 8,
+   "max_rel": 5.696249891090647e-31,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 391170,
+    "x": "-0x1.129a10116c869p+2",
+    "arm": "-0x1.5cfd39c79ee83p-9",
+    "oracle": "-0x1.5cfd39c79ee83p-9"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "specials",
+   "function": "scaled_exp1",
+   "type": "f64",
+   "order": null,
+   "points": 8,
+   "max_rel": 4.1096088667578946e-16,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 41432,
+    "x": "0x1.7fdcbcb228301p-1",
+    "arm": "0x1.14a2faa84348cp-1",
+    "oracle": "0x1.14a2faa84348ep-1"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "specials",
+   "function": "scaled_exp1",
+   "type": "df64",
+   "order": null,
+   "points": 8,
+   "max_rel": 4.862243462354762e-31,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 559538,
+    "x": "0x1.37fec5672b335p+2",
+    "arm": "0x1.b2cf1abc9f522p-1",
+    "oracle": "0x1.b2cf1abc9f522p-1"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "specials",
+   "function": "expn",
+   "type": "f64",
+   "order": 0,
+   "points": 8,
+   "max_rel": 1.910076891775928e-16,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 971244,
+    "x": "0x1.f3e8f647df448p+0",
+    "arm": "0x1.2998f888566d5p-4",
+    "oracle": "0x1.2998f888566d6p-4"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "specials",
+   "function": "expn",
+   "type": "f64",
+   "order": 1,
+   "points": 8,
+   "max_rel": 4.1509521424672945e-16,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 248814,
+    "x": "0x1.7de3419a050e1p+3",
+    "arm": "0x1.11e1a029f4c4fp-21",
+    "oracle": "0x1.11e1a029f4c51p-21"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "specials",
+   "function": "expn",
+   "type": "f64",
+   "order": 2,
+   "points": 8,
+   "max_rel": 1.0592783469613908e-15,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 448381,
+    "x": "0x1.8b8196e9b0162p-1",
+    "arm": "0x1.ad4c989db9a30p-3",
+    "oracle": "0x1.ad4c989db9a28p-3"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "specials",
+   "function": "expn",
+   "type": "f64",
+   "order": 3,
+   "points": 8,
+   "max_rel": 1.9728083283850095e-16,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 696889,
+    "x": "0x1.78461755a0d56p+3",
+    "arm": "0x1.20227029e9b33p-21",
+    "oracle": "0x1.20227029e9b34p-21"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "specials",
+   "function": "expn",
+   "type": "f64",
+   "order": 5,
+   "points": 8,
+   "max_rel": 5.867081615794726e-16,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 61187,
+    "x": "0x1.dff883f06bf85p+4",
+    "arm": "0x1.838a962fe74fdp-49",
+    "oracle": "0x1.838a962fe74f9p-49"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "specials",
+   "function": "expn",
+   "type": "f64",
+   "order": 10,
+   "points": 8,
+   "max_rel": 7.710379392095428e-16,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 131867,
+    "x": "0x1.e64d737f13354p+0",
+    "arm": "0x1.ba56e77cd661dp-7",
+    "oracle": "0x1.ba56e77cd6617p-7"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "specials",
+   "function": "expn",
+   "type": "f64",
+   "order": 20,
+   "points": 8,
+   "max_rel": 5.151132588125666e-16,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 376989,
+    "x": "0x1.1d23b1de86fb2p+1",
+    "arm": "0x1.4b0dcccfc685cp-8",
+    "oracle": "0x1.4b0dcccfc685fp-8"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "specials",
+   "function": "expn",
+   "type": "f64",
+   "order": 31,
+   "points": 8,
+   "max_rel": 4.385200836235359e-16,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 348246,
+    "x": "0x1.9b27352a2e6f3p-5",
+    "arm": "0x1.03404ba086b04p-5",
+    "oracle": "0x1.03404ba086b02p-5"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "specials",
+   "function": "expn",
+   "type": "f64",
+   "order": 32,
+   "points": 8,
+   "max_rel": 3.309690566921129e-16,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 84436,
+    "x": "0x1.16a4608f79d63p+0",
+    "arm": "0x1.577f336737d93p-7",
+    "oracle": "0x1.577f336737d91p-7"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "specials",
+   "function": "expn",
+   "type": "f64",
+   "order": 50,
+   "points": 8,
+   "max_rel": 4.549098797966417e-16,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 966862,
+    "x": "0x1.3f107d416c4ebp+0",
+    "arm": "0x1.76ddb38e76df8p-8",
+    "oracle": "0x1.76ddb38e76dfbp-8"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "specials",
+   "function": "expn",
+   "type": "f64",
+   "order": 51,
+   "points": 8,
+   "max_rel": 7.734660954857649e-16,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 649632,
+    "x": "0x1.e4d14b666e431p+1",
+    "arm": "0x1.b8f36949d846ep-12",
+    "oracle": "0x1.b8f36949d8474p-12"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "specials",
+   "function": "expn",
+   "type": "f64",
+   "order": 100,
+   "points": 8,
+   "max_rel": 2.973534616012107e-16,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 79540,
+    "x": "0x1.163bb0cccc71ap-1",
+    "arm": "0x1.7e543647dcc44p-8",
+    "oracle": "0x1.7e543647dcc42p-8"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "specials",
+   "function": "expn",
+   "type": "f64",
+   "order": 200,
+   "points": 8,
+   "max_rel": 1.4128929005783381e-14,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 1042660,
+    "x": "0x1.d2cf01cd2cbe7p+6",
+    "arm": "0x1.41db020b63d06p-177",
+    "oracle": "0x1.41db020b63d56p-177"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "specials",
+   "function": "expn",
+   "type": "f64",
+   "order": 500,
+   "points": 8,
+   "max_rel": 3.930907592101505e-16,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 968235,
+    "x": "0x1.873bdb4dcd8ebp-3",
+    "arm": "0x1.b1d1acbcaae7cp-10",
+    "oracle": "0x1.b1d1acbcaae79p-10"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "specials",
+   "function": "expn",
+   "type": "f64",
+   "order": 1000,
+   "points": 8,
+   "max_rel": 3.267793258529617e-16,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 442177,
+    "x": "0x1.5161253c8f3d3p+7",
+    "arm": "0x1.5be6a49f5c3fbp-254",
+    "oracle": "0x1.5be6a49f5c3f9p-254"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "specials",
+   "function": "expn",
+   "type": "df64",
+   "order": 0,
+   "points": 8,
+   "max_rel": 3.1809170160811333e-32,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 971244,
+    "x": "0x1.f3e8f647df448p+0",
+    "arm": "0x1.2998f888566d5p-4",
+    "oracle": "0x1.2998f888566d5p-4"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "specials",
+   "function": "expn",
+   "type": "df64",
+   "order": 1,
+   "points": 8,
+   "max_rel": 1.655002465124296e-30,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 519516,
+    "x": "0x1.0580f0b73b8dcp+1",
+    "arm": "0x1.79823a79254b9p-5",
+    "oracle": "0x1.79823a79254b9p-5"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "specials",
+   "function": "expn",
+   "type": "df64",
+   "order": 2,
+   "points": 8,
+   "max_rel": 1.0251857444053262e-30,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 550436,
+    "x": "0x1.f19f919eb6b74p+0",
+    "arm": "0x1.4ae076a698674p-5",
+    "oracle": "0x1.4ae076a698674p-5"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "specials",
+   "function": "expn",
+   "type": "df64",
+   "order": 3,
+   "points": 8,
+   "max_rel": 5.782012015409941e-31,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 784372,
+    "x": "0x1.f821b38e0f72fp+0",
+    "arm": "0x1.007ec764dab0bp-5",
+    "oracle": "0x1.007ec764dab0bp-5"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "specials",
+   "function": "expn",
+   "type": "df64",
+   "order": 5,
+   "points": 8,
+   "max_rel": 4.0108714260389854e-31,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 728099,
+    "x": "0x1.31055f747de42p+2",
+    "arm": "0x1.dfe69e23fecd4p-11",
+    "oracle": "0x1.dfe69e23fecd4p-11"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "specials",
+   "function": "expn",
+   "type": "df64",
+   "order": 10,
+   "points": 8,
+   "max_rel": 5.064809098405634e-31,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 131867,
+    "x": "0x1.e64d737f13354p+0",
+    "arm": "0x1.ba56e77cd6617p-7",
+    "oracle": "0x1.ba56e77cd6617p-7"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "specials",
+   "function": "expn",
+   "type": "df64",
+   "order": 20,
+   "points": 8,
+   "max_rel": 7.529892902941548e-31,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 376989,
+    "x": "0x1.1d23b1de86fb2p+1",
+    "arm": "0x1.4b0dcccfc6860p-8",
+    "oracle": "0x1.4b0dcccfc6860p-8"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "specials",
+   "function": "expn",
+   "type": "df64",
+   "order": 31,
+   "points": 8,
+   "max_rel": 4.733735730239879e-31,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 643015,
+    "x": "0x1.1780c35a92c72p+0",
+    "arm": "0x1.614a6f98f7888p-7",
+    "oracle": "0x1.614a6f98f7888p-7"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "specials",
+   "function": "expn",
+   "type": "df64",
+   "order": 32,
+   "points": 8,
+   "max_rel": 4.237151668396918e-31,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 84436,
+    "x": "0x1.16a4608f79d63p+0",
+    "arm": "0x1.577f336737d91p-7",
+    "oracle": "0x1.577f336737d91p-7"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "specials",
+   "function": "expn",
+   "type": "df64",
+   "order": 50,
+   "points": 8,
+   "max_rel": 3.0165564953656247e-31,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 985026,
+    "x": "0x1.002a922d939fap+2",
+    "arm": "0x1.68e2652d6701bp-12",
+    "oracle": "0x1.68e2652d6701bp-12"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "specials",
+   "function": "expn",
+   "type": "df64",
+   "order": 51,
+   "points": 8,
+   "max_rel": 4.013379757443221e-31,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 841965,
+    "x": "0x1.4e475902b6b58p+0",
+    "arm": "0x1.59f10f9cbcba4p-8",
+    "oracle": "0x1.59f10f9cbcba4p-8"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "specials",
+   "function": "expn",
+   "type": "df64",
+   "order": 100,
+   "points": 8,
+   "max_rel": 2.18104701079274e-31,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 585179,
+    "x": "0x1.b9f6f0579995cp+0",
+    "arm": "0x1.cef647cf44c8fp-10",
+    "oracle": "0x1.cef647cf44c8fp-10"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "specials",
+   "function": "expn",
+   "type": "df64",
+   "order": 200,
+   "points": 8,
+   "max_rel": 1.5671635151830721e-31,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 240782,
+    "x": "0x1.45ebd927121ecp+1",
+    "arm": "0x1.97ba8352760eep-12",
+    "oracle": "0x1.97ba8352760eep-12"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "specials",
+   "function": "expn",
+   "type": "df64",
+   "order": 500,
+   "points": 8,
+   "max_rel": 9.950894906909203e-32,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 57819,
+    "x": "0x1.3e360659dc737p+9",
+    "arm": "0x1.9c3b6062f1c6cp-929",
+    "oracle": "0x1.9c3b6062f1c6cp-929"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "specials",
+   "function": "expn",
+   "type": "df64",
+   "order": 1000,
+   "points": 8,
+   "max_rel": 1.1413235286810074e-31,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 224626,
+    "x": "0x1.5181c2b01984fp+5",
+    "arm": "0x1.1478e9dcd6d44p-71",
+    "oracle": "0x1.1478e9dcd6d44p-71"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "specials",
+   "function": "si",
+   "type": "f64",
+   "order": null,
+   "points": 8,
+   "max_rel": 1.7466419905991584e-16,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 93885,
+    "x": "-0x1.45e6f3f3e7f8ep-3",
+    "arm": "-0x1.4571ab353a5e8p-3",
+    "oracle": "-0x1.4571ab353a5e7p-3"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "specials",
+   "function": "si",
+   "type": "df64",
+   "order": null,
+   "points": 8,
+   "max_rel": 1.9391621537403018e-32,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 93885,
+    "x": "-0x1.45e6f3f3e7f8ep-3",
+    "arm": "-0x1.4571ab353a5e7p-3",
+    "oracle": "-0x1.4571ab353a5e7p-3"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "specials",
+   "function": "ci",
+   "type": "f64",
+   "order": null,
+   "points": 8,
+   "max_rel": 2.0943322340004808e-16,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 935420,
+    "x": "0x1.dfab41db62618p+4",
+    "arm": "-0x1.0f6a5ce600c61p-5",
+    "oracle": "-0x1.0f6a5ce600c60p-5"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "specials",
+   "function": "ci",
+   "type": "df64",
+   "order": null,
+   "points": 8,
+   "max_rel": 1.9252338544157657e-30,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 704103,
+    "x": "0x1.15ece817c4b20p+2",
+    "arm": "-0x1.77544a16214ffp-3",
+    "oracle": "-0x1.77544a16214ffp-3"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "specials",
+   "function": "shi",
+   "type": "f64",
+   "order": null,
+   "points": 8,
+   "max_rel": 3.474009725525099e-16,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 698810,
+    "x": "0x1.4189827e4fc0dp+2",
+    "arm": "0x1.473fe75f76fa6p+4",
+    "oracle": "0x1.473fe75f76fa4p+4"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "specials",
+   "function": "shi",
+   "type": "df64",
+   "order": null,
+   "points": 8,
+   "max_rel": 8.652356987613268e-32,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 199561,
+    "x": "-0x1.df3d54576bcc1p+4",
+    "arm": "-0x1.4838fd77639d9p+37",
+    "oracle": "-0x1.4838fd77639d9p+37"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "specials",
+   "function": "chi",
+   "type": "f64",
+   "order": null,
+   "points": 8,
+   "max_rel": 3.37183545455333e-16,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 410542,
+    "x": "0x1.dfaf646711cf9p+4",
+    "arm": "0x1.512a81010cfe0p+37",
+    "oracle": "0x1.512a81010cfe2p+37"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "specials",
+   "function": "chi",
+   "type": "df64",
+   "order": null,
+   "points": 8,
+   "max_rel": 5.645156386969645e-32,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 760285,
+    "x": "-0x1.df98d7dcd8a4fp+4",
+    "arm": "0x1.4f60fda73de47p+37",
+    "oracle": "0x1.4f60fda73de47p+37"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "specials",
+   "function": "spence",
+   "type": "f64",
+   "order": null,
+   "points": 8,
+   "max_rel": 2.8657988439736735e-16,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 791990,
+    "x": "0x1.ee91054adc0f0p+0",
+    "arm": "-0x1.8cb3bbdb55068p-1",
+    "oracle": "-0x1.8cb3bbdb55066p-1"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "specials",
+   "function": "spence",
+   "type": "df64",
+   "order": null,
+   "points": 8,
+   "max_rel": 2.567108098425443e-32,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 437735,
+    "x": "0x1.9a153e78f343ap-5",
+    "arm": "0x1.70c131b5ddeb4p+0",
+    "oracle": "0x1.70c131b5ddeb4p+0"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "specials",
+   "function": "exprel",
+   "type": "f64",
+   "order": null,
+   "points": 8,
+   "max_rel": 1.6573107968287844e-16,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 877236,
+    "x": "-0x1.b9d42042e8a7fp-1",
+    "arm": "0x1.56fc62194b04cp-1",
+    "oracle": "0x1.56fc62194b04dp-1"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "specials",
+   "function": "exprel",
+   "type": "df64",
+   "order": null,
+   "points": 8,
+   "max_rel": 1.402978693837959e-32,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 485401,
+    "x": "0x1.3c395d27d3064p+2",
+    "arm": "0x1.c1d213231d4dbp+4",
+    "oracle": "0x1.c1d213231d4dbp+4"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "specials",
+   "function": "lambertw0",
+   "type": "f64",
+   "order": null,
+   "points": 8,
+   "max_rel": 1.784866683105451e-16,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 269032,
+    "x": "0x1.df3ae732ee875p+4",
+    "arm": "0x1.3e796c80009b6p+1",
+    "oracle": "0x1.3e796c80009b5p+1"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "specials",
+   "function": "lambertw0",
+   "type": "df64",
+   "order": null,
+   "points": 8,
+   "max_rel": 1.943160433010151e-32,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 853448,
+    "x": "-0x1.2ebbb76c0da9cp-2",
+    "arm": "-0x1.e7295c9dcb1fap-2",
+    "oracle": "-0x1.e7295c9dcb1fap-2"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "specials",
+   "function": "lambertwm1",
+   "type": "f64",
+   "order": null,
+   "points": 8,
+   "max_rel": 3.412631440325588e-16,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 731229,
+    "x": "-0x1.6aaf38fb5746dp-2",
+    "arm": "-0x1.4d22aa4a601d2p+0",
+    "oracle": "-0x1.4d22aa4a601d0p+0"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "specials",
+   "function": "lambertwm1",
+   "type": "df64",
+   "order": null,
+   "points": 8,
+   "max_rel": 9.471954999022946e-33,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 731229,
+    "x": "-0x1.6aaf38fb5746dp-2",
+    "arm": "-0x1.4d22aa4a601d1p+0",
+    "oracle": "-0x1.4d22aa4a601d1p+0"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "libm",
+   "function": "j0",
+   "type": "f64",
+   "order": null,
+   "points": 8,
+   "max_rel": 1.2976861750477255e-16,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 793239,
+    "x": "-0x1.8c94e43302084p-1",
+    "arm": "0x1.b609661f96e5bp-1",
+    "oracle": "0x1.b609661f96e5cp-1"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "libm",
+   "function": "j1",
+   "type": "f64",
+   "order": null,
+   "points": 8,
+   "max_rel": 2.4928868586505826e-16,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 734197,
+    "x": "0x1.dea4dc21e3308p+4",
+    "arm": "-0x1.c80b7f97d10fap-4",
+    "oracle": "-0x1.c80b7f97d10f8p-4"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "libm",
+   "function": "y0",
+   "type": "f64",
+   "order": null,
+   "points": 8,
+   "max_rel": 2.24396652834653e-16,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 808671,
+    "x": "0x1.99c696760434bp-5",
+    "arm": "-0x1.faa2261401f78p+0",
+    "oracle": "-0x1.faa2261401f76p+0"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "libm",
+   "function": "y1",
+   "type": "f64",
+   "order": null,
+   "points": 8,
+   "max_rel": 4.212069586415184e-16,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 158893,
+    "x": "0x1.d7ecfb7a62784p+0",
+    "arm": "-0x1.94dc685550c62p-3",
+    "oracle": "-0x1.94dc685550c5fp-3"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "libm",
+   "function": "yn",
+   "type": "f64",
+   "order": 0,
+   "points": 8,
+   "max_rel": 1.6382972203338423e-16,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 1024107,
+    "x": "0x1.706191bf79434p-1",
+    "arm": "-0x1.5af769fcfaf6ap-3",
+    "oracle": "-0x1.5af769fcfaf69p-3"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "libm",
+   "function": "yn",
+   "type": "f64",
+   "order": 1,
+   "points": 8,
+   "max_rel": 2.7803233763421406e-16,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 852110,
+    "x": "0x1.99fb276f7bd68p-5",
+    "arm": "-0x1.98e5dc79aa4abp+3",
+    "oracle": "-0x1.98e5dc79aa4a9p+3"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "libm",
+   "function": "yn",
+   "type": "f64",
+   "order": 2,
+   "points": 8,
+   "max_rel": 4.45111862026041e-16,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 128866,
+    "x": "0x1.24407ac39d63ep-2",
+    "arm": "-0x1.fed2dc1d32f06p+3",
+    "oracle": "-0x1.fed2dc1d32f02p+3"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "libm",
+   "function": "yn",
+   "type": "f64",
+   "order": 3,
+   "points": 8,
+   "max_rel": 3.579290886554833e-16,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 985150,
+    "x": "0x1.46b9d221077b8p-2",
+    "arm": "-0x1.3d9fb8c376988p+7",
+    "oracle": "-0x1.3d9fb8c37698ap+7"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "libm",
+   "function": "yn",
+   "type": "f64",
+   "order": 5,
+   "points": 8,
+   "max_rel": 3.0669836307903454e-16,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 862707,
+    "x": "0x1.9a20ee3b8c716p-5",
+    "arm": "-0x1.72adfca749466p+29",
+    "oracle": "-0x1.72adfca749464p+29"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "libm",
+   "function": "yn",
+   "type": "f64",
+   "order": 10,
+   "points": 8,
+   "max_rel": 8.835075729527415e-16,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 388842,
+    "x": "0x1.9a6f95dbbb7b2p-5",
+    "arm": "-0x1.015a783ee7554p+70",
+    "oracle": "-0x1.015a783ee7550p+70"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "libm",
+   "function": "yn",
+   "type": "f64",
+   "order": 20,
+   "points": 8,
+   "max_rel": 7.335062445662851e-16,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 529557,
+    "x": "0x1.4911a352c5000p-2",
+    "arm": "-0x1.d0f90edaa4101p+107",
+    "oracle": "-0x1.d0f90edaa40fbp+107"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "libm",
+   "function": "yn",
+   "type": "f64",
+   "order": 31,
+   "points": 8,
+   "max_rel": 9.162070073455052e-16,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 985363,
+    "x": "0x1.781e4ccb6e3c7p+1",
+    "arm": "-0x1.f0563f718083fp+88",
+    "oracle": "-0x1.f0563f7180847p+88"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "libm",
+   "function": "yn",
+   "type": "f64",
+   "order": 32,
+   "points": 8,
+   "max_rel": 8.063047020601366e-16,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 874708,
+    "x": "0x1.0d0105df00fb6p-3",
+    "arm": "-0x1.a6fdf9c728f23p+236",
+    "oracle": "-0x1.a6fdf9c728f29p+236"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "libm",
+   "function": "yn",
+   "type": "f64",
+   "order": 50,
+   "points": 8,
+   "max_rel": 1.189185403306643e-15,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 144122,
+    "x": "0x1.bebe9a07985a9p-2",
+    "arm": "-0x1.ae33e40fbbb62p+316",
+    "oracle": "-0x1.ae33e40fbbb59p+316"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "libm",
+   "function": "yn",
+   "type": "f64",
+   "order": 51,
+   "points": 8,
+   "max_rel": 1.1211475120227326e-15,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 964203,
+    "x": "0x1.9775182407f36p+6",
+    "arm": "0x1.62e861c8dfdfdp-5",
+    "oracle": "0x1.62e861c8dfdf6p-5"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "libm",
+   "function": "yn",
+   "type": "f64",
+   "order": 100,
+   "points": 8,
+   "max_rel": 1.5985584264870797e-15,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 663699,
+    "x": "0x1.e21b30c8443d3p-1",
+    "arm": "-0x1.1c7930c034ce6p+625",
+    "oracle": "-0x1.1c7930c034ceep+625"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "libm",
+   "function": "yn",
+   "type": "f64",
+   "order": 200,
+   "points": 8,
+   "max_rel": 3.1550636928104295e-15,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 701711,
+    "x": "0x1.35a4cb0f255cfp+4",
+    "arm": "-0x1.d46e466e4e27ep+581",
+    "oracle": "-0x1.d46e466e4e298p+581"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "libm",
+   "function": "yn",
+   "type": "f64",
+   "order": 500,
+   "points": 8,
+   "max_rel": 1.0963320980961115e-14,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 114605,
+    "x": "0x1.042a50b532da3p+9",
+    "arm": "0x1.41764ae4bf762p-7",
+    "oracle": "0x1.41764ae4bf7a0p-7"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "libm",
+   "function": "yn",
+   "type": "f64",
+   "order": 1000,
+   "points": 8,
+   "max_rel": 8.017715042023213e-15,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 862623,
+    "x": "0x1.90ccee169cf78p+10",
+    "arm": "-0x1.29c4c16851ed0p-10",
+    "oracle": "-0x1.29c4c16851efap-10"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "puruspe",
+   "function": "j0",
+   "type": "f64",
+   "order": null,
+   "points": 8,
+   "max_rel": 8.942012861559942e-16,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 820865,
+    "x": "0x1.df123ba7b2820p+4",
+    "arm": "-0x1.7d69e0553371ep-4",
+    "oracle": "-0x1.7d69e05533718p-4"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "puruspe",
+   "function": "j1",
+   "type": "f64",
+   "order": null,
+   "points": 8,
+   "max_rel": 9.97154743460233e-16,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 734197,
+    "x": "0x1.dea4dc21e3308p+4",
+    "arm": "-0x1.c80b7f97d1100p-4",
+    "oracle": "-0x1.c80b7f97d10f8p-4"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "puruspe",
+   "function": "y0",
+   "type": "f64",
+   "order": null,
+   "points": 8,
+   "max_rel": 8.904709362993949e-15,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 770939,
+    "x": "0x1.8003617e5cf93p-1",
+    "arm": "-0x1.18e00161598b3p-3",
+    "oracle": "-0x1.18e0016159887p-3"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "puruspe",
+   "function": "y1",
+   "type": "f64",
+   "order": null,
+   "points": 8,
+   "max_rel": 3.721176626292985e-15,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 1017241,
+    "x": "0x1.72151e829f107p+3",
+    "arm": "0x1.5f5711f3d27c9p-5",
+    "oracle": "0x1.5f5711f3d27b2p-5"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "puruspe",
+   "function": "i0",
+   "type": "f64",
+   "order": null,
+   "points": 8,
+   "max_rel": 7.333791107009048e-16,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 153015,
+    "x": "-0x1.2778d08cb1807p+2",
+    "arm": "0x1.360920e8af69cp+4",
+    "oracle": "0x1.360920e8af698p+4"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "puruspe",
+   "function": "i1",
+   "type": "f64",
+   "order": null,
+   "points": 8,
+   "max_rel": 1.0,
+   "wrong": 1,
+   "inaccurate": 0,
+   "worst": {
+    "index": 219482,
+    "x": "-0x1.dc1b82258c4ebp+4",
+    "arm": "-0x1.3678be115dc9bp-47",
+    "oracle": "-0x1.19b4f25477101p+39"
+   },
+   "verdict": "explained",
+   "note": "Library defect: In(1, x) for x <= -15 uses x.exp() where ax.exp() is meant (puruspe-0.4.4/src/bessel.rs:1009, `let ans = x.exp() * ...` in fn i1), so I1(-29.76) = -8.6e-15 against -6.0e11; I1(+29.98) and every |x| < 15 point agree to 3e-16."
+  },
+  {
+   "arm": "puruspe",
+   "function": "k0",
+   "type": "f64",
+   "order": null,
+   "points": 8,
+   "max_rel": 6.234879565684391e-16,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 942333,
+    "x": "0x1.df009a216dd1ap+0",
+    "arm": "0x1.11829640ddc85p-3",
+    "oracle": "0x1.11829640ddc88p-3"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "puruspe",
+   "function": "k1",
+   "type": "f64",
+   "order": null,
+   "points": 8,
+   "max_rel": 1.4752246492489615e-15,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 828702,
+    "x": "0x1.8b6982a3cafb2p+3",
+    "arm": "0x1.a7da3b4cbda6ep-20",
+    "oracle": "0x1.a7da3b4cbda63p-20"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "puruspe",
+   "function": "kn",
+   "type": "f64",
+   "order": 0,
+   "points": 8,
+   "max_rel": 5.587199064462702e-16,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 657150,
+    "x": "0x1.4a1d9a4ac086ep+2",
+    "arm": "0x1.96f46549987ecp-9",
+    "oracle": "0x1.96f46549987f0p-9"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "puruspe",
+   "function": "kn",
+   "type": "f64",
+   "order": 1,
+   "points": 8,
+   "max_rel": 1.607182755809617e-15,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 138355,
+    "x": "0x1.8b5efdf32da2bp+3",
+    "arm": "0x1.a86b9a5e85f10p-20",
+    "oracle": "0x1.a86b9a5e85f04p-20"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "puruspe",
+   "function": "kn",
+   "type": "f64",
+   "order": 2,
+   "points": 8,
+   "max_rel": 6.277101670864812e-16,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 108429,
+    "x": "0x1.ca9f369d15287p+0",
+    "arm": "0x1.6a3a279bc0c42p-2",
+    "oracle": "0x1.6a3a279bc0c3ep-2"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "puruspe",
+   "function": "kn",
+   "type": "f64",
+   "order": 3,
+   "points": 8,
+   "max_rel": 1.049354433798174e-15,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 809217,
+    "x": "0x1.7f46c4e217aefp+3",
+    "arm": "0x1.b15bf19792d2fp-19",
+    "oracle": "0x1.b15bf19792d27p-19"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "puruspe",
+   "function": "kn",
+   "type": "f64",
+   "order": 5,
+   "points": 8,
+   "max_rel": 1.0932217282877126e-15,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 114852,
+    "x": "0x1.f7c7ea2be5ac4p-4",
+    "arm": "0x1.9ff84c7064439p+23",
+    "oracle": "0x1.9ff84c7064441p+23"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "puruspe",
+   "function": "kn",
+   "type": "f64",
+   "order": 10,
+   "points": 8,
+   "max_rel": 8.784847117876728e-16,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 83346,
+    "x": "0x1.ecf0f88f18842p-4",
+    "arm": "0x1.02d3297ed85f2p+58",
+    "oracle": "0x1.02d3297ed85f6p+58"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "puruspe",
+   "function": "kn",
+   "type": "f64",
+   "order": 20,
+   "points": 8,
+   "max_rel": 4.436423388090169e-16,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 4698,
+    "x": "0x1.100aa5ab86704p-3",
+    "arm": "0x1.00420350d7613p+134",
+    "oracle": "0x1.00420350d7615p+134"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "puruspe",
+   "function": "kn",
+   "type": "f64",
+   "order": 31,
+   "points": 8,
+   "max_rel": 1.5779558314447572e-15,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 643040,
+    "x": "0x1.1ec8db3f06486p-3",
+    "arm": "0x1.8c420bb0c100bp+225",
+    "oracle": "0x1.8c420bb0c1000p+225"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "puruspe",
+   "function": "kn",
+   "type": "f64",
+   "order": 32,
+   "points": 8,
+   "max_rel": 1.8313999941239133e-15,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 560723,
+    "x": "0x1.827bb5d9d98cfp+1",
+    "arm": "0x1.747573479f29cp+92",
+    "oracle": "0x1.747573479f290p+92"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "puruspe",
+   "function": "kn",
+   "type": "f64",
+   "order": 50,
+   "points": 8,
+   "max_rel": 4.149637285810071e-15,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 121248,
+    "x": "0x1.f58067925fefbp+1",
+    "arm": "0x1.ed2483f111fcdp+158",
+    "oracle": "0x1.ed2483f111ff1p+158"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "puruspe",
+   "function": "kn",
+   "type": "f64",
+   "order": 51,
+   "points": 8,
+   "max_rel": 3.5568243900657485e-15,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 536069,
+    "x": "0x1.57210cf43521ap+0",
+    "arm": "0x1.8f89a75c10f6cp+242",
+    "oracle": "0x1.8f89a75c10f53p+242"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "puruspe",
+   "function": "kn",
+   "type": "f64",
+   "order": 100,
+   "points": 8,
+   "max_rel": 9.152975592844837e-15,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 136212,
+    "x": "0x1.d4c7e001398adp-4",
+    "arm": "0x1.cb915c561b522p+929",
+    "oracle": "0x1.cb915c561b4d8p+929"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "puruspe",
+   "function": "kn",
+   "type": "f64",
+   "order": 200,
+   "points": 8,
+   "max_rel": 1.1925190473685606e-14,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 971802,
+    "x": "0x1.df166d2e5f3adp+6",
+    "arm": "0x1.f480064f84baap+30",
+    "oracle": "0x1.f480064f84b41p+30"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "puruspe",
+   "function": "kn",
+   "type": "f64",
+   "order": 500,
+   "points": 8,
+   "max_rel": 1.0,
+   "wrong": 1,
+   "inaccurate": 0,
+   "worst": {
+    "index": 686373,
+    "x": "0x1.8ca5426163773p+9",
+    "arm": "0x0.0p+0",
+    "oracle": "0x1.64e9e0fa90756p-929"
+   },
+   "verdict": "explained",
+   "note": "Library limit: Kn runs the upward recurrence from k0(x), k1(x) (bessel.rs:197-212), which underflow to 0 above x ~ 745, so Kn(1000, 786.1) = 0 against 1.1e-93; the other points agree to 5e-14."
+  },
+  {
+   "arm": "puruspe",
+   "function": "kn",
+   "type": "f64",
+   "order": 1000,
+   "points": 8,
+   "max_rel": 1.0,
+   "wrong": 3,
+   "inaccurate": 0,
+   "worst": {
+    "index": 451389,
+    "x": "0x1.890ed8e018593p+9",
+    "arm": "0x0.0p+0",
+    "oracle": "0x1.2878366a4a18bp-309"
+   },
+   "verdict": "explained",
+   "note": "Library limit: Kn runs the upward recurrence from k0(x), k1(x) (bessel.rs:197-212), which underflow to 0 above x ~ 745, so Kn(1000, 786.1) = 0 against 1.1e-93; the other points agree to 5e-14."
+  },
+  {
+   "arm": "puruspe",
+   "function": "yn",
+   "type": "f64",
+   "order": 0,
+   "points": 8,
+   "max_rel": 2.1871415472875562e-15,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 975194,
+    "x": "0x1.1f14b04f42e30p+2",
+    "arm": "-0x1.85d8ea549025ap-3",
+    "oracle": "-0x1.85d8ea549024bp-3"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "puruspe",
+   "function": "yn",
+   "type": "f64",
+   "order": 1,
+   "points": 8,
+   "max_rel": 4.4538066001199695e-15,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 429825,
+    "x": "0x1.3607fd339a89cp+2",
+    "arm": "0x1.98698c95a56ccp-3",
+    "oracle": "0x1.98698c95a56ecp-3"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "puruspe",
+   "function": "yn",
+   "type": "f64",
+   "order": 2,
+   "points": 8,
+   "max_rel": 5.703905641416871e-16,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 69084,
+    "x": "0x1.dfbc890245733p+4",
+    "arm": "0x1.f248f97148fcep-4",
+    "oracle": "0x1.f248f97148fd3p-4"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "puruspe",
+   "function": "yn",
+   "type": "f64",
+   "order": 3,
+   "points": 8,
+   "max_rel": 7.47451738084796e-15,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 254974,
+    "x": "0x1.3911d33c79d75p+2",
+    "arm": "0x1.d781f3fc172ecp-4",
+    "oracle": "0x1.d781f3fc172aep-4"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "puruspe",
+   "function": "yn",
+   "type": "f64",
+   "order": 5,
+   "points": 8,
+   "max_rel": 1.7228366281154642e-15,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 136429,
+    "x": "0x1.38d8563341978p+2",
+    "arm": "-0x1.eee949b976860p-2",
+    "oracle": "-0x1.eee949b97686fp-2"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "puruspe",
+   "function": "yn",
+   "type": "f64",
+   "order": 10,
+   "points": 8,
+   "max_rel": 1.5419348499808385e-15,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 566178,
+    "x": "0x1.66d37bc1a0b45p+3",
+    "arm": "-0x1.4bc8f22ba6dabp-3",
+    "oracle": "-0x1.4bc8f22ba6da2p-3"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "puruspe",
+   "function": "yn",
+   "type": "f64",
+   "order": 20,
+   "points": 8,
+   "max_rel": 1.5924807028297384e-15,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 270129,
+    "x": "0x1.3fe279ed143d6p+5",
+    "arm": "0x1.64f2e931f8394p-5",
+    "oracle": "0x1.64f2e931f838ap-5"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "puruspe",
+   "function": "yn",
+   "type": "f64",
+   "order": 31,
+   "points": 8,
+   "max_rel": 2.323925715759567e-15,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 590976,
+    "x": "0x1.59d196bdf8ae4p+4",
+    "arm": "-0x1.9fd24969f80b0p+5",
+    "oracle": "-0x1.9fd24969f809fp+5"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "puruspe",
+   "function": "yn",
+   "type": "f64",
+   "order": 32,
+   "points": 8,
+   "max_rel": 2.8577536853441753e-15,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 615749,
+    "x": "0x1.6ede385132087p-2",
+    "arm": "-0x1.52256388c2417p+190",
+    "oracle": "-0x1.52256388c2406p+190"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "puruspe",
+   "function": "yn",
+   "type": "f64",
+   "order": 50,
+   "points": 8,
+   "max_rel": 4.281403967739466e-15,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 25286,
+    "x": "0x1.9a375c33dfcecp-5",
+    "arm": "-0x1.ddf72646976bcp+472",
+    "oracle": "-0x1.ddf7264697698p+472"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "puruspe",
+   "function": "yn",
+   "type": "f64",
+   "order": 51,
+   "points": 8,
+   "max_rel": 5.0161324458480035e-15,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 385279,
+    "x": "0x1.592040e07411bp+0",
+    "arm": "-0x1.814ac78da5088p+241",
+    "oracle": "-0x1.814ac78da5066p+241"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "puruspe",
+   "function": "yn",
+   "type": "f64",
+   "order": 100,
+   "points": 8,
+   "max_rel": 7.792972329124513e-15,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 663699,
+    "x": "0x1.e21b30c8443d3p-1",
+    "arm": "-0x1.1c7930c034cc7p+625",
+    "oracle": "-0x1.1c7930c034ceep+625"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "puruspe",
+   "function": "yn",
+   "type": "f64",
+   "order": 200,
+   "points": 8,
+   "max_rel": 1.7728690380481864e-14,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 267809,
+    "x": "0x1.8fcfa3d5f0687p+8",
+    "arm": "-0x1.1a276c5fdca9cp-5",
+    "oracle": "-0x1.1a276c5fdcaf4p-5"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "puruspe",
+   "function": "yn",
+   "type": "f64",
+   "order": 500,
+   "points": 8,
+   "max_rel": 1.283769521318995e-13,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 114605,
+    "x": "0x1.042a50b532da3p+9",
+    "arm": "0x1.41764ae4bfa76p-7",
+    "oracle": "0x1.41764ae4bf7a0p-7"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "puruspe",
+   "function": "yn",
+   "type": "f64",
+   "order": 1000,
+   "points": 8,
+   "max_rel": 1.269471548320342e-12,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 862623,
+    "x": "0x1.90ccee169cf78p+10",
+    "arm": "-0x1.29c4c16850500p-10",
+    "oracle": "-0x1.29c4c16851efap-10"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "lambert_w",
+   "function": "lambertw0",
+   "type": "f64",
+   "order": null,
+   "points": 8,
+   "max_rel": 2.754617611126398e-16,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 493625,
+    "x": "-0x1.70a3c627471d2p-2",
+    "arm": "-0x1.9cb6b3dfaa2d6p-1",
+    "oracle": "-0x1.9cb6b3dfaa2d4p-1"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "lambert_w",
+   "function": "lambertwm1",
+   "type": "f64",
+   "order": null,
+   "points": 8,
+   "max_rel": 3.0555577556729423e-16,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 257704,
+    "x": "-0x1.45591c687b2afp-3",
+    "arm": "-0x1.7410d4c28f9e8p+1",
+    "oracle": "-0x1.7410d4c28f9e6p+1"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "scirs2-special",
+   "function": "j0",
+   "type": "f64",
+   "order": null,
+   "points": 8,
+   "max_rel": 0.0003906461434992028,
+   "wrong": 0,
+   "inaccurate": 2,
+   "worst": {
+    "index": 820865,
+    "x": "0x1.df123ba7b2820p+4",
+    "arm": "-0x1.7d43bb9dde835p-4",
+    "oracle": "-0x1.7d69e05533718p-4"
+   },
+   "verdict": "inaccurate"
+  },
+  {
+   "arm": "scirs2-special",
+   "function": "j1",
+   "type": "f64",
+   "order": null,
+   "points": 8,
+   "max_rel": 0.0013291483989674082,
+   "wrong": 2,
+   "inaccurate": 0,
+   "worst": {
+    "index": 734197,
+    "x": "0x1.dea4dc21e3308p+4",
+    "arm": "-0x1.c77052db5c92fp-4",
+    "oracle": "-0x1.c80b7f97d10f8p-4"
+   },
+   "verdict": "explained",
+   "note": "Library accuracy: its large-x asymptotic branch is off by 1.3e-3 at |x| ~ 30 (j1(29.92) = -0.111191 against -0.111339); the five points with |x| <= 5.4 agree to 2.4e-15 and the sign for x < 0 is right."
+  },
+  {
+   "arm": "scirs2-special",
+   "function": "y0",
+   "type": "f64",
+   "order": null,
+   "points": 8,
+   "max_rel": 18.35735684922691,
+   "wrong": 7,
+   "inaccurate": 1,
+   "worst": {
+    "index": 808671,
+    "x": "0x1.99c696760434bp-5",
+    "arm": "0x1.12ce88673ecf3p+5",
+    "oracle": "-0x1.faa2261401f76p+0"
+   },
+   "verdict": "explained",
+   "note": "Library defect: for 1e-6 <= x <= 3 the rational part (bessel/second_kind/mod.rs:91-129) lists the Numerical Recipes coefficients constant term first (r[0] = -2957821389.0) but evaluates them with Horner's rule from r[0] as the leading coefficient, so y0(0.05) = 34.35 against -1.979; x in (3, 25] and x > 25 are separate approximations, also off (1.02 at 4.85, 1.2e-4 at 29.97). The call is scirs2_special::y0(x); no other convention fits these values."
+  },
+  {
+   "arm": "scirs2-special",
+   "function": "y1",
+   "type": "f64",
+   "order": null,
+   "points": 8,
+   "max_rel": 25.65962432933147,
+   "wrong": 8,
+   "inaccurate": 0,
+   "worst": {
+    "index": 1017241,
+    "x": "0x1.72151e829f107p+3",
+    "arm": "0x1.24b4c3af512c0p+0",
+    "oracle": "0x1.5f5711f3d27b2p-5"
+   },
+   "verdict": "explained",
+   "note": "Library defect: y1 for x >= 1e-6 is computed from the Wronskian as (J1(x) Y0(x) - 2/(pi x)) / J0(x) (bessel/second_kind/mod.rs:257-262), so it inherits the defective y0 and blows up near the zeros of J0: y1(11.57) = 1.143 against 0.0429, y1(1.84) = -0.913 against -0.198. The call is scirs2_special::y1(x)."
+  },
+  {
+   "arm": "scirs2-special",
+   "function": "i0",
+   "type": "f64",
+   "order": null,
+   "points": 8,
+   "max_rel": 3.287773354850779e-08,
+   "wrong": 0,
+   "inaccurate": 8,
+   "worst": {
+    "index": 665710,
+    "x": "-0x1.76266087c165fp-1",
+    "arm": "0x1.2355a379bdb72p+0",
+    "oracle": "0x1.2355a41a70b67p+0"
+   },
+   "verdict": "inaccurate"
+  },
+  {
+   "arm": "scirs2-special",
+   "function": "i1",
+   "type": "f64",
+   "order": null,
+   "points": 8,
+   "max_rel": 1.8006303672232412e-08,
+   "wrong": 0,
+   "inaccurate": 8,
+   "worst": {
+    "index": 219482,
+    "x": "-0x1.dc1b82258c4ebp+4",
+    "arm": "-0x1.19b4f1ff5cd8ep+39",
+    "oracle": "-0x1.19b4f25477101p+39"
+   },
+   "verdict": "inaccurate"
+  },
+  {
+   "arm": "scirs2-special",
+   "function": "i0e",
+   "type": "f64",
+   "order": null,
+   "points": 8,
+   "max_rel": 3.274422463977647e-08,
+   "wrong": 0,
+   "inaccurate": 8,
+   "worst": {
+    "index": 531253,
+    "x": "0x1.6a1a5a20181cbp-1",
+    "arm": "0x1.1cfbd01e85132p-1",
+    "oracle": "0x1.1cfbd0bb13db8p-1"
+   },
+   "verdict": "inaccurate"
+  },
+  {
+   "arm": "scirs2-special",
+   "function": "i1e",
+   "type": "f64",
+   "order": null,
+   "points": 8,
+   "max_rel": 1.407825759530089e-08,
+   "wrong": 0,
+   "inaccurate": 8,
+   "worst": {
+    "index": 778656,
+    "x": "0x1.df4d11bf901c2p+4",
+    "arm": "0x1.26c746fb2c31bp-4",
+    "oracle": "0x1.26c74740cc2a5p-4"
+   },
+   "verdict": "inaccurate"
+  },
+  {
+   "arm": "scirs2-special",
+   "function": "k0",
+   "type": "f64",
+   "order": null,
+   "points": 8,
+   "max_rel": 7.85973340203035e-12,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 177837,
+    "x": "0x1.7252262cd9cf9p+3",
+    "arm": "0x1.cd11bc7d0e603p-19",
+    "oracle": "0x1.cd11bc7d1df0bp-19"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "scirs2-special",
+   "function": "k1",
+   "type": "f64",
+   "order": null,
+   "points": 8,
+   "max_rel": 5.65291259081562e-09,
+   "wrong": 0,
+   "inaccurate": 1,
+   "worst": {
+    "index": 1020853,
+    "x": "0x1.42e69e92b005bp+2",
+    "arm": "0x1.f813a5186c696p-9",
+    "oracle": "0x1.f813a5483aedbp-9"
+   },
+   "verdict": "inaccurate"
+  },
+  {
+   "arm": "scirs2-special",
+   "function": "k0e",
+   "type": "f64",
+   "order": null,
+   "points": 8,
+   "max_rel": 8.221350157807104e-12,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 136490,
+    "x": "0x1.71ab13f9724b1p+3",
+    "arm": "0x1.75b1c8e306907p-2",
+    "oracle": "0x1.75b1c8e313c27p-2"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "scirs2-special",
+   "function": "k1e",
+   "type": "f64",
+   "order": null,
+   "points": 8,
+   "max_rel": 2.8443782393454405e-09,
+   "wrong": 0,
+   "inaccurate": 1,
+   "worst": {
+    "index": 404646,
+    "x": "0x1.4aaa7e46f3b35p+2",
+    "arm": "0x1.2dba489b48922p-1",
+    "oracle": "0x1.2dba48a9aea16p-1"
+   },
+   "verdict": "inaccurate"
+  },
+  {
+   "arm": "scirs2-special",
+   "function": "yn",
+   "type": "f64",
+   "order": 0,
+   "points": 8,
+   "max_rel": 18.223430083269097,
+   "wrong": 7,
+   "inaccurate": 1,
+   "worst": {
+    "index": 664874,
+    "x": "0x1.9a80d4e2758bcp-5",
+    "arm": "0x1.1087b4ab5c0b7p+5",
+    "oracle": "-0x1.fa57ceb0f83d2p+0"
+   },
+   "verdict": "explained",
+   "note": "Library defect: yn recurs from the library's y0 and y1 (bessel/second_kind/mod.rs:309), so it inherits their errors; yn(31, x) agrees to 1e-15 for x <= 4.7 where the recurrence is dominated by the leading term, and is off by 1.3e-3 at x ~ 30."
+  },
+  {
+   "arm": "scirs2-special",
+   "function": "yn",
+   "type": "f64",
+   "order": 1,
+   "points": 8,
+   "max_rel": 4.16136645714415,
+   "wrong": 7,
+   "inaccurate": 1,
+   "worst": {
+    "index": 982907,
+    "x": "0x1.ddf5d411e0ef1p+0",
+    "arm": "-0x1.e58d6dd8b4f02p-1",
+    "oracle": "-0x1.784c2fc1188cbp-3"
+   },
+   "verdict": "explained",
+   "note": "Library defect: yn recurs from the library's y0 and y1 (bessel/second_kind/mod.rs:309), so it inherits their errors; yn(31, x) agrees to 1e-15 for x <= 4.7 where the recurrence is dominated by the leading term, and is off by 1.3e-3 at x ~ 30."
+  },
+  {
+   "arm": "scirs2-special",
+   "function": "yn",
+   "type": "f64",
+   "order": 2,
+   "points": 8,
+   "max_rel": 0.6560652350331059,
+   "wrong": 4,
+   "inaccurate": 4,
+   "worst": {
+    "index": 917628,
+    "x": "0x1.e1aa288e8bbd0p+0",
+    "arm": "-0x1.204381c37cad0p+0",
+    "oracle": "-0x1.5c217f5f1b332p-1"
+   },
+   "verdict": "explained",
+   "note": "Library defect: yn recurs from the library's y0 and y1 (bessel/second_kind/mod.rs:309), so it inherits their errors; yn(31, x) agrees to 1e-15 for x <= 4.7 where the recurrence is dominated by the leading term, and is off by 1.3e-3 at x ~ 30."
+  },
+  {
+   "arm": "scirs2-special",
+   "function": "yn",
+   "type": "f64",
+   "order": 3,
+   "points": 8,
+   "max_rel": 39.277260742528966,
+   "wrong": 4,
+   "inaccurate": 4,
+   "worst": {
+    "index": 667180,
+    "x": "0x1.764f0c2819297p+3",
+    "arm": "-0x1.4d154dda8ce70p+1",
+    "oracle": "0x1.16759b29165cbp-4"
+   },
+   "verdict": "explained",
+   "note": "Library defect: yn recurs from the library's y0 and y1 (bessel/second_kind/mod.rs:309), so it inherits their errors; yn(31, x) agrees to 1e-15 for x <= 4.7 where the recurrence is dominated by the leading term, and is off by 1.3e-3 at x ~ 30."
+  },
+  {
+   "arm": "scirs2-special",
+   "function": "yn",
+   "type": "f64",
+   "order": 5,
+   "points": 8,
+   "max_rel": 0.7098746194574292,
+   "wrong": 4,
+   "inaccurate": 1,
+   "worst": {
+    "index": 136429,
+    "x": "0x1.38d8563341978p+2",
+    "arm": "-0x1.a71e3d11032a7p-1",
+    "oracle": "-0x1.eee949b97686fp-2"
+   },
+   "verdict": "explained",
+   "note": "Library defect: yn recurs from the library's y0 and y1 (bessel/second_kind/mod.rs:309), so it inherits their errors; yn(31, x) agrees to 1e-15 for x <= 4.7 where the recurrence is dominated by the leading term, and is off by 1.3e-3 at x ~ 30."
+  },
+  {
+   "arm": "scirs2-special",
+   "function": "yn",
+   "type": "f64",
+   "order": 10,
+   "points": 8,
+   "max_rel": 2.8993653188635453,
+   "wrong": 2,
+   "inaccurate": 1,
+   "worst": {
+    "index": 566178,
+    "x": "0x1.66d37bc1a0b45p+3",
+    "arm": "-0x1.43700b9cb277bp-1",
+    "oracle": "-0x1.4bc8f22ba6da2p-3"
+   },
+   "verdict": "explained",
+   "note": "Library defect: yn recurs from the library's y0 and y1 (bessel/second_kind/mod.rs:309), so it inherits their errors; yn(31, x) agrees to 1e-15 for x <= 4.7 where the recurrence is dominated by the leading term, and is off by 1.3e-3 at x ~ 30."
+  },
+  {
+   "arm": "scirs2-special",
+   "function": "yn",
+   "type": "f64",
+   "order": 20,
+   "points": 8,
+   "max_rel": 0.012029937764046678,
+   "wrong": 2,
+   "inaccurate": 0,
+   "worst": {
+    "index": 270129,
+    "x": "0x1.3fe279ed143d6p+5",
+    "arm": "0x1.60a7a0d8c16b8p-5",
+    "oracle": "0x1.64f2e931f838ap-5"
+   },
+   "verdict": "explained",
+   "note": "Library defect: yn recurs from the library's y0 and y1 (bessel/second_kind/mod.rs:309), so it inherits their errors; yn(31, x) agrees to 1e-15 for x <= 4.7 where the recurrence is dominated by the leading term, and is off by 1.3e-3 at x ~ 30."
+  },
+  {
+   "arm": "scirs2-special",
+   "function": "yn",
+   "type": "f64",
+   "order": 31,
+   "points": 8,
+   "max_rel": 9.125728032302044e-05,
+   "wrong": 0,
+   "inaccurate": 2,
+   "worst": {
+    "index": 498336,
+    "x": "0x1.ef9aa3311e595p+5",
+    "arm": "0x1.be246315fb0e7p-4",
+    "oracle": "0x1.be19f71d77ae9p-4"
+   },
+   "verdict": "inaccurate"
+  },
+  {
+   "arm": "scirs2-special",
+   "function": "yn",
+   "type": "f64",
+   "order": 32,
+   "points": 8,
+   "max_rel": 0.00010826104678781884,
+   "wrong": 0,
+   "inaccurate": 2,
+   "worst": {
+    "index": 745201,
+    "x": "0x1.ff9f7092004a4p+5",
+    "arm": "0x1.5990773d64298p-4",
+    "oracle": "0x1.5986e3ba4e95ep-4"
+   },
+   "verdict": "inaccurate"
+  },
+  {
+   "arm": "scirs2-special",
+   "function": "yn",
+   "type": "f64",
+   "order": 50,
+   "points": 8,
+   "max_rel": 0.0007573645253965546,
+   "wrong": 0,
+   "inaccurate": 2,
+   "worst": {
+    "index": 716693,
+    "x": "0x1.08ac329df5462p+5",
+    "arm": "-0x1.18e60584ee1bcp+13",
+    "oracle": "-0x1.18af99c5f2b96p+13"
+   },
+   "verdict": "inaccurate"
+  },
+  {
+   "arm": "scirs2-special",
+   "function": "yn",
+   "type": "f64",
+   "order": 51,
+   "points": 8,
+   "max_rel": 0.0023445766661071405,
+   "wrong": 1,
+   "inaccurate": 1,
+   "worst": {
+    "index": 964203,
+    "x": "0x1.9775182407f36p+6",
+    "arm": "0x1.63bd66d76a849p-5",
+    "oracle": "0x1.62e861c8dfdf6p-5"
+   },
+   "verdict": "explained",
+   "note": "Library defect: yn recurs from the library's y0 and y1 (bessel/second_kind/mod.rs:309), so it inherits their errors; yn(31, x) agrees to 1e-15 for x <= 4.7 where the recurrence is dominated by the leading term, and is off by 1.3e-3 at x ~ 30."
+  },
+  {
+   "arm": "scirs2-special",
+   "function": "yn",
+   "type": "f64",
+   "order": 100,
+   "points": 8,
+   "max_rel": 0.000971211020446908,
+   "wrong": 0,
+   "inaccurate": 3,
+   "worst": {
+    "index": 108991,
+    "x": "0x1.8fc0221576b43p+7",
+    "arm": "-0x1.f0cbc989f9960p-5",
+    "oracle": "-0x1.f05063819fd3ap-5"
+   },
+   "verdict": "inaccurate"
+  },
+  {
+   "arm": "scirs2-special",
+   "function": "yn",
+   "type": "f64",
+   "order": 200,
+   "points": 8,
+   "max_rel": 0.002104084964246957,
+   "wrong": 2,
+   "inaccurate": 4,
+   "worst": {
+    "index": 1042307,
+    "x": "0x1.d6f6f3efaa06dp+6",
+    "arm": "-0x1.7f0fd3ccc4068p+86",
+    "oracle": "-0x1.7e41ed0b3abcfp+86"
+   },
+   "verdict": "explained",
+   "note": "Library defect: yn recurs from the library's y0 and y1 (bessel/second_kind/mod.rs:309), so it inherits their errors; yn(31, x) agrees to 1e-15 for x <= 4.7 where the recurrence is dominated by the leading term, and is off by 1.3e-3 at x ~ 30."
+  },
+  {
+   "arm": "scirs2-special",
+   "function": "yn",
+   "type": "f64",
+   "order": 500,
+   "points": 8,
+   "max_rel": 0.004233668411497559,
+   "wrong": 4,
+   "inaccurate": 4,
+   "worst": {
+    "index": 114605,
+    "x": "0x1.042a50b532da3p+9",
+    "arm": "0x1.42d2b3054edd4p-7",
+    "oracle": "0x1.41764ae4bf7a0p-7"
+   },
+   "verdict": "explained",
+   "note": "Library defect: yn recurs from the library's y0 and y1 (bessel/second_kind/mod.rs:309), so it inherits their errors; yn(31, x) agrees to 1e-15 for x <= 4.7 where the recurrence is dominated by the leading term, and is off by 1.3e-3 at x ~ 30."
+  },
+  {
+   "arm": "scirs2-special",
+   "function": "yn",
+   "type": "f64",
+   "order": 1000,
+   "points": 8,
+   "max_rel": 0.0013528183040909822,
+   "wrong": 1,
+   "inaccurate": 7,
+   "worst": {
+    "index": 862623,
+    "x": "0x1.90ccee169cf78p+10",
+    "arm": "-0x1.2a2be11038ed0p-10",
+    "oracle": "-0x1.29c4c16851efap-10"
+   },
+   "verdict": "explained",
+   "note": "Library defect: yn recurs from the library's y0 and y1 (bessel/second_kind/mod.rs:309), so it inherits their errors; yn(31, x) agrees to 1e-15 for x <= 4.7 where the recurrence is dominated by the leading term, and is off by 1.3e-3 at x ~ 30."
+  },
+  {
+   "arm": "scirs2-special",
+   "function": "exp1",
+   "type": "f64",
+   "order": null,
+   "points": 8,
+   "max_rel": 0.3984355326681796,
+   "wrong": 4,
+   "inaccurate": 0,
+   "worst": {
+    "index": 690653,
+    "x": "0x1.e993dcadd5c05p+0",
+    "arm": "0x1.3c64dc023dea6p-4",
+    "oracle": "0x1.c47f3f2f06311p-5"
+   },
+   "verdict": "explained",
+   "note": "Library defect: exp1 for x > 1 uses a continued fraction (fn exp1_impl, scipy_compat.rs:62, the x > 1 branch from line 82) that gives exp1(1.912) = 0.07724 against E1 = 0.05524 (0.398 relative); the four points with x <= 1 (power series) agree to 4e-16, so the function is E1 and the mapping is right."
+  },
+  {
+   "arm": "scirs2-special",
+   "function": "expn",
+   "type": "f64",
+   "order": 0,
+   "points": 8,
+   "max_rel": 1.910076891775928e-16,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 971244,
+    "x": "0x1.f3e8f647df448p+0",
+    "arm": "0x1.2998f888566d5p-4",
+    "oracle": "0x1.2998f888566d6p-4"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "scirs2-special",
+   "function": "expn",
+   "type": "f64",
+   "order": 1,
+   "points": 8,
+   "max_rel": 0.37699585409708375,
+   "wrong": 4,
+   "inaccurate": 0,
+   "worst": {
+    "index": 519516,
+    "x": "0x1.0580f0b73b8dcp+1",
+    "arm": "0x1.03e9f9533cbf4p-4",
+    "oracle": "0x1.79823a79254bap-5"
+   },
+   "verdict": "explained",
+   "note": "Library defect: expn(n >= 2, x) is the forward recurrence E_{k+1} = (e^-x - x E_k)/k from the defective exp1 for x > 1 (scipy_compat.rs:193-200), unstable for x < n: expn(2, 1.944) = 0 against 0.0404; for x <= 0.77 expn(2, x) agrees to 5e-16. expn(1, .) is exp1 (above)."
+  },
+  {
+   "arm": "scirs2-special",
+   "function": "expn",
+   "type": "f64",
+   "order": 2,
+   "points": 8,
+   "max_rel": 1.0,
+   "wrong": 4,
+   "inaccurate": 0,
+   "worst": {
+    "index": 550436,
+    "x": "0x1.f19f919eb6b74p+0",
+    "arm": "0x0.0p+0",
+    "oracle": "0x1.4ae076a698674p-5"
+   },
+   "verdict": "explained",
+   "note": "Library defect: expn(n >= 2, x) is the forward recurrence E_{k+1} = (e^-x - x E_k)/k from the defective exp1 for x > 1 (scipy_compat.rs:193-200), unstable for x < n: expn(2, 1.944) = 0 against 0.0404; for x <= 0.77 expn(2, x) agrees to 5e-16. expn(1, .) is exp1 (above)."
+  },
+  {
+   "arm": "scirs2-special",
+   "function": "expn",
+   "type": "f64",
+   "order": 3,
+   "points": 8,
+   "max_rel": 15.42027942056165,
+   "wrong": 4,
+   "inaccurate": 0,
+   "worst": {
+    "index": 1029039,
+    "x": "0x1.ded4f7d6e767dp+4",
+    "arm": "0x1.c558fe0be84cap-45",
+    "oracle": "0x1.b9be7f354dc57p-49"
+   },
+   "verdict": "explained",
+   "note": "Library defect: expn(n >= 2, x) is the forward recurrence E_{k+1} = (e^-x - x E_k)/k from the defective exp1 for x > 1 (scipy_compat.rs:193-200), unstable for x < n: expn(2, 1.944) = 0 against 0.0404; for x <= 0.77 expn(2, x) agrees to 5e-16. expn(1, .) is exp1 (above)."
+  },
+  {
+   "arm": "scirs2-special",
+   "function": "expn",
+   "type": "f64",
+   "order": 5,
+   "points": 8,
+   "max_rel": 1227.7273967850203,
+   "wrong": 4,
+   "inaccurate": 0,
+   "worst": {
+    "index": 61187,
+    "x": "0x1.dff883f06bf85p+4",
+    "arm": "0x1.d105ab79003d1p-39",
+    "oracle": "0x1.838a962fe74f9p-49"
+   },
+   "verdict": "explained",
+   "note": "Library defect: expn(n >= 2, x) is the forward recurrence E_{k+1} = (e^-x - x E_k)/k from the defective exp1 for x > 1 (scipy_compat.rs:193-200), unstable for x < n: expn(2, 1.944) = 0 against 0.0404; for x <= 0.77 expn(2, x) agrees to 5e-16. expn(1, .) is exp1 (above)."
+  },
+  {
+   "arm": "scirs2-special",
+   "function": "expn",
+   "type": "f64",
+   "order": 10,
+   "points": 8,
+   "max_rel": 2244493.1801990643,
+   "wrong": 4,
+   "inaccurate": 0,
+   "worst": {
+    "index": 217279,
+    "x": "0x1.dfd568d29bdcdp+4",
+    "arm": "-0x1.6ee8b19040b0ap-28",
+    "oracle": "0x1.56d2b955e0a64p-49"
+   },
+   "verdict": "explained",
+   "note": "Library defect: expn(n >= 2, x) is the forward recurrence E_{k+1} = (e^-x - x E_k)/k from the defective exp1 for x > 1 (scipy_compat.rs:193-200), unstable for x < n: expn(2, 1.944) = 0 against 0.0404; for x <= 0.77 expn(2, x) agrees to 5e-16. expn(1, .) is exp1 (above)."
+  },
+  {
+   "arm": "scirs2-special",
+   "function": "expn",
+   "type": "f64",
+   "order": 20,
+   "points": 8,
+   "max_rel": 795005937711.5924,
+   "wrong": 3,
+   "inaccurate": 0,
+   "worst": {
+    "index": 194436,
+    "x": "0x1.3fced0b06ecddp+5",
+    "arm": "-0x1.f232c2d21820dp-25",
+    "oracle": "0x1.588287ca4bad9p-64"
+   },
+   "verdict": "explained",
+   "note": "Library defect: expn(n >= 2, x) is the forward recurrence E_{k+1} = (e^-x - x E_k)/k from the defective exp1 for x > 1 (scipy_compat.rs:193-200), unstable for x < n: expn(2, 1.944) = 0 against 0.0404; for x <= 0.77 expn(2, x) agrees to 5e-16. expn(1, .) is exp1 (above)."
+  },
+  {
+   "arm": "scirs2-special",
+   "function": "expn",
+   "type": "f64",
+   "order": 31,
+   "points": 8,
+   "max_rel": 5.187249093742954e+19,
+   "wrong": 2,
+   "inaccurate": 1,
+   "worst": {
+    "index": 305318,
+    "x": "0x1.efee57f3c6338p+5",
+    "arm": "0x1.6fdd5ff7aa3bcp-31",
+    "oracle": "0x1.05a3528319af4p-96"
+   },
+   "verdict": "explained",
+   "note": "Library defect: expn(n >= 2, x) is the forward recurrence E_{k+1} = (e^-x - x E_k)/k from the defective exp1 for x > 1 (scipy_compat.rs:193-200), unstable for x < n: expn(2, 1.944) = 0 against 0.0404; for x <= 0.77 expn(2, x) agrees to 5e-16. expn(1, .) is exp1 (above)."
+  },
+  {
+   "arm": "scirs2-special",
+   "function": "expn",
+   "type": "f64",
+   "order": 32,
+   "points": 8,
+   "max_rel": 2.5564142141660814e+20,
+   "wrong": 2,
+   "inaccurate": 1,
+   "worst": {
+    "index": 829333,
+    "x": "0x1.ff0a8c60772c5p+5",
+    "arm": "-0x1.09ee58f5ac558p-31",
+    "oracle": "0x1.33071599c3699p-99"
+   },
+   "verdict": "explained",
+   "note": "Library defect: expn(n >= 2, x) is the forward recurrence E_{k+1} = (e^-x - x E_k)/k from the defective exp1 for x > 1 (scipy_compat.rs:193-200), unstable for x < n: expn(2, 1.944) = 0 against 0.0404; for x <= 0.77 expn(2, x) agrees to 5e-16. expn(1, .) is exp1 (above)."
+  },
+  {
+   "arm": "scirs2-special",
+   "function": "expn",
+   "type": "f64",
+   "order": 50,
+   "points": 8,
+   "max_rel": 2.1086011597587586e+33,
+   "wrong": 2,
+   "inaccurate": 1,
+   "worst": {
+    "index": 71495,
+    "x": "0x1.8edf16f23aa65p+6",
+    "arm": "-0x1.87f439c3ea2a1p-41",
+    "oracle": "0x1.e294b9fcbe4f7p-152"
+   },
+   "verdict": "explained",
+   "note": "Library defect: expn(n >= 2, x) is the forward recurrence E_{k+1} = (e^-x - x E_k)/k from the defective exp1 for x > 1 (scipy_compat.rs:193-200), unstable for x < n: expn(2, 1.944) = 0 against 0.0404; for x <= 0.77 expn(2, x) agrees to 5e-16. expn(1, .) is exp1 (above)."
+  },
+  {
+   "arm": "scirs2-special",
+   "function": "expn",
+   "type": "f64",
+   "order": 51,
+   "points": 8,
+   "max_rel": 1.2475276260737474e+34,
+   "wrong": 2,
+   "inaccurate": 0,
+   "worst": {
+    "index": 330552,
+    "x": "0x1.97d326deeb153p+6",
+    "arm": "0x1.e411522e93ffbp-42",
+    "oracle": "0x1.92f1d567d4fcap-155"
+   },
+   "verdict": "explained",
+   "note": "Library defect: expn(n >= 2, x) is the forward recurrence E_{k+1} = (e^-x - x E_k)/k from the defective exp1 for x > 1 (scipy_compat.rs:193-200), unstable for x < n: expn(2, 1.944) = 0 against 0.0404; for x <= 0.77 expn(2, x) agrees to 5e-16. expn(1, .) is exp1 (above)."
+  },
+  {
+   "arm": "scirs2-special",
+   "function": "expn",
+   "type": "f64",
+   "order": 100,
+   "points": 8,
+   "max_rel": 4.585167374489652e+69,
+   "wrong": 2,
+   "inaccurate": 0,
+   "worst": {
+    "index": 793770,
+    "x": "0x1.8f9d57364b1f2p+7",
+    "arm": "-0x1.e54adcd3d351bp-66",
+    "oracle": "0x1.6d3d38f1534ddp-297"
+   },
+   "verdict": "explained",
+   "note": "Library defect: expn(n >= 2, x) is the forward recurrence E_{k+1} = (e^-x - x E_k)/k from the defective exp1 for x > 1 (scipy_compat.rs:193-200), unstable for x < n: expn(2, 1.944) = 0 against 0.0404; for x <= 0.77 expn(2, x) agrees to 5e-16. expn(1, .) is exp1 (above)."
+  },
+  {
+   "arm": "scirs2-special",
+   "function": "expn",
+   "type": "f64",
+   "order": 200,
+   "points": 8,
+   "max_rel": 4.7206298468482316e+142,
+   "wrong": 2,
+   "inaccurate": 0,
+   "worst": {
+    "index": 765917,
+    "x": "0x1.8f7ad6c341853p+8",
+    "arm": "-0x1.516c93b102eb5p-112",
+    "oracle": "0x1.5ca7512af1081p-586"
+   },
+   "verdict": "explained",
+   "note": "Library defect: expn(n >= 2, x) is the forward recurrence E_{k+1} = (e^-x - x E_k)/k from the defective exp1 for x > 1 (scipy_compat.rs:193-200), unstable for x < n: expn(2, 1.944) = 0 against 0.0404; for x <= 0.77 expn(2, x) agrees to 5e-16. expn(1, .) is exp1 (above)."
+  },
+  {
+   "arm": "scirs2-special",
+   "function": "expn",
+   "type": "f64",
+   "order": 500,
+   "points": 8,
+   "max_rel": 1.342617768737724e+265,
+   "wrong": 1,
+   "inaccurate": 0,
+   "worst": {
+    "index": 57819,
+    "x": "0x1.3e360659dc737p+9",
+    "arm": "-0x1.574b984ac2907p-48",
+    "oracle": "0x1.9c3b6062f1b33p-929"
+   },
+   "verdict": "explained",
+   "note": "Library defect: expn(n >= 2, x) is the forward recurrence E_{k+1} = (e^-x - x E_k)/k from the defective exp1 for x > 1 (scipy_compat.rs:193-200), unstable for x < n: expn(2, 1.944) = 0 against 0.0404; for x <= 0.77 expn(2, x) agrees to 5e-16. expn(1, .) is exp1 (above)."
+  },
+  {
+   "arm": "scirs2-special",
+   "function": "expn",
+   "type": "f64",
+   "order": 1000,
+   "points": 8,
+   "max_rel": 1.5196108135077484e+234,
+   "wrong": 1,
+   "inaccurate": 0,
+   "worst": {
+    "index": 772042,
+    "x": "0x1.3e632c993612cp+9",
+    "arm": "-0x1.80862d22a84f1p-152",
+    "oracle": "0x1.924789e26f910p-930"
+   },
+   "verdict": "explained",
+   "note": "Library defect: expn(n >= 2, x) is the forward recurrence E_{k+1} = (e^-x - x E_k)/k from the defective exp1 for x > 1 (scipy_compat.rs:193-200), unstable for x < n: expn(2, 1.944) = 0 against 0.0404; for x <= 0.77 expn(2, x) agrees to 5e-16. expn(1, .) is exp1 (above)."
+  },
+  {
+   "arm": "scirs2-special",
+   "function": "si",
+   "type": "f64",
+   "order": null,
+   "points": 8,
+   "max_rel": 0.05100884297578184,
+   "wrong": 2,
+   "inaccurate": 0,
+   "worst": {
+    "index": 253625,
+    "x": "0x1.df6283ec05e2ap+4",
+    "arm": "0x1.7cf07167c6b9bp+0",
+    "oracle": "0x1.916a39a6a029ep+0"
+   },
+   "verdict": "explained",
+   "note": "Library defect: the large-|x| branch (logint.rs:448-468, five terms, \"Use a few terms for efficiency\") gives si(29.96) = 1.4880 against 1.5680; the six points with |x| <= 5 agree to 2e-16 and Si is odd as it should be."
+  },
+  {
+   "arm": "scirs2-special",
+   "function": "ci",
+   "type": "f64",
+   "order": null,
+   "points": 8,
+   "max_rel": Infinity,
+   "wrong": 5,
+   "inaccurate": 0,
+   "worst": {
+    "index": 719462,
+    "x": "-0x1.dfa8754f9004bp+4",
+    "arm": "nan",
+    "oracle": "-0x1.0f70bde29d504p-5"
+   },
+   "verdict": "explained",
+   "note": "Library domain and defect: ci returns Err for x <= 0 (logint.rs:494-500, \"defined only for x > 0\"; documented \"must be positive\"), so the canonical real part Ci(x < 0) is not provided and those points are NaN with status 1; ci(29.98) = 0.1004 against -0.0331 (large-x branch). The x in (0, 4.4] points agree to 2.3e-15."
+  },
+  {
+   "arm": "scirs2-special",
+   "function": "shi",
+   "type": "f64",
+   "order": null,
+   "points": 8,
+   "max_rel": 109.85439801366958,
+   "wrong": 7,
+   "inaccurate": 1,
+   "worst": {
+    "index": 14509,
+    "x": "0x1.9cfe0162d3ebcp-1",
+    "arm": "0x1.72db1613b8663p+6",
+    "oracle": "0x1.ac371a3ee92cdp-1"
+   },
+   "verdict": "explained",
+   "note": "Library defect: shi is wrong almost everywhere (shi(0.8066) = 92.7 against 0.836); its own documentation asserts `shi(1.5) < -1.0` (logint.rs:574-575) while Shi(1.5) = 1.705. The call is scirs2_special::shi(x); no convention gives these values."
+  },
+  {
+   "arm": "scirs2-special",
+   "function": "chi",
+   "type": "f64",
+   "order": null,
+   "points": 8,
+   "max_rel": Infinity,
+   "wrong": 7,
+   "inaccurate": 1,
+   "worst": {
+    "index": 760285,
+    "x": "-0x1.df98d7dcd8a4fp+4",
+    "arm": "nan",
+    "oracle": "0x1.4f60fda73de3ep+37"
+   },
+   "verdict": "explained",
+   "note": "Library domain and defect: chi returns Err for x <= 0 (logint.rs:639-645; doc example `chi(0.0).is_err()`), so Chi(x < 0), the canonical real part, is NaN with status 1; for x > 0 it is wrong for 0.5 <= x < 20, where it is (Ei_pade(x) + Ei_pade(-x))/2 (logint.rs:667-670): chi(0.678) = 56.9 against 0.306; below 0.5 it is gamma + ln x + x^2/4 (logint.rs:656-659), chi(0.1077) within 9e-7. logint.rs:647-654 return fixed constants within 1e-3 of 0.5, 1 and 2."
+  },
+  {
+   "arm": "scirs2-special",
+   "function": "spence",
+   "type": "f64",
+   "order": null,
+   "points": 8,
+   "max_rel": Infinity,
+   "wrong": 7,
+   "inaccurate": 0,
+   "worst": {
+    "index": 791990,
+    "x": "0x1.ee91054adc0f0p+0",
+    "arm": "nan",
+    "oracle": "-0x1.8cb3bbdb55066p-1"
+   },
+   "verdict": "explained",
+   "note": "Library defect: for 1 < x <= 2 spence calls polylog(2, x) with x > 1 (logint.rs:977-980), which fails, so spence(1.932) is NaN with status 1; spence(0.783) agrees to 1.2e-16, and the documented spence(0) = pi^2/6, spence(1) = 0 fix the convention as SciPy's Li2(1 - x); spence(0.05) = 1.7405 against 1.4404 is a further defect of polylog near 1."
+  },
+  {
+   "arm": "scirs2-special",
+   "function": "exprel",
+   "type": "f64",
+   "order": null,
+   "points": 8,
+   "max_rel": 1.6573107968287844e-16,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 877236,
+    "x": "-0x1.b9d42042e8a7fp-1",
+    "arm": "0x1.56fc62194b04cp-1",
+    "oracle": "0x1.56fc62194b04dp-1"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "scirs2-special",
+   "function": "lambertw0",
+   "type": "f64",
+   "order": null,
+   "points": 8,
+   "max_rel": 1.7403055379981126e-08,
+   "wrong": 0,
+   "inaccurate": 2,
+   "worst": {
+    "index": 493625,
+    "x": "-0x1.70a3c627471d2p-2",
+    "arm": "-0x1.9cb6b4582ab08p-1",
+    "oracle": "-0x1.9cb6b3dfaa2d4p-1"
+   },
+   "verdict": "inaccurate"
+  },
+  {
+   "arm": "russell_lab",
+   "function": "j0",
+   "type": "f64",
+   "order": null,
+   "points": 8,
+   "max_rel": 1.2775041842781235e-16,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 1024258,
+    "x": "-0x1.380f8e1c193e7p+2",
+    "arm": "-0x1.bcf4f19a7037bp-3",
+    "oracle": "-0x1.bcf4f19a7037cp-3"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "russell_lab",
+   "function": "j1",
+   "type": "f64",
+   "order": null,
+   "points": 8,
+   "max_rel": 2.4928868586505826e-16,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 734197,
+    "x": "0x1.dea4dc21e3308p+4",
+    "arm": "-0x1.c80b7f97d10fap-4",
+    "oracle": "-0x1.c80b7f97d10f8p-4"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "russell_lab",
+   "function": "y0",
+   "type": "f64",
+   "order": null,
+   "points": 8,
+   "max_rel": 2.0237975824986247e-16,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 770939,
+    "x": "0x1.8003617e5cf93p-1",
+    "arm": "-0x1.18e0016159888p-3",
+    "oracle": "-0x1.18e0016159887p-3"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "russell_lab",
+   "function": "y1",
+   "type": "f64",
+   "order": null,
+   "points": 8,
+   "max_rel": 1.9820201275744784e-16,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 351877,
+    "x": "0x1.3b465520df82ep-2",
+    "arm": "-0x1.1ecb9d211d5f6p+1",
+    "oracle": "-0x1.1ecb9d211d5f7p+1"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "russell_lab",
+   "function": "i0",
+   "type": "f64",
+   "order": null,
+   "points": 8,
+   "max_rel": 7.333791107009048e-16,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 153015,
+    "x": "-0x1.2778d08cb1807p+2",
+    "arm": "0x1.360920e8af69cp+4",
+    "oracle": "0x1.360920e8af698p+4"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "russell_lab",
+   "function": "i1",
+   "type": "f64",
+   "order": null,
+   "points": 8,
+   "max_rel": 3.241974987749448e-16,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 855994,
+    "x": "0x1.dfab54ae43e37p+4",
+    "arm": "0x1.5eabea5c78187p+39",
+    "oracle": "0x1.5eabea5c78185p+39"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "russell_lab",
+   "function": "k0",
+   "type": "f64",
+   "order": null,
+   "points": 8,
+   "max_rel": 6.234879565684391e-16,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 942333,
+    "x": "0x1.df009a216dd1ap+0",
+    "arm": "0x1.11829640ddc85p-3",
+    "oracle": "0x1.11829640ddc88p-3"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "russell_lab",
+   "function": "k1",
+   "type": "f64",
+   "order": null,
+   "points": 8,
+   "max_rel": 1.4752246492489615e-15,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 828702,
+    "x": "0x1.8b6982a3cafb2p+3",
+    "arm": "0x1.a7da3b4cbda6ep-20",
+    "oracle": "0x1.a7da3b4cbda63p-20"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "russell_lab",
+   "function": "kn",
+   "type": "f64",
+   "order": 0,
+   "points": 8,
+   "max_rel": 5.587199064462702e-16,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 657150,
+    "x": "0x1.4a1d9a4ac086ep+2",
+    "arm": "0x1.96f46549987ecp-9",
+    "oracle": "0x1.96f46549987f0p-9"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "russell_lab",
+   "function": "kn",
+   "type": "f64",
+   "order": 1,
+   "points": 8,
+   "max_rel": 1.607182755809617e-15,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 138355,
+    "x": "0x1.8b5efdf32da2bp+3",
+    "arm": "0x1.a86b9a5e85f10p-20",
+    "oracle": "0x1.a86b9a5e85f04p-20"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "russell_lab",
+   "function": "kn",
+   "type": "f64",
+   "order": 2,
+   "points": 8,
+   "max_rel": 6.277101670864812e-16,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 108429,
+    "x": "0x1.ca9f369d15287p+0",
+    "arm": "0x1.6a3a279bc0c42p-2",
+    "oracle": "0x1.6a3a279bc0c3ep-2"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "russell_lab",
+   "function": "kn",
+   "type": "f64",
+   "order": 3,
+   "points": 8,
+   "max_rel": 1.049354433798174e-15,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 809217,
+    "x": "0x1.7f46c4e217aefp+3",
+    "arm": "0x1.b15bf19792d2fp-19",
+    "oracle": "0x1.b15bf19792d27p-19"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "russell_lab",
+   "function": "kn",
+   "type": "f64",
+   "order": 5,
+   "points": 8,
+   "max_rel": 1.0932217282877126e-15,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 114852,
+    "x": "0x1.f7c7ea2be5ac4p-4",
+    "arm": "0x1.9ff84c7064439p+23",
+    "oracle": "0x1.9ff84c7064441p+23"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "russell_lab",
+   "function": "kn",
+   "type": "f64",
+   "order": 10,
+   "points": 8,
+   "max_rel": 8.784847117876728e-16,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 83346,
+    "x": "0x1.ecf0f88f18842p-4",
+    "arm": "0x1.02d3297ed85f2p+58",
+    "oracle": "0x1.02d3297ed85f6p+58"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "russell_lab",
+   "function": "kn",
+   "type": "f64",
+   "order": 20,
+   "points": 8,
+   "max_rel": 4.436423388090169e-16,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 4698,
+    "x": "0x1.100aa5ab86704p-3",
+    "arm": "0x1.00420350d7613p+134",
+    "oracle": "0x1.00420350d7615p+134"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "russell_lab",
+   "function": "kn",
+   "type": "f64",
+   "order": 31,
+   "points": 8,
+   "max_rel": 1.5779558314447572e-15,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 643040,
+    "x": "0x1.1ec8db3f06486p-3",
+    "arm": "0x1.8c420bb0c100bp+225",
+    "oracle": "0x1.8c420bb0c1000p+225"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "russell_lab",
+   "function": "kn",
+   "type": "f64",
+   "order": 32,
+   "points": 8,
+   "max_rel": 1.8313999941239133e-15,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 560723,
+    "x": "0x1.827bb5d9d98cfp+1",
+    "arm": "0x1.747573479f29cp+92",
+    "oracle": "0x1.747573479f290p+92"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "russell_lab",
+   "function": "kn",
+   "type": "f64",
+   "order": 50,
+   "points": 8,
+   "max_rel": 4.149637285810071e-15,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 121248,
+    "x": "0x1.f58067925fefbp+1",
+    "arm": "0x1.ed2483f111fcdp+158",
+    "oracle": "0x1.ed2483f111ff1p+158"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "russell_lab",
+   "function": "kn",
+   "type": "f64",
+   "order": 51,
+   "points": 8,
+   "max_rel": 3.5568243900657485e-15,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 536069,
+    "x": "0x1.57210cf43521ap+0",
+    "arm": "0x1.8f89a75c10f6cp+242",
+    "oracle": "0x1.8f89a75c10f53p+242"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "russell_lab",
+   "function": "kn",
+   "type": "f64",
+   "order": 100,
+   "points": 8,
+   "max_rel": 9.152975592844837e-15,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 136212,
+    "x": "0x1.d4c7e001398adp-4",
+    "arm": "0x1.cb915c561b522p+929",
+    "oracle": "0x1.cb915c561b4d8p+929"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "russell_lab",
+   "function": "kn",
+   "type": "f64",
+   "order": 200,
+   "points": 8,
+   "max_rel": 1.1925190473685606e-14,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 971802,
+    "x": "0x1.df166d2e5f3adp+6",
+    "arm": "0x1.f480064f84baap+30",
+    "oracle": "0x1.f480064f84b41p+30"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "russell_lab",
+   "function": "kn",
+   "type": "f64",
+   "order": 500,
+   "points": 8,
+   "max_rel": 1.0,
+   "wrong": 1,
+   "inaccurate": 0,
+   "worst": {
+    "index": 686373,
+    "x": "0x1.8ca5426163773p+9",
+    "arm": "0x0.0p+0",
+    "oracle": "0x1.64e9e0fa90756p-929"
+   },
+   "verdict": "explained",
+   "note": "Library limit: bessel_kn recurs upward from K0, K1 (src/math/bessel_mod.rs:266-287), which underflow above x ~ 745: bessel_kn(1000, 786.1) = 0 against 1.1e-93; the other points agree to 2e-14."
+  },
+  {
+   "arm": "russell_lab",
+   "function": "kn",
+   "type": "f64",
+   "order": 1000,
+   "points": 8,
+   "max_rel": 1.0,
+   "wrong": 3,
+   "inaccurate": 0,
+   "worst": {
+    "index": 451389,
+    "x": "0x1.890ed8e018593p+9",
+    "arm": "0x0.0p+0",
+    "oracle": "0x1.2878366a4a18bp-309"
+   },
+   "verdict": "explained",
+   "note": "Library limit: bessel_kn recurs upward from K0, K1 (src/math/bessel_mod.rs:266-287), which underflow above x ~ 745: bessel_kn(1000, 786.1) = 0 against 1.1e-93; the other points agree to 2e-14."
+  },
+  {
+   "arm": "russell_lab",
+   "function": "yn",
+   "type": "f64",
+   "order": 0,
+   "points": 8,
+   "max_rel": 2.401417034837257e-16,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 968514,
+    "x": "0x1.bcd94437bdcb7p+0",
+    "arm": "0x1.d96a673d76472p-2",
+    "oracle": "0x1.d96a673d76470p-2"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "russell_lab",
+   "function": "yn",
+   "type": "f64",
+   "order": 1,
+   "points": 8,
+   "max_rel": 2.7803233763421406e-16,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 852110,
+    "x": "0x1.99fb276f7bd68p-5",
+    "arm": "-0x1.98e5dc79aa4abp+3",
+    "oracle": "-0x1.98e5dc79aa4a9p+3"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "russell_lab",
+   "function": "yn",
+   "type": "f64",
+   "order": 2,
+   "points": 8,
+   "max_rel": 4.45111862026041e-16,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 128866,
+    "x": "0x1.24407ac39d63ep-2",
+    "arm": "-0x1.fed2dc1d32f06p+3",
+    "oracle": "-0x1.fed2dc1d32f02p+3"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "russell_lab",
+   "function": "yn",
+   "type": "f64",
+   "order": 3,
+   "points": 8,
+   "max_rel": 3.579290886554833e-16,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 985150,
+    "x": "0x1.46b9d221077b8p-2",
+    "arm": "-0x1.3d9fb8c376988p+7",
+    "oracle": "-0x1.3d9fb8c37698ap+7"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "russell_lab",
+   "function": "yn",
+   "type": "f64",
+   "order": 5,
+   "points": 8,
+   "max_rel": 3.0669836307903454e-16,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 862707,
+    "x": "0x1.9a20ee3b8c716p-5",
+    "arm": "-0x1.72adfca749466p+29",
+    "oracle": "-0x1.72adfca749464p+29"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "russell_lab",
+   "function": "yn",
+   "type": "f64",
+   "order": 10,
+   "points": 8,
+   "max_rel": 8.835075729527415e-16,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 388842,
+    "x": "0x1.9a6f95dbbb7b2p-5",
+    "arm": "-0x1.015a783ee7554p+70",
+    "oracle": "-0x1.015a783ee7550p+70"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "russell_lab",
+   "function": "yn",
+   "type": "f64",
+   "order": 20,
+   "points": 8,
+   "max_rel": 7.335062445662851e-16,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 529557,
+    "x": "0x1.4911a352c5000p-2",
+    "arm": "-0x1.d0f90edaa4101p+107",
+    "oracle": "-0x1.d0f90edaa40fbp+107"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "russell_lab",
+   "function": "yn",
+   "type": "f64",
+   "order": 31,
+   "points": 8,
+   "max_rel": 9.162070073455052e-16,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 985363,
+    "x": "0x1.781e4ccb6e3c7p+1",
+    "arm": "-0x1.f0563f718083fp+88",
+    "oracle": "-0x1.f0563f7180847p+88"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "russell_lab",
+   "function": "yn",
+   "type": "f64",
+   "order": 32,
+   "points": 8,
+   "max_rel": 8.063047020601366e-16,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 874708,
+    "x": "0x1.0d0105df00fb6p-3",
+    "arm": "-0x1.a6fdf9c728f23p+236",
+    "oracle": "-0x1.a6fdf9c728f29p+236"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "russell_lab",
+   "function": "yn",
+   "type": "f64",
+   "order": 50,
+   "points": 8,
+   "max_rel": 1.189185403306643e-15,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 144122,
+    "x": "0x1.bebe9a07985a9p-2",
+    "arm": "-0x1.ae33e40fbbb62p+316",
+    "oracle": "-0x1.ae33e40fbbb59p+316"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "russell_lab",
+   "function": "yn",
+   "type": "f64",
+   "order": 51,
+   "points": 8,
+   "max_rel": 1.1211475120227326e-15,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 964203,
+    "x": "0x1.9775182407f36p+6",
+    "arm": "0x1.62e861c8dfdfdp-5",
+    "oracle": "0x1.62e861c8dfdf6p-5"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "russell_lab",
+   "function": "yn",
+   "type": "f64",
+   "order": 100,
+   "points": 8,
+   "max_rel": 1.5985584264870797e-15,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 663699,
+    "x": "0x1.e21b30c8443d3p-1",
+    "arm": "-0x1.1c7930c034ce6p+625",
+    "oracle": "-0x1.1c7930c034ceep+625"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "russell_lab",
+   "function": "yn",
+   "type": "f64",
+   "order": 200,
+   "points": 8,
+   "max_rel": 3.1550636928104295e-15,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 701711,
+    "x": "0x1.35a4cb0f255cfp+4",
+    "arm": "-0x1.d46e466e4e27ep+581",
+    "oracle": "-0x1.d46e466e4e298p+581"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "russell_lab",
+   "function": "yn",
+   "type": "f64",
+   "order": 500,
+   "points": 8,
+   "max_rel": 1.0963320980961115e-14,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 114605,
+    "x": "0x1.042a50b532da3p+9",
+    "arm": "0x1.41764ae4bf762p-7",
+    "oracle": "0x1.41764ae4bf7a0p-7"
+   },
+   "verdict": "ok"
+  },
+  {
+   "arm": "russell_lab",
+   "function": "yn",
+   "type": "f64",
+   "order": 1000,
+   "points": 8,
+   "max_rel": 8.017715042023213e-15,
+   "wrong": 0,
+   "inaccurate": 0,
+   "worst": {
+    "index": 862623,
+    "x": "0x1.90ccee169cf78p+10",
+    "arm": "-0x1.29c4c16851ed0p-10",
+    "oracle": "-0x1.29c4c16851efap-10"
+   },
+   "verdict": "ok"
+  }
+ ]
+}
