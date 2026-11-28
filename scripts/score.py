@@ -10,9 +10,11 @@ Layout read:
 * `<eval-root>/<arm>/<set>/<stem>.out`: the arm's `eval` output for `inputs/data/<set>/<stem>.bin`
   (docs/arm-contract.md layout), and the optional `<stem>.out.status` sidecar;
 * `oracle/data/<set>/<stem>.npy` (oracle/oracle.py) and `inputs/data/<set>/<stem>.bin`;
-* optional `arms/<arm>/contract.yaml`: the arm's documented classification contract, a list of
-  `{function, input: nan|+inf|-inf|+0|-0|negative, expected: <class>}` (classes:
-  `finite +0 -0 0 +inf -inf nan`).
+* optional `arms/<arm>/contract.yaml`: the arm's documented values at special inputs, a list of
+  `{function, input, expected, source}` rules, optionally limited by `type: f64|df64` and
+  `orders: [n, ...]`. `input` is `nan|+inf|-inf|+0|-0|negative` or one exact input as a hex float;
+  `expected` is a class (`finite +0 -0 0 +inf -inf nan`) or an exact hex-float value. A file
+  with no rule for a function scores that function's contract as "no rule".
 
 Writes `<out>/score.json` (every number) and `<out>/tables.md` (generated: one table per
 function, type and set, rows are arms, an arm without the function is "not provided"; then the
@@ -36,10 +38,11 @@ from benchlib import fp, meta, scoring  # noqa: E402
 from benchlib.functions import FUNCS, file_keys, stem  # noqa: E402
 
 
-def load_contract(arm_dir: Path, arm: str) -> dict[str, list[dict]]:
+def load_contract(arm_dir: Path, arm: str) -> dict[str, list[dict]] | None:
+    """The arm's rules by function, or None when the arm has no contract file."""
     p = arm_dir / arm / "contract.yaml"
     if not p.exists():
-        return {}
+        return None
     rules: dict[str, list[dict]] = {}
     for r in yaml.safe_load(p.read_text()) or []:
         rules.setdefault(r["function"], []).append(r)
@@ -52,7 +55,8 @@ def input_hexes(x: np.ndarray, typ: str) -> list[str]:
     return [f"({float.hex(float(h))}, {float.hex(float(l))})" for h, l in zip(x[0::2], x[1::2])]
 
 
-def score_file(arm_out: Path, rec: np.ndarray, x: np.ndarray, typ: str, name: str, tags, rules):
+def score_file(arm_out: Path, rec: np.ndarray, x: np.ndarray, typ: str, name: str, tags, rules,
+               order: int | None = None, has_contract: bool = False):
     a = np.fromfile(arm_out, dtype="<f8")
     n = len(rec)
     want = n if typ == "f64" else 2 * n
@@ -61,17 +65,20 @@ def score_file(arm_out: Path, rec: np.ndarray, x: np.ndarray, typ: str, name: st
     hexes = input_hexes(x, typ)
     if typ == "f64":
         res = scoring.score_f64(a, rec, hexes, FUNCS[name].condition_aware)
-        hi, ac = x, scoring.value_class(a)
+        hi, av = x, a
     else:
         res = scoring.score_df64(a[0::2], a[1::2], rec, hexes)
-        hi, ac = x[0::2], scoring.value_class(a[0::2])
+        hi, av = x[0::2], a[0::2]
+    ac = scoring.value_class(av)
     status = arm_out.with_name(arm_out.name + ".status")
     if status.exists():
         st = np.fromfile(status, dtype=np.uint8)
         res["status_errors"] = int((st != 0).sum()) if st.size == n else f"bad size {st.size}"
-    res["contract"] = (
-        scoring.contract_mismatch(rules, hi, ac) if rules else "no contract file"
-    )
+    applicable = [r for r in rules if scoring.rule_applies(r, typ, order)]
+    if applicable:
+        res["contract"] = scoring.contract_mismatch(applicable, hi, ac, av, typ, order)
+    else:
+        res["contract"] = "no rule" if has_contract else "no contract file"
     if tags is not None:
         for key in ("ulp", "ulp_condition_aware", "rel_2^-106", "rel_2^-106_below_2^-969"):
             if key in res and res[key].get("n"):
@@ -114,8 +121,10 @@ def main() -> None:
                     if not out.exists():
                         cell[arm] = "not provided"
                         continue
+                    con = contracts[arm]
                     cell[arm] = score_file(
-                        out, rec, x, typ, name, tags, contracts[arm].get(name, [])
+                        out, rec, x, typ, name, tags, (con or {}).get(name, []),
+                        order=order, has_contract=con is not None,
                     )
                 results.setdefault(set_, {})[st] = cell
 

@@ -129,8 +129,20 @@ def class_table(oc: np.ndarray, ac: np.ndarray) -> dict:
     return {"classified": int(oc.size), "mismatch": int((~m).sum()), "pairs": pairs}
 
 
+def _hexfloat(s: str) -> float | None:
+    t = s.lstrip("+-")
+    if not t.startswith("0x"):
+        return None
+    return float.fromhex(s)
+
+
 def input_selector_mask(sel: str, hi: np.ndarray) -> np.ndarray:
-    """Inputs named by a contract rule: nan, +inf, -inf, +0, -0, negative (finite x < 0)."""
+    """Inputs named by a contract rule: nan, +inf, -inf, +0, -0, negative (finite x < 0), or one
+    exact input given as a hexadecimal float (for example `-0x1.78b56362cef38p-2`, compared with
+    the `hi` word)."""
+    v = _hexfloat(sel)
+    if v is not None:
+        return hi == v
     neg = np.signbit(hi)
     return {
         "nan": np.isnan(hi),
@@ -145,21 +157,50 @@ def input_selector_mask(sel: str, hi: np.ndarray) -> np.ndarray:
 CLASS_BY_NAME = {v: k for k, v in CLS_NAMES.items()}
 
 
-def contract_mismatch(rules: list[dict], hi: np.ndarray, ac: np.ndarray) -> dict:
-    """Each rule `{input: <selector>, expected: <class name>}` checked on the matching inputs."""
-    out = {"rules": len(rules), "checked": 0, "mismatch": 0, "details": []}
+def rule_applies(r: dict, typ: str | None, order: int | None) -> bool:
+    """A rule may be limited to one type (`type: f64|df64`) and to some orders (`orders: [..]`)."""
+    if r.get("type") is not None and typ is not None and r["type"] != typ:
+        return False
+    if r.get("orders") is not None and order is not None and order not in r["orders"]:
+        return False
+    return True
+
+
+def contract_mismatch(
+    rules: list[dict],
+    hi: np.ndarray,
+    ac: np.ndarray,
+    a: np.ndarray | None = None,
+    typ: str | None = None,
+    order: int | None = None,
+) -> dict:
+    """Each rule `{input: <selector>, expected: <class name or hex value>}` checked on the matching
+    inputs. A class name (`finite +0 -0 0 +inf -inf nan`) is compared by class; a hexadecimal
+    float is an exact value of the result (its `hi` word for df64; `a` holds those words), so a
+    documented finite value such as `W(RN(-1/e)) = -1` can be checked."""
+    out = {"rules": 0, "checked": 0, "mismatch": 0, "details": []}
     for r in rules:
+        if not rule_applies(r, typ, order):
+            continue
+        out["rules"] += 1
         mask = input_selector_mask(r["input"], hi)
         if not mask.any():
             continue
-        exp = CLASS_BY_NAME[r["expected"]]
-        got = ac[mask]
-        ok = class_match(np.full(got.shape, exp, dtype=np.uint8), got)
+        exp = str(r["expected"])
+        v = _hexfloat(exp)
+        if v is None:
+            got = ac[mask]
+            ok = class_match(np.full(got.shape, CLASS_BY_NAME[exp], dtype=np.uint8), got)
+        else:
+            if a is None:
+                raise ValueError("a value rule needs the arm's results")
+            got = a[mask]
+            ok = (got == v) & (np.signbit(got) == (math.copysign(1.0, v) < 0))
         out["checked"] += int(mask.sum())
         bad = int((~ok).sum())
         out["mismatch"] += bad
         if bad:
-            out["details"].append({"input": r["input"], "expected": r["expected"], "mismatch": bad})
+            out["details"].append({"input": r["input"], "expected": exp, "mismatch": bad})
     return out
 
 

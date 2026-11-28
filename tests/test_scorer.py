@@ -195,6 +195,34 @@ def test_contract_rules():
     assert r["details"] == [{"input": "-inf", "expected": "+inf", "mismatch": 1}]
 
 
+def test_contract_value_type_and_order_rules():
+    """Hex-float inputs and values, and rules limited to a type or to orders (arms/<arm>/contract.yaml)."""
+    rn = float.fromhex("-0x1.78b56362cef38p-2")  # RN(-1/e)
+    hi = np.array([rn, rn.__class__(0.0), -0.0, 1.0])
+    a = np.array([-1.0, 0.0, -0.0, 2.0])
+    ac = scoring.value_class(a)
+    rules = [
+        {"input": "-0x1.78b56362cef38p-2", "expected": "-0x1p+0", "type": "f64"},
+        {"input": "+0", "expected": "-0x0p+0"},  # exact -0: the arm gives +0, a mismatch
+        {"input": "-0", "expected": "-0"},
+        {"input": "+0", "expected": "+inf", "orders": [0, 1]},
+        {"input": "-0x1.78b56362cef38p-2", "expected": "nan", "type": "df64"},
+    ]
+    r = scoring.contract_mismatch(rules, hi, ac, a, "f64", 5)
+    assert r["rules"] == 3 and r["checked"] == 3 and r["mismatch"] == 1
+    assert r["details"] == [{"input": "+0", "expected": "-0x0p+0", "mismatch": 1}]
+    r = scoring.contract_mismatch(rules, hi, ac, a, "f64", 1)
+    assert r["rules"] == 4 and r["mismatch"] == 2
+    r = scoring.contract_mismatch(rules, hi, ac, a, "df64", 5)
+    assert r["rules"] == 3 and r["mismatch"] == 2  # -1 is not NaN
+    # A wrong value (not just a wrong class) is caught.
+    r = scoring.contract_mismatch(rules[:1], hi, ac, np.array([-0.5, 0.0, -0.0, 2.0]), "f64", None)
+    assert r["mismatch"] == 1
+    # A value rule without the values is an error, not a silent pass.
+    with pytest.raises(ValueError):
+        scoring.contract_mismatch(rules[:1], hi, ac)
+
+
 def test_score_cli_end_to_end(tmp_path):
     """score.py on a tiny run: one arm with outputs, one without the function."""
     oracle, inputs, ev = tmp_path / "oracle", tmp_path / "inputs", tmp_path / "eval"
@@ -207,6 +235,11 @@ def test_score_cli_end_to_end(tmp_path):
     np.save(oracle / "R" / "j0.f64.npy", out)
     np.array([1.0, 2.0, 0.0]).astype("<f8").tofile(inputs / "R" / "j0.f64.bin")
     np.array([1.0 + 2.0**-52, 3 * SUB, math.inf]).astype("<f8").tofile(ev / "armA" / "R" / "j0.f64.out")
+    (tmp_path / "arms" / "armA").mkdir(parents=True)
+    (tmp_path / "arms" / "armA" / "contract.yaml").write_text(
+        '- {function: j0, input: "+0", expected: "0x1p+0", source: test}\n'
+        '- {function: j0, input: "+0", expected: "+inf", type: df64, source: test}\n'
+    )
     res = subprocess.run(
         [
             sys.executable,
@@ -231,6 +264,10 @@ def test_score_cli_end_to_end(tmp_path):
     assert cell["armA"]["ulp"]["max"] == 0.75
     assert cell["armA"]["ulp"]["worst_input"] == float.hex(1.0)
     assert cell["armA"]["classification"]["mismatch"] == 0
+    # J0(+0) = 1 is armA's documented value; it returns +inf there.
+    assert cell["armA"]["contract"]["rules"] == 1
+    assert cell["armA"]["contract"]["mismatch"] == 1
+    assert cell["armA"]["contract"]["details"] == [{"input": "+0", "expected": "0x1p+0", "mismatch": 1}]
     md = (tmp_path / "score" / "tables.md").read_text()
     assert "| armB | not provided |" in md
     assert "## j0, f64, set R" in md
