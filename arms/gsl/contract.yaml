@@ -1,0 +1,6 @@
+# GSL 2.8: values the manual (doc/specfunc-*.rst, rendered text only; the '.. Domain:' lines are
+# rst comments and are not read) defines where they differ from the mathematical class.
+
+- {function: exp1, input: negative, expected: finite, source: "doc/specfunc-expint.rst: 'E_1(x) := Re \\int_1^\\infty dt exp(-xt)/t' (the real part, finite for x < 0)"}
+- {function: expn, input: negative, expected: finite, source: "doc/specfunc-expint.rst: 'E_n(x) := Re \\int_1^\\infty dt exp(-xt)/t^n'"}
+- {function: spence, input: negative, expected: finite, source: "doc/specfunc-dilog.rst: gsl_sf_dilog is 'Li_2(x), the real part of the dilogarithm of a real x' (spence(x < 0) = Li2(1 - x > 1))"}

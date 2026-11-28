@@ -1,0 +1,5 @@
+# glibc 2.35 libm: documented values at special inputs that differ from the mathematical class.
+# None: the glibc manual ("Special Functions") states only that y0/y1/yn signal a domain error for
+# x < 0 (no value) and overflow with -inf at 0, which is the class. Errors are reported through
+# errno (the arm's status sidecar).
+[]

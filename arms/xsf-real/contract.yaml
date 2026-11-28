@@ -1,0 +1,3 @@
+# xsf at 31177fd, the real-argument entry points (cephes kn.h, lambertw.h): neither header
+# documents values at special inputs (kn.h has no error table); no rule.
+[]

@@ -1,0 +1,6 @@
+# Arb (FLINT 3.6.0 doc/source/arb_hypgeom.rst): documented values that differ from the
+# mathematical class. The canonical Ci and Chi are the real parts for x < 0; Arb documents an
+# indeterminate result there, which the arm writes as NaN (status 1).
+
+- {function: ci, input: negative, expected: nan, source: "arb_hypgeom.rst arb_hypgeom_ci: 'The result is indeterminate if z < 0 since the value of the function would be complex.'"}
+- {function: chi, input: negative, expected: nan, source: "arb_hypgeom.rst arb_hypgeom_chi: 'The result is indeterminate if z < 0'"}

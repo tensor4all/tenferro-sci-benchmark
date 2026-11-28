@@ -5,7 +5,7 @@ Accuracy and speed of the `specials` crate of
 with independent implementations of the same functions (Boost.Math, glibc,
 GSL, xsf, Julia, Rust crates, and others).
 
-**Status: being set up. There are no timing results yet; the first accuracy run of the Rust arms (`eval` only) is `runs/2026-11-28-eval-b`.** The protocol was written
+**Status: being set up. There are no timing results yet; the accuracy runs (`eval` only) are `runs/2026-11-28-eval-b` (Rust arms) and `runs/2026-11-28-eval-c` (C/C++/Fortran, GSL and the Df64 multiprecision arms).** The protocol was written
 before any measurement. The oracle, the input sets R and B and the scorer
 exist, and so do the Rust arms (see the worklog); the other arms and the set W do not yet. The shape follows
 [tlinalg-benchmark](https://github.com/tensor4all/tlinalg-benchmark); moving
@@ -29,7 +29,7 @@ item (see the worklog).
 | `benchlib/` | Shared Python: exact binary64 arithmetic, the canonical functions, the Arb and MPFR references, the metrics |
 | `scripts/score.py` | Scores arms' `eval` outputs against the oracle (JSON and generated tables) |
 | `tests/` | Known values, Arb identities, the generators and the scorer |
-| `arms/` | One adapter per independent implementation, each a separate executable; `rust-harness` (the shared Rust harness), `<arm>/contract.yaml` (documented special values), `mapping-notes.yaml` (library defects behind mapping-check failures) |
+| `arms/` | One adapter per independent implementation, each a separate executable; `rust-harness` and `cxx-harness` (the shared harnesses), `<arm>/contract.yaml` (documented special values), `mapping-notes.yaml` (library defects behind mapping-check failures), `_deps/` (pinned third-party sources and builds; not committed) |
 | `scripts/check_mapping.py` | The mapping check of protocol §2 (report in `docs/mapping-check.md`, negative controls in `docs/mapping-controls.md`) |
 | `scripts/run_eval.py` | Runs every arm's `eval` on R and B and writes the run manifest |
 | `runs/` | Run directories (manifest, raw samples, ai-run reports) |
@@ -56,6 +56,20 @@ clean `git clone` of tenferro-sci-rs checked out detached at exactly
 `pins/tenferro-sci-rs.rev`, and refuses to build if that checkout is at another
 commit or has any change. Its `build-info.json` records the pin, the campaign
 commit (which identifies the adapter) and the SHA-256 of the arm's `Cargo.lock`.
+
+The C, C++ and Fortran arms (`xsf`, `xsf-real`, `boost`, `boost-nopromote`, `boost-float128`,
+`boost-cpp_double_double`, `glibc`, `libquadmath`, `specfun`, `voigt-li2`, `veberic-lambertw`,
+`gsl`, `mpfr106`, `arb106`) are thin `main.cpp` files over one shared C++ harness,
+`arms/cxx-harness` (the same command line, eval and timed loops as the Rust harness). Each
+`build.sh` fetches its pinned sources (release tarball SHA-256 or git commit) into the gitignored
+`arms/_deps/`, builds any library there (GSL, GMP, MPFR, FLINT), compiles with `-O2 -DNDEBUG`
+and no `-march`, and records every command in `build-info.json`:
+
+```sh
+ai-run build --mem 4G -- arms/<arm>/build.sh                       # each arm
+ai-run build --mem 2G -- arms/cxx-harness/build-selftest.sh        # the harness's toy arm
+uv run --python 3.12 python -I -m pytest arms/cxx-harness/tests    # its tests
+```
 
 Every Rust arm (`specials`, `libm`, `puruspe`, `lambert_w`, `scirs2-special`,
 `russell_lab`) is a thin binary over one shared harness, `arms/rust-harness`,

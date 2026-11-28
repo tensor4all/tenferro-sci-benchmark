@@ -1,0 +1,15 @@
+# Boost.Math 1.92.0 documentation, as for the arm `boost` (same library and policy; arm boost-cpp_double_double).
+# special inputs that differ from the mathematical class. With the arm's errno_on_error policy a
+# domain_error returns NaN (Boost "Error Handling Policies"), so a documented domain error is the
+# class nan here.
+
+- {function: y0, input: "+0", expected: nan, source: "math_toolkit/bessel/bessel_first.html: 'The functions return the result of domain_error whenever the result is undefined or complex. ... For cyl_neumann this occurs when x <= 0.'"}
+- {function: y0, input: "-0", expected: nan, source: "bessel_first.html (cyl_neumann, x <= 0)"}
+- {function: y1, input: "+0", expected: nan, source: "bessel_first.html (cyl_neumann, x <= 0)"}
+- {function: y1, input: "-0", expected: nan, source: "bessel_first.html (cyl_neumann, x <= 0)"}
+- {function: yn, input: "+0", expected: nan, source: "bessel_first.html (cyl_neumann, x <= 0)"}
+- {function: yn, input: "-0", expected: nan, source: "bessel_first.html (cyl_neumann, x <= 0)"}
+- {function: j1, input: "+0", expected: nan, source: "bessel_first.html: 'For cyl_bessel_j this occurs when x < 0 and v is not an integer, or when x == 0 and v != 0.'"}
+- {function: j1, input: "-0", expected: nan, source: "bessel_first.html (cyl_bessel_j, x == 0 and v != 0)"}
+- {function: lambertw0, type: f64, input: "-0x1.78b56362cef38p-2", expected: "-0x1p+0", source: "math_toolkit/lambert_w.html: 'lambert_w0(-1/e) is exactly -1' (-1/e rounded to double, RN(-1/e))"}
+- {function: lambertwm1, type: f64, input: "-0x1.78b56362cef38p-2", expected: "-0x1p+0", source: "lambert_w.html: 'lambert_wm1(-1/e) is exactly -1'"}

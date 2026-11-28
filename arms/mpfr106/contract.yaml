@@ -1,0 +1,5 @@
+# MPFR 4.2.2 (doc/mpfr.texi): documented values that differ from the mathematical class. The
+# Bessel and eint special values (J(+-Inf) = +0, Y(0) = -Inf, Y(+Inf) = +0, NaN for x < 0) agree
+# with the class.
+
+- {function: spence, input: negative, expected: finite, source: "mpfr.texi mpfr_li2: 'Set rop to real part of the dilogarithm of op' (spence(x < 0) = Li2(1 - x > 1))"}
