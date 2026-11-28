@@ -1,0 +1,5 @@
+# lambert_w 2.1.12: documented edge cases (src/dw0c.rs:38-56, src/dwm1c.rs:37-64, lib.rs:51-68):
+# lambert_w0(NEG_INV_E) = NaN where NEG_INV_E = RN(-1/e) lies below -1/e, lambert_w0(+inf) = +inf,
+# lambert_w0(NaN) = NaN; lambert_wm1(NEG_INV_E) = NaN, lambert_wm1(0) = -inf, lambert_wm1(x > 0)
+# = NaN, lambert_wm1(NaN) = NaN. All agree with the mathematical class, so no rule is needed.
+[]

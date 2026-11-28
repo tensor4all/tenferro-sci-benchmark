@@ -1,0 +1,33 @@
+# The documented values of `specials` (tenferro-sci-rs at pins/tenferro-sci-rs.rev) at the special
+# inputs where they differ from the mathematical class of benchlib/functions.py. The scorer
+# (scripts/score.py) checks each rule on the matching inputs, apart from the oracle comparison.
+# Sources are file:line at the pin, in arms/specials/src-pin/crates/specials/src/lib.rs.
+#
+# Format: function; input (nan | +inf | -inf | +0 | -0 | negative | one exact input as a hex
+# float); expected (a class: finite +0 -0 0 +inf -inf nan, or an exact hex-float value);
+# optional type (f64 | df64) and orders; source.
+#
+# Not listed because the documentation agrees with the mathematics: the values at 0 (y0 y1 yn
+# k* exp1 expi ci chi -inf/+inf; j0 i0 1; spence pi^2/6; expn 1/(n-1)), the limits at +inf of
+# k* exp1 expn scaled_exp1 expi shi chi lambertw0, NaN outside the real domain, and NaN at NaN.
+# `yn` at 0 is documented as "-inf (times (-1)^n)": for n >= 0 the binary returns -inf for every
+# order (the factor is read as belonging to negative orders, which this campaign does not use).
+
+- {function: j0, input: "+inf", expected: nan, source: "lib.rs:2636 `J_0(±∞)` and NaN give NaN"}
+- {function: j0, input: "-inf", expected: nan, source: "lib.rs:2636"}
+- {function: j1, input: "+inf", expected: nan, source: "lib.rs:2657 `J_1(±∞)` and NaN give NaN"}
+- {function: j1, input: "-inf", expected: nan, source: "lib.rs:2657"}
+- {function: y0, input: "+inf", expected: nan, source: "lib.rs:2674 `Y_0(+∞)` is NaN as in SciPy"}
+- {function: y1, input: "+inf", expected: nan, source: "lib.rs:2693 NaN for `x < 0` and at `+∞`"}
+- {function: yn, input: "+inf", expected: nan, source: "lib.rs:2871-2872 NaN for `x < 0` and at `+∞`"}
+- {function: i0, input: "+inf", expected: nan, source: "lib.rs:2709 `I_0(±∞)` is NaN as in SciPy"}
+- {function: i0, input: "-inf", expected: nan, source: "lib.rs:2709"}
+- {function: i1, input: "+inf", expected: nan, source: "lib.rs:2744 `I_1(±∞)` is NaN as in SciPy"}
+- {function: i1, input: "-inf", expected: nan, source: "lib.rs:2744"}
+- {function: i1, input: "-0", expected: "+0", source: "lib.rs:2744 `I_1(±0) = +0` (as SciPy)"}
+- {function: expn, orders: [0], input: negative, expected: nan, source: "lib.rs:1085 NaN for `n < 0`, `x < 0` and NaN (E_0(x) = e^-x/x is real there)"}
+- {function: ci, input: "-inf", expected: nan, source: "lib.rs:1111 `Ci(-∞)` is NaN"}
+- {function: spence, type: f64, input: "+inf", expected: nan, source: "lib.rs:1166-1167 (`f64`: xsf's Cephes kernel returns NaN at `+∞`, where the limit is `-∞`.)"}
+- {function: lambertw0, input: "-0", expected: "+0", source: "lib.rs:1193 `W₀(±0) = +0`"}
+- {function: lambertw0, type: f64, input: "-0x1.78b56362cef38p-2", expected: "-0x1p+0", source: "lib.rs:1193-1195 `W(-1/e) = -1` on both branches; `f64` takes RN(-1/e) = -0.36787944117144233 for the branch point and returns `-1` for it"}
+- {function: lambertwm1, type: f64, input: "-0x1.78b56362cef38p-2", expected: "-0x1p+0", source: "lib.rs:1193-1195"}

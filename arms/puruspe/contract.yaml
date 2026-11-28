@@ -1,0 +1,4 @@
+# puruspe 0.4.4 documents no values at special inputs: src/bessel.rs:14-28, 92-106, 127-141,
+# 182-196 give only the argument ranges ("non-negative real number", "positive real number").
+# No rule; the classes are scored against the mathematics only.
+[]

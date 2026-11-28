@@ -1,0 +1,7 @@
+# russell_lab 5.6.0: documented special cases (src/math/bessel_0.rs:47-51, 162-167;
+# bessel_1.rs:43-47, 159-164; bessel_mod.rs:9-12, 58-61, 175-179, 213-217, 251-255;
+# bessel_n.rs:259-265): J0(±Inf) = J1(±Inf) = 0, J0(0) = 1, J1(0) = 0, Y0/Y1/Yn(+Inf) = 0,
+# Y(0) = -Inf (n >= 0), Y(x < 0) = NaN, I0(0) = 1, I1(0) = 0, K(0) = Inf, K(x < 0) = NaN, NaN
+# at NaN. All agree with the mathematical class (an unsigned limit 0 matches +0), so no rule is
+# needed.
+[]

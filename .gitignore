@@ -4,3 +4,7 @@ runs/*/raw/
 target/
 __pycache__/
 oracle/data/
+runs/*/eval/
+arms/*/bin/
+arms/*/build-info.json
+arms/specials/src-pin/

@@ -7,7 +7,7 @@ GSL, xsf, Julia, Rust crates, and others).
 
 **Status: being set up. There are no results yet.** The protocol was written
 before any measurement. The oracle, the input sets R and B and the scorer
-exist (see the worklog); the arms and the set W do not yet. The shape follows
+exist, and so do the Rust arms (see the worklog); the other arms and the set W do not yet. The shape follows
 [tlinalg-benchmark](https://github.com/tensor4all/tlinalg-benchmark); moving
 the recording onto
 [campaign-toolkit](https://github.com/tensor4all/campaign-toolkit) is an open
@@ -29,7 +29,9 @@ item (see the worklog).
 | `benchlib/` | Shared Python: exact binary64 arithmetic, the canonical functions, the Arb and MPFR references, the metrics |
 | `scripts/score.py` | Scores arms' `eval` outputs against the oracle (JSON and generated tables) |
 | `tests/` | Known values, Arb identities, the generators and the scorer |
-| `arms/` | One adapter per independent implementation, each a separate executable |
+| `arms/` | One adapter per independent implementation, each a separate executable; `rust-harness` (the shared Rust harness), `<arm>/contract.yaml` (documented special values), `mapping-notes.yaml` (library defects behind mapping-check failures) |
+| `scripts/check_mapping.py` | The mapping check of protocol §2 (report in `docs/mapping-check.md`, negative controls in `docs/mapping-controls.md`) |
+| `scripts/run_eval.py` | Runs every arm's `eval` on R and B and writes the run manifest |
 | `runs/` | Run directories (manifest, raw samples, ai-run reports) |
 | `result/` | Pages generated from runs |
 
@@ -48,5 +50,20 @@ uv run --python 3.12 python -I scripts/score.py --eval-root runs/<run>/eval --ou
 The generators refuse to run on a checkout with uncommitted changes, so the
 commit in each manifest describes the code that wrote the data.
 
-The `specials` arm itself is built from the measured checkout, so the
-recorded commit describes both the library and its adapter.
+The `specials` adapter lives in this repository (`arms/specials/src/main.rs`).
+`arms/specials/build.sh` takes the library from `arms/specials/src-pin/`, a
+clean `git clone` of tenferro-sci-rs checked out detached at exactly
+`pins/tenferro-sci-rs.rev`, and refuses to build if that checkout is at another
+commit or has any change. Its `build-info.json` records the pin, the campaign
+commit (which identifies the adapter) and the SHA-256 of the arm's `Cargo.lock`.
+
+Every Rust arm (`specials`, `libm`, `puruspe`, `lambert_w`, `scirs2-special`,
+`russell_lab`) is a thin binary over one shared harness, `arms/rust-harness`,
+so the `eval` and timed loops are the same code for all of them:
+
+```sh
+ai-run build --mem 4G -- arms/<arm>/build.sh                       # each arm
+ai-run build --mem 3G -- sh -c 'cd arms/rust-harness && cargo test --release'
+ai-run build --mem 3G -- uv run --python 3.12 python -I scripts/check_mapping.py --out docs/mapping-check
+ai-run build --mem 8G -- uv run --python 3.12 python -I scripts/run_eval.py --run runs/<run>
+```
