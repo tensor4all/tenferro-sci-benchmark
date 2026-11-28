@@ -1,15 +1,16 @@
-# tenferro-sci-benchmark (local, not yet published)
+# tenferro-sci-benchmark
 
 Accuracy and speed of the `specials` crate of
-[tenferro-sci-rs](https://github.com/tensor4all/tenferro-sci-rs), against
-independent implementations of the same functions (Boost.Math, glibc,
+[tenferro-sci-rs](https://github.com/tensor4all/tenferro-sci-rs), compared
+with independent implementations of the same functions (Boost.Math, glibc,
 GSL, xsf, Julia, Rust crates, and others).
 
-This directory is local for now. Whether it becomes
-`tensor4all/tenferro-sci-benchmark` on GitHub, following
-[tlinalg-benchmark](https://github.com/tensor4all/tlinalg-benchmark) and
-[campaign-toolkit](https://github.com/tensor4all/campaign-toolkit), is decided
-once the design has settled.
+**Status: being set up. There are no results yet.** The protocol was written
+before any measurement. The shape follows
+[tlinalg-benchmark](https://github.com/tensor4all/tlinalg-benchmark); moving
+the recording onto
+[campaign-toolkit](https://github.com/tensor4all/campaign-toolkit) is an open
+item (see the worklog).
 
 | | |
 | --- | --- |

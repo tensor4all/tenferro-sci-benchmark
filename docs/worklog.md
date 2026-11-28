@@ -10,9 +10,15 @@
   `besselj`, `lambertw`, `expint` found only design and paper documents. The
   only adjacent hit is tenferro-benchmark's `public_api_coverage.yaml`, which
   uses `jax.scipy.special.erf` as the counterpart of tenferro's core `erf` op.
-- Location: local directory first. The GitHub home
-  (`tensor4all/tenferro-sci-benchmark`, in the shape of tlinalg-benchmark and
-  campaign-toolkit) is decided later.
+- Location: created as `tensor4all/tenferro-sci-benchmark`, in the shape of
+  tlinalg-benchmark. Moving the recording onto campaign-toolkit is open: the
+  toolkit is built around timing, and this campaign also records accuracy.
+- Measured revision: `pins/tenferro-sci-rs.rev`, written by `scripts/pin.sh`.
+  The first pin, `8560122`, is the local branch `specials-integration`
+  (`specials-bessel-int-12` with `specials-expint-10` merged in). It is not on
+  GitHub yet, because the #10 and #12 PRs wait for this campaign. Until the
+  branches are pushed, a reader cannot fetch that commit; the run manifests
+  record it anyway.
 - Oracle: Arb through python-flint 0.9.0, and MPFR 4.2.2 through gmpy2 2.3.2,
   both checked to cover every function in scope. python-flint's argument
   order is `arb(x).expint(n)` for `E_n(x)`; it was first called the other way
