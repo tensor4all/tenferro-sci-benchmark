@@ -5,9 +5,9 @@ Accuracy and speed of the `specials` crate of
 with independent implementations of the same functions (Boost.Math, glibc,
 GSL, xsf, Julia, Rust crates, and others).
 
-**Status: being set up. There are no timing results yet; the accuracy runs (`eval` only) are `runs/2026-11-28-eval-b` (Rust arms) and `runs/2026-11-28-eval-c` (C/C++/Fortran, GSL and the Df64 multiprecision arms).** The protocol was written
+**Status: being set up. There are no timing results yet; the accuracy runs (`eval` only) are `runs/2026-11-28-eval-b` (Rust arms), `runs/2026-11-28-eval-c` (C/C++/Fortran, GSL and the Df64 multiprecision arms) and `runs/2026-11-28-eval-d` (Julia and SciPy arms).** The protocol was written
 before any measurement. The oracle, the input sets R and B and the scorer
-exist, and so do the Rust arms (see the worklog); the other arms and the set W do not yet. The shape follows
+exist, and so do all the arms of protocol §2 (see the worklog); the set W does not yet. The shape follows
 [tlinalg-benchmark](https://github.com/tensor4all/tlinalg-benchmark); moving
 the recording onto
 [campaign-toolkit](https://github.com/tensor4all/campaign-toolkit) is an open
@@ -29,7 +29,7 @@ item (see the worklog).
 | `benchlib/` | Shared Python: exact binary64 arithmetic, the canonical functions, the Arb and MPFR references, the metrics |
 | `scripts/score.py` | Scores arms' `eval` outputs against the oracle (JSON and generated tables) |
 | `tests/` | Known values, Arb identities, the generators and the scorer |
-| `arms/` | One adapter per independent implementation, each a separate executable; `rust-harness` and `cxx-harness` (the shared harnesses), `<arm>/contract.yaml` (documented special values), `mapping-notes.yaml` (library defects behind mapping-check failures), `_deps/` (pinned third-party sources and builds; not committed) |
+| `arms/` | One adapter per independent implementation, each a separate executable; `rust-harness`, `cxx-harness` and `julia-harness` (the shared harnesses), `<arm>/contract.yaml` (documented special values), `mapping-notes.yaml` (library defects behind mapping-check failures), `_deps/` (pinned third-party sources and builds; not committed) |
 | `scripts/check_mapping.py` | The mapping check of protocol §2 (report in `docs/mapping-check.md`, negative controls in `docs/mapping-controls.md`) |
 | `scripts/run_eval.py` | Runs every arm's `eval` on R and B and writes the run manifest |
 | `runs/` | Run directories (manifest, raw samples, ai-run reports) |
@@ -80,4 +80,19 @@ ai-run build --mem 4G -- arms/<arm>/build.sh                       # each arm
 ai-run build --mem 3G -- sh -c 'cd arms/rust-harness && cargo test --release'
 ai-run build --mem 3G -- uv run --python 3.12 python -I scripts/check_mapping.py --out docs/mapping-check
 ai-run build --mem 8G -- uv run --python 3.12 python -I scripts/run_eval.py --run runs/<run>
+```
+
+The Julia arms (`julia-specialfunctions`, `julia-bessels`, `julia-lambertw`) are small packages over
+one shared harness, `arms/julia-harness` (`BenchHarness`, the same command line and loops). Each has
+an exact compat pin in its `Project.toml` and a committed `Manifest.toml` (versions and git tree
+hashes); `build.sh` installs exactly that into the project-local depot `arms/_deps/julia-depot`
+(never `~/.julia`), precompiles the arm with the run flags (`-O2 --check-bounds=auto`, one thread)
+so that the loops are cached in its package image, and writes `bin/<arm>`, a shell wrapper with the
+fixed environment. The SciPy arm (`scipy`, SciPy 1.16.3) is `arms/scipy/arm.py` in its own uv
+project (`arms/scipy/pyproject.toml`, `uv.lock`), so the oracle's lock is not changed:
+
+```sh
+ai-run build --mem 4G -- arms/<arm>/build.sh                       # each Julia arm, and arms/scipy
+ai-run build --mem 4G -- arms/julia-harness/build-selftest.sh      # the Julia harness's toy arm
+uv run --python 3.12 python -I -m pytest arms/julia-harness/tests arms/scipy/tests
 ```
