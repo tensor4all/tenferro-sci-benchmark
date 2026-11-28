@@ -3,3 +3,4 @@ runs/*/raw/
 .venv/
 target/
 __pycache__/
+oracle/data/

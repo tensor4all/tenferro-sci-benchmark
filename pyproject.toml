@@ -1,0 +1,20 @@
+[project]
+name = "tenferro-sci-benchmark"
+version = "0.1.0"
+description = "Oracle, input sets and scorer of the specials benchmark campaign"
+requires-python = "==3.12.*"
+# Exact pins: the oracle's versions are part of every result (docs/protocol.md §3, §8).
+dependencies = [
+    "python-flint==0.9.0",  # Arb (FLINT 3), the primary oracle
+    "gmpy2==2.3.2",         # MPFR 4.2.2, the second oracle
+    "numpy==2.5.5",
+    "mpmath==1.4.1",        # initial guesses only (Bessel zeros), never values
+    "pyyaml==6.0.4",
+    "pytest==9.2.0",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
