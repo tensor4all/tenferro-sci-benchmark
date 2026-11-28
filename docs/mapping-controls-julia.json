@@ -1,0 +1,613 @@
+{
+ "protocol_version": 1,
+ "campaign": {
+  "commit": "6372249ecfc5dcc2118ff2edadf62c384042561e",
+  "dirty": false
+ },
+ "binaries": {
+  "mapping-controls-julia": "226b24468d32376d5bf00ac7c4ea3e38c79ab28d8a3242021c0dad2ede380d7b"
+ },
+ "thresholds": {
+  "points": 8,
+  "ok_f64": 1e-10,
+  "ok_df64": 1e-25,
+  "wrong": 0.001
+ },
+ "rows": [
+  {
+   "arm": "mapping-controls-julia",
+   "function": "expn",
+   "type": "f64",
+   "order": 0,
+   "points": 8,
+   "max_rel": 10901080493923.32,
+   "wrong": 8,
+   "inaccurate": 0,
+   "worst": {
+    "index": 314074,
+    "x": "0x1.dfc68396d529dp+4",
+    "arm": "0x1.1a9e99be6e764p-5",
+    "oracle": "0x1.c8178c27a3aacp-49"
+   },
+   "verdict": "MAPPING"
+  },
+  {
+   "arm": "mapping-controls-julia",
+   "function": "expn",
+   "type": "f64",
+   "order": 1,
+   "points": 8,
+   "max_rel": 4051125368423.6865,
+   "wrong": 8,
+   "inaccurate": 0,
+   "worst": {
+    "index": 401994,
+    "x": "0x1.dffd59557be33p+4",
+    "arm": "0x1.915ef233f9f11p-7",
+    "oracle": "0x1.b3be199ac3f28p-49"
+   },
+   "verdict": "MAPPING"
+  },
+  {
+   "arm": "mapping-controls-julia",
+   "function": "expn",
+   "type": "f64",
+   "order": 2,
+   "points": 8,
+   "max_rel": 1483121636152.6938,
+   "wrong": 8,
+   "inaccurate": 0,
+   "worst": {
+    "index": 607871,
+    "x": "0x1.dff56124e4e8fp+4",
+    "arm": "0x1.1d85266869848p-8",
+    "oracle": "0x1.a75727999fa29p-49"
+   },
+   "verdict": "MAPPING"
+  },
+  {
+   "arm": "mapping-controls-julia",
+   "function": "expn",
+   "type": "f64",
+   "order": 3,
+   "points": 8,
+   "max_rel": 507210663184.1438,
+   "wrong": 8,
+   "inaccurate": 0,
+   "worst": {
+    "index": 1029039,
+    "x": "0x1.ded4f7d6e767dp+4",
+    "arm": "0x1.978ed369e49edp-10",
+    "oracle": "0x1.b9be7f354dc57p-49"
+   },
+   "verdict": "MAPPING"
+  },
+  {
+   "arm": "mapping-controls-julia",
+   "function": "expn",
+   "type": "f64",
+   "order": 5,
+   "points": 8,
+   "max_rel": 73375363117.80424,
+   "wrong": 8,
+   "inaccurate": 0,
+   "worst": {
+    "index": 61187,
+    "x": "0x1.dff883f06bf85p+4",
+    "arm": "0x1.9dcc4f05bfb83p-13",
+    "oracle": "0x1.838a962fe74f9p-49"
+   },
+   "verdict": "MAPPING"
+  },
+  {
+   "arm": "mapping-controls-julia",
+   "function": "expn",
+   "type": "f64",
+   "order": 10,
+   "points": 8,
+   "max_rel": 486254707.2512886,
+   "wrong": 8,
+   "inaccurate": 0,
+   "worst": {
+    "index": 217279,
+    "x": "0x1.dfd568d29bdcdp+4",
+    "arm": "0x1.368073b8983c7p-20",
+    "oracle": "0x1.56d2b955e0a64p-49"
+   },
+   "verdict": "MAPPING"
+  },
+  {
+   "arm": "mapping-controls-julia",
+   "function": "expn",
+   "type": "f64",
+   "order": 20,
+   "points": 8,
+   "max_rel": 476310233.03384715,
+   "wrong": 8,
+   "inaccurate": 0,
+   "worst": {
+    "index": 194436,
+    "x": "0x1.3fced0b06ecddp+5",
+    "arm": "0x1.31a5eb0af38f7p-35",
+    "oracle": "0x1.588287ca4bad9p-64"
+   },
+   "verdict": "MAPPING"
+  },
+  {
+   "arm": "mapping-controls-julia",
+   "function": "expn",
+   "type": "f64",
+   "order": 31,
+   "points": 8,
+   "max_rel": 28903415088441.453,
+   "wrong": 8,
+   "inaccurate": 0,
+   "worst": {
+    "index": 305318,
+    "x": "0x1.efee57f3c6338p+5",
+    "arm": "0x1.addcf20ec8584p-52",
+    "oracle": "0x1.05a3528319af4p-96"
+   },
+   "verdict": "MAPPING"
+  },
+  {
+   "arm": "mapping-controls-julia",
+   "function": "expn",
+   "type": "f64",
+   "order": 32,
+   "points": 8,
+   "max_rel": 70288942791605.02,
+   "wrong": 8,
+   "inaccurate": 0,
+   "worst": {
+    "index": 829333,
+    "x": "0x1.ff0a8c60772c5p+5",
+    "arm": "0x1.32adf30c6487ap-53",
+    "oracle": "0x1.33071599c3699p-99"
+   },
+   "verdict": "MAPPING"
+  },
+  {
+   "arm": "mapping-controls-julia",
+   "function": "expn",
+   "type": "f64",
+   "order": 50,
+   "points": 8,
+   "max_rel": 3.918853774718889e+21,
+   "wrong": 8,
+   "inaccurate": 0,
+   "worst": {
+    "index": 71495,
+    "x": "0x1.8edf16f23aa65p+6",
+    "arm": "0x1.907837de7b5f9p-80",
+    "oracle": "0x1.e294b9fcbe4f7p-152"
+   },
+   "verdict": "MAPPING"
+  },
+  {
+   "arm": "mapping-controls-julia",
+   "function": "expn",
+   "type": "f64",
+   "order": 51,
+   "points": 8,
+   "max_rel": 1.3519065345708245e+22,
+   "wrong": 8,
+   "inaccurate": 0,
+   "worst": {
+    "index": 330552,
+    "x": "0x1.97d326deeb153p+6",
+    "arm": "0x1.206283888d445p-81",
+    "oracle": "0x1.92f1d567d4fcap-155"
+   },
+   "verdict": "MAPPING"
+  },
+  {
+   "arm": "mapping-controls-julia",
+   "function": "expn",
+   "type": "f64",
+   "order": 100,
+   "points": 8,
+   "max_rel": 2.2194495615670741e+43,
+   "wrong": 8,
+   "inaccurate": 0,
+   "worst": {
+    "index": 793770,
+    "x": "0x1.8f9d57364b1f2p+7",
+    "arm": "0x1.6b7fbede0604dp-153",
+    "oracle": "0x1.6d3d38f1534ddp-297"
+   },
+   "verdict": "MAPPING"
+  },
+  {
+   "arm": "mapping-controls-julia",
+   "function": "expn",
+   "type": "f64",
+   "order": 200,
+   "points": 8,
+   "max_rel": 4.2976873543532517e+86,
+   "wrong": 8,
+   "inaccurate": 0,
+   "worst": {
+    "index": 765917,
+    "x": "0x1.8f7ad6c341853p+8",
+    "arm": "0x1.2d4b36aa5af97p-298",
+    "oracle": "0x1.5ca7512af1081p-586"
+   },
+   "verdict": "MAPPING"
+  },
+  {
+   "arm": "mapping-controls-julia",
+   "function": "expn",
+   "type": "f64",
+   "order": 500,
+   "points": 8,
+   "max_rel": 1.7676553576262968e+59,
+   "wrong": 8,
+   "inaccurate": 0,
+   "worst": {
+    "index": 57819,
+    "x": "0x1.3e360659dc737p+9",
+    "arm": "0x1.6ac4d8b02e081p-732",
+    "oracle": "0x1.9c3b6062f1b33p-929"
+   },
+   "verdict": "MAPPING"
+  },
+  {
+   "arm": "mapping-controls-julia",
+   "function": "expn",
+   "type": "f64",
+   "order": 1000,
+   "points": 8,
+   "max_rel": 1.0,
+   "wrong": 8,
+   "inaccurate": 0,
+   "worst": {
+    "index": 262204,
+    "x": "0x1.9bcf5fbad5d86p-5",
+    "arm": "0x0.0p+0",
+    "oracle": "0x1.f30ebe3e70613p-11"
+   },
+   "verdict": "MAPPING"
+  },
+  {
+   "arm": "mapping-controls-julia",
+   "function": "exp1",
+   "type": "f64",
+   "order": null,
+   "points": 8,
+   "max_rel": 1.2138198565014937e+26,
+   "wrong": 8,
+   "inaccurate": 0,
+   "worst": {
+    "index": 668552,
+    "x": "0x1.dff3acf91498dp+4",
+    "arm": "0x1.56a2e6a83558cp+38",
+    "oracle": "0x1.b4ce6356041f2p-49"
+   },
+   "verdict": "MAPPING"
+  },
+  {
+   "arm": "mapping-controls-julia",
+   "function": "yn",
+   "type": "f64",
+   "order": 0,
+   "points": 8,
+   "max_rel": 5.45225539640607,
+   "wrong": 8,
+   "inaccurate": 0,
+   "worst": {
+    "index": 664874,
+    "x": "0x1.9a80d4e2758bcp-5",
+    "arm": "-0x1.9861bd24a02e4p+3",
+    "oracle": "-0x1.fa57ceb0f83d2p+0"
+   },
+   "verdict": "MAPPING"
+  },
+  {
+   "arm": "mapping-controls-julia",
+   "function": "yn",
+   "type": "f64",
+   "order": 1,
+   "points": 8,
+   "max_rel": 38.807968025629094,
+   "wrong": 8,
+   "inaccurate": 0,
+   "worst": {
+    "index": 852110,
+    "x": "0x1.99fb276f7bd68p-5",
+    "arm": "-0x1.fcab279f868b9p+8",
+    "oracle": "-0x1.98e5dc79aa4a9p+3"
+   },
+   "verdict": "MAPPING"
+  },
+  {
+   "arm": "mapping-controls-julia",
+   "function": "yn",
+   "type": "f64",
+   "order": 2,
+   "points": 8,
+   "max_rel": 78.91602818703561,
+   "wrong": 8,
+   "inaccurate": 0,
+   "worst": {
+    "index": 329897,
+    "x": "0x1.99e6ccf9ca4d1p-5",
+    "arm": "-0x1.3db510ee362f8p+15",
+    "oracle": "-0x1.fcdda49e6607bp+8"
+   },
+   "verdict": "MAPPING"
+  },
+  {
+   "arm": "mapping-controls-julia",
+   "function": "yn",
+   "type": "f64",
+   "order": 3,
+   "points": 8,
+   "max_rel": 118.62035797773093,
+   "wrong": 8,
+   "inaccurate": 0,
+   "worst": {
+    "index": 232164,
+    "x": "0x1.9adb5c66695efp-5",
+    "arm": "-0x1.26d7a99f22ba7p+22",
+    "oracle": "-0x1.3b7f296d9d7f3p+15"
+   },
+   "verdict": "MAPPING"
+  },
+  {
+   "arm": "mapping-controls-julia",
+   "function": "yn",
+   "type": "f64",
+   "order": 5,
+   "points": 8,
+   "max_rel": 198.73595168636743,
+   "wrong": 8,
+   "inaccurate": 0,
+   "worst": {
+    "index": 862707,
+    "x": "0x1.9a20ee3b8c716p-5",
+    "arm": "-0x1.21360cc9cdb2bp+37",
+    "oracle": "-0x1.72adfca749464p+29"
+   },
+   "verdict": "MAPPING"
+  },
+  {
+   "arm": "mapping-controls-julia",
+   "function": "yn",
+   "type": "f64",
+   "order": 10,
+   "points": 8,
+   "max_rel": 398.18258949832375,
+   "wrong": 8,
+   "inaccurate": 0,
+   "worst": {
+    "index": 388842,
+    "x": "0x1.9a6f95dbbb7b2p-5",
+    "arm": "-0x1.914afedc7f376p+78",
+    "oracle": "-0x1.015a783ee7550p+70"
+   },
+   "verdict": "MAPPING"
+  },
+  {
+   "arm": "mapping-controls-julia",
+   "function": "yn",
+   "type": "f64",
+   "order": 20,
+   "points": 8,
+   "max_rel": 797.1377985484698,
+   "wrong": 8,
+   "inaccurate": 0,
+   "worst": {
+    "index": 197985,
+    "x": "0x1.9a8e140a7920bp-5",
+    "arm": "-0x1.156890de1abb4p+171",
+    "oracle": "-0x1.63e94b20fe0d4p+161"
+   },
+   "verdict": "MAPPING"
+  },
+  {
+   "arm": "mapping-controls-julia",
+   "function": "yn",
+   "type": "f64",
+   "order": 31,
+   "points": 8,
+   "max_rel": 1236.9710277786767,
+   "wrong": 8,
+   "inaccurate": 0,
+   "worst": {
+    "index": 161355,
+    "x": "0x1.9a4562b110204p-5",
+    "arm": "-0x1.2de6470899717p+281",
+    "oracle": "-0x1.f370385bd7aa2p+270"
+   },
+   "verdict": "MAPPING"
+  },
+  {
+   "arm": "mapping-controls-julia",
+   "function": "yn",
+   "type": "f64",
+   "order": 32,
+   "points": 8,
+   "max_rel": 1277.2795056357818,
+   "wrong": 8,
+   "inaccurate": 0,
+   "worst": {
+    "index": 762898,
+    "x": "0x1.9a26aa908cdf8p-5",
+    "arm": "-0x1.7c6957ed7b1d4p+291",
+    "oracle": "-0x1.30bd2292ef829p+281"
+   },
+   "verdict": "MAPPING"
+  },
+  {
+   "arm": "mapping-controls-julia",
+   "function": "yn",
+   "type": "f64",
+   "order": 50,
+   "points": 8,
+   "max_rel": 1995.9949729976024,
+   "wrong": 8,
+   "inaccurate": 0,
+   "worst": {
+    "index": 25286,
+    "x": "0x1.9a375c33dfcecp-5",
+    "arm": "-0x1.d20fd1cf64569p+483",
+    "oracle": "-0x1.ddf7264697698p+472"
+   },
+   "verdict": "MAPPING"
+  },
+  {
+   "arm": "mapping-controls-julia",
+   "function": "yn",
+   "type": "f64",
+   "order": 51,
+   "points": 8,
+   "max_rel": 2035.400287607389,
+   "wrong": 8,
+   "inaccurate": 0,
+   "worst": {
+    "index": 867273,
+    "x": "0x1.9a52ede4eed69p-5",
+    "arm": "-0x1.c942735ee32dcp+494",
+    "oracle": "-0x1.cbdd3cbb78f80p+483"
+   },
+   "verdict": "MAPPING"
+  },
+  {
+   "arm": "mapping-controls-julia",
+   "function": "yn",
+   "type": "f64",
+   "order": 100,
+   "points": 8,
+   "max_rel": 1754.682722864901,
+   "wrong": 8,
+   "inaccurate": 0,
+   "worst": {
+    "index": 829637,
+    "x": "0x1.d299556778510p-4",
+    "arm": "-0x1.8fec2a5b5adf3p+940",
+    "oracle": "-0x1.d2823c5d89b0bp+929"
+   },
+   "verdict": "MAPPING"
+  },
+  {
+   "arm": "mapping-controls-julia",
+   "function": "yn",
+   "type": "f64",
+   "order": 200,
+   "points": 8,
+   "max_rel": 68.07920031574214,
+   "wrong": 8,
+   "inaccurate": 0,
+   "worst": {
+    "index": 796932,
+    "x": "0x1.7282d6790ad6fp+2",
+    "arm": "-0x1.7f14ba4a7bc80p+935",
+    "oracle": "-0x1.62ea02302a326p+929"
+   },
+   "verdict": "MAPPING"
+  },
+  {
+   "arm": "mapping-controls-julia",
+   "function": "yn",
+   "type": "f64",
+   "order": 500,
+   "points": 8,
+   "max_rel": 8.667589882453118,
+   "wrong": 8,
+   "inaccurate": 0,
+   "worst": {
+    "index": 961948,
+    "x": "0x1.995d57d914bd5p+6",
+    "arm": "-0x1.ff97e657c036ep+928",
+    "oracle": "-0x1.a758e079d116fp+925"
+   },
+   "verdict": "MAPPING"
+  },
+  {
+   "arm": "mapping-controls-julia",
+   "function": "yn",
+   "type": "f64",
+   "order": 1000,
+   "points": 8,
+   "max_rel": 15.865810612490213,
+   "wrong": 8,
+   "inaccurate": 0,
+   "worst": {
+    "index": 862623,
+    "x": "0x1.90ccee169cf78p+10",
+    "arm": "0x1.14a923e11d874p-6",
+    "oracle": "-0x1.29c4c16851efap-10"
+   },
+   "verdict": "MAPPING"
+  },
+  {
+   "arm": "mapping-controls-julia",
+   "function": "ci",
+   "type": "f64",
+   "order": null,
+   "points": 8,
+   "max_rel": 48.30924714296372,
+   "wrong": 8,
+   "inaccurate": 0,
+   "worst": {
+    "index": 935420,
+    "x": "0x1.dfab41db62618p+4",
+    "arm": "0x1.9143b238e6583p+0",
+    "oracle": "-0x1.0f6a5ce600c60p-5"
+   },
+   "verdict": "MAPPING"
+  },
+  {
+   "arm": "mapping-controls-julia",
+   "function": "k0e",
+   "type": "f64",
+   "order": null,
+   "points": 8,
+   "max_rel": 0.9999999999998956,
+   "wrong": 8,
+   "inaccurate": 0,
+   "worst": {
+    "index": 652260,
+    "x": "0x1.de420c8492715p+4",
+    "arm": "0x1.ad1cc57f44fd4p-46",
+    "oracle": "0x1.d38de1464c19ap-3"
+   },
+   "verdict": "MAPPING"
+  },
+  {
+   "arm": "mapping-controls-julia",
+   "function": "i1e",
+   "type": "f64",
+   "order": null,
+   "points": 8,
+   "max_rel": 10376164480842.0,
+   "wrong": 8,
+   "inaccurate": 0,
+   "worst": {
+    "index": 1003784,
+    "x": "-0x1.df874cff58ce5p+4",
+    "arm": "-0x1.5ba66de48dcc3p+39",
+    "oracle": "-0x1.26b5d77868533p-4"
+   },
+   "verdict": "MAPPING"
+  },
+  {
+   "arm": "mapping-controls-julia",
+   "function": "lambertwm1",
+   "type": "f64",
+   "order": null,
+   "points": 8,
+   "max_rel": 0.998437464652812,
+   "wrong": 8,
+   "inaccurate": 0,
+   "worst": {
+    "index": 158264,
+    "x": "-0x1.48047a5d80c00p-7",
+    "arm": "-0x1.4b59eb27aafcep-7",
+    "oracle": "-0x1.9e2dffe4d87b4p+2"
+   },
+   "verdict": "MAPPING"
+  }
+ ]
+}
