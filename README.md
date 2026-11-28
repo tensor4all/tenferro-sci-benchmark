@@ -16,6 +16,7 @@ item (see the worklog).
 | --- | --- |
 | Protocol (declared before any run) | [`docs/protocol.md`](docs/protocol.md) |
 | Measured revision | `pins/tenferro-sci-rs.rev`, written by `scripts/pin.sh` |
+| Arm interface | [`docs/arm-contract.md`](docs/arm-contract.md) |
 | Design record | [`docs/worklog.md`](docs/worklog.md) |
 
 ## Layout
