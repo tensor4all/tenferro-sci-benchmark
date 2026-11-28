@@ -1,0 +1,22 @@
+[package]
+name = "mapping-controls"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "Negative controls for scripts/check_mapping.py: deliberately wrong adapters over specials"
+
+[[bin]]
+name = "mapping-controls"
+path = "src/main.rs"
+
+[dependencies]
+rust-harness = { path = "../../arms/rust-harness" }
+specials = { path = "../../arms/specials/src-pin/crates/specials" }
+xprec = "=0.2.3"
+
+[profile.release]
+opt-level = 3
+codegen-units = 1
+lto = "fat"
+panic = "abort"
+debug = 0
