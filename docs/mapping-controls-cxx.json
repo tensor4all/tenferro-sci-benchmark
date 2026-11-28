@@ -1,0 +1,392 @@
+{
+ "protocol_version": 1,
+ "campaign": {
+  "commit": "3ec0e8396adb081ea51a50e8950d70c40d152730",
+  "dirty": false
+ },
+ "binaries": {
+  "mapping-controls-cxx": "cd4639987c8366b57680b4a63c413b44198ea50ac54606d439148b44055e42da"
+ },
+ "thresholds": {
+  "points": 8,
+  "ok_f64": 1e-10,
+  "ok_df64": 1e-25,
+  "wrong": 0.001
+ },
+ "rows": [
+  {
+   "arm": "mapping-controls-cxx",
+   "function": "spence",
+   "type": "f64",
+   "order": null,
+   "points": 8,
+   "max_rel": Infinity,
+   "wrong": 8,
+   "inaccurate": 0,
+   "worst": {
+    "index": 791990,
+    "x": "0x1.ee91054adc0f0p+0",
+    "arm": "nan",
+    "oracle": "-0x1.8cb3bbdb55066p-1"
+   },
+   "verdict": "MAPPING"
+  },
+  {
+   "arm": "mapping-controls-cxx",
+   "function": "exp1",
+   "type": "f64",
+   "order": null,
+   "points": 8,
+   "max_rel": 1.2138198565014925e+26,
+   "wrong": 8,
+   "inaccurate": 0,
+   "worst": {
+    "index": 668552,
+    "x": "0x1.dff3acf91498dp+4",
+    "arm": "0x1.56a2e6a835586p+38",
+    "oracle": "0x1.b4ce6356041f2p-49"
+   },
+   "verdict": "MAPPING"
+  },
+  {
+   "arm": "mapping-controls-cxx",
+   "function": "k0e",
+   "type": "f64",
+   "order": null,
+   "points": 8,
+   "max_rel": 0.9999999999998956,
+   "wrong": 8,
+   "inaccurate": 0,
+   "worst": {
+    "index": 652260,
+    "x": "0x1.de420c8492715p+4",
+    "arm": "0x1.ad1cc57f44fd5p-46",
+    "oracle": "0x1.d38de1464c19ap-3"
+   },
+   "verdict": "MAPPING"
+  },
+  {
+   "arm": "mapping-controls-cxx",
+   "function": "yn",
+   "type": "f64",
+   "order": 0,
+   "points": 8,
+   "max_rel": 5.45225539640607,
+   "wrong": 8,
+   "inaccurate": 0,
+   "worst": {
+    "index": 664874,
+    "x": "0x1.9a80d4e2758bcp-5",
+    "arm": "-0x1.9861bd24a02e4p+3",
+    "oracle": "-0x1.fa57ceb0f83d2p+0"
+   },
+   "verdict": "MAPPING"
+  },
+  {
+   "arm": "mapping-controls-cxx",
+   "function": "yn",
+   "type": "f64",
+   "order": 1,
+   "points": 8,
+   "max_rel": 38.807968025629094,
+   "wrong": 8,
+   "inaccurate": 0,
+   "worst": {
+    "index": 852110,
+    "x": "0x1.99fb276f7bd68p-5",
+    "arm": "-0x1.fcab279f868b9p+8",
+    "oracle": "-0x1.98e5dc79aa4a9p+3"
+   },
+   "verdict": "MAPPING"
+  },
+  {
+   "arm": "mapping-controls-cxx",
+   "function": "yn",
+   "type": "f64",
+   "order": 2,
+   "points": 8,
+   "max_rel": 78.91602818703561,
+   "wrong": 8,
+   "inaccurate": 0,
+   "worst": {
+    "index": 329897,
+    "x": "0x1.99e6ccf9ca4d1p-5",
+    "arm": "-0x1.3db510ee362f8p+15",
+    "oracle": "-0x1.fcdda49e6607bp+8"
+   },
+   "verdict": "MAPPING"
+  },
+  {
+   "arm": "mapping-controls-cxx",
+   "function": "yn",
+   "type": "f64",
+   "order": 3,
+   "points": 8,
+   "max_rel": 118.62035797773093,
+   "wrong": 8,
+   "inaccurate": 0,
+   "worst": {
+    "index": 232164,
+    "x": "0x1.9adb5c66695efp-5",
+    "arm": "-0x1.26d7a99f22ba7p+22",
+    "oracle": "-0x1.3b7f296d9d7f3p+15"
+   },
+   "verdict": "MAPPING"
+  },
+  {
+   "arm": "mapping-controls-cxx",
+   "function": "yn",
+   "type": "f64",
+   "order": 5,
+   "points": 8,
+   "max_rel": 198.73595168636746,
+   "wrong": 8,
+   "inaccurate": 0,
+   "worst": {
+    "index": 862707,
+    "x": "0x1.9a20ee3b8c716p-5",
+    "arm": "-0x1.21360cc9cdb2cp+37",
+    "oracle": "-0x1.72adfca749464p+29"
+   },
+   "verdict": "MAPPING"
+  },
+  {
+   "arm": "mapping-controls-cxx",
+   "function": "yn",
+   "type": "f64",
+   "order": 10,
+   "points": 8,
+   "max_rel": 398.1825894983237,
+   "wrong": 8,
+   "inaccurate": 0,
+   "worst": {
+    "index": 388842,
+    "x": "0x1.9a6f95dbbb7b2p-5",
+    "arm": "-0x1.914afedc7f375p+78",
+    "oracle": "-0x1.015a783ee7550p+70"
+   },
+   "verdict": "MAPPING"
+  },
+  {
+   "arm": "mapping-controls-cxx",
+   "function": "yn",
+   "type": "f64",
+   "order": 20,
+   "points": 8,
+   "max_rel": 797.137798548469,
+   "wrong": 8,
+   "inaccurate": 0,
+   "worst": {
+    "index": 197985,
+    "x": "0x1.9a8e140a7920bp-5",
+    "arm": "-0x1.156890de1abafp+171",
+    "oracle": "-0x1.63e94b20fe0d4p+161"
+   },
+   "verdict": "MAPPING"
+  },
+  {
+   "arm": "mapping-controls-cxx",
+   "function": "yn",
+   "type": "f64",
+   "order": 31,
+   "points": 8,
+   "max_rel": 1236.9710277786762,
+   "wrong": 8,
+   "inaccurate": 0,
+   "worst": {
+    "index": 161355,
+    "x": "0x1.9a4562b110204p-5",
+    "arm": "-0x1.2de6470899716p+281",
+    "oracle": "-0x1.f370385bd7aa2p+270"
+   },
+   "verdict": "MAPPING"
+  },
+  {
+   "arm": "mapping-controls-cxx",
+   "function": "yn",
+   "type": "f64",
+   "order": 32,
+   "points": 8,
+   "max_rel": 1277.279505635782,
+   "wrong": 8,
+   "inaccurate": 0,
+   "worst": {
+    "index": 762898,
+    "x": "0x1.9a26aa908cdf8p-5",
+    "arm": "-0x1.7c6957ed7b1d5p+291",
+    "oracle": "-0x1.30bd2292ef829p+281"
+   },
+   "verdict": "MAPPING"
+  },
+  {
+   "arm": "mapping-controls-cxx",
+   "function": "yn",
+   "type": "f64",
+   "order": 50,
+   "points": 8,
+   "max_rel": 1995.994972997602,
+   "wrong": 8,
+   "inaccurate": 0,
+   "worst": {
+    "index": 25286,
+    "x": "0x1.9a375c33dfcecp-5",
+    "arm": "-0x1.d20fd1cf64567p+483",
+    "oracle": "-0x1.ddf7264697698p+472"
+   },
+   "verdict": "MAPPING"
+  },
+  {
+   "arm": "mapping-controls-cxx",
+   "function": "yn",
+   "type": "f64",
+   "order": 51,
+   "points": 8,
+   "max_rel": 2035.4002876073876,
+   "wrong": 8,
+   "inaccurate": 0,
+   "worst": {
+    "index": 867273,
+    "x": "0x1.9a52ede4eed69p-5",
+    "arm": "-0x1.c942735ee32d7p+494",
+    "oracle": "-0x1.cbdd3cbb78f80p+483"
+   },
+   "verdict": "MAPPING"
+  },
+  {
+   "arm": "mapping-controls-cxx",
+   "function": "yn",
+   "type": "f64",
+   "order": 100,
+   "points": 8,
+   "max_rel": 1754.6827228649024,
+   "wrong": 8,
+   "inaccurate": 0,
+   "worst": {
+    "index": 829637,
+    "x": "0x1.d299556778510p-4",
+    "arm": "-0x1.8fec2a5b5adf9p+940",
+    "oracle": "-0x1.d2823c5d89b0bp+929"
+   },
+   "verdict": "MAPPING"
+  },
+  {
+   "arm": "mapping-controls-cxx",
+   "function": "yn",
+   "type": "f64",
+   "order": 200,
+   "points": 8,
+   "max_rel": 68.07920031574218,
+   "wrong": 8,
+   "inaccurate": 0,
+   "worst": {
+    "index": 796932,
+    "x": "0x1.7282d6790ad6fp+2",
+    "arm": "-0x1.7f14ba4a7bc84p+935",
+    "oracle": "-0x1.62ea02302a326p+929"
+   },
+   "verdict": "MAPPING"
+  },
+  {
+   "arm": "mapping-controls-cxx",
+   "function": "yn",
+   "type": "f64",
+   "order": 500,
+   "points": 8,
+   "max_rel": 8.667589882453157,
+   "wrong": 8,
+   "inaccurate": 0,
+   "worst": {
+    "index": 961948,
+    "x": "0x1.995d57d914bd5p+6",
+    "arm": "-0x1.ff97e657c0392p+928",
+    "oracle": "-0x1.a758e079d116fp+925"
+   },
+   "verdict": "MAPPING"
+  },
+  {
+   "arm": "mapping-controls-cxx",
+   "function": "yn",
+   "type": "f64",
+   "order": 1000,
+   "points": 8,
+   "max_rel": 15.86581061249023,
+   "wrong": 8,
+   "inaccurate": 0,
+   "worst": {
+    "index": 862623,
+    "x": "0x1.90ccee169cf78p+10",
+    "arm": "0x1.14a923e11d87ap-6",
+    "oracle": "-0x1.29c4c16851efap-10"
+   },
+   "verdict": "MAPPING"
+  },
+  {
+   "arm": "mapping-controls-cxx",
+   "function": "ci",
+   "type": "f64",
+   "order": null,
+   "points": 8,
+   "max_rel": 48.30924714296372,
+   "wrong": 8,
+   "inaccurate": 0,
+   "worst": {
+    "index": 935420,
+    "x": "0x1.dfab41db62618p+4",
+    "arm": "0x1.9143b238e6583p+0",
+    "oracle": "-0x1.0f6a5ce600c60p-5"
+   },
+   "verdict": "MAPPING"
+  },
+  {
+   "arm": "mapping-controls-cxx",
+   "function": "lambertwm1",
+   "type": "f64",
+   "order": null,
+   "points": 8,
+   "max_rel": 0.998437464652812,
+   "wrong": 8,
+   "inaccurate": 0,
+   "worst": {
+    "index": 158264,
+    "x": "-0x1.48047a5d80c00p-7",
+    "arm": "-0x1.4b59eb27aafcep-7",
+    "oracle": "-0x1.9e2dffe4d87b4p+2"
+   },
+   "verdict": "MAPPING"
+  },
+  {
+   "arm": "mapping-controls-cxx",
+   "function": "j0",
+   "type": "df64",
+   "order": null,
+   "points": 8,
+   "max_rel": 2.431894883200894,
+   "wrong": 8,
+   "inaccurate": 0,
+   "worst": {
+    "index": 1024258,
+    "x": "-0x1.380f8e1c193e7p+2",
+    "arm": "0x1.3e90d11de498bp-2",
+    "oracle": "-0x1.bcf4f19a7037cp-3"
+   },
+   "verdict": "MAPPING"
+  },
+  {
+   "arm": "mapping-controls-cxx",
+   "function": "y1",
+   "type": "df64",
+   "order": null,
+   "points": 8,
+   "max_rel": 6.328126249604768,
+   "wrong": 8,
+   "inaccurate": 0,
+   "worst": {
+    "index": 1017241,
+    "x": "0x1.72151e829f107p+3",
+    "arm": "-0x1.d3ff021b3afdap-3",
+    "oracle": "0x1.5f5711f3d27b5p-5"
+   },
+   "verdict": "MAPPING"
+  }
+ ]
+}
