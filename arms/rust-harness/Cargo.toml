@@ -1,0 +1,32 @@
+[package]
+name = "rust-harness"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "The arm contract (docs/arm-contract.md) for every Rust arm: info, list, eval, time"
+license = "MIT OR Apache-2.0"
+
+[lib]
+name = "rust_harness"
+path = "src/lib.rs"
+
+[[bin]]
+# A toy arm used only by the harness's own tests (tests/cli.rs).
+name = "harness-selftest"
+path = "src/bin/harness-selftest.rs"
+
+[dependencies]
+sha2 = "=0.10.9"
+
+# Only used when the harness is built on its own (its tests). Each arm is its own root package and
+# sets the protocol §6 profile in its own manifest.
+[profile.release]
+codegen-units = 1
+lto = "fat"
+panic = "abort"
+debug = 0
+
+# The panic probe of `eval` (src/lib.rs, "Panics in `eval`"): the same code with panic = "unwind".
+[profile.eval-probe]
+inherits = "release"
+panic = "unwind"
