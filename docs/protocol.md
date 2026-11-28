@@ -76,7 +76,9 @@ raw little-endian `f64` files with a SHA-256 in the run manifest.
   functions use the orders
   `n ∈ {0,1,2,3,5,10,20,31,32,50,51,100,200,500,1000}` with `x` as above.
   `lambertw` uses `x ∈ [-1/e, 0)`, log-spaced in the distance to `-1/e`, plus
-  log-uniform `x > 0` for `k = 0`.
+  log-uniform `x > 0` for `k = 0`. For Df64, each input's `hi` is drawn as
+  for f64, its `lo` uniformly from `[-ulp(hi)/2, ulp(hi)/2]`, and the pair is
+  then renormalized (TwoSum).
 - **B (boundary).** For each function:
   - every algorithm switch point in the measured library's source, at
     `next_down`, the point itself and `next_up`;
