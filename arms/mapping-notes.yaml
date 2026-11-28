@@ -122,3 +122,101 @@
     which fails, so spence(1.932) is NaN with status 1; spence(0.783) agrees to 1.2e-16, and the
     documented spence(0) = pi^2/6, spence(1) = 0 fix the convention as SciPy's Li2(1 - x);
     spence(0.05) = 1.7405 against 1.4404 is a further defect of polylog near 1.
+
+# Workstream C (C/C++/Fortran, GSL, Df64 arms). Evidence dumped on 2026-11-28 with the check's
+# own point selection; sources are in the pinned trees under arms/_deps (gitignored, refetched by
+# each arm's build.sh).
+
+- arm: xsf-real
+  function: kn
+  orders: [32, 50, 51, 100, 200, 500, 1000]
+  note: >-
+    Library result: xsf::cephes::kn returns +inf with SF_ERROR_OVERFLOW for every |n| > 31
+    whatever x (include/xsf/cephes/kn.h:92 kn_MAXFAC = 31, :106-109 `if (n > kn_MAXFAC) { overf:
+    set_error(...); return inf; }`), so kn(32, 0.05) = inf against 2.1e281 and kn(1000, 372) =
+    inf against 8.3e279. Orders 0..31 of the same arm are ok (worst 3.3e-12, the series loss the
+    specials port documents). This is the function specials ports (with its own fix for n > 31);
+    SciPy's kn ufunc does not call it.
+
+- arm: boost-nopromote
+  function: expn
+  orders: [500, 1000]
+  note: >-
+    Status from errno, not the value: the two points with x <= 0.19 have values within 1.3e-16 of
+    the oracle but errno = ERANGE, set by glibc's pow underflowing in Boost's series
+    (boost/math/special_functions/expint.hpp:448 `pow(-z, n - 1)`, (-0.05)^499 underflows); the
+    status sidecar is errno (the errno_on_error policy the arm uses), which also carries such
+    C-library flags. The arm `boost` (promote_double, long double pow) has no status there and the
+    same cells are ok.
+
+- arm: boost-nopromote
+  function: kn
+  orders: [500, 1000]
+  note: >-
+    Library limit: bessel_kn recurs upward from bessel_k0(x), bessel_k1(x)
+    (boost/math/special_functions/detail/bessel_kn.hpp, bessel_kn: prev = bessel_k0(x);
+    current = bessel_k1(x); value = fact * current + prev), which underflow to 0 in double above
+    x ~ 745, so kn(1000, 786.1) = 0 against 1.1e-93; the five points with x <= 672 agree to 2e-15.
+    With promote_double (arm `boost`, long double, exponent range to 1e-4951) the same eight
+    points agree exactly.
+
+- arm: boost-cpp_double_double
+  function: kn
+  orders: [500, 1000]
+  note: >-
+    Library limit, as boost-nopromote: the bessel_kn recurrence from bessel_k0/bessel_k1
+    (detail/bessel_kn.hpp) underflows in cpp_double_double, whose exponent range is double's:
+    kn(1000, 786.1) = 0 against 1.1e-93. kn(1000, 672.0) = 1.085e-9 against 2.172e-9 (a factor 2
+    off, inside the range); the four points with x <= 577 agree to 1.3e-29.
+
+- arm: gsl
+  function: kn
+  orders: [500, 1000]
+  note: >-
+    Library limit: gsl_sf_bessel_Kn_e is the scaled value times exp(-x)
+    (specfunc/bessel_Kn.c:153-160, `status = gsl_sf_bessel_Kn_scaled_e(n, x, result); ex =
+    exp(-x); result->val *= ex`): the scaled value overflows where K_n is large (kn(500, 99.96) =
+    0 with GSL_EOVRFLW against 3.3e279; kn(1000, 372..577) the same) and exp(-x) underflows to 0
+    for x > 745 (kn(1000, 786.1) = 0 against 1.1e-93, no error flag); the points in between agree
+    to 7e-14.
+
+- arm: gsl
+  function: expn
+  orders: [100, 200, 500, 1000]
+  note: >-
+    Library defect at high order: expint_En_impl evaluates E_n(x) = x^(n-1) Gamma(1-n, x) through
+    gsl_sf_gamma_inc_e(1-n, x) (specfunc/expint.c:452), which fails for large n: expn(500, 0.05) =
+    NaN with no error flag against 1.9e-3, expn(200, 116.7) = NaN with an error, expn(100, 199.8)
+    = 0 with an error against 5.6e-90. Small-order cells (n <= 51) are ok, and the remaining
+    points of these cells agree to 5e-14.
+
+- arm: gsl
+  function: ci
+  note: >-
+    Library domain: gsl_sf_Ci is documented "for x > 0" (doc/specfunc-expint.rst) and returns NaN
+    with GSL_EDOM for x < 0, so the canonical real part Ci(x < 0) is not provided there; the four
+    x > 0 points agree to 5e-16.
+
+- arm: arb106
+  function: yn
+  orders: [100, 200, 500, 1000]
+  note: >-
+    Library result at a fixed 106-bit precision: Arb returns a finite ball that does not determine
+    the value, and the arm writes its midpoint. Checked with python-flint 0.9.0 (the same FLINT
+    3.6.0) at ctx.prec = 106: Y_100(68.722) = [+/- 5.78e+29] (arm 0, value -2.7e7), Y_200(221.4) =
+    [785.6 +/- 4.0e4] (value -0.058), Y_1000(1603.2) = [-3.0e96 +/- 6.4e98] (value -1.1e-3). The
+    other points of the same cells agree to 4e-23 or better, so the order and the convention are
+    right; Arb's radius reports the loss itself.
+
+- arm: arb106
+  function: ci
+  note: >-
+    Library domain: arb_hypgeom_ci is documented "indeterminate if z < 0 since the value of the
+    function would be complex" (FLINT doc/source/arb_hypgeom.rst), written as NaN with status 1;
+    the canonical real part is not provided for x < 0. The four x > 0 points agree to 1e-32.
+
+- arm: arb106
+  function: chi
+  note: >-
+    Library domain: arb_hypgeom_chi is documented "indeterminate if z < 0" (arb_hypgeom.rst),
+    written as NaN with status 1; the four x > 0 points agree to 2.3e-32.
