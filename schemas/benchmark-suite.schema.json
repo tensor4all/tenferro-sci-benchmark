@@ -1,0 +1,161 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "schemas/benchmark-suite.schema.json",
+  "title": "Benchmark suite declaration",
+  "description": "benchmarks/<group>/<suite>.yaml: what a suite measures (the accuracy suite: functions, arms, sets, orders; the timing suite: its cell list). A run names its suite file in run.yaml.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "suite_id",
+    "title",
+    "description",
+    "protocol",
+    "regime",
+    "defaults"
+  ],
+  "properties": {
+    "schema_version": {
+      "enum": [
+        1
+      ]
+    },
+    "suite_id": {
+      "type": "string",
+      "pattern": "^cpu/[a-z_]+$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1
+    },
+    "protocol": {
+      "type": "string",
+      "minLength": 1
+    },
+    "timing_policy": {
+      "type": "string",
+      "minLength": 1
+    },
+    "regime": {
+      "enum": [
+        "accuracy",
+        "throughput",
+        "latency"
+      ]
+    },
+    "defaults": {
+      "type": "object"
+    },
+    "functions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "order_functions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "orders": {
+      "type": "array",
+      "items": {
+        "type": "integer"
+      }
+    },
+    "types": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "f64",
+          "df64"
+        ]
+      }
+    },
+    "sets": {
+      "type": "object"
+    },
+    "arms": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "group",
+          "language",
+          "source"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "group": {
+            "type": "string",
+            "minLength": 1
+          },
+          "language": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "not_measured": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "arm",
+          "function",
+          "reason"
+        ]
+      }
+    },
+    "cells": {
+      "type": "object",
+      "required": [
+        "orders",
+        "latency_regimes",
+        "min_band_points",
+        "arms_not_timed"
+      ],
+      "properties": {
+        "orders": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        },
+        "latency_regimes": {
+          "enum": [
+            "mixed",
+            "all"
+          ]
+        },
+        "min_band_points": {
+          "type": "integer"
+        },
+        "arms_not_timed": {
+          "type": "object"
+        },
+        "modes": {
+          "type": "object"
+        },
+        "throughput_only": {
+          "type": "object"
+        }
+      }
+    }
+  },
+  "additionalProperties": false
+}

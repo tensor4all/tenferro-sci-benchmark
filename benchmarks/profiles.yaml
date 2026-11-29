@@ -1,0 +1,20 @@
+# Hardware profiles by role, as in tenferro-benchmark. `maintained` profiles have pages under
+# result/<profile>/ that the README lists (scripts/generate_readme_results.py) and the tests check;
+# `optional` profiles are accepted collection targets without a maintained page.
+#
+# A profile is a fact about a machine. Every run records the host as it sees it (run.yaml `host`:
+# CPU, platform, SMT siblings, L3 domains); what is written here is what a run must know before it
+# starts. A new run names its profile with --profile or $BENCHMARK_TARGET_PROFILE.
+maintained:
+  - zen3plus-cpu
+optional: []
+
+profiles:
+  zen3plus-cpu:
+    cpu: AMD Ryzen 9 6900HX (Zen 3+, 8 cores, 16 threads; SMT pairs (0,1) ... (14,15))
+    l3: one 16 MiB L3 shared by all cores
+    os: Linux, WSL2 guest on a laptop shared with other work
+    timing: development measurements, labelled as such (docs/protocol.md §9)
+    # The CPU the timing chunks of this host are pinned to (docs/timing-policy.md); its SMT
+    # sibling is 9. Builds and other work stay off CPUs 8-15 while a suite runs.
+    isolated_cpu: 8

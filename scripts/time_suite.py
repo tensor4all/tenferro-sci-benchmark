@@ -322,6 +322,33 @@ def cut_chunks(cells: list[dict], target_s: float) -> list[dict]:
     return out
 
 
+SUITE_FILE = layout.BENCHMARKS / "cpu" / "timing.yaml"
+
+
+def suite_selection(args) -> dict:
+    """The cell list of the suite declaration (benchmarks/cpu/timing.yaml), with any command-line
+    override listed (an override makes a plan that is not the declared suite)."""
+    import yaml
+
+    path = Path(args.suite_file)
+    doc = yaml.safe_load(path.read_text())
+    cells, defaults = doc["cells"], doc.get("defaults", {})
+    sel = {"file": layout.rel(path), "sha256": meta.sha256_file(path), "orders": [int(n) for n in cells["orders"]],
+           "latency": "mixed" if cells.get("latency_regimes") == "mixed" else "all",
+           "min_band_points": int(cells.get("min_band_points", 1)), "chunk_minutes": float(defaults.get("chunk_minutes", 15)),
+           "arms_not_timed": dict(cells.get("arms_not_timed") or {}), "arms": None, "overrides": {}}
+    if not set(sel["orders"]) <= set(ORDERS):
+        sys.exit(f"{path}: orders {sorted(set(sel['orders']) - set(ORDERS))} are not campaign orders")
+    for opt, key, conv in (("orders", "orders", lambda v: [int(n) for n in v.split(",")]), ("latency", "latency", str),
+                           ("min_band_points", "min_band_points", int), ("chunk_minutes", "chunk_minutes", float),
+                           ("arms", "arms", lambda v: v.split(","))):
+        v = getattr(args, opt, None)
+        if v is not None:
+            sel[key] = conv(v)
+            sel["overrides"][key] = sel[key]
+    return sel
+
+
 def cmd_plan(args) -> int:
     run = absp(args.run)
     eval_run = absp(args.eval_run)
@@ -332,8 +359,10 @@ def cmd_plan(args) -> int:
     if am["measured_pin"] != meta.measured_pin():
         sys.exit("data/instances/timing-arrays.json is for another pin; regenerate it")
     settings = dict(FORMAL)
-    orders = set(int(n) for n in args.orders.split(",")) if args.orders else set(ORDERS)
-    arms_sel = args.arms.split(",") if args.arms else sorted(p.name for p in (eval_run / "eval").iterdir() if p.is_dir())
+    suite = suite_selection(args)
+    orders = set(suite["orders"])
+    arms_sel = suite["arms"] or sorted(p.name for p in (eval_run / "eval").iterdir()
+                                       if p.is_dir() and p.name not in suite["arms_not_timed"])
     pass_costs, overheads = load_costs(absp(args.cost_from) if args.cost_from else None, settings)
     idx = EvalIndex()
     arms: dict[str, dict] = {}
@@ -368,7 +397,7 @@ def cmd_plan(args) -> int:
                     status = np.frombuffer(stp.resolve().read_bytes(), dtype=np.uint8)
                 dreason = drop_reason(arm, f, e, h)
                 for r in stems[st]["regimes"]:
-                    if r["r_points"] < args.min_band_points and r["regime"] != regimes.MIXED:
+                    if r["r_points"] < suite["min_band_points"] and r["regime"] != regimes.MIXED:
                         continue
                     apath = layout.INPUT_DATA / "T" / st / f"{r['regime']}.bin"
                     ipath = apath.with_suffix(".idx")
@@ -398,7 +427,7 @@ def cmd_plan(args) -> int:
                     exp = regimes.expected_sha256(ev, ty, ix)
                     abytes = absp(array).read_bytes()
                     for mode in modes:
-                        if mode == "latency" and args.latency == "mixed" and r["regime"] != regimes.MIXED:
+                        if mode == "latency" and suite["latency"] == "mixed" and r["regime"] != regimes.MIXED:
                             continue
                         cid = cell_id(arm, st, r["regime"], mode)
                         pts = len(ix)
@@ -424,7 +453,7 @@ def cmd_plan(args) -> int:
                         }
                         cells.append(cell)
     cells = order_cells(cells)
-    chunks = cut_chunks(cells, args.chunk_minutes * 60.0)
+    chunks = cut_chunks(cells, suite["chunk_minutes"] * 60.0)
     total = sum(c["est_s"] for c in cells)
     plan = {
         "kind": "timing plan (docs/protocol.md §6)",
@@ -437,10 +466,12 @@ def cmd_plan(args) -> int:
         "settings": settings,
         "isolation": {"policy": "docs/timing-policy.md", "requirement": "each chunk pinned to one CPU, its SMT siblings idle, "
                       "the machine quiet; an attempt counts only with a CLEAN isolation verdict"},
-        "selection": {"arms": arms_sel, "orders": sorted(orders), "min_band_points": args.min_band_points,
-                      "latency": "all regimes" if args.latency == "all" else "mixed regime only"},
+        "suite_file": suite["file"], "suite_file_sha256": suite["sha256"],
+        "selection": {"arms": arms_sel, "orders": sorted(orders), "min_band_points": suite["min_band_points"],
+                      "latency": "all regimes" if suite["latency"] == "all" else "mixed regime only",
+                      "arms_not_timed": suite["arms_not_timed"], "overrides": suite["overrides"]},
         "cost_from": args.cost_from,
-        "chunk_minutes": args.chunk_minutes,
+        "chunk_minutes": suite["chunk_minutes"],
         "arms": arms,
         "exceptions": {"drop_status_arms": DROP_STATUS, "drop_status_functions": {f"{a}/{f}": r for (a, f), r in DROP_STATUS_FUNCS.items()},
                        "rust_panics": RUST_PANIC_REASON,
@@ -457,6 +488,21 @@ def cmd_plan(args) -> int:
                      "largest_chunk_s": max((ch["est_s"] for ch in chunks), default=0.0)},
     }
     write_json(run / "plan.json", plan)
+    try:
+        record = runrecord.base_record(run, kind="timing: formal run (protocol §6): the plan, the attempts, the analysis")
+    except SystemExit:
+        record = None  # a scratch plan outside data/results (dry runs, tests): no run.yaml
+    if record is not None:
+        record.update({
+            "eval_run": rel(eval_run), "plan": "plan.json", "plan_sha256": meta.sha256_file(run / "plan.json"),
+            "estimate": {k: plan["estimate"][k] for k in ("cells", "chunks", "suite_h", "both_suites_h")},
+            "isolation": {"policy": "docs/timing-policy.md",
+                          "record": "per attempt: suite-<S>/chunk-<KKK>/attempt-<N>/chunk.json `isolation` (the CPU, its SMT "
+                                    "siblings, the gate and its report if one was used, the self-check); a gate's report in "
+                                    "suite-<S>/reports/chunk-<KKK>.attempt-<N>.json"},
+            "attempts": "suite-A/, suite-B/ (committed; never overwritten)",
+        })
+        runrecord.write_run_yaml(run, record)
     for s in ("A", "B"):
         (run / f"suite-{s}" / "reports").mkdir(parents=True, exist_ok=True)
     e = plan["estimate"]
@@ -728,12 +774,13 @@ def main() -> int:
     p = sub.add_parser("plan")
     p.add_argument("--run", required=True)
     p.add_argument("--eval-run", required=True)
-    p.add_argument("--arms", default=None)
-    p.add_argument("--orders", default=None, help="comma-separated orders of kn, yn, expn (default: every campaign order)")
-    p.add_argument("--latency", choices=("all", "mixed"), default="all", help="latency mode on every regime, or on the mixed array only")
-    p.add_argument("--min-band-points", type=int, default=1, help="leave out bands with fewer R points")
+    p.add_argument("--suite-file", default=str(SUITE_FILE), help="the suite declaration whose cell list the plan follows")
+    p.add_argument("--arms", default=None, help="override: comma-separated arms (default: every arm of the eval run the suite times)")
+    p.add_argument("--orders", default=None, help="override: comma-separated orders of kn, yn, expn")
+    p.add_argument("--latency", choices=("all", "mixed"), default=None, help="override: latency on every regime or on the mixed array only")
+    p.add_argument("--min-band-points", type=int, default=None, help="override: leave out bands with fewer R points")
     p.add_argument("--cost-from", default=None, help="a dry run's suite directory: per-cell pass times and per-arm process start")
-    p.add_argument("--chunk-minutes", type=float, default=15.0)
+    p.add_argument("--chunk-minutes", type=float, default=None, help="override")
     p.add_argument("--allow-dirty", action="store_true", help="dry runs and tests only")
     p.set_defaults(fn=cmd_plan)
     r = sub.add_parser("run")

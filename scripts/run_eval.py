@@ -44,10 +44,14 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from benchlib import meta, layout  # noqa: E402
+from benchlib import layout, meta, runrecord  # noqa: E402
 from benchlib.functions import FUNCS, ORDERS, stem  # noqa: E402
 
-ARMS = "specials,libm,puruspe,lambert_w,scirs2-special,russell_lab"
+def suite_arms() -> str:
+    """Every arm of the accuracy suite (benchmarks/cpu/accuracy.yaml), comma-separated."""
+    import yaml
+
+    return ",".join(a["name"] for a in yaml.safe_load((layout.BENCHMARKS / "cpu" / "accuracy.yaml").read_text())["arms"])
 
 
 def host() -> dict:
@@ -119,7 +123,7 @@ def run_job(j: dict, exe: Path, inputs: Path, run: Path, sample: int | None, tim
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--run", required=True)
-    ap.add_argument("--arms", default=ARMS)
+    ap.add_argument("--arms", default=None, help="comma-separated arms (default: every arm of benchmarks/cpu/accuracy.yaml)")
     ap.add_argument("--sets", default="R,B")
     ap.add_argument("--jobs", type=int, default=6)
     ap.add_argument("--timeout", type=float, default=1800.0, help="seconds per file")
@@ -146,7 +150,7 @@ def main() -> int:
     sets = args.sets.split(",")
     arms, all_jobs = {}, []
     bin_dirs = dict(x.split("=", 1) for x in args.bin_dir)
-    for arm in args.arms.split(","):
+    for arm in (args.arms or suite_arms()).split(","):
         exe = layout.arm_exe(arm)
         info_path = layout.arm_build_info(arm)
         if arm in bin_dirs:
@@ -209,6 +213,16 @@ def main() -> int:
         doc["estimate"] = {"wall_s": wall, "cpu_s": cpu_s, "note": "R files scale by 2^20 / sample; B files are whole"}
     run.mkdir(parents=True, exist_ok=True)
     (run / args.manifest).write_text(json.dumps(doc, indent=1) + "\n")
+    if args.sample_points is None:
+        try:
+            record = runrecord.base_record(run, kind="accuracy: eval (no timing)")
+        except SystemExit:
+            record = None  # a scratch run outside data/results: no run.yaml
+        if record is not None:
+            record.update({"manifests": "manifest*.json (one per invocation; every output's SHA-256)",
+                           "raw": {"committed": False, "dirs": [args.eval_dir]},
+                           "isolation": "not applicable: accuracy runs are not timed"})
+            runrecord.write_run_yaml(run, record)
     print(f"{len(results)} files, {len(failed)} failed, {len(skipped)} skipped, {out_bytes / 1e9:.2f} GB; wrote {run / args.manifest}")
     for r in failed:
         print(f"FAILED {r['arm']} {r['set']} {r['stem']}: exit {r['exit']} {r.get('stderr', '')[:300]}")

@@ -1,0 +1,32 @@
+schema_version: 1
+suite_id: cpu/timing
+title: Speed of specials against independent implementations
+description: >-
+  ns/call of every arm's timed loop (protocol §6) on arrays of 4096 R points per regime of the
+  measured source and one mixed array, in throughput and latency modes, each output checked
+  against the accuracy run bit for bit. Suite A is reported, suite B is its A/A replicate.
+protocol: docs/protocol.md
+timing_policy: docs/timing-policy.md
+regime: throughput
+defaults:
+  regime: throughput
+  run: {prime_ms: 500, reps: 15, min_rep_ms: 200}
+  arrays: data/instances/timing-arrays.json
+  chunk_minutes: 15
+  replicates: [A, B]
+  reported: A
+
+# The cell list of the first formal timing run (protocol §6 pre-run note, 2026-11-29; decided by
+# the user from the workstream H cost estimate). scripts/time_suite.py plan reads it.
+cells:
+  orders: [0, 1, 2, 5, 10, 31, 32, 100, 1000]   # of kn, yn, expn
+  modes:
+    throughput: every regime and the mixed array
+    latency: the mixed array only               # regime: latency (one dependent chain per function)
+  latency_regimes: mixed
+  min_band_points: 1                            # small bands are timed on repeated inputs
+  arms_not_timed:
+    mpfr106: accuracy reference only
+    arb106: accuracy reference only
+  throughput_only:
+    scipy: "timed as one ufunc call over the array; its own table (protocol §6)"

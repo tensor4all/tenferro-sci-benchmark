@@ -1,0 +1,143 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "schemas/accuracy-summary.schema.json",
+  "title": "Accuracy report summary",
+  "description": "result/<profile>/cpu/accuracy.summary.json: the machine-readable sidecar of the accuracy page, written by the same renderer from the same score.json. One row per (function, order, type, arm): the maximum over the sets in units of protocol \u00a75 (f64 ulps, Df64 units of 2^-106).",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "target_profile",
+    "suite_id",
+    "timestamp",
+    "tenferro_sci_rs_commit",
+    "source_runs",
+    "hardware",
+    "units",
+    "rows"
+  ],
+  "properties": {
+    "schema_version": {
+      "enum": [
+        1
+      ]
+    },
+    "target_profile": {
+      "type": "string",
+      "minLength": 1
+    },
+    "suite_id": {
+      "enum": [
+        "cpu/accuracy"
+      ]
+    },
+    "timestamp": {
+      "type": "string",
+      "minLength": 1
+    },
+    "tenferro_sci_rs_commit": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "source_runs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "run",
+          "score",
+          "sha256"
+        ]
+      }
+    },
+    "hardware": {
+      "type": "object",
+      "required": [
+        "cpu"
+      ]
+    },
+    "units": {
+      "type": "object"
+    },
+    "sets": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "rows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "function",
+          "order",
+          "type",
+          "arm",
+          "status"
+        ],
+        "properties": {
+          "function": {
+            "type": "string",
+            "minLength": 1
+          },
+          "order": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "type": {
+            "enum": [
+              "f64",
+              "df64"
+            ]
+          },
+          "arm": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "enum": [
+              "ok",
+              "not provided",
+              "not measured",
+              "no points"
+            ]
+          },
+          "max": {
+            "type": [
+              "number",
+              "null",
+              "string"
+            ]
+          },
+          "max_condition_aware": {
+            "type": [
+              "number",
+              "null",
+              "string"
+            ]
+          },
+          "points": {
+            "type": "integer"
+          },
+          "class_mismatches": {
+            "type": "integer"
+          },
+          "contract_mismatches": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "reason": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,126 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "schemas/timing-summary.schema.json",
+  "title": "Timing report summary",
+  "description": "result/<profile>/cpu/timing.summary.json: the sidecar of the timing page (tenferro-benchmark's summary-schema rows, with the bootstrap interval instead of the IQR). One row per cell of suite A.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "target_profile",
+    "suite_id",
+    "timestamp",
+    "tenferro_sci_rs_commit",
+    "source_runs",
+    "hardware",
+    "unit",
+    "aa",
+    "rows"
+  ],
+  "properties": {
+    "schema_version": {
+      "enum": [
+        1
+      ]
+    },
+    "target_profile": {
+      "type": "string",
+      "minLength": 1
+    },
+    "suite_id": {
+      "enum": [
+        "cpu/timing"
+      ]
+    },
+    "timestamp": {
+      "type": "string",
+      "minLength": 1
+    },
+    "tenferro_sci_rs_commit": {
+      "type": "string"
+    },
+    "source_runs": {
+      "type": "array"
+    },
+    "hardware": {
+      "type": "object"
+    },
+    "unit": {
+      "enum": [
+        "ns/call"
+      ]
+    },
+    "aa": {
+      "type": "object"
+    },
+    "rows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "case",
+          "group",
+          "backend",
+          "median",
+          "status",
+          "verified"
+        ],
+        "properties": {
+          "case": {
+            "type": "string",
+            "minLength": 1
+          },
+          "group": {
+            "type": "string",
+            "minLength": 1
+          },
+          "backend": {
+            "type": "string",
+            "minLength": 1
+          },
+          "regime": {
+            "enum": [
+              "throughput",
+              "latency"
+            ]
+          },
+          "median": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "ci_lo": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "ci_hi": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "aa_ratio": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "minLength": 1
+          },
+          "verified": {
+            "type": "boolean"
+          },
+          "reason": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

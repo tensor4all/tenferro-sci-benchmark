@@ -1,0 +1,160 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "schemas/benchmark-run.schema.json",
+  "title": "Benchmark run record (run.yaml)",
+  "description": "data/results/<target_profile>/<suite_id>/<timestamp>/run.yaml: what the run directory holds. Written once when the run directory is made.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "target_profile",
+    "suite_id",
+    "timestamp",
+    "suite_file",
+    "protocol_version",
+    "kind",
+    "status",
+    "tenferro_sci_rs",
+    "harness",
+    "host"
+  ],
+  "properties": {
+    "schema_version": {
+      "enum": [
+        1
+      ]
+    },
+    "target_profile": {
+      "type": "string",
+      "minLength": 1
+    },
+    "suite_id": {
+      "type": "string",
+      "pattern": "^cpu/[a-z_]+$"
+    },
+    "timestamp": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\dZ$"
+    },
+    "suite_file": {
+      "type": "string",
+      "minLength": 1
+    },
+    "protocol_version": {
+      "type": "integer"
+    },
+    "kind": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "enum": [
+        "result",
+        "dry-run",
+        "superseded"
+      ]
+    },
+    "legacy_run_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "timestamp_source": {
+      "type": "string",
+      "minLength": 1
+    },
+    "tenferro_sci_rs": {
+      "type": "object",
+      "required": [
+        "path",
+        "commit",
+        "dirty"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "commit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "dirty": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      }
+    },
+    "harness": {
+      "type": "object",
+      "required": [
+        "commit",
+        "dirty"
+      ],
+      "properties": {
+        "commit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "dirty": {
+          "type": "boolean"
+        }
+      }
+    },
+    "host": {
+      "type": "object",
+      "required": [
+        "cpu",
+        "platform"
+      ]
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "worklog": {
+      "type": "string",
+      "minLength": 1
+    },
+    "manifests": {
+      "type": [
+        "array",
+        "string"
+      ]
+    },
+    "records": {
+      "type": "array"
+    },
+    "raw": {
+      "type": "object"
+    },
+    "isolation": {
+      "type": [
+        "string",
+        "object"
+      ]
+    },
+    "attempts": {
+      "type": [
+        "array",
+        "string"
+      ]
+    },
+    "eval_run": {
+      "type": "string",
+      "minLength": 1
+    },
+    "plan": {
+      "type": "string",
+      "minLength": 1
+    },
+    "plan_sha256": {
+      "type": "string",
+      "minLength": 1
+    },
+    "estimate": {
+      "type": "object"
+    }
+  },
+  "additionalProperties": false
+}
