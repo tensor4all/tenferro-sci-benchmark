@@ -1,6 +1,6 @@
 {
  "campaign": {
-  "commit": "88289aa8efa00eacd61d9ad806a3df55fe264834",
+  "commit": "a13f722ecd9ad490eaf845c31ebbaaff5a8aed66",
   "dirty": false
  },
  "versions": {
@@ -9,8 +9,8 @@
   "gmpy2": "2.3.2",
   "mpfr": "MPFR 4.2.2"
  },
- "compared": 47764084,
- "agree": 47764084,
+ "compared": 48523457,
+ "agree": 48523457,
  "disagree": 0,
  "files": [
   {
@@ -1438,6 +1438,720 @@
     "mpfr": {
      "count": 30,
      "agree": 30
+    }
+   }
+  },
+  {
+   "set": "W",
+   "function": "j0",
+   "order": null,
+   "type": "f64",
+   "mpfr_compared": 13778,
+   "mpfr_agree": 13778,
+   "mpfr_disagree": 0,
+   "mpfr_by_method": {
+    "mpfr": {
+     "count": 13778,
+     "agree": 13778
+    }
+   }
+  },
+  {
+   "set": "W",
+   "function": "j0",
+   "order": null,
+   "type": "df64",
+   "mpfr_compared": 16044,
+   "mpfr_agree": 16044,
+   "mpfr_disagree": 0,
+   "mpfr_by_method": {
+    "mpfr": {
+     "count": 16044,
+     "agree": 16044
+    }
+   }
+  },
+  {
+   "set": "W",
+   "function": "j1",
+   "order": null,
+   "type": "f64",
+   "mpfr_compared": 18209,
+   "mpfr_agree": 18209,
+   "mpfr_disagree": 0,
+   "mpfr_by_method": {
+    "mpfr": {
+     "count": 18209,
+     "agree": 18209
+    }
+   }
+  },
+  {
+   "set": "W",
+   "function": "j1",
+   "order": null,
+   "type": "df64",
+   "mpfr_compared": 16128,
+   "mpfr_agree": 16128,
+   "mpfr_disagree": 0,
+   "mpfr_by_method": {
+    "mpfr": {
+     "count": 16128,
+     "agree": 16128
+    }
+   }
+  },
+  {
+   "set": "W",
+   "function": "y0",
+   "order": null,
+   "type": "f64",
+   "mpfr_compared": 13510,
+   "mpfr_agree": 13510,
+   "mpfr_disagree": 0,
+   "mpfr_by_method": {
+    "mpfr": {
+     "count": 13510,
+     "agree": 13510
+    }
+   }
+  },
+  {
+   "set": "W",
+   "function": "y0",
+   "order": null,
+   "type": "df64",
+   "mpfr_compared": 16212,
+   "mpfr_agree": 16212,
+   "mpfr_disagree": 0,
+   "mpfr_by_method": {
+    "mpfr": {
+     "count": 16212,
+     "agree": 16212
+    }
+   }
+  },
+  {
+   "set": "W",
+   "function": "y1",
+   "order": null,
+   "type": "f64",
+   "mpfr_compared": 12749,
+   "mpfr_agree": 12749,
+   "mpfr_disagree": 0,
+   "mpfr_by_method": {
+    "mpfr": {
+     "count": 12749,
+     "agree": 12749
+    }
+   }
+  },
+  {
+   "set": "W",
+   "function": "y1",
+   "order": null,
+   "type": "df64",
+   "mpfr_compared": 15822,
+   "mpfr_agree": 15822,
+   "mpfr_disagree": 0,
+   "mpfr_by_method": {
+    "mpfr": {
+     "count": 15822,
+     "agree": 15822
+    }
+   }
+  },
+  {
+   "set": "W",
+   "function": "yn",
+   "order": 0,
+   "type": "f64",
+   "mpfr_compared": 18616,
+   "mpfr_agree": 18616,
+   "mpfr_disagree": 0,
+   "mpfr_by_method": {
+    "mpfr": {
+     "count": 18616,
+     "agree": 18616
+    }
+   }
+  },
+  {
+   "set": "W",
+   "function": "yn",
+   "order": 0,
+   "type": "df64",
+   "mpfr_compared": 19152,
+   "mpfr_agree": 19152,
+   "mpfr_disagree": 0,
+   "mpfr_by_method": {
+    "mpfr": {
+     "count": 19152,
+     "agree": 19152
+    }
+   }
+  },
+  {
+   "set": "W",
+   "function": "yn",
+   "order": 1,
+   "type": "f64",
+   "mpfr_compared": 20494,
+   "mpfr_agree": 20494,
+   "mpfr_disagree": 0,
+   "mpfr_by_method": {
+    "mpfr": {
+     "count": 20494,
+     "agree": 20494
+    }
+   }
+  },
+  {
+   "set": "W",
+   "function": "yn",
+   "order": 1,
+   "type": "df64",
+   "mpfr_compared": 19008,
+   "mpfr_agree": 19008,
+   "mpfr_disagree": 0,
+   "mpfr_by_method": {
+    "mpfr": {
+     "count": 19008,
+     "agree": 19008
+    }
+   }
+  },
+  {
+   "set": "W",
+   "function": "yn",
+   "order": 2,
+   "type": "f64",
+   "mpfr_compared": 16536,
+   "mpfr_agree": 16536,
+   "mpfr_disagree": 0,
+   "mpfr_by_method": {
+    "mpfr": {
+     "count": 16536,
+     "agree": 16536
+    }
+   }
+  },
+  {
+   "set": "W",
+   "function": "yn",
+   "order": 2,
+   "type": "df64",
+   "mpfr_compared": 16170,
+   "mpfr_agree": 16170,
+   "mpfr_disagree": 0,
+   "mpfr_by_method": {
+    "mpfr": {
+     "count": 16170,
+     "agree": 16170
+    }
+   }
+  },
+  {
+   "set": "W",
+   "function": "yn",
+   "order": 3,
+   "type": "f64",
+   "mpfr_compared": 18468,
+   "mpfr_agree": 18468,
+   "mpfr_disagree": 0,
+   "mpfr_by_method": {
+    "mpfr": {
+     "count": 18468,
+     "agree": 18468
+    }
+   }
+  },
+  {
+   "set": "W",
+   "function": "yn",
+   "order": 3,
+   "type": "df64",
+   "mpfr_compared": 16044,
+   "mpfr_agree": 16044,
+   "mpfr_disagree": 0,
+   "mpfr_by_method": {
+    "mpfr": {
+     "count": 16044,
+     "agree": 16044
+    }
+   }
+  },
+  {
+   "set": "W",
+   "function": "yn",
+   "order": 5,
+   "type": "f64",
+   "mpfr_compared": 17712,
+   "mpfr_agree": 17712,
+   "mpfr_disagree": 0,
+   "mpfr_by_method": {
+    "mpfr": {
+     "count": 17712,
+     "agree": 17712
+    }
+   }
+  },
+  {
+   "set": "W",
+   "function": "yn",
+   "order": 5,
+   "type": "df64",
+   "mpfr_compared": 15918,
+   "mpfr_agree": 15918,
+   "mpfr_disagree": 0,
+   "mpfr_by_method": {
+    "mpfr": {
+     "count": 15918,
+     "agree": 15918
+    }
+   }
+  },
+  {
+   "set": "W",
+   "function": "yn",
+   "order": 10,
+   "type": "f64",
+   "mpfr_compared": 16158,
+   "mpfr_agree": 16158,
+   "mpfr_disagree": 0,
+   "mpfr_by_method": {
+    "mpfr": {
+     "count": 16158,
+     "agree": 16158
+    }
+   }
+  },
+  {
+   "set": "W",
+   "function": "yn",
+   "order": 10,
+   "type": "df64",
+   "mpfr_compared": 15624,
+   "mpfr_agree": 15624,
+   "mpfr_disagree": 0,
+   "mpfr_by_method": {
+    "mpfr": {
+     "count": 15624,
+     "agree": 15624
+    }
+   }
+  },
+  {
+   "set": "W",
+   "function": "yn",
+   "order": 20,
+   "type": "f64",
+   "mpfr_compared": 16956,
+   "mpfr_agree": 16956,
+   "mpfr_disagree": 0,
+   "mpfr_by_method": {
+    "mpfr": {
+     "count": 16956,
+     "agree": 16956
+    }
+   }
+  },
+  {
+   "set": "W",
+   "function": "yn",
+   "order": 20,
+   "type": "df64",
+   "mpfr_compared": 15750,
+   "mpfr_agree": 15750,
+   "mpfr_disagree": 0,
+   "mpfr_by_method": {
+    "mpfr": {
+     "count": 15750,
+     "agree": 15750
+    }
+   }
+  },
+  {
+   "set": "W",
+   "function": "yn",
+   "order": 31,
+   "type": "f64",
+   "mpfr_compared": 18174,
+   "mpfr_agree": 18174,
+   "mpfr_disagree": 0,
+   "mpfr_by_method": {
+    "mpfr": {
+     "count": 18174,
+     "agree": 18174
+    }
+   }
+  },
+  {
+   "set": "W",
+   "function": "yn",
+   "order": 31,
+   "type": "df64",
+   "mpfr_compared": 15708,
+   "mpfr_agree": 15708,
+   "mpfr_disagree": 0,
+   "mpfr_by_method": {
+    "mpfr": {
+     "count": 15708,
+     "agree": 15708
+    }
+   }
+  },
+  {
+   "set": "W",
+   "function": "yn",
+   "order": 32,
+   "type": "f64",
+   "mpfr_compared": 16620,
+   "mpfr_agree": 16620,
+   "mpfr_disagree": 0,
+   "mpfr_by_method": {
+    "mpfr": {
+     "count": 16620,
+     "agree": 16620
+    }
+   }
+  },
+  {
+   "set": "W",
+   "function": "yn",
+   "order": 32,
+   "type": "df64",
+   "mpfr_compared": 16590,
+   "mpfr_agree": 16590,
+   "mpfr_disagree": 0,
+   "mpfr_by_method": {
+    "mpfr": {
+     "count": 16590,
+     "agree": 16590
+    }
+   }
+  },
+  {
+   "set": "W",
+   "function": "yn",
+   "order": 50,
+   "type": "f64",
+   "mpfr_compared": 14814,
+   "mpfr_agree": 14814,
+   "mpfr_disagree": 0,
+   "mpfr_by_method": {
+    "mpfr": {
+     "count": 14814,
+     "agree": 14814
+    }
+   }
+  },
+  {
+   "set": "W",
+   "function": "yn",
+   "order": 50,
+   "type": "df64",
+   "mpfr_compared": 16590,
+   "mpfr_agree": 16590,
+   "mpfr_disagree": 0,
+   "mpfr_by_method": {
+    "mpfr": {
+     "count": 16590,
+     "agree": 16590
+    }
+   }
+  },
+  {
+   "set": "W",
+   "function": "yn",
+   "order": 51,
+   "type": "f64",
+   "mpfr_compared": 17922,
+   "mpfr_agree": 17922,
+   "mpfr_disagree": 0,
+   "mpfr_by_method": {
+    "mpfr": {
+     "count": 17922,
+     "agree": 17922
+    }
+   }
+  },
+  {
+   "set": "W",
+   "function": "yn",
+   "order": 51,
+   "type": "df64",
+   "mpfr_compared": 16044,
+   "mpfr_agree": 16044,
+   "mpfr_disagree": 0,
+   "mpfr_by_method": {
+    "mpfr": {
+     "count": 16044,
+     "agree": 16044
+    }
+   }
+  },
+  {
+   "set": "W",
+   "function": "yn",
+   "order": 100,
+   "type": "f64",
+   "mpfr_compared": 16200,
+   "mpfr_agree": 16200,
+   "mpfr_disagree": 0,
+   "mpfr_by_method": {
+    "mpfr": {
+     "count": 16200,
+     "agree": 16200
+    }
+   }
+  },
+  {
+   "set": "W",
+   "function": "yn",
+   "order": 100,
+   "type": "df64",
+   "mpfr_compared": 16548,
+   "mpfr_agree": 16548,
+   "mpfr_disagree": 0,
+   "mpfr_by_method": {
+    "mpfr": {
+     "count": 16548,
+     "agree": 16548
+    }
+   }
+  },
+  {
+   "set": "W",
+   "function": "yn",
+   "order": 200,
+   "type": "f64",
+   "mpfr_compared": 15192,
+   "mpfr_agree": 15192,
+   "mpfr_disagree": 0,
+   "mpfr_by_method": {
+    "mpfr": {
+     "count": 13860,
+     "agree": 13860
+    },
+    "mpfr-y0y1-recurrence": {
+     "count": 1332,
+     "agree": 1332
+    }
+   }
+  },
+  {
+   "set": "W",
+   "function": "yn",
+   "order": 200,
+   "type": "df64",
+   "mpfr_compared": 16632,
+   "mpfr_agree": 16632,
+   "mpfr_disagree": 0,
+   "mpfr_by_method": {
+    "mpfr": {
+     "count": 11214,
+     "agree": 11214
+    },
+    "mpfr-y0y1-recurrence": {
+     "count": 5418,
+     "agree": 5418
+    }
+   }
+  },
+  {
+   "set": "W",
+   "function": "yn",
+   "order": 500,
+   "type": "f64",
+   "mpfr_compared": 14028,
+   "mpfr_agree": 14028,
+   "mpfr_disagree": 0,
+   "mpfr_by_method": {
+    "mpfr": {
+     "count": 13482,
+     "agree": 13482
+    },
+    "mpfr-y0y1-recurrence": {
+     "count": 546,
+     "agree": 546
+    }
+   }
+  },
+  {
+   "set": "W",
+   "function": "yn",
+   "order": 500,
+   "type": "df64",
+   "mpfr_compared": 14028,
+   "mpfr_agree": 14028,
+   "mpfr_disagree": 0,
+   "mpfr_by_method": {
+    "mpfr": {
+     "count": 6720,
+     "agree": 6720
+    },
+    "mpfr-y0y1-recurrence": {
+     "count": 7308,
+     "agree": 7308
+    }
+   }
+  },
+  {
+   "set": "W",
+   "function": "yn",
+   "order": 1000,
+   "type": "f64",
+   "mpfr_compared": 13818,
+   "mpfr_agree": 13818,
+   "mpfr_disagree": 0,
+   "mpfr_by_method": {
+    "mpfr": {
+     "count": 12348,
+     "agree": 12348
+    },
+    "mpfr-y0y1-recurrence": {
+     "count": 1470,
+     "agree": 1470
+    }
+   }
+  },
+  {
+   "set": "W",
+   "function": "yn",
+   "order": 1000,
+   "type": "df64",
+   "mpfr_compared": 13818,
+   "mpfr_agree": 13818,
+   "mpfr_disagree": 0,
+   "mpfr_by_method": {
+    "mpfr": {
+     "count": 5628,
+     "agree": 5628
+    },
+    "mpfr-y0y1-recurrence": {
+     "count": 8190,
+     "agree": 8190
+    }
+   }
+  },
+  {
+   "set": "W",
+   "function": "exp1",
+   "order": null,
+   "type": "f64",
+   "mpfr_compared": 24728,
+   "mpfr_agree": 24728,
+   "mpfr_disagree": 0,
+   "mpfr_by_method": {
+    "mpfr": {
+     "count": 24728,
+     "agree": 24728
+    }
+   }
+  },
+  {
+   "set": "W",
+   "function": "exp1",
+   "order": null,
+   "type": "df64",
+   "mpfr_compared": 20916,
+   "mpfr_agree": 20916,
+   "mpfr_disagree": 0,
+   "mpfr_by_method": {
+    "mpfr": {
+     "count": 20916,
+     "agree": 20916
+    }
+   }
+  },
+  {
+   "set": "W",
+   "function": "expi",
+   "order": null,
+   "type": "f64",
+   "mpfr_compared": 15301,
+   "mpfr_agree": 15301,
+   "mpfr_disagree": 0,
+   "mpfr_by_method": {
+    "mpfr": {
+     "count": 15301,
+     "agree": 15301
+    }
+   }
+  },
+  {
+   "set": "W",
+   "function": "expi",
+   "order": null,
+   "type": "df64",
+   "mpfr_compared": 16774,
+   "mpfr_agree": 16774,
+   "mpfr_disagree": 0,
+   "mpfr_by_method": {
+    "mpfr": {
+     "count": 16774,
+     "agree": 16774
+    }
+   }
+  },
+  {
+   "set": "W",
+   "function": "expn",
+   "order": 1,
+   "type": "f64",
+   "mpfr_compared": 21956,
+   "mpfr_agree": 21956,
+   "mpfr_disagree": 0,
+   "mpfr_by_method": {
+    "mpfr": {
+     "count": 21956,
+     "agree": 21956
+    }
+   }
+  },
+  {
+   "set": "W",
+   "function": "expn",
+   "order": 1,
+   "type": "df64",
+   "mpfr_compared": 16716,
+   "mpfr_agree": 16716,
+   "mpfr_disagree": 0,
+   "mpfr_by_method": {
+    "mpfr": {
+     "count": 16716,
+     "agree": 16716
+    }
+   }
+  },
+  {
+   "set": "W",
+   "function": "spence",
+   "order": null,
+   "type": "f64",
+   "mpfr_compared": 12598,
+   "mpfr_agree": 12598,
+   "mpfr_disagree": 0,
+   "mpfr_by_method": {
+    "mpfr": {
+     "count": 12598,
+     "agree": 12598
+    }
+   }
+  },
+  {
+   "set": "W",
+   "function": "spence",
+   "order": null,
+   "type": "df64",
+   "mpfr_compared": 12600,
+   "mpfr_agree": 12600,
+   "mpfr_disagree": 0,
+   "mpfr_by_method": {
+    "mpfr": {
+     "count": 12600,
+     "agree": 12600
     }
    }
   }
