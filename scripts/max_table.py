@@ -10,8 +10,8 @@ f64 in ulps with the condition-aware maximum in parentheses; df64 in units of 2^
 LABEL=ARM,...` (repeatable) adds a column with the smallest plain maximum among those arms for each
 function, with the arm's name and its condition-aware maximum. An arm scored in several files
 keeps the larger maximum. `--mark-missing RUN_DIR` (repeatable) marks with `†` every cell for which
-the run left out a file of that function and type (skipped or failed in its `manifest*.json`, or
-unavailable in its `reused.json`), so a maximum over fewer files is visible; `--sets R,B` limits
+the run left out a file of that function and type (skipped, failed or unavailable in its
+`manifest*.json`, or unavailable in its `reused.json`), so a maximum over fewer files is visible; `--sets R,B` limits
 the sets.
 """
 from __future__ import annotations
@@ -46,7 +46,7 @@ def main() -> None:
         lists = []
         for m in rd.glob("manifest*.json"):
             d = json.loads(m.read_text())
-            lists += d.get("files_skipped", []) + [f for f in d["files"] if f["exit"] != 0]
+            lists += d.get("files_skipped", []) + d.get("files_unavailable", []) + [f for f in d["files"] if f["exit"] != 0]
         if (rd / "reused.json").exists():
             lists += json.loads((rd / "reused.json").read_text())["unavailable"]
         for f in lists:

@@ -27,7 +27,8 @@ def main() -> None:
         out["manifests"].append({
             "file": m.name, "sha256": meta.sha256_file(m), "campaign": d["campaign"], "sets": d["sets"],
             "arms": sorted(d["arms"]), "specials_pin": arm_pins, "eval_dir": d.get("eval_dir", "eval"),
-            "files": len(d["files"]), "failed": d["files_failed"], "skipped": len(d["files_skipped"]),
+            "kind": d.get("kind"), "files": len(d["files"]), "failed": d["files_failed"], "skipped": len(d["files_skipped"]),
+            "unavailable": len(d.get("files_unavailable", [])),
             "include": d.get("include", []), "inputs_manifest_sha256": d["inputs_manifest_sha256"],
             "oracle_manifest_sha256": d["oracle_manifest_sha256"],
         })
