@@ -1,6 +1,6 @@
 {
  "campaign": {
-  "commit": "78d2064d6a48fb32f4c730b4eb39af0d218a7803",
+  "commit": "cf6062c3198cc9e7bd3dabc27c0004dea75c4e13",
   "dirty": false
  },
  "measured_pin": "b26ba7468d08fc84fbd57dc21106cfa7c1a983c6",
@@ -9,8 +9,8 @@
   "B",
   "W"
  ],
- "eval": "runs/2026-11-29-eval-g/eval/specials",
- "score": "runs/2026-11-29-eval-g/score/score.json",
+ "eval": "data/results/zen3plus-cpu/cpu/accuracy/20261129_142308/eval/specials",
+ "score": "data/results/zen3plus-cpu/cpu/accuracy/20261129_142308/score/score.json",
  "rows": [
   {
    "function": "j0",

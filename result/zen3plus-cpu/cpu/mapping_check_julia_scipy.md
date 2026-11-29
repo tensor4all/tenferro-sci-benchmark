@@ -6,14 +6,14 @@ inaccurate: within 0.001; MAPPING: a point beyond 0.001, non-finite or with a st
 error, i.e. a wrong convention unless `arms/mapping-notes.yaml` shows a library defect
 (verdict `explained`).
 
-Campaign commit `6372249ecfc5dcc2118ff2edadf62c384042561e`.
+Campaign commit `cf6062c3198cc9e7bd3dabc27c0004dea75c4e13`.
 
 | Arm | binary sha256 |
 | --- | --- |
-| julia-specialfunctions | `fb0b56ea3d78c75c767a7dcf0df67f84dac2f2fe7b55dc5c84c8626fb4d7d890` |
-| julia-bessels | `62552551bc57db9efbbc561432ef5458e0e7a84f87dd3cf2dd3d094a0117ce8b` |
-| julia-lambertw | `5e226160cbcb94f3116920650701fd9e32fa61c359c05eb6e07eb706365da4bf` |
-| scipy | `c77a0534427e35e86cffcaddfe668c59527dd7a682f646f23755775ea5c896c9` |
+| julia-specialfunctions | `19a41b5d1ecf0ae47f8c0ff7ea9cb9a53cf7c843e0e0bfa2667e99ba655924bf` |
+| julia-bessels | `350cb18feea2c885438f6d63a2fb44967fda58b7508dafb40d9c59bdc8427235` |
+| julia-lambertw | `7d8361f731dd003fe826d594353bc2dfd21f773a580e71ea139eba96feda8481` |
+| scipy | `11486474ea926958f5f0310a1852eca5c811e6a157d191a7fb43a5e19c927fb1` |
 
 ## Summary
 

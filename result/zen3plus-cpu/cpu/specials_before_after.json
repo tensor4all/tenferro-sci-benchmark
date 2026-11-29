@@ -1,6 +1,6 @@
 {
  "campaign": {
-  "commit": "575250f128eeb70b5751ec4044f5d11c64c05ef3",
+  "commit": "cf6062c3198cc9e7bd3dabc27c0004dea75c4e13",
   "dirty": false
  },
  "pins": [
@@ -12,24 +12,24 @@
  "measured_pin": "b26ba7468d08fc84fbd57dc21106cfa7c1a983c6",
  "sources": {
   "8560122": {
-   "score": "runs/2026-11-29-eval-g/score-8560122/score.json",
-   "eval": "runs/2026-11-29-eval-g/eval-8560122/specials"
+   "score": "data/results/zen3plus-cpu/cpu/accuracy/20261129_142308/score-8560122/score.json",
+   "eval": "data/results/zen3plus-cpu/cpu/accuracy/20261129_142308/eval-8560122/specials"
   },
   "c4f6c2e": {
-   "score": "runs/2026-11-29-eval-g/score-c4f6c2e/score.json",
-   "eval": "runs/2026-11-29-eval-g/eval-c4f6c2e/specials"
+   "score": "data/results/zen3plus-cpu/cpu/accuracy/20261129_142308/score-c4f6c2e/score.json",
+   "eval": "data/results/zen3plus-cpu/cpu/accuracy/20261129_142308/eval-c4f6c2e/specials"
   },
   "d34c317": {
-   "score": "runs/2026-11-29-eval-g/score-d34c317/score.json",
-   "eval": "runs/2026-11-29-eval-g/eval-d34c317/specials"
+   "score": "data/results/zen3plus-cpu/cpu/accuracy/20261129_142308/score-d34c317/score.json",
+   "eval": "data/results/zen3plus-cpu/cpu/accuracy/20261129_142308/eval-d34c317/specials"
   },
   "b26ba74": {
-   "score": "runs/2026-11-29-eval-g/score/score.json",
-   "eval": "runs/2026-11-29-eval-g/eval/specials"
+   "score": "data/results/zen3plus-cpu/cpu/accuracy/20261129_142308/score/score.json",
+   "eval": "data/results/zen3plus-cpu/cpu/accuracy/20261129_142308/eval/specials"
   }
  },
- "xsf": "runs/2026-11-29-eval-g/eval/xsf",
- "xsf_real": "runs/2026-11-29-eval-g/eval/xsf-real",
+ "xsf": "data/results/zen3plus-cpu/cpu/accuracy/20261129_142308/eval/xsf",
+ "xsf_real": "data/results/zen3plus-cpu/cpu/accuracy/20261129_142308/eval/xsf-real",
  "accuracy": [
   {
    "function": "j0",

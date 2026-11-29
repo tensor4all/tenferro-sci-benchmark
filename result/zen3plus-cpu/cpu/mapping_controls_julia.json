@@ -1,11 +1,11 @@
 {
  "protocol_version": 1,
  "campaign": {
-  "commit": "6372249ecfc5dcc2118ff2edadf62c384042561e",
+  "commit": "cf6062c3198cc9e7bd3dabc27c0004dea75c4e13",
   "dirty": false
  },
  "binaries": {
-  "mapping-controls-julia": "226b24468d32376d5bf00ac7c4ea3e38c79ab28d8a3242021c0dad2ede380d7b"
+  "mapping-controls-julia": "896770fddb9f444d9eff45d7dd3a8807f12297513f0178c41d1bdfc8dad0077e"
  },
  "thresholds": {
   "points": 8,

@@ -6,11 +6,11 @@ inaccurate: within 0.001; MAPPING: a point beyond 0.001, non-finite or with a st
 error, i.e. a wrong convention unless `arms/mapping-notes.yaml` shows a library defect
 (verdict `explained`).
 
-Campaign commit `dc5ab83367cb0ad61d17535753272d0a8290742b`.
+Campaign commit `cf6062c3198cc9e7bd3dabc27c0004dea75c4e13`.
 
 | Arm | binary sha256 |
 | --- | --- |
-| mapping-controls | `36ab194906f7ec93d5d35438cef5f6093c66febe544a8c412b817dc439a60a99` |
+| mapping-controls | `5733f610ffa62ee9845e880fb82c786e2b13ba4a787f5e51caf2d9eba46ce199` |
 
 ## Summary
 

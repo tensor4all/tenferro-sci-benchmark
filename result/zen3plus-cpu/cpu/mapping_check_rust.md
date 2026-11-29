@@ -6,22 +6,22 @@ inaccurate: within 0.001; MAPPING: a point beyond 0.001, non-finite or with a st
 error, i.e. a wrong convention unless `arms/mapping-notes.yaml` shows a library defect
 (verdict `explained`).
 
-Campaign commit `dc5ab83367cb0ad61d17535753272d0a8290742b`.
+Campaign commit `cf6062c3198cc9e7bd3dabc27c0004dea75c4e13`.
 
 | Arm | binary sha256 |
 | --- | --- |
-| specials | `7480d7f08171482bf5469eff1c2e4b4f14e01dc992cbc62284cc1f23384faf44` |
-| libm | `73fccf2c2faa035f36cb7532d888e66746a1124805c549791d81beedafc39f4e` |
-| puruspe | `ee154c1c5f10556ec8a6fa32607bcd32c3110c87f0887c512cb6fa6ab0a9b9b3` |
-| lambert_w | `891661d8a73d844e7dbcaa46f9dec5d701ca28fd20d02735dad2940adba949ad` |
-| scirs2-special | `b003ca89a014512906986569df4c99ac85e9c48bea02f6df1ad8c019cca82574` |
-| russell_lab | `4130be63da486fd34df6075909db744e7e4a072446f713f4e90684904621ca8f` |
+| specials | `44b878d8fd65f394274613ed7bf121d0b144d152e0e47a8623eb97618c37fe6e` |
+| libm | `f1b1985485a59c10596ce3a829c4da01342d77d0a8742350cb9a3896ef472c39` |
+| puruspe | `64d27428ad5893499f9aa2e6de48ff14d9a38b71b0fd23bef2df9ec3e345a811` |
+| lambert_w | `89282dcad9e8b9c2347b30a46188f32622b7baf865c3753744f1f69f390b6a7c` |
+| scirs2-special | `59a94bf0236f23416f7cf835e7fe10ec966edad7c87f3d5eec567e0ef9c01047` |
+| russell_lab | `6f578d1c88550ca1122ce3c631411b57ea6e05fda0fd7facbcb27d2e774d03fa` |
 
 ## Summary
 
 | Arm | cells | ok | inaccurate | explained | MAPPING | no points |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| specials | 136 | 132 | 0 | 4 | 0 | 0 |
+| specials | 136 | 136 | 0 | 0 | 0 | 0 |
 | libm | 19 | 19 | 0 | 0 | 0 | 0 |
 | puruspe | 38 | 35 | 0 | 3 | 0 | 0 |
 | lambert_w | 2 | 2 | 0 | 0 | 0 | 0 |
@@ -32,10 +32,6 @@ Campaign commit `dc5ab83367cb0ad61d17535753272d0a8290742b`.
 
 | Arm | function | type | n | verdict | wrong/inacc. of pts | max rel | worst x | arm | oracle | note |
 | --- | --- | --- | ---: | --- | --- | ---: | --- | --- | --- | --- |
-| specials | kn | f64 | 500 | explained | 1/0 of 8 | inf | `0x1.8fd7319f68ccbp+6` | `inf` | `0x1.799e5371c285bp+928` | Library result: specials::kn returns +inf for finite K_n(x) below about 1e280 at high order (kn(500, 99.96) = inf against 3.35e279; kn(1000, x) = inf for x = 372..577, values 8e279 down to 2e69), in f64 and Df64. The other points of the same cells agree to 4e-14 or better, so the mapping kn(n, x) is right. Reported as an accuracy finding, not fixed here. |
-| specials | kn | f64 | 1000 | explained | 4/0 of 8 | inf | `0x1.741126b566479p+8` | `inf` | `0x1.d1e59dd40cdcbp+929` | Library result: specials::kn returns +inf for finite K_n(x) below about 1e280 at high order (kn(500, 99.96) = inf against 3.35e279; kn(1000, x) = inf for x = 372..577, values 8e279 down to 2e69), in f64 and Df64. The other points of the same cells agree to 4e-14 or better, so the mapping kn(n, x) is right. Reported as an accuracy finding, not fixed here. |
-| specials | kn | df64 | 500 | explained | 2/0 of 8 | inf | `0x1.8fd7319f68ccbp+6` | `inf` | `0x1.799e5371c28f4p+928` | Library result: specials::kn returns +inf for finite K_n(x) below about 1e280 at high order (kn(500, 99.96) = inf against 3.35e279; kn(1000, x) = inf for x = 372..577, values 8e279 down to 2e69), in f64 and Df64. The other points of the same cells agree to 4e-14 or better, so the mapping kn(n, x) is right. Reported as an accuracy finding, not fixed here. |
-| specials | kn | df64 | 1000 | explained | 7/0 of 8 | inf | `0x1.741126b566479p+8` | `inf` | `0x1.d1e59dd40ce97p+929` | Library result: specials::kn returns +inf for finite K_n(x) below about 1e280 at high order (kn(500, 99.96) = inf against 3.35e279; kn(1000, x) = inf for x = 372..577, values 8e279 down to 2e69), in f64 and Df64. The other points of the same cells agree to 4e-14 or better, so the mapping kn(n, x) is right. Reported as an accuracy finding, not fixed here. |
 | puruspe | i1 | f64 |  | explained | 1/0 of 8 | 1 | `-0x1.dc1b82258c4ebp+4` | `-0x1.3678be115dc9bp-47` | `-0x1.19b4f25477101p+39` | Library defect: In(1, x) for x <= -15 uses x.exp() where ax.exp() is meant (puruspe-0.4.4/src/bessel.rs:1009, `let ans = x.exp() * ...` in fn i1), so I1(-29.76) = -8.6e-15 against -6.0e11; I1(+29.98) and every |x| < 15 point agree to 3e-16. |
 | puruspe | kn | f64 | 500 | explained | 1/0 of 8 | 1 | `0x1.8ca5426163773p+9` | `0x0.0p+0` | `0x1.64e9e0fa90756p-929` | Library limit: Kn runs the upward recurrence from k0(x), k1(x) (bessel.rs:197-212), which underflow to 0 above x ~ 745, so Kn(1000, 786.1) = 0 against 1.1e-93; the other points agree to 5e-14. |
 | puruspe | kn | f64 | 1000 | explained | 3/0 of 8 | 1 | `0x1.890ed8e018593p+9` | `0x0.0p+0` | `0x1.2878366a4a18bp-309` | Library limit: Kn runs the upward recurrence from k0(x), k1(x) (bessel.rs:197-212), which underflow to 0 above x ~ 745, so Kn(1000, 786.1) = 0 against 1.1e-93; the other points agree to 5e-14. |

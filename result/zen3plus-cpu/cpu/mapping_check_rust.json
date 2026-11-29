@@ -1,16 +1,16 @@
 {
  "protocol_version": 1,
  "campaign": {
-  "commit": "dc5ab83367cb0ad61d17535753272d0a8290742b",
+  "commit": "cf6062c3198cc9e7bd3dabc27c0004dea75c4e13",
   "dirty": false
  },
  "binaries": {
-  "specials": "7480d7f08171482bf5469eff1c2e4b4f14e01dc992cbc62284cc1f23384faf44",
-  "libm": "73fccf2c2faa035f36cb7532d888e66746a1124805c549791d81beedafc39f4e",
-  "puruspe": "ee154c1c5f10556ec8a6fa32607bcd32c3110c87f0887c512cb6fa6ab0a9b9b3",
-  "lambert_w": "891661d8a73d844e7dbcaa46f9dec5d701ca28fd20d02735dad2940adba949ad",
-  "scirs2-special": "b003ca89a014512906986569df4c99ac85e9c48bea02f6df1ad8c019cca82574",
-  "russell_lab": "4130be63da486fd34df6075909db744e7e4a072446f713f4e90684904621ca8f"
+  "specials": "44b878d8fd65f394274613ed7bf121d0b144d152e0e47a8623eb97618c37fe6e",
+  "libm": "f1b1985485a59c10596ce3a829c4da01342d77d0a8742350cb9a3896ef472c39",
+  "puruspe": "64d27428ad5893499f9aa2e6de48ff14d9a38b71b0fd23bef2df9ec3e345a811",
+  "lambert_w": "89282dcad9e8b9c2347b30a46188f32622b7baf865c3753744f1f69f390b6a7c",
+  "scirs2-special": "59a94bf0236f23416f7cf835e7fe10ec966edad7c87f3d5eec567e0ef9c01047",
+  "russell_lab": "6f578d1c88550ca1122ce3c631411b57ea6e05fda0fd7facbcb27d2e774d03fa"
  },
  "thresholds": {
   "points": 8,
@@ -654,17 +654,16 @@
    "type": "f64",
    "order": 500,
    "points": 8,
-   "max_rel": Infinity,
-   "wrong": 1,
+   "max_rel": 2.8696793071938735e-14,
+   "wrong": 0,
    "inaccurate": 0,
    "worst": {
-    "index": 831131,
-    "x": "0x1.8fd7319f68ccbp+6",
-    "arm": "inf",
-    "oracle": "0x1.799e5371c285bp+928"
+    "index": 453015,
+    "x": "0x1.e9733ee4b2ea3p+7",
+    "arm": "0x1.bdafb5478110bp+247",
+    "oracle": "0x1.bdafb547811ecp+247"
    },
-   "verdict": "explained",
-   "note": "Library result: specials::kn returns +inf for finite K_n(x) below about 1e280 at high order (kn(500, 99.96) = inf against 3.35e279; kn(1000, x) = inf for x = 372..577, values 8e279 down to 2e69), in f64 and Df64. The other points of the same cells agree to 4e-14 or better, so the mapping kn(n, x) is right. Reported as an accuracy finding, not fixed here."
+   "verdict": "ok"
   },
   {
    "arm": "specials",
@@ -672,17 +671,16 @@
    "type": "f64",
    "order": 1000,
    "points": 8,
-   "max_rel": Infinity,
-   "wrong": 4,
+   "max_rel": 4.904744471091309e-14,
+   "wrong": 0,
    "inaccurate": 0,
    "worst": {
     "index": 446360,
     "x": "0x1.741126b566479p+8",
-    "arm": "inf",
+    "arm": "0x1.d1e59dd40cc39p+929",
     "oracle": "0x1.d1e59dd40cdcbp+929"
    },
-   "verdict": "explained",
-   "note": "Library result: specials::kn returns +inf for finite K_n(x) below about 1e280 at high order (kn(500, 99.96) = inf against 3.35e279; kn(1000, x) = inf for x = 372..577, values 8e279 down to 2e69), in f64 and Df64. The other points of the same cells agree to 4e-14 or better, so the mapping kn(n, x) is right. Reported as an accuracy finding, not fixed here."
+   "verdict": "ok"
   },
   {
    "arm": "specials",
@@ -911,17 +909,16 @@
    "type": "df64",
    "order": 500,
    "points": 8,
-   "max_rel": Infinity,
-   "wrong": 2,
+   "max_rel": 7.068459591270418e-30,
+   "wrong": 0,
    "inaccurate": 0,
    "worst": {
-    "index": 831131,
-    "x": "0x1.8fd7319f68ccbp+6",
-    "arm": "inf",
-    "oracle": "0x1.799e5371c28f4p+928"
+    "index": 453015,
+    "x": "0x1.e9733ee4b2ea3p+7",
+    "arm": "0x1.bdafb547812d6p+247",
+    "oracle": "0x1.bdafb547812d6p+247"
    },
-   "verdict": "explained",
-   "note": "Library result: specials::kn returns +inf for finite K_n(x) below about 1e280 at high order (kn(500, 99.96) = inf against 3.35e279; kn(1000, x) = inf for x = 372..577, values 8e279 down to 2e69), in f64 and Df64. The other points of the same cells agree to 4e-14 or better, so the mapping kn(n, x) is right. Reported as an accuracy finding, not fixed here."
+   "verdict": "ok"
   },
   {
    "arm": "specials",
@@ -929,17 +926,16 @@
    "type": "df64",
    "order": 1000,
    "points": 8,
-   "max_rel": Infinity,
-   "wrong": 7,
+   "max_rel": 7.352402348247879e-30,
+   "wrong": 0,
    "inaccurate": 0,
    "worst": {
-    "index": 446360,
-    "x": "0x1.741126b566479p+8",
-    "arm": "inf",
-    "oracle": "0x1.d1e59dd40ce97p+929"
+    "index": 13609,
+    "x": "0x1.cb39005b6a4c5p+9",
+    "arm": "0x1.590dda5a9f9b4p-604",
+    "oracle": "0x1.590dda5a9f9b4p-604"
    },
-   "verdict": "explained",
-   "note": "Library result: specials::kn returns +inf for finite K_n(x) below about 1e280 at high order (kn(500, 99.96) = inf against 3.35e279; kn(1000, x) = inf for x = 372..577, values 8e279 down to 2e69), in f64 and Df64. The other points of the same cells agree to 4e-14 or better, so the mapping kn(n, x) is right. Reported as an accuracy finding, not fixed here."
+   "verdict": "ok"
   },
   {
    "arm": "specials",
@@ -2120,14 +2116,14 @@
    "type": "df64",
    "order": null,
    "points": 8,
-   "max_rel": 1.9252338544157657e-30,
+   "max_rel": 2.3251758674019752e-32,
    "wrong": 0,
    "inaccurate": 0,
    "worst": {
-    "index": 704103,
-    "x": "0x1.15ece817c4b20p+2",
-    "arm": "-0x1.77544a16214ffp-3",
-    "oracle": "-0x1.77544a16214ffp-3"
+    "index": 935420,
+    "x": "0x1.dfab41db62618p+4",
+    "arm": "-0x1.0f6a5ce600c5fp-5",
+    "oracle": "-0x1.0f6a5ce600c5fp-5"
    },
    "verdict": "ok"
   },

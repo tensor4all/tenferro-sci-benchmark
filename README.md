@@ -26,6 +26,7 @@ The pages cover the target profile **`zen3plus-cpu`** (AMD Ryzen 9 6900HX, Zen 3
 <!-- results:begin -->
 | Target profile | Suite | Kind | Report |
 |---|---|---|---|
+| `zen3plus-cpu` | `cpu/accuracy` | accuracy | [result/zen3plus-cpu/cpu/accuracy.md](result/zen3plus-cpu/cpu/accuracy.md) |
 | `zen3plus-cpu` | `cpu/mapping_check_cxx` | diagnostic | [result/zen3plus-cpu/cpu/mapping_check_cxx.md](result/zen3plus-cpu/cpu/mapping_check_cxx.md) |
 | `zen3plus-cpu` | `cpu/mapping_check_julia_scipy` | diagnostic | [result/zen3plus-cpu/cpu/mapping_check_julia_scipy.md](result/zen3plus-cpu/cpu/mapping_check_julia_scipy.md) |
 | `zen3plus-cpu` | `cpu/mapping_check_rust` | diagnostic | [result/zen3plus-cpu/cpu/mapping_check_rust.md](result/zen3plus-cpu/cpu/mapping_check_rust.md) |
