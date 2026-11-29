@@ -51,11 +51,13 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--run", required=True)
     ap.add_argument("--from", dest="sources", action="append", required=True)
+    ap.add_argument("--sets", default=None, help="comma-separated sets to link (default: all)")
     ap.add_argument("--old-inputs-manifest", action="append", default=[],
                     help="an inputs manifest a source run used (matched by SHA-256)")
     args = ap.parse_args()
     run = Path(args.run)
     own = own_files(run)
+    sets = None if args.sets is None else set(args.sets.split(","))
     cur_inputs = json.loads((ROOT / "inputs" / "manifest.json").read_text())
     cur_sha = {f["path"]: f["sha256"] for f in cur_inputs["files"]}
     known = {meta.sha256_file(ROOT / "inputs" / "manifest.json"): cur_sha}
@@ -81,7 +83,7 @@ def main() -> int:
                            and meta.sha256_file(exe) == a["binary_sha256"])
         for f in m["files"]:
             key = (f["arm"], f["set"], f["stem"])
-            if key in own or key in done:
+            if key in own or key in done or (sets is not None and f["set"] not in sets):
                 continue
             inp = f"inputs/data/{f['set']}/{f['stem']}.bin"
             if not bin_ok[f["arm"]]:
@@ -110,7 +112,7 @@ def main() -> int:
         for f in m.get("files_skipped", []):
             key = (f["arm"], f["set"], f["stem"])
             inp = f"inputs/data/{f['set']}/{f['stem']}.bin"
-            if key not in own and key not in done and old_sha.get(inp) == cur_sha.get(inp):
+            if key not in own and key not in done and old_sha.get(inp) == cur_sha.get(inp) and (sets is None or f["set"] in sets):
                 unavailable.append({**{k: f[k] for k in ("arm", "set", "stem")}, "source": str(src), "reason": f"skipped: {f['reason']}"})
     seen: set = set()
     unavailable = [u for u in unavailable if (u["arm"], u["set"], u["stem"]) not in done | own
@@ -124,6 +126,8 @@ def main() -> int:
         "unavailable": unavailable,
         "not_linked": dict(refused),
     }
+    if sets is not None:
+        doc["sets"] = sorted(sets)
     (run / "reused.json").write_text(json.dumps(doc, indent=1) + "\n")
     per_arm = Counter(l["arm"] for l in links)
     for arm, n in sorted(per_arm.items()):

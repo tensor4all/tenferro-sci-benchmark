@@ -79,6 +79,9 @@ def run_job(j: dict, exe: Path, inputs: Path, run: Path, sample: int | None, tim
     src = inputs / j["set"] / f"{j['stem']}.bin"
     out = run / eval_dir / j["arm"] / j["set"] / f"{j['stem']}.out"
     out.parent.mkdir(parents=True, exist_ok=True)
+    for old in (out, out.with_name(out.name + ".status")):
+        if old.is_symlink():
+            old.unlink()  # a link_reused.py link: never write through it into the source run
     if sample is not None and j["set"] == "R":
         words = 1 if j["type"] == "f64" else 2
         tmp = out.with_suffix(".sample.bin")

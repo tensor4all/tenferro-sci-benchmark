@@ -103,6 +103,9 @@ def splice_one(job: dict, run: Path, timeout: float, verify: bool) -> dict:
     old_st = np.fromfile(old_st_p, dtype=np.uint8) if old_st_p.exists() else None
     out = run / "eval" / j["arm"] / j["set"] / f"{j['stem']}.out"
     out.parent.mkdir(parents=True, exist_ok=True)
+    for old in (out, out.with_name(out.name + ".status")):
+        if old.is_symlink():
+            old.unlink()  # a link_reused.py link: never write through it into the source run
     full = np.full((count, words), np.nan)
     status = np.zeros(count, dtype=np.uint8)
     full[rn] = old_out[ro]
