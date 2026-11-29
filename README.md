@@ -5,9 +5,9 @@ Accuracy and speed of the `specials` crate of
 with independent implementations of the same functions (Boost.Math, glibc,
 GSL, xsf, Julia, Rust crates, and others).
 
-**Status: being set up. There are no timing results yet; the accuracy runs (`eval` only) are `runs/2026-11-28-eval-b` (Rust arms), `runs/2026-11-28-eval-c` (C/C++/Fortran, GSL and the Df64 multiprecision arms) and `runs/2026-11-28-eval-d` (Julia and SciPy arms).** The protocol was written
-before any measurement. The oracle, the input sets R and B and the scorer
-exist, and so do all the arms of protocol §2 (see the worklog); the set W does not yet. The shape follows
+**Status: being set up. There are no timing results yet. The accuracy runs (`eval` only) at the first pin (8560122) are `runs/2026-11-28-eval-b` (Rust arms), `runs/2026-11-28-eval-c` (C/C++/Fortran, GSL and the Df64 multiprecision arms) and `runs/2026-11-28-eval-d` (Julia and SciPy arms); at the second pin (c4f6c2e, the fixed `specials`) `runs/2026-11-29-eval-e` holds every arm on R, B and W (outputs that did not change are linked from the earlier runs, `reused.json`).** The protocol was written
+before any measurement. The oracle, the input sets R, B and W and the scorer
+exist, and so do all the arms of protocol §2 (see the worklog). `docs/specials-before-after.md` compares the two pins. The shape follows
 [tlinalg-benchmark](https://github.com/tensor4all/tlinalg-benchmark); moving
 the recording onto
 [campaign-toolkit](https://github.com/tensor4all/campaign-toolkit) is an open
@@ -25,13 +25,14 @@ item (see the worklog).
 | Path | Contents |
 | --- | --- |
 | `oracle/` | Arb and MPFR reference generation (`oracle.py`); `manifest.json`, `mpfr-report.md` and `cost-sample.json` are committed, `data/` is not |
-| `inputs/` | Input-set generator (`gen_inputs.py`, sets R and B), the switch points of the measured source (`switch_points.yaml`) and `manifest.json`; `data/` is not committed |
+| `inputs/` | Input-set generators (`gen_inputs.py`, sets R and B; `gen_w.py`, set W from a run's outputs), the switch points of the measured source (`switch_points.yaml`, derived values from `derive_switch_points.py`) and `manifest.json`; `data/` is not committed |
 | `benchlib/` | Shared Python: exact binary64 arithmetic, the canonical functions, the Arb and MPFR references, the metrics |
 | `scripts/score.py` | Scores arms' `eval` outputs against the oracle (JSON and generated tables) |
 | `tests/` | Known values, Arb identities, the generators and the scorer |
 | `arms/` | One adapter per independent implementation, each a separate executable; `rust-harness`, `cxx-harness` and `julia-harness` (the shared harnesses), `<arm>/contract.yaml` (documented special values), `mapping-notes.yaml` (library defects behind mapping-check failures), `_deps/` (pinned third-party sources and builds; not committed) |
 | `scripts/check_mapping.py` | The mapping check of protocol §2 (report in `docs/mapping-check.md`, negative controls in `docs/mapping-controls.md`) |
-| `scripts/run_eval.py` | Runs every arm's `eval` on R and B and writes the run manifest |
+| `scripts/run_eval.py` | Runs every arm's `eval` on R, B or W and writes the run manifest |
+| `scripts/link_reused.py` | Links earlier runs' outputs into a run where binary, input and output SHA-256 still match (`reused.json`) |
 | `runs/` | Run directories (manifest, raw samples, ai-run reports) |
 | `result/` | Pages generated from runs |
 
@@ -44,6 +45,8 @@ On the shared host, heavy commands go through `ai-run build`.
 uv run --python 3.12 python -I -m pytest                      # tests
 ai-run build --mem 3G -- uv run --python 3.12 python -I inputs/gen_inputs.py
 ai-run build --mem 4G -- uv run --python 3.12 python -I oracle/oracle.py
+ai-run build --mem 4G -- uv run --python 3.12 python -I oracle/oracle.py --merge --sets W   # only new or changed files
+ai-run build --mem 4G -- uv run --python 3.12 python -I inputs/gen_w.py --eval-root runs/<run>/eval
 uv run --python 3.12 python -I scripts/score.py --eval-root runs/<run>/eval --out runs/<run>/score
 ```
 
