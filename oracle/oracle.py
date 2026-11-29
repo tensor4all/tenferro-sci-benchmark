@@ -16,6 +16,17 @@ MPFR value where MPFR provides the function. The committed outputs are `oracle/m
 the precision histogram, the cost, the output SHA-256) and `oracle/mpfr-report.{json,md}` (every
 MPFR comparison count and every disagreement).
 
+`--merge` keeps the records of every file whose input is unchanged and computes only the others
+(new files, such as set W, or files whose SHA-256 changed): an existing manifest entry is reused
+when the input SHA-256 it was computed from (its `input_sha256`, or for a manifest written before
+that field, the entry of the inputs manifest named by `--legacy-inputs-manifest`, whose own
+SHA-256 must be the old manifest's `inputs_manifest_sha256`) equals the current one and its
+`.npy` still has the recorded SHA-256. The merged manifest lists every file with
+`input_sha256` and `reused: true|false`; the run's totals are under `last_run`.
+
+    ai-run build --mem 4G -- ~/.local/bin/uv run --python 3.12 python -I oracle/oracle.py \
+        --merge --legacy-inputs-manifest inputs/data/v1-d072559/manifest.json
+
 The target of each file is its type: f64 files stop when the f64 is resolved, df64 files when
 the double-double criterion holds (`benchlib.arbref`). The MPFR check compares the rounded f64
 in both, at every point whose oracle class is finite and whose f64 is resolved.
@@ -164,6 +175,9 @@ def main() -> None:
     ap.add_argument("--report", default=None, help="cost-sample report path")
     ap.add_argument("--no-mpfr", action="store_true")
     ap.add_argument("--allow-dirty", action="store_true", help="testing only")
+    ap.add_argument("--merge", action="store_true", help="reuse the records of unchanged inputs")
+    ap.add_argument("--legacy-inputs-manifest", default=None,
+                    help="the inputs manifest an old oracle manifest (without input_sha256) was made from")
     args = ap.parse_args()
     if args.workers > 6:
         raise SystemExit("at most 6 worker processes on the shared machine")
@@ -180,6 +194,14 @@ def main() -> None:
         for f in in_manifest["files"]
         if f["set"] in sets and (only is None or f["function"] in only)
     ]
+    reused: dict = {}
+    old_summary = None
+    if args.merge:
+        if args.sample:
+            raise SystemExit("--merge and --sample exclude each other")
+        reused, old_summary = reusable_entries(in_manifest, args.legacy_inputs_manifest)
+        entries = [f for f in entries if f["path"] not in reused]
+        print(f"merge: {len(reused)} files reused, {len(entries)} to compute", flush=True)
 
     tasks = []
     inputs = {}
@@ -290,10 +312,67 @@ def main() -> None:
             print(f"  {p['projected_cpu_s']:10.1f} s  {p['file']} (max {p['t_arb_max_ms']} ms arb, {p['t_mpfr_max_ms']} ms mpfr)")
         return
 
+    for st in per_file:
+        st["input_sha256"] = next(f["sha256"] for f in entries if f["path"] == st["input"])
+        st["reused"] = False
+    if args.merge:
+        old_dis = [d for d in old_summary.get("_disagreements", [])]
+        keep = list(reused.values())
+        for st in keep:
+            st["reused"] = True
+        all_dis = [d for d in old_dis if any(d["set"] == k["set"] and d["function"] == k["function"]
+                                             and d["order"] == k["order"] and d["type"] == k["type"] for k in keep)] + all_dis
+        last_run = {k: summary[k] for k in ("campaign", "workers", "wall_s", "cpu_arb_s", "cpu_mpfr_s",
+                                            "children_maxrss_mb", "points", "unresolved", "mpfr_compared", "mpfr_disagree")}
+        last_run["files_computed"] = len(per_file)
+        last_run["files_reused"] = len(keep)
+        order = {f["path"]: i for i, f in enumerate(in_manifest["files"])}
+        per_file = sorted(keep + per_file, key=lambda st: order[st["input"]])
+        summary["last_run"] = last_run
+        summary["previous_runs"] = old_summary.get("previous_runs", []) + [
+            {k: old_summary[k] for k in old_summary if k not in ("files", "previous_runs", "_disagreements")}
+        ]
+        summary["points"] = sum(st["count"] for st in per_file)
+        summary["unresolved"] = sum(st["unresolved"] for st in per_file)
+        summary["mpfr_compared"] = sum(st["mpfr_compared"] for st in per_file)
+        summary["mpfr_disagree"] = len(all_dis)
+        summary["cpu_arb_s"] = round(sum(st["t_arb_s"] for st in per_file), 1)
+        summary["cpu_mpfr_s"] = round(sum(st["t_mpfr_s"] for st in per_file), 1)
+        for k in ("wall_s", "workers", "children_maxrss_mb"):
+            summary.pop(k, None)
     summary["files"] = per_file
     (ROOT / "oracle" / "manifest.json").write_text(json.dumps(summary, indent=1) + "\n")
     write_mpfr_report(per_file, all_dis, summary)
     print(json.dumps({k: v for k, v in summary.items() if k != "files"}, indent=1))
+
+
+def reusable_entries(in_manifest: dict, legacy: str | None) -> tuple[dict, dict]:
+    """The entries of the current oracle manifest that still describe the current inputs, by
+    input path; and the old manifest (with its MPFR disagreements under `_disagreements`)."""
+    old = json.loads((ROOT / "oracle" / "manifest.json").read_text())
+    legacy_sha = None
+    if any("input_sha256" not in st for st in old["files"]):
+        if legacy is None:
+            raise SystemExit("the oracle manifest has entries without input_sha256: pass --legacy-inputs-manifest")
+        if meta.sha256_file(Path(legacy)) != old["inputs_manifest_sha256"]:
+            raise SystemExit(f"{legacy} is not the inputs manifest the oracle manifest was made from")
+        legacy_sha = {f["path"]: f["sha256"] for f in json.loads(Path(legacy).read_text())["files"]}
+    rep = ROOT / "oracle" / "mpfr-report.json"
+    old["_disagreements"] = json.loads(rep.read_text())["disagreements"] if rep.exists() else []
+    current = {f["path"]: f["sha256"] for f in in_manifest["files"]}
+    out = {}
+    for st in old["files"]:
+        src = st.get("input_sha256") or legacy_sha.get(st["input"])
+        npy = ROOT / st.get("output", "")
+        if (
+            src is not None
+            and current.get(st["input"]) == src
+            and "output" in st
+            and npy.exists()
+            and meta.sha256_file(npy) == st["sha256"]
+        ):
+            out[st["input"]] = {**st, "input_sha256": src}
+    return out, old
 
 
 def write_mpfr_report(per_file: list, dis: list, summary: dict) -> None:
