@@ -6578,9 +6578,9 @@
    "order": null,
    "type": "df64",
    "path": "inputs/data/W/si.df64.bin",
-   "count": 8400,
-   "bytes": 134400,
-   "sha256": "e410d3150dab4ab147cb90c2d2ce016839f37dd6753f10efd7a21e28935c0080"
+   "count": 12432,
+   "bytes": 198912,
+   "sha256": "91cdcaf530340565d72015f1a651a4b60691542a82dee023cc6cbcbf9491d60c"
   },
   {
    "set": "W-tags",
@@ -6588,9 +6588,9 @@
    "order": null,
    "type": "df64",
    "path": "inputs/data/W/si.df64.tags.json",
-   "count": 8400,
-   "bytes": 279332,
-   "sha256": "23f4dd6abab4a3518bddfa182dd143b9b90efe641d575e720cb83358d5b02f06"
+   "count": 12432,
+   "bytes": 422022,
+   "sha256": "2302f359c4b261ff986fa8a4e7a0a50d413db55a488df618abba8f84925fb156"
   },
   {
    "set": "W",
@@ -6618,9 +6618,9 @@
    "order": null,
    "type": "df64",
    "path": "inputs/data/W/ci.df64.bin",
-   "count": 8400,
-   "bytes": 134400,
-   "sha256": "5853329a1ab120aff64847c811b2cd54a4cda029918f9d70dd5a79221ac853b1"
+   "count": 8442,
+   "bytes": 135072,
+   "sha256": "d89f7fbba9ea682f94d634f70f105e93caf6dfad549e8728c97fb5088d8f037f"
   },
   {
    "set": "W-tags",
@@ -6628,9 +6628,9 @@
    "order": null,
    "type": "df64",
    "path": "inputs/data/W/ci.df64.tags.json",
-   "count": 8400,
-   "bytes": 280214,
-   "sha256": "bae7e31f08c816a43afc71a3a205b80c159d401da4803cc9c951e9143e82289e"
+   "count": 8442,
+   "bytes": 281664,
+   "sha256": "a7a37992456c06ae6fd63eb19465dc15f28d780dd1b4dc47b3a3e77272df2875"
   },
   {
    "set": "W",
@@ -6877,11 +6877,11 @@
   "generator": "inputs/gen_w.py",
   "union_with_existing": true,
   "campaign": {
-   "commit": "b7eaf4e23ee020256ffeb1de832768b253ee3ab1",
+   "commit": "127852313a5547fc824f464dab802f3ab5233bdf",
    "dirty": false
   },
-  "measured_pin": "d34c3173923df53d115118290fc74cd097905874",
-  "eval_root": "runs/2026-11-29-eval-f/eval",
+  "measured_pin": "b26ba7468d08fc84fbd57dc21106cfa7c1a983c6",
+  "eval_root": "runs/2026-11-29-eval-g/eval",
   "arms": [
    "arb106",
    "boost",
@@ -6914,7 +6914,7 @@
   "seed_metric": "f64 ulp error; df64 relative error in 2^-106 over |y| >= 2^-969; eligible where the scorer counts the point",
   "cells": 976,
   "candidates": 4017468,
-  "points": 2443254,
+  "points": 2447328,
   "per_file": [
    {
     "stem": "j0.f64",
@@ -7376,7 +7376,7 @@
      "mpfr106": {
       "seeds": 100,
       "candidates": 4200,
-      "new_points": 84
+      "new_points": 0
      },
      "specials": {
       "seeds": 100,
@@ -7384,8 +7384,8 @@
       "new_points": 0
      }
     },
-    "points_existing": 15822,
-    "points_new": 84,
+    "points_existing": 15906,
+    "points_new": 0,
     "existing_in_rb": 0
    },
    {
@@ -7894,7 +7894,7 @@
      "boost-float128": {
       "seeds": 100,
       "candidates": 4200,
-      "new_points": 84
+      "new_points": 0
      },
      "specials": {
       "seeds": 100,
@@ -7902,8 +7902,8 @@
       "new_points": 0
      }
     },
-    "points_existing": 16593,
-    "points_new": 84,
+    "points_existing": 16677,
+    "points_new": 0,
     "existing_in_rb": 0
    },
    {
@@ -8128,11 +8128,11 @@
      "specials": {
       "seeds": 100,
       "candidates": 4200,
-      "new_points": 84
+      "new_points": 0
      }
     },
-    "points_existing": 16674,
-    "points_new": 84,
+    "points_existing": 16758,
+    "points_new": 0,
     "existing_in_rb": 0
    },
    {
@@ -8216,7 +8216,7 @@
      "boost-float128": {
       "seeds": 100,
       "candidates": 4200,
-      "new_points": 130
+      "new_points": 0
      },
      "specials": {
       "seeds": 100,
@@ -8224,8 +8224,8 @@
       "new_points": 0
      }
     },
-    "points_existing": 16415,
-    "points_new": 130,
+    "points_existing": 16545,
+    "points_new": 0,
     "existing_in_rb": 0
    },
    {
@@ -9543,11 +9543,11 @@
      "specials": {
       "seeds": 100,
       "candidates": 4200,
-      "new_points": 42
+      "new_points": 0
      }
     },
-    "points_existing": 19152,
-    "points_new": 42,
+    "points_existing": 19194,
+    "points_new": 0,
     "existing_in_rb": 0
    },
    {
@@ -9646,12 +9646,12 @@
      "libquadmath": {
       "seeds": 100,
       "candidates": 4200,
-      "new_points": 18
+      "new_points": 0
      },
      "mpfr106": {
       "seeds": 100,
       "candidates": 4200,
-      "new_points": 84
+      "new_points": 0
      },
      "specials": {
       "seeds": 100,
@@ -9659,8 +9659,8 @@
       "new_points": 0
      }
     },
-    "points_existing": 19008,
-    "points_new": 102,
+    "points_existing": 19110,
+    "points_new": 0,
     "existing_in_rb": 0
    },
    {
@@ -10476,7 +10476,7 @@
      "gsl": {
       "seeds": 100,
       "candidates": 4200,
-      "new_points": 105
+      "new_points": 0
      },
      "julia-bessels": {
       "seeds": 100,
@@ -10524,8 +10524,8 @@
       "new_points": 0
      }
     },
-    "points_existing": 14814,
-    "points_new": 105,
+    "points_existing": 14919,
+    "points_new": 0,
     "existing_in_rb": 2
    },
    {
@@ -10589,7 +10589,7 @@
      "gsl": {
       "seeds": 100,
       "candidates": 4200,
-      "new_points": 104
+      "new_points": 0
      },
      "julia-bessels": {
       "seeds": 100,
@@ -10637,8 +10637,8 @@
       "new_points": 0
      }
     },
-    "points_existing": 17922,
-    "points_new": 104,
+    "points_existing": 18026,
+    "points_new": 0,
     "existing_in_rb": 3
    },
    {
@@ -10702,7 +10702,7 @@
      "gsl": {
       "seeds": 100,
       "candidates": 4200,
-      "new_points": 116
+      "new_points": 0
      },
      "julia-bessels": {
       "seeds": 100,
@@ -10750,8 +10750,8 @@
       "new_points": 0
      }
     },
-    "points_existing": 16200,
-    "points_new": 116,
+    "points_existing": 16316,
+    "points_new": 0,
     "existing_in_rb": 0
    },
    {
@@ -10815,7 +10815,7 @@
      "gsl": {
       "seeds": 100,
       "candidates": 4200,
-      "new_points": 232
+      "new_points": 0
      },
      "julia-bessels": {
       "seeds": 100,
@@ -10863,8 +10863,8 @@
       "new_points": 0
      }
     },
-    "points_existing": 15192,
-    "points_new": 232,
+    "points_existing": 15424,
+    "points_new": 0,
     "existing_in_rb": 0
    },
    {
@@ -11007,7 +11007,7 @@
      "mpfr106": {
       "seeds": 18,
       "candidates": 756,
-      "new_points": 420
+      "new_points": 0
      },
      "specials": {
       "seeds": 100,
@@ -11015,8 +11015,8 @@
       "new_points": 0
      }
     },
-    "points_existing": 14028,
-    "points_new": 420,
+    "points_existing": 14448,
+    "points_new": 0,
     "existing_in_rb": 0
    },
    {
@@ -11120,7 +11120,7 @@
      "mpfr106": {
       "seeds": 18,
       "candidates": 756,
-      "new_points": 420
+      "new_points": 0
      },
      "specials": {
       "seeds": 100,
@@ -11128,8 +11128,8 @@
       "new_points": 0
      }
     },
-    "points_existing": 13818,
-    "points_new": 420,
+    "points_existing": 14238,
+    "points_new": 0,
     "existing_in_rb": 0
    },
    {
@@ -11402,7 +11402,7 @@
      "boost-float128": {
       "seeds": 100,
       "candidates": 4200,
-      "new_points": 101
+      "new_points": 0
      },
      "specials": {
       "seeds": 100,
@@ -11410,8 +11410,8 @@
       "new_points": 0
      }
     },
-    "points_existing": 16302,
-    "points_new": 101,
+    "points_existing": 16403,
+    "points_new": 0,
     "existing_in_rb": 0
    },
    {
@@ -12547,7 +12547,7 @@
    },
    {
     "stem": "si.df64",
-    "points": 8400,
+    "points": 12432,
     "arms": {
      "arb106": {
       "seeds": 100,
@@ -12557,11 +12557,11 @@
      "specials": {
       "seeds": 100,
       "candidates": 4200,
-      "new_points": 0
+      "new_points": 4032
      }
     },
     "points_existing": 8400,
-    "points_new": 0,
+    "points_new": 4032,
     "existing_in_rb": 0
    },
    {
@@ -12605,7 +12605,7 @@
    },
    {
     "stem": "ci.df64",
-    "points": 8400,
+    "points": 8442,
     "arms": {
      "arb106": {
       "seeds": 100,
@@ -12615,11 +12615,11 @@
      "specials": {
       "seeds": 100,
       "candidates": 4200,
-      "new_points": 0
+      "new_points": 42
      }
     },
     "points_existing": 8400,
-    "points_new": 0,
+    "points_new": 42,
     "existing_in_rb": 0
    },
    {
@@ -12716,7 +12716,7 @@
      "arb106": {
       "seeds": 100,
       "candidates": 4200,
-      "new_points": 42
+      "new_points": 0
      },
      "specials": {
       "seeds": 100,
@@ -12724,8 +12724,8 @@
       "new_points": 0
      }
     },
-    "points_existing": 8232,
-    "points_new": 42,
+    "points_existing": 8274,
+    "points_new": 0,
     "existing_in_rb": 0
    },
    {
@@ -12813,7 +12813,7 @@
      "specials": {
       "seeds": 100,
       "candidates": 4200,
-      "new_points": 82
+      "new_points": 0
      },
      "xsf": {
       "seeds": 100,
@@ -12821,8 +12821,8 @@
       "new_points": 0
      }
     },
-    "points_existing": 10920,
-    "points_new": 82,
+    "points_existing": 11002,
+    "points_new": 0,
     "existing_in_rb": 0
    },
    {
@@ -13021,10 +13021,10 @@
     "existing_in_rb": 0
    }
   ],
-  "seeds_file_sha256": "1499befde15a04e7b4c04609467ac8534fcb9d12b74d3f1009ba0570a3f1af4e",
-  "elapsed_s": 186.0,
-  "points_existing": 2441106,
-  "points_new": 2148,
+  "seeds_file_sha256": "d94716220e70a8fd7d39d24e3b02bb47dab9a6cf4d48ad0d022a3b02f735bcb5",
+  "elapsed_s": 182.6,
+  "points_existing": 2443254,
+  "points_new": 4074,
   "existing_in_rb": 5,
   "previous": [
    {
@@ -18768,6 +18768,6160 @@
     ],
     "seeds_file_sha256": "c15c1ad465cee7cdb293a02dca2884e0bc90a4af43032a373547f3a47722eb88",
     "elapsed_s": 188.1
+   },
+   {
+    "generator": "inputs/gen_w.py",
+    "union_with_existing": true,
+    "campaign": {
+     "commit": "b7eaf4e23ee020256ffeb1de832768b253ee3ab1",
+     "dirty": false
+    },
+    "measured_pin": "d34c3173923df53d115118290fc74cd097905874",
+    "eval_root": "runs/2026-11-29-eval-f/eval",
+    "arms": [
+     "arb106",
+     "boost",
+     "boost-cpp_double_double",
+     "boost-float128",
+     "boost-nopromote",
+     "glibc",
+     "gsl",
+     "julia-bessels",
+     "julia-lambertw",
+     "julia-specialfunctions",
+     "lambert_w",
+     "libm",
+     "libquadmath",
+     "mpfr106",
+     "puruspe",
+     "russell_lab",
+     "scipy",
+     "scirs2-special",
+     "specfun",
+     "specials",
+     "veberic-lambertw",
+     "voigt-li2",
+     "xsf",
+     "xsf-real"
+    ],
+    "seeds_per_cell": 100,
+    "kmax": 20,
+    "neighbourhood": "f64: s*2^k ordinal steps; df64: x + s*2^k*ulp(hi)*2^-53 to the nearest double-double; k = 0..kmax, s = -1, +1; one round",
+    "seed_metric": "f64 ulp error; df64 relative error in 2^-106 over |y| >= 2^-969; eligible where the scorer counts the point",
+    "cells": 976,
+    "candidates": 4017468,
+    "points": 2443254,
+    "per_file": [
+     {
+      "stem": "j0.f64",
+      "points": 13778,
+      "arms": {
+       "boost": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-nopromote": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "glibc": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "gsl": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "julia-bessels": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "julia-specialfunctions": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "libm": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "puruspe": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "russell_lab": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "scipy": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "scirs2-special": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specfun": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "xsf": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       }
+      },
+      "points_existing": 13778,
+      "points_new": 0,
+      "existing_in_rb": 0
+     },
+     {
+      "stem": "j0.df64",
+      "points": 16044,
+      "arms": {
+       "arb106": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-cpp_double_double": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-float128": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "libquadmath": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "mpfr106": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       }
+      },
+      "points_existing": 16044,
+      "points_new": 0,
+      "existing_in_rb": 0
+     },
+     {
+      "stem": "j1.f64",
+      "points": 18209,
+      "arms": {
+       "boost": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-nopromote": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "glibc": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "gsl": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "julia-bessels": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "julia-specialfunctions": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "libm": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "puruspe": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "russell_lab": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "scipy": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "scirs2-special": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specfun": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "xsf": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       }
+      },
+      "points_existing": 18209,
+      "points_new": 0,
+      "existing_in_rb": 0
+     },
+     {
+      "stem": "j1.df64",
+      "points": 16128,
+      "arms": {
+       "arb106": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-cpp_double_double": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-float128": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "libquadmath": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "mpfr106": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       }
+      },
+      "points_existing": 16128,
+      "points_new": 0,
+      "existing_in_rb": 0
+     },
+     {
+      "stem": "y0.f64",
+      "points": 13510,
+      "arms": {
+       "boost": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-nopromote": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "glibc": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "gsl": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "julia-bessels": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "julia-specialfunctions": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "libm": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "puruspe": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "russell_lab": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "scipy": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "scirs2-special": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specfun": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "xsf": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       }
+      },
+      "points_existing": 13510,
+      "points_new": 0,
+      "existing_in_rb": 0
+     },
+     {
+      "stem": "y0.df64",
+      "points": 16212,
+      "arms": {
+       "arb106": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-cpp_double_double": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-float128": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "libquadmath": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "mpfr106": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       }
+      },
+      "points_existing": 16212,
+      "points_new": 0,
+      "existing_in_rb": 0
+     },
+     {
+      "stem": "y1.f64",
+      "points": 12749,
+      "arms": {
+       "boost": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-nopromote": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "glibc": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "gsl": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "julia-bessels": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "julia-specialfunctions": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "libm": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "puruspe": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "russell_lab": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "scipy": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "scirs2-special": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specfun": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "xsf": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       }
+      },
+      "points_existing": 12749,
+      "points_new": 0,
+      "existing_in_rb": 0
+     },
+     {
+      "stem": "y1.df64",
+      "points": 15906,
+      "arms": {
+       "arb106": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-cpp_double_double": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-float128": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "libquadmath": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "mpfr106": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 84
+       },
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       }
+      },
+      "points_existing": 15822,
+      "points_new": 84,
+      "existing_in_rb": 0
+     },
+     {
+      "stem": "i0.f64",
+      "points": 34762,
+      "arms": {
+       "boost": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-nopromote": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "gsl": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "julia-bessels": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "julia-specialfunctions": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "puruspe": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "russell_lab": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "scipy": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "scirs2-special": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specfun": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "xsf": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       }
+      },
+      "points_existing": 34762,
+      "points_new": 0,
+      "existing_in_rb": 0
+     },
+     {
+      "stem": "i0.df64",
+      "points": 16716,
+      "arms": {
+       "arb106": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-cpp_double_double": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-float128": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       }
+      },
+      "points_existing": 16716,
+      "points_new": 0,
+      "existing_in_rb": 0
+     },
+     {
+      "stem": "i1.f64",
+      "points": 36163,
+      "arms": {
+       "boost": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-nopromote": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "gsl": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "julia-bessels": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "julia-specialfunctions": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "puruspe": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "russell_lab": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "scipy": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "scirs2-special": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specfun": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "xsf": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       }
+      },
+      "points_existing": 36163,
+      "points_new": 0,
+      "existing_in_rb": 0
+     },
+     {
+      "stem": "i1.df64",
+      "points": 16548,
+      "arms": {
+       "arb106": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-cpp_double_double": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-float128": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       }
+      },
+      "points_existing": 16548,
+      "points_new": 0,
+      "existing_in_rb": 0
+     },
+     {
+      "stem": "i0e.f64",
+      "points": 24192,
+      "arms": {
+       "gsl": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "julia-bessels": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "julia-specialfunctions": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "scipy": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "scirs2-special": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specfun": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "xsf": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       }
+      },
+      "points_existing": 24192,
+      "points_new": 0,
+      "existing_in_rb": 0
+     },
+     {
+      "stem": "i0e.df64",
+      "points": 4200,
+      "arms": {
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       }
+      },
+      "points_existing": 4200,
+      "points_new": 0,
+      "existing_in_rb": 0
+     },
+     {
+      "stem": "i1e.f64",
+      "points": 24738,
+      "arms": {
+       "gsl": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "julia-bessels": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "julia-specialfunctions": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "scipy": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "scirs2-special": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specfun": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "xsf": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       }
+      },
+      "points_existing": 24738,
+      "points_new": 0,
+      "existing_in_rb": 0
+     },
+     {
+      "stem": "i1e.df64",
+      "points": 4200,
+      "arms": {
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       }
+      },
+      "points_existing": 4200,
+      "points_new": 0,
+      "existing_in_rb": 0
+     },
+     {
+      "stem": "k0.f64",
+      "points": 30507,
+      "arms": {
+       "boost": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-nopromote": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "gsl": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "julia-bessels": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "julia-specialfunctions": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "puruspe": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "russell_lab": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "scipy": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "scirs2-special": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specfun": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "xsf": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       }
+      },
+      "points_existing": 30507,
+      "points_new": 0,
+      "existing_in_rb": 0
+     },
+     {
+      "stem": "k0.df64",
+      "points": 16758,
+      "arms": {
+       "arb106": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-cpp_double_double": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-float128": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       }
+      },
+      "points_existing": 16758,
+      "points_new": 0,
+      "existing_in_rb": 0
+     },
+     {
+      "stem": "k1.f64",
+      "points": 35154,
+      "arms": {
+       "boost": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-nopromote": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "gsl": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "julia-bessels": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "julia-specialfunctions": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "puruspe": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "russell_lab": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "scipy": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "scirs2-special": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specfun": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "xsf": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       }
+      },
+      "points_existing": 35154,
+      "points_new": 0,
+      "existing_in_rb": 0
+     },
+     {
+      "stem": "k1.df64",
+      "points": 16677,
+      "arms": {
+       "arb106": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-cpp_double_double": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-float128": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 84
+       },
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       }
+      },
+      "points_existing": 16593,
+      "points_new": 84,
+      "existing_in_rb": 0
+     },
+     {
+      "stem": "k0e.f64",
+      "points": 18928,
+      "arms": {
+       "gsl": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "julia-bessels": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "julia-specialfunctions": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "scipy": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "scirs2-special": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specfun": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "xsf": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       }
+      },
+      "points_existing": 18928,
+      "points_new": 0,
+      "existing_in_rb": 0
+     },
+     {
+      "stem": "k0e.df64",
+      "points": 8400,
+      "arms": {
+       "arb106": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       }
+      },
+      "points_existing": 8400,
+      "points_new": 0,
+      "existing_in_rb": 0
+     },
+     {
+      "stem": "k1e.f64",
+      "points": 24400,
+      "arms": {
+       "gsl": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "julia-bessels": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "julia-specialfunctions": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "scipy": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "scirs2-special": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specfun": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "xsf": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       }
+      },
+      "points_existing": 24400,
+      "points_new": 0,
+      "existing_in_rb": 0
+     },
+     {
+      "stem": "k1e.df64",
+      "points": 8400,
+      "arms": {
+       "arb106": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       }
+      },
+      "points_existing": 8400,
+      "points_new": 0,
+      "existing_in_rb": 0
+     },
+     {
+      "stem": "kn.n0.f64",
+      "points": 27778,
+      "arms": {
+       "boost": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-nopromote": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "gsl": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "julia-bessels": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "julia-specialfunctions": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "puruspe": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "russell_lab": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "scipy": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "xsf": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "xsf-real": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       }
+      },
+      "points_existing": 27778,
+      "points_new": 0,
+      "existing_in_rb": 0
+     },
+     {
+      "stem": "kn.n0.df64",
+      "points": 16758,
+      "arms": {
+       "arb106": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-cpp_double_double": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-float128": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 84
+       }
+      },
+      "points_existing": 16674,
+      "points_new": 84,
+      "existing_in_rb": 0
+     },
+     {
+      "stem": "kn.n1.f64",
+      "points": 32506,
+      "arms": {
+       "boost": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-nopromote": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "gsl": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "julia-bessels": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "julia-specialfunctions": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "puruspe": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "russell_lab": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "scipy": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "xsf": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "xsf-real": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       }
+      },
+      "points_existing": 32506,
+      "points_new": 0,
+      "existing_in_rb": 0
+     },
+     {
+      "stem": "kn.n1.df64",
+      "points": 16545,
+      "arms": {
+       "arb106": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-cpp_double_double": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-float128": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 130
+       },
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       }
+      },
+      "points_existing": 16415,
+      "points_new": 130,
+      "existing_in_rb": 0
+     },
+     {
+      "stem": "kn.n2.f64",
+      "points": 35063,
+      "arms": {
+       "boost": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-nopromote": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "gsl": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "julia-bessels": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "julia-specialfunctions": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "puruspe": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "russell_lab": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "scipy": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "xsf": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "xsf-real": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       }
+      },
+      "points_existing": 35063,
+      "points_new": 0,
+      "existing_in_rb": 0
+     },
+     {
+      "stem": "kn.n2.df64",
+      "points": 16716,
+      "arms": {
+       "arb106": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-cpp_double_double": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-float128": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       }
+      },
+      "points_existing": 16716,
+      "points_new": 0,
+      "existing_in_rb": 0
+     },
+     {
+      "stem": "kn.n3.f64",
+      "points": 33925,
+      "arms": {
+       "boost": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-nopromote": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "gsl": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "julia-bessels": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "julia-specialfunctions": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "puruspe": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "russell_lab": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "scipy": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "xsf": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "xsf-real": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       }
+      },
+      "points_existing": 33925,
+      "points_new": 0,
+      "existing_in_rb": 0
+     },
+     {
+      "stem": "kn.n3.df64",
+      "points": 16716,
+      "arms": {
+       "arb106": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-cpp_double_double": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-float128": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       }
+      },
+      "points_existing": 16716,
+      "points_new": 0,
+      "existing_in_rb": 0
+     },
+     {
+      "stem": "kn.n5.f64",
+      "points": 31535,
+      "arms": {
+       "boost": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-nopromote": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "gsl": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "julia-bessels": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "julia-specialfunctions": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "puruspe": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "russell_lab": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "scipy": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "xsf": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "xsf-real": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       }
+      },
+      "points_existing": 31535,
+      "points_new": 0,
+      "existing_in_rb": 0
+     },
+     {
+      "stem": "kn.n5.df64",
+      "points": 16758,
+      "arms": {
+       "arb106": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-cpp_double_double": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-float128": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       }
+      },
+      "points_existing": 16758,
+      "points_new": 0,
+      "existing_in_rb": 0
+     },
+     {
+      "stem": "kn.n10.f64",
+      "points": 33677,
+      "arms": {
+       "boost": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-nopromote": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "gsl": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "julia-bessels": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "julia-specialfunctions": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "puruspe": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "russell_lab": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "scipy": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "xsf": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "xsf-real": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       }
+      },
+      "points_existing": 33677,
+      "points_new": 0,
+      "existing_in_rb": 0
+     },
+     {
+      "stem": "kn.n10.df64",
+      "points": 16800,
+      "arms": {
+       "arb106": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-cpp_double_double": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-float128": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       }
+      },
+      "points_existing": 16800,
+      "points_new": 0,
+      "existing_in_rb": 0
+     },
+     {
+      "stem": "kn.n20.f64",
+      "points": 33169,
+      "arms": {
+       "boost": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-nopromote": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "gsl": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "julia-bessels": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "julia-specialfunctions": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "puruspe": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "russell_lab": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "scipy": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "xsf": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "xsf-real": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       }
+      },
+      "points_existing": 33169,
+      "points_new": 0,
+      "existing_in_rb": 0
+     },
+     {
+      "stem": "kn.n20.df64",
+      "points": 16716,
+      "arms": {
+       "arb106": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-cpp_double_double": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-float128": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       }
+      },
+      "points_existing": 16716,
+      "points_new": 0,
+      "existing_in_rb": 0
+     },
+     {
+      "stem": "kn.n31.f64",
+      "points": 31447,
+      "arms": {
+       "boost": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-nopromote": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "gsl": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "julia-bessels": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "julia-specialfunctions": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "puruspe": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "russell_lab": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "scipy": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "xsf": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "xsf-real": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       }
+      },
+      "points_existing": 31447,
+      "points_new": 0,
+      "existing_in_rb": 0
+     },
+     {
+      "stem": "kn.n31.df64",
+      "points": 16632,
+      "arms": {
+       "arb106": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-cpp_double_double": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-float128": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       }
+      },
+      "points_existing": 16632,
+      "points_new": 0,
+      "existing_in_rb": 0
+     },
+     {
+      "stem": "kn.n32.f64",
+      "points": 28213,
+      "arms": {
+       "boost": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-nopromote": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "gsl": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "julia-bessels": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "julia-specialfunctions": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "puruspe": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "russell_lab": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "scipy": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "xsf": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "xsf-real": {
+        "seeds": 0,
+        "candidates": 0,
+        "new_points": 0
+       }
+      },
+      "points_existing": 28213,
+      "points_new": 0,
+      "existing_in_rb": 0
+     },
+     {
+      "stem": "kn.n32.df64",
+      "points": 16716,
+      "arms": {
+       "arb106": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-cpp_double_double": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-float128": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       }
+      },
+      "points_existing": 16716,
+      "points_new": 0,
+      "existing_in_rb": 0
+     },
+     {
+      "stem": "kn.n50.f64",
+      "points": 27581,
+      "arms": {
+       "boost": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-nopromote": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "gsl": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "julia-bessels": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "julia-specialfunctions": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "puruspe": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "russell_lab": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "scipy": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "xsf": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "xsf-real": {
+        "seeds": 0,
+        "candidates": 0,
+        "new_points": 0
+       }
+      },
+      "points_existing": 27581,
+      "points_new": 0,
+      "existing_in_rb": 0
+     },
+     {
+      "stem": "kn.n50.df64",
+      "points": 16632,
+      "arms": {
+       "arb106": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-cpp_double_double": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-float128": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       }
+      },
+      "points_existing": 16632,
+      "points_new": 0,
+      "existing_in_rb": 0
+     },
+     {
+      "stem": "kn.n51.f64",
+      "points": 27291,
+      "arms": {
+       "boost": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-nopromote": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "gsl": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "julia-bessels": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "julia-specialfunctions": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "puruspe": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "russell_lab": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "scipy": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "xsf": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "xsf-real": {
+        "seeds": 0,
+        "candidates": 0,
+        "new_points": 0
+       }
+      },
+      "points_existing": 27291,
+      "points_new": 0,
+      "existing_in_rb": 0
+     },
+     {
+      "stem": "kn.n51.df64",
+      "points": 16632,
+      "arms": {
+       "arb106": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-cpp_double_double": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-float128": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       }
+      },
+      "points_existing": 16632,
+      "points_new": 0,
+      "existing_in_rb": 0
+     },
+     {
+      "stem": "kn.n100.f64",
+      "points": 24574,
+      "arms": {
+       "boost": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-nopromote": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "gsl": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "julia-bessels": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "julia-specialfunctions": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "puruspe": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "russell_lab": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "scipy": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "xsf": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "xsf-real": {
+        "seeds": 0,
+        "candidates": 0,
+        "new_points": 0
+       }
+      },
+      "points_existing": 24574,
+      "points_new": 0,
+      "existing_in_rb": 0
+     },
+     {
+      "stem": "kn.n100.df64",
+      "points": 16506,
+      "arms": {
+       "arb106": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-cpp_double_double": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-float128": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       }
+      },
+      "points_existing": 16506,
+      "points_new": 0,
+      "existing_in_rb": 0
+     },
+     {
+      "stem": "kn.n200.f64",
+      "points": 22763,
+      "arms": {
+       "boost": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-nopromote": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "gsl": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "julia-bessels": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "julia-specialfunctions": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "puruspe": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "russell_lab": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "scipy": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "xsf": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "xsf-real": {
+        "seeds": 0,
+        "candidates": 0,
+        "new_points": 0
+       }
+      },
+      "points_existing": 22763,
+      "points_new": 0,
+      "existing_in_rb": 0
+     },
+     {
+      "stem": "kn.n200.df64",
+      "points": 16128,
+      "arms": {
+       "arb106": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-cpp_double_double": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-float128": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       }
+      },
+      "points_existing": 16128,
+      "points_new": 0,
+      "existing_in_rb": 0
+     },
+     {
+      "stem": "kn.n500.f64",
+      "points": 21279,
+      "arms": {
+       "boost": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-nopromote": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "gsl": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "julia-bessels": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "julia-specialfunctions": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "puruspe": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "russell_lab": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "scipy": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "xsf": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "xsf-real": {
+        "seeds": 0,
+        "candidates": 0,
+        "new_points": 0
+       }
+      },
+      "points_existing": 21279,
+      "points_new": 0,
+      "existing_in_rb": 0
+     },
+     {
+      "stem": "kn.n500.df64",
+      "points": 15036,
+      "arms": {
+       "arb106": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-cpp_double_double": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-float128": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       }
+      },
+      "points_existing": 15036,
+      "points_new": 0,
+      "existing_in_rb": 0
+     },
+     {
+      "stem": "kn.n1000.f64",
+      "points": 19711,
+      "arms": {
+       "boost": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-nopromote": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "gsl": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "julia-bessels": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "julia-specialfunctions": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "puruspe": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "russell_lab": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "scipy": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "xsf": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "xsf-real": {
+        "seeds": 0,
+        "candidates": 0,
+        "new_points": 0
+       }
+      },
+      "points_existing": 19711,
+      "points_new": 0,
+      "existing_in_rb": 0
+     },
+     {
+      "stem": "kn.n1000.df64",
+      "points": 14196,
+      "arms": {
+       "arb106": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-cpp_double_double": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-float128": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       }
+      },
+      "points_existing": 14196,
+      "points_new": 0,
+      "existing_in_rb": 0
+     },
+     {
+      "stem": "yn.n0.f64",
+      "points": 18634,
+      "arms": {
+       "boost": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-nopromote": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "glibc": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "gsl": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "julia-bessels": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "julia-specialfunctions": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "libm": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "puruspe": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "russell_lab": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "scipy": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "scirs2-special": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "xsf": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       }
+      },
+      "points_existing": 18634,
+      "points_new": 0,
+      "existing_in_rb": 0
+     },
+     {
+      "stem": "yn.n0.df64",
+      "points": 19194,
+      "arms": {
+       "arb106": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-cpp_double_double": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-float128": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "libquadmath": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "mpfr106": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 42
+       }
+      },
+      "points_existing": 19152,
+      "points_new": 42,
+      "existing_in_rb": 0
+     },
+     {
+      "stem": "yn.n1.f64",
+      "points": 20494,
+      "arms": {
+       "boost": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-nopromote": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "glibc": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "gsl": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "julia-bessels": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "julia-specialfunctions": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "libm": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "puruspe": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "russell_lab": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "scipy": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "scirs2-special": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "xsf": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       }
+      },
+      "points_existing": 20494,
+      "points_new": 0,
+      "existing_in_rb": 0
+     },
+     {
+      "stem": "yn.n1.df64",
+      "points": 19110,
+      "arms": {
+       "arb106": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-cpp_double_double": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-float128": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "libquadmath": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 18
+       },
+       "mpfr106": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 84
+       },
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       }
+      },
+      "points_existing": 19008,
+      "points_new": 102,
+      "existing_in_rb": 0
+     },
+     {
+      "stem": "yn.n2.f64",
+      "points": 16536,
+      "arms": {
+       "boost": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-nopromote": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "glibc": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "gsl": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "julia-bessels": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "julia-specialfunctions": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "libm": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "puruspe": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "russell_lab": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "scipy": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "scirs2-special": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "xsf": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       }
+      },
+      "points_existing": 16536,
+      "points_new": 0,
+      "existing_in_rb": 0
+     },
+     {
+      "stem": "yn.n2.df64",
+      "points": 16170,
+      "arms": {
+       "arb106": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-cpp_double_double": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-float128": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "libquadmath": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "mpfr106": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       }
+      },
+      "points_existing": 16170,
+      "points_new": 0,
+      "existing_in_rb": 0
+     },
+     {
+      "stem": "yn.n3.f64",
+      "points": 18468,
+      "arms": {
+       "boost": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-nopromote": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "glibc": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "gsl": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "julia-bessels": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "julia-specialfunctions": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "libm": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "puruspe": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "russell_lab": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "scipy": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "scirs2-special": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "xsf": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       }
+      },
+      "points_existing": 18468,
+      "points_new": 0,
+      "existing_in_rb": 0
+     },
+     {
+      "stem": "yn.n3.df64",
+      "points": 16044,
+      "arms": {
+       "arb106": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-cpp_double_double": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-float128": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "libquadmath": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "mpfr106": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       }
+      },
+      "points_existing": 16044,
+      "points_new": 0,
+      "existing_in_rb": 0
+     },
+     {
+      "stem": "yn.n5.f64",
+      "points": 17712,
+      "arms": {
+       "boost": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-nopromote": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "glibc": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "gsl": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "julia-bessels": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "julia-specialfunctions": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "libm": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "puruspe": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "russell_lab": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "scipy": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "scirs2-special": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "xsf": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       }
+      },
+      "points_existing": 17712,
+      "points_new": 0,
+      "existing_in_rb": 0
+     },
+     {
+      "stem": "yn.n5.df64",
+      "points": 15918,
+      "arms": {
+       "arb106": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-cpp_double_double": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-float128": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "libquadmath": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "mpfr106": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       }
+      },
+      "points_existing": 15918,
+      "points_new": 0,
+      "existing_in_rb": 0
+     },
+     {
+      "stem": "yn.n10.f64",
+      "points": 16158,
+      "arms": {
+       "boost": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-nopromote": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "glibc": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "gsl": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "julia-bessels": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "julia-specialfunctions": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "libm": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "puruspe": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "russell_lab": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "scipy": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "scirs2-special": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "xsf": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       }
+      },
+      "points_existing": 16158,
+      "points_new": 0,
+      "existing_in_rb": 0
+     },
+     {
+      "stem": "yn.n10.df64",
+      "points": 15624,
+      "arms": {
+       "arb106": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-cpp_double_double": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-float128": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "libquadmath": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "mpfr106": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       }
+      },
+      "points_existing": 15624,
+      "points_new": 0,
+      "existing_in_rb": 0
+     },
+     {
+      "stem": "yn.n20.f64",
+      "points": 16956,
+      "arms": {
+       "boost": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-nopromote": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "glibc": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "gsl": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "julia-bessels": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "julia-specialfunctions": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "libm": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "puruspe": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "russell_lab": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "scipy": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "scirs2-special": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "xsf": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       }
+      },
+      "points_existing": 16956,
+      "points_new": 0,
+      "existing_in_rb": 0
+     },
+     {
+      "stem": "yn.n20.df64",
+      "points": 15750,
+      "arms": {
+       "arb106": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-cpp_double_double": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-float128": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "libquadmath": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "mpfr106": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       }
+      },
+      "points_existing": 15750,
+      "points_new": 0,
+      "existing_in_rb": 0
+     },
+     {
+      "stem": "yn.n31.f64",
+      "points": 18174,
+      "arms": {
+       "boost": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-nopromote": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "glibc": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "gsl": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "julia-bessels": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "julia-specialfunctions": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "libm": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "puruspe": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "russell_lab": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "scipy": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "scirs2-special": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "xsf": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       }
+      },
+      "points_existing": 18174,
+      "points_new": 0,
+      "existing_in_rb": 0
+     },
+     {
+      "stem": "yn.n31.df64",
+      "points": 15708,
+      "arms": {
+       "arb106": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-cpp_double_double": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-float128": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "libquadmath": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "mpfr106": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       }
+      },
+      "points_existing": 15708,
+      "points_new": 0,
+      "existing_in_rb": 0
+     },
+     {
+      "stem": "yn.n32.f64",
+      "points": 16620,
+      "arms": {
+       "boost": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-nopromote": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "glibc": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "gsl": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "julia-bessels": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "julia-specialfunctions": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "libm": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "puruspe": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "russell_lab": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "scipy": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "scirs2-special": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "xsf": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       }
+      },
+      "points_existing": 16620,
+      "points_new": 0,
+      "existing_in_rb": 0
+     },
+     {
+      "stem": "yn.n32.df64",
+      "points": 16590,
+      "arms": {
+       "arb106": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-cpp_double_double": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-float128": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "libquadmath": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "mpfr106": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       }
+      },
+      "points_existing": 16590,
+      "points_new": 0,
+      "existing_in_rb": 0
+     },
+     {
+      "stem": "yn.n50.f64",
+      "points": 14919,
+      "arms": {
+       "boost": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-nopromote": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "glibc": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "gsl": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 105
+       },
+       "julia-bessels": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "julia-specialfunctions": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "libm": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "puruspe": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "russell_lab": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "scipy": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "scirs2-special": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "xsf": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       }
+      },
+      "points_existing": 14814,
+      "points_new": 105,
+      "existing_in_rb": 2
+     },
+     {
+      "stem": "yn.n50.df64",
+      "points": 16590,
+      "arms": {
+       "arb106": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-cpp_double_double": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-float128": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "libquadmath": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "mpfr106": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       }
+      },
+      "points_existing": 16590,
+      "points_new": 0,
+      "existing_in_rb": 0
+     },
+     {
+      "stem": "yn.n51.f64",
+      "points": 18026,
+      "arms": {
+       "boost": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-nopromote": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "glibc": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "gsl": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 104
+       },
+       "julia-bessels": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "julia-specialfunctions": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "libm": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "puruspe": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "russell_lab": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "scipy": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "scirs2-special": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "xsf": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       }
+      },
+      "points_existing": 17922,
+      "points_new": 104,
+      "existing_in_rb": 3
+     },
+     {
+      "stem": "yn.n51.df64",
+      "points": 16044,
+      "arms": {
+       "arb106": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-cpp_double_double": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-float128": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "libquadmath": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "mpfr106": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       }
+      },
+      "points_existing": 16044,
+      "points_new": 0,
+      "existing_in_rb": 0
+     },
+     {
+      "stem": "yn.n100.f64",
+      "points": 16316,
+      "arms": {
+       "boost": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-nopromote": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "glibc": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "gsl": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 116
+       },
+       "julia-bessels": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "julia-specialfunctions": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "libm": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "puruspe": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "russell_lab": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "scipy": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "scirs2-special": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "xsf": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       }
+      },
+      "points_existing": 16200,
+      "points_new": 116,
+      "existing_in_rb": 0
+     },
+     {
+      "stem": "yn.n100.df64",
+      "points": 16548,
+      "arms": {
+       "arb106": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-cpp_double_double": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-float128": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "libquadmath": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "mpfr106": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       }
+      },
+      "points_existing": 16548,
+      "points_new": 0,
+      "existing_in_rb": 0
+     },
+     {
+      "stem": "yn.n200.f64",
+      "points": 15424,
+      "arms": {
+       "boost": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-nopromote": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "glibc": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "gsl": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 232
+       },
+       "julia-bessels": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "julia-specialfunctions": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "libm": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "puruspe": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "russell_lab": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "scipy": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "scirs2-special": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "xsf": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       }
+      },
+      "points_existing": 15192,
+      "points_new": 232,
+      "existing_in_rb": 0
+     },
+     {
+      "stem": "yn.n200.df64",
+      "points": 16632,
+      "arms": {
+       "arb106": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-cpp_double_double": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-float128": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "libquadmath": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "mpfr106": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       }
+      },
+      "points_existing": 16632,
+      "points_new": 0,
+      "existing_in_rb": 0
+     },
+     {
+      "stem": "yn.n500.f64",
+      "points": 14028,
+      "arms": {
+       "boost": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-nopromote": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "glibc": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "gsl": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "julia-bessels": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "julia-specialfunctions": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "libm": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "puruspe": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "russell_lab": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "scipy": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "scirs2-special": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "xsf": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       }
+      },
+      "points_existing": 14028,
+      "points_new": 0,
+      "existing_in_rb": 0
+     },
+     {
+      "stem": "yn.n500.df64",
+      "points": 14448,
+      "arms": {
+       "arb106": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-cpp_double_double": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-float128": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "libquadmath": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "mpfr106": {
+        "seeds": 18,
+        "candidates": 756,
+        "new_points": 420
+       },
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       }
+      },
+      "points_existing": 14028,
+      "points_new": 420,
+      "existing_in_rb": 0
+     },
+     {
+      "stem": "yn.n1000.f64",
+      "points": 13818,
+      "arms": {
+       "boost": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-nopromote": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "glibc": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "gsl": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "julia-bessels": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "julia-specialfunctions": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "libm": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "puruspe": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "russell_lab": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "scipy": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "scirs2-special": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "xsf": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       }
+      },
+      "points_existing": 13818,
+      "points_new": 0,
+      "existing_in_rb": 0
+     },
+     {
+      "stem": "yn.n1000.df64",
+      "points": 14238,
+      "arms": {
+       "arb106": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-cpp_double_double": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-float128": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "libquadmath": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "mpfr106": {
+        "seeds": 18,
+        "candidates": 756,
+        "new_points": 420
+       },
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       }
+      },
+      "points_existing": 13818,
+      "points_new": 420,
+      "existing_in_rb": 0
+     },
+     {
+      "stem": "exp1.f64",
+      "points": 24728,
+      "arms": {
+       "boost": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-nopromote": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "gsl": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "julia-specialfunctions": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "scipy": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "scirs2-special": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specfun": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "xsf": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       }
+      },
+      "points_existing": 24728,
+      "points_new": 0,
+      "existing_in_rb": 0
+     },
+     {
+      "stem": "exp1.df64",
+      "points": 20916,
+      "arms": {
+       "arb106": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-cpp_double_double": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-float128": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "mpfr106": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       }
+      },
+      "points_existing": 20916,
+      "points_new": 0,
+      "existing_in_rb": 0
+     },
+     {
+      "stem": "expi.f64",
+      "points": 15301,
+      "arms": {
+       "boost": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-nopromote": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "gsl": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "julia-specialfunctions": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "scipy": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specfun": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "xsf": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       }
+      },
+      "points_existing": 15301,
+      "points_new": 0,
+      "existing_in_rb": 0
+     },
+     {
+      "stem": "expi.df64",
+      "points": 16774,
+      "arms": {
+       "arb106": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-cpp_double_double": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-float128": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "mpfr106": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       }
+      },
+      "points_existing": 16774,
+      "points_new": 0,
+      "existing_in_rb": 0
+     },
+     {
+      "stem": "scaled_exp1.f64",
+      "points": 4195,
+      "arms": {
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "xsf": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       }
+      },
+      "points_existing": 4195,
+      "points_new": 0,
+      "existing_in_rb": 0
+     },
+     {
+      "stem": "scaled_exp1.df64",
+      "points": 4200,
+      "arms": {
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       }
+      },
+      "points_existing": 4200,
+      "points_new": 0,
+      "existing_in_rb": 0
+     },
+     {
+      "stem": "expn.n0.f64",
+      "points": 8484,
+      "arms": {
+       "boost": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-nopromote": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "gsl": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "julia-specialfunctions": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "scipy": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "scirs2-special": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "xsf": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       }
+      },
+      "points_existing": 8484,
+      "points_new": 0,
+      "existing_in_rb": 0
+     },
+     {
+      "stem": "expn.n0.df64",
+      "points": 16403,
+      "arms": {
+       "arb106": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-cpp_double_double": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-float128": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 101
+       },
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       }
+      },
+      "points_existing": 16302,
+      "points_new": 101,
+      "existing_in_rb": 0
+     },
+     {
+      "stem": "expn.n1.f64",
+      "points": 21956,
+      "arms": {
+       "boost": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-nopromote": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "gsl": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "julia-specialfunctions": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "scipy": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "scirs2-special": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "xsf": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       }
+      },
+      "points_existing": 21956,
+      "points_new": 0,
+      "existing_in_rb": 0
+     },
+     {
+      "stem": "expn.n1.df64",
+      "points": 16716,
+      "arms": {
+       "arb106": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-cpp_double_double": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-float128": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       }
+      },
+      "points_existing": 16716,
+      "points_new": 0,
+      "existing_in_rb": 0
+     },
+     {
+      "stem": "expn.n2.f64",
+      "points": 23891,
+      "arms": {
+       "boost": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-nopromote": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "gsl": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "julia-specialfunctions": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "scipy": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "scirs2-special": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "xsf": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       }
+      },
+      "points_existing": 23891,
+      "points_new": 0,
+      "existing_in_rb": 0
+     },
+     {
+      "stem": "expn.n2.df64",
+      "points": 12937,
+      "arms": {
+       "arb106": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-cpp_double_double": {
+        "seeds": 14,
+        "candidates": 588,
+        "new_points": 0
+       },
+       "boost-float128": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       }
+      },
+      "points_existing": 12937,
+      "points_new": 0,
+      "existing_in_rb": 0
+     },
+     {
+      "stem": "expn.n3.f64",
+      "points": 24837,
+      "arms": {
+       "boost": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-nopromote": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "gsl": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "julia-specialfunctions": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "scipy": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "scirs2-special": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "xsf": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       }
+      },
+      "points_existing": 24837,
+      "points_new": 0,
+      "existing_in_rb": 0
+     },
+     {
+      "stem": "expn.n3.df64",
+      "points": 13063,
+      "arms": {
+       "arb106": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-cpp_double_double": {
+        "seeds": 17,
+        "candidates": 714,
+        "new_points": 0
+       },
+       "boost-float128": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       }
+      },
+      "points_existing": 13063,
+      "points_new": 0,
+      "existing_in_rb": 0
+     },
+     {
+      "stem": "expn.n5.f64",
+      "points": 24863,
+      "arms": {
+       "boost": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-nopromote": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "gsl": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "julia-specialfunctions": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "scipy": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "scirs2-special": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "xsf": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       }
+      },
+      "points_existing": 24863,
+      "points_new": 0,
+      "existing_in_rb": 0
+     },
+     {
+      "stem": "expn.n5.df64",
+      "points": 12601,
+      "arms": {
+       "arb106": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-cpp_double_double": {
+        "seeds": 17,
+        "candidates": 714,
+        "new_points": 0
+       },
+       "boost-float128": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       }
+      },
+      "points_existing": 12601,
+      "points_new": 0,
+      "existing_in_rb": 0
+     },
+     {
+      "stem": "expn.n10.f64",
+      "points": 24823,
+      "arms": {
+       "boost": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-nopromote": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "gsl": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "julia-specialfunctions": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "scipy": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "scirs2-special": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "xsf": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       }
+      },
+      "points_existing": 24823,
+      "points_new": 0,
+      "existing_in_rb": 0
+     },
+     {
+      "stem": "expn.n10.df64",
+      "points": 12517,
+      "arms": {
+       "arb106": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-cpp_double_double": {
+        "seeds": 17,
+        "candidates": 714,
+        "new_points": 0
+       },
+       "boost-float128": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       }
+      },
+      "points_existing": 12517,
+      "points_new": 0,
+      "existing_in_rb": 0
+     },
+     {
+      "stem": "expn.n20.f64",
+      "points": 24613,
+      "arms": {
+       "boost": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-nopromote": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "gsl": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "julia-specialfunctions": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "scipy": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "scirs2-special": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "xsf": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       }
+      },
+      "points_existing": 24613,
+      "points_new": 0,
+      "existing_in_rb": 0
+     },
+     {
+      "stem": "expn.n20.df64",
+      "points": 12517,
+      "arms": {
+       "arb106": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-cpp_double_double": {
+        "seeds": 17,
+        "candidates": 714,
+        "new_points": 0
+       },
+       "boost-float128": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       }
+      },
+      "points_existing": 12517,
+      "points_new": 0,
+      "existing_in_rb": 0
+     },
+     {
+      "stem": "expn.n31.f64",
+      "points": 24697,
+      "arms": {
+       "boost": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-nopromote": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "gsl": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "julia-specialfunctions": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "scipy": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "scirs2-special": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "xsf": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       }
+      },
+      "points_existing": 24697,
+      "points_new": 0,
+      "existing_in_rb": 0
+     },
+     {
+      "stem": "expn.n31.df64",
+      "points": 12937,
+      "arms": {
+       "arb106": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-cpp_double_double": {
+        "seeds": 17,
+        "candidates": 714,
+        "new_points": 0
+       },
+       "boost-float128": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       }
+      },
+      "points_existing": 12937,
+      "points_new": 0,
+      "existing_in_rb": 0
+     },
+     {
+      "stem": "expn.n32.f64",
+      "points": 24907,
+      "arms": {
+       "boost": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-nopromote": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "gsl": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "julia-specialfunctions": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "scipy": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "scirs2-special": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "xsf": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       }
+      },
+      "points_existing": 24907,
+      "points_new": 0,
+      "existing_in_rb": 0
+     },
+     {
+      "stem": "expn.n32.df64",
+      "points": 12853,
+      "arms": {
+       "arb106": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-cpp_double_double": {
+        "seeds": 17,
+        "candidates": 714,
+        "new_points": 0
+       },
+       "boost-float128": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       }
+      },
+      "points_existing": 12853,
+      "points_new": 0,
+      "existing_in_rb": 0
+     },
+     {
+      "stem": "expn.n50.f64",
+      "points": 24823,
+      "arms": {
+       "boost": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-nopromote": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "gsl": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "julia-specialfunctions": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "scipy": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "scirs2-special": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "xsf": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       }
+      },
+      "points_existing": 24823,
+      "points_new": 0,
+      "existing_in_rb": 0
+     },
+     {
+      "stem": "expn.n50.df64",
+      "points": 12979,
+      "arms": {
+       "arb106": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-cpp_double_double": {
+        "seeds": 17,
+        "candidates": 714,
+        "new_points": 0
+       },
+       "boost-float128": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       }
+      },
+      "points_existing": 12979,
+      "points_new": 0,
+      "existing_in_rb": 0
+     },
+     {
+      "stem": "expn.n51.f64",
+      "points": 25303,
+      "arms": {
+       "boost": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-nopromote": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "gsl": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "julia-specialfunctions": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "scipy": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "scirs2-special": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "xsf": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       }
+      },
+      "points_existing": 25303,
+      "points_new": 0,
+      "existing_in_rb": 0
+     },
+     {
+      "stem": "expn.n51.df64",
+      "points": 12769,
+      "arms": {
+       "arb106": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-cpp_double_double": {
+        "seeds": 17,
+        "candidates": 714,
+        "new_points": 0
+       },
+       "boost-float128": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       }
+      },
+      "points_existing": 12769,
+      "points_new": 0,
+      "existing_in_rb": 0
+     },
+     {
+      "stem": "expn.n100.f64",
+      "points": 25041,
+      "arms": {
+       "boost": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-nopromote": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "gsl": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "julia-specialfunctions": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "scipy": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "scirs2-special": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "xsf": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       }
+      },
+      "points_existing": 25041,
+      "points_new": 0,
+      "existing_in_rb": 0
+     },
+     {
+      "stem": "expn.n100.df64",
+      "points": 13021,
+      "arms": {
+       "arb106": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-cpp_double_double": {
+        "seeds": 17,
+        "candidates": 714,
+        "new_points": 0
+       },
+       "boost-float128": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       }
+      },
+      "points_existing": 13021,
+      "points_new": 0,
+      "existing_in_rb": 0
+     },
+     {
+      "stem": "expn.n200.f64",
+      "points": 25041,
+      "arms": {
+       "boost": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-nopromote": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "gsl": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "julia-specialfunctions": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "scipy": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "scirs2-special": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "xsf": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       }
+      },
+      "points_existing": 25041,
+      "points_new": 0,
+      "existing_in_rb": 0
+     },
+     {
+      "stem": "expn.n200.df64",
+      "points": 12811,
+      "arms": {
+       "arb106": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-cpp_double_double": {
+        "seeds": 17,
+        "candidates": 714,
+        "new_points": 0
+       },
+       "boost-float128": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       }
+      },
+      "points_existing": 12811,
+      "points_new": 0,
+      "existing_in_rb": 0
+     },
+     {
+      "stem": "expn.n500.f64",
+      "points": 24915,
+      "arms": {
+       "boost": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-nopromote": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "gsl": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "julia-specialfunctions": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "scipy": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "scirs2-special": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "xsf": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       }
+      },
+      "points_existing": 24915,
+      "points_new": 0,
+      "existing_in_rb": 0
+     },
+     {
+      "stem": "expn.n500.df64",
+      "points": 12937,
+      "arms": {
+       "arb106": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-cpp_double_double": {
+        "seeds": 17,
+        "candidates": 714,
+        "new_points": 0
+       },
+       "boost-float128": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       }
+      },
+      "points_existing": 12937,
+      "points_new": 0,
+      "existing_in_rb": 0
+     },
+     {
+      "stem": "expn.n1000.f64",
+      "points": 24537,
+      "arms": {
+       "boost": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-nopromote": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "gsl": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "julia-specialfunctions": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "scipy": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "scirs2-special": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "xsf": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       }
+      },
+      "points_existing": 24537,
+      "points_new": 0,
+      "existing_in_rb": 0
+     },
+     {
+      "stem": "expn.n1000.df64",
+      "points": 12979,
+      "arms": {
+       "arb106": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-cpp_double_double": {
+        "seeds": 17,
+        "candidates": 714,
+        "new_points": 0
+       },
+       "boost-float128": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       }
+      },
+      "points_existing": 12979,
+      "points_new": 0,
+      "existing_in_rb": 0
+     },
+     {
+      "stem": "si.f64",
+      "points": 16758,
+      "arms": {
+       "gsl": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "julia-specialfunctions": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "scipy": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "scirs2-special": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "xsf": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       }
+      },
+      "points_existing": 16758,
+      "points_new": 0,
+      "existing_in_rb": 0
+     },
+     {
+      "stem": "si.df64",
+      "points": 8400,
+      "arms": {
+       "arb106": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       }
+      },
+      "points_existing": 8400,
+      "points_new": 0,
+      "existing_in_rb": 0
+     },
+     {
+      "stem": "ci.f64",
+      "points": 12622,
+      "arms": {
+       "gsl": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "julia-specialfunctions": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "scipy": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "scirs2-special": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "xsf": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       }
+      },
+      "points_existing": 12622,
+      "points_new": 0,
+      "existing_in_rb": 0
+     },
+     {
+      "stem": "ci.df64",
+      "points": 8400,
+      "arms": {
+       "arb106": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       }
+      },
+      "points_existing": 8400,
+      "points_new": 0,
+      "existing_in_rb": 0
+     },
+     {
+      "stem": "shi.f64",
+      "points": 12341,
+      "arms": {
+       "gsl": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "scipy": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "scirs2-special": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "xsf": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       }
+      },
+      "points_existing": 12341,
+      "points_new": 0,
+      "existing_in_rb": 0
+     },
+     {
+      "stem": "shi.df64",
+      "points": 8190,
+      "arms": {
+       "arb106": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       }
+      },
+      "points_existing": 8190,
+      "points_new": 0,
+      "existing_in_rb": 0
+     },
+     {
+      "stem": "chi.f64",
+      "points": 9188,
+      "arms": {
+       "gsl": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "scipy": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "scirs2-special": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "xsf": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       }
+      },
+      "points_existing": 9188,
+      "points_new": 0,
+      "existing_in_rb": 0
+     },
+     {
+      "stem": "chi.df64",
+      "points": 8274,
+      "arms": {
+       "arb106": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 42
+       },
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       }
+      },
+      "points_existing": 8232,
+      "points_new": 42,
+      "existing_in_rb": 0
+     },
+     {
+      "stem": "spence.f64",
+      "points": 12598,
+      "arms": {
+       "gsl": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "scipy": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "scirs2-special": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "voigt-li2": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "xsf": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       }
+      },
+      "points_existing": 12598,
+      "points_new": 0,
+      "existing_in_rb": 0
+     },
+     {
+      "stem": "spence.df64",
+      "points": 12600,
+      "arms": {
+       "arb106": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "mpfr106": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       }
+      },
+      "points_existing": 12600,
+      "points_new": 0,
+      "existing_in_rb": 0
+     },
+     {
+      "stem": "exprel.f64",
+      "points": 11002,
+      "arms": {
+       "gsl": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "scipy": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "scirs2-special": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 82
+       },
+       "xsf": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       }
+      },
+      "points_existing": 10920,
+      "points_new": 82,
+      "existing_in_rb": 0
+     },
+     {
+      "stem": "exprel.df64",
+      "points": 4200,
+      "arms": {
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       }
+      },
+      "points_existing": 4200,
+      "points_new": 0,
+      "existing_in_rb": 0
+     },
+     {
+      "stem": "lambertw0.f64",
+      "points": 21044,
+      "arms": {
+       "boost": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-nopromote": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "gsl": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "julia-lambertw": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "lambert_w": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "scipy": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "scirs2-special": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "veberic-lambertw": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "xsf": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "xsf-real": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       }
+      },
+      "points_existing": 21044,
+      "points_new": 0,
+      "existing_in_rb": 0
+     },
+     {
+      "stem": "lambertw0.df64",
+      "points": 16317,
+      "arms": {
+       "arb106": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-cpp_double_double": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-float128": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       }
+      },
+      "points_existing": 16317,
+      "points_new": 0,
+      "existing_in_rb": 0
+     },
+     {
+      "stem": "lambertwm1.f64",
+      "points": 9781,
+      "arms": {
+       "boost": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-nopromote": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "gsl": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "julia-lambertw": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "lambert_w": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "scipy": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "veberic-lambertw": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "xsf": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "xsf-real": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       }
+      },
+      "points_existing": 9781,
+      "points_new": 0,
+      "existing_in_rb": 0
+     },
+     {
+      "stem": "lambertwm1.df64",
+      "points": 16485,
+      "arms": {
+       "arb106": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-cpp_double_double": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "boost-float128": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       },
+       "specials": {
+        "seeds": 100,
+        "candidates": 4200,
+        "new_points": 0
+       }
+      },
+      "points_existing": 16485,
+      "points_new": 0,
+      "existing_in_rb": 0
+     }
+    ],
+    "seeds_file_sha256": "1499befde15a04e7b4c04609467ac8534fcb9d12b74d3f1009ba0570a3f1af4e",
+    "elapsed_s": 186.0,
+    "points_existing": 2441106,
+    "points_new": 2148,
+    "existing_in_rb": 5
    }
   ]
  }
