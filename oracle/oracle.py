@@ -432,11 +432,16 @@ def point_plan(f: dict, path: Path, archive: dict, n_check: int, check_all_below
         raise SystemExit(f"{old_in}: not the input the archived record was made from")
     if meta.sha256_file(old_rec) != st["sha256"]:
         raise SystemExit(f"{old_rec}: SHA-256 differs from the archived oracle manifest")
-    old_pos = {k: i for i, k in enumerate(_keys(old_in, f["type"]))}
+    old_keys = _keys(old_in, f["type"])
+    old_pos = {}
+    for i, k in enumerate(old_keys):
+        old_pos.setdefault(k, i)
     new_keys = _keys(path, f["type"])
     reuse_new, reuse_old, compute = [], [], []
     for i, k in enumerate(new_keys):
-        j = old_pos.get(k)
+        # The same index where the point did not change (so its record is the archived one byte
+        # for byte, timing included), else the first archived point with the same input words.
+        j = i if i < len(old_keys) and old_keys[i] == k else old_pos.get(k)
         if j is None:
             compute.append(i)
         else:
