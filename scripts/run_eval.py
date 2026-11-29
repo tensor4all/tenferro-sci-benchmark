@@ -13,6 +13,9 @@ each set (`inputs/data/<set>/<stem>.bin`, all orders) into
 Up to `--jobs` single-threaded arm processes run at once. `--skip PATTERN=REASON` leaves out
 files whose `<arm>/<set>/<stem>` matches (for example one whose evaluation is infeasible); they
 are listed in the manifest with the reason, and the scorer reports them as not provided.
+`--include PATTERN` (repeatable) runs only the files whose `<arm>/<set>/<stem>` matches one of the
+patterns (the others are neither run nor listed); `--manifest NAME` names the manifest file in the
+run directory (default `manifest.json`), so that a run directory can hold several invocations.
 
 `<run>/manifest.json` records the campaign commit, the measured pin, each arm's build-info,
 binary SHA-256 and `list`, the SHA-256 of `inputs/manifest.json` and `oracle/manifest.json`,
@@ -121,6 +124,9 @@ def main() -> int:
     ap.add_argument("--skip", action="append", default=[], metavar="PATTERN=REASON",
                     help="leave out the files whose '<arm>/<set>/<stem>' matches the fnmatch PATTERN; "
                          "recorded in the manifest with the REASON (repeatable)")
+    ap.add_argument("--include", action="append", default=[], metavar="PATTERN",
+                    help="run only the files whose '<arm>/<set>/<stem>' matches one of these fnmatch patterns")
+    ap.add_argument("--manifest", default="manifest.json", help="manifest file name in the run directory")
     args = ap.parse_args()
 
     state = meta.git_state()
@@ -141,6 +147,9 @@ def main() -> int:
         arms[arm] = {"build_info": info, "binary": str(exe.relative_to(ROOT)), "binary_sha256": meta.sha256_file(exe),
                      "panic_probe_sha256": meta.sha256_file(probe) if probe.exists() else None, "list": listed}
         all_jobs += [(j, exe) for j in jobs]
+    if args.include:
+        all_jobs = [(j, exe) for j, exe in all_jobs
+                    if any(fnmatch.fnmatchcase(f"{j['arm']}/{j['set']}/{j['stem']}", p) for p in args.include)]
     skips = [tuple(x.split("=", 1)) if "=" in x else (x, "") for x in args.skip]
     skipped = []
     kept = []
@@ -178,13 +187,14 @@ def main() -> int:
         "files": results,
         "files_failed": len(failed),
         "files_skipped": skipped,
+        "include": args.include,
         "output_bytes": out_bytes,
     }
     if args.sample_points is not None:
         doc["estimate"] = {"wall_s": wall, "cpu_s": cpu_s, "note": "R files scale by 2^20 / sample; B files are whole"}
     run.mkdir(parents=True, exist_ok=True)
-    (run / "manifest.json").write_text(json.dumps(doc, indent=1) + "\n")
-    print(f"{len(results)} files, {len(failed)} failed, {len(skipped)} skipped, {out_bytes / 1e9:.2f} GB; wrote {run / 'manifest.json'}")
+    (run / args.manifest).write_text(json.dumps(doc, indent=1) + "\n")
+    print(f"{len(results)} files, {len(failed)} failed, {len(skipped)} skipped, {out_bytes / 1e9:.2f} GB; wrote {run / args.manifest}")
     for r in failed:
         print(f"FAILED {r['arm']} {r['set']} {r['stem']}: exit {r['exit']} {r.get('stderr', '')[:300]}")
     if args.sample_points is not None:
