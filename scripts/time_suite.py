@@ -24,7 +24,7 @@ Subcommands (from the repository root; every Python call is `uv run --python 3.1
 that has an `eval` output on R for the (function, order, type) in the eval run gets every regime,
 in both modes, except SciPy (throughput only: §6 times it as one ufunc call per array).
 `--orders`, `--latency mixed` and `--min-band-points` select a smaller cell list (an open
-decision of workstream H, see docs/worklog.md).
+decision of workstream H, see docs/worklogs/2026-11-29-workstream-h-timing-infrastructure.md).
 
 **Check.** The expected hash of a cell is the SHA-256 of the eval run's output on R at the
 array's R indices (`benchlib.regimes.expected_sha256`), recorded in the plan with the output file

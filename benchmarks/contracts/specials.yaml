@@ -18,12 +18,12 @@
 # by +17 from 2851); the changed documentation states no new special value: the overflow points
 # of exprel (716.36) and shi/chi (717.05) are the mathematical ones, and kn's "within the error
 # below of f64::MAX, the classification follows the computed value" is a tolerance, not a value
-# (docs/specials-gate.md counts the class mismatches it would cover).
+# (result/zen3plus-cpu/cpu/specials_gate.md counts the class mismatches it would cover).
 # At b26ba74 (the fourth pin) the rules are re-located (lib.rs +1 in sici, +2 from shichi to
 # lambertw and from j0 to i1, +4 at yn). The documentation of i1, i1e, sici and shichi now states the
 # value at -0 per type: Df64 -0 (the mathematical class, no rule), f64 +0 (xsf's kernels, as SciPy).
 # So the i1 rule `-0 -> +0` is now f64 only, and f64 rules for i1e, si and shi are added (the f64
-# +0 was previously allowed only as the xsf arm's value, docs/specials-gate.md). The Df64 accuracy
+# +0 was previously allowed only as the xsf arm's value, result/zen3plus-cpu/cpu/specials_gate.md). The Df64 accuracy
 # statements of yn (lib.rs:102, 2906-2938) and the Ci evaluation changed; no other special value did.
 
 - {function: j0, input: "+inf", expected: nan, source: "lib.rs:2645 `J_0(±∞)` and NaN give NaN"}

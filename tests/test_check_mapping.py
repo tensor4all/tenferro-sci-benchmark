@@ -1,7 +1,7 @@
 """scripts/check_mapping.py: the tiers that separate a wrong convention from an inaccuracy, and
 the matching of the explanations file. The end-to-end negative controls (deliberately mis-mapped
 adapters in tests/mapping-controls) need the oracle data and are recorded in
-docs/mapping-controls.md."""
+result/zen3plus-cpu/cpu/mapping_controls_rust.md."""
 
 import importlib.util
 import math

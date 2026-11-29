@@ -9,7 +9,7 @@ Usage (from the repository root):
         --pin c4f6c2e=data/results/<profile>/cpu/accuracy/<timestamp>/score-c4f6c2e/score.json:data/results/<profile>/cpu/accuracy/<timestamp>/eval-c4f6c2e/specials \\
         --pin d34c317=data/results/<profile>/cpu/accuracy/<timestamp>/score/score.json:data/results/<profile>/cpu/accuracy/<timestamp>/eval/specials \\
         --pin b26ba74=data/results/<profile>/cpu/accuracy/<new timestamp>/score/score.json:data/results/<profile>/cpu/accuracy/<new timestamp>/eval/specials \\
-        --xsf data/results/<profile>/cpu/accuracy/<timestamp>/eval/xsf --xsf-real data/results/<profile>/cpu/accuracy/<timestamp>/eval/xsf-real --out docs/specials-before-after.md
+        --xsf data/results/<profile>/cpu/accuracy/<timestamp>/eval/xsf --xsf-real data/results/<profile>/cpu/accuracy/<timestamp>/eval/xsf-real --out result/zen3plus-cpu/cpu/specials_before_after.md
 
 Every pin is evaluated on the current inputs (R with workstream F's Df64 correction, B at switch
 points version 3, W after its third round), the earlier ones by their archived binaries

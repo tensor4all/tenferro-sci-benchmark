@@ -2,7 +2,7 @@
 # Builds the C++ negative controls: `tests/mapping-controls-cxx/build.sh`,
 # then `uv run --python 3.12 python -I scripts/check_mapping.py --arm-bin
 # tests/mapping-controls-cxx/bin/mapping-controls-cxx --arm-name mapping-controls-cxx --no-notes
-# --out docs/mapping-controls-cxx` (every cell must be MAPPING). Uses the xsf checkout of the xsf
+# --out result/zen3plus-cpu/cpu/mapping_controls_cxx` (every cell must be MAPPING). Uses the xsf checkout of the xsf
 # arm (cpp/arms/xsf/build.sh fetches it) and the arms' flags.
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"

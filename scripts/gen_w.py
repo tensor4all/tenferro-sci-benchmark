@@ -5,7 +5,7 @@ Usage (from the repository root, on a committed checkout, after the arms' R and 
     uv run --python 3.12 python -I scripts/gen_w.py \\
         --eval-root data/results/<profile>/cpu/accuracy/<timestamp>/eval
 
-Definition (fixed before the first W generation whose data is kept; docs/worklog.md, workstream E):
+Definition (fixed before the first W generation whose data is kept; docs/worklogs/2026-11-29-workstream-e-pin-c4f6c2e-set-w.md):
 
 * **Cells.** One per (arm, function, order, type) for which the arm has an `eval` output on R or
   B in `--eval-root` (`<arm>/<set>/<stem>.out`).

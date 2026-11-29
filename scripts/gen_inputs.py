@@ -139,7 +139,7 @@ def r_df64(name: str, order: int | None, hi: np.ndarray) -> np.ndarray:
     # lo uniform in [-ulp(hi)/2, ulp(hi)/2]: a 53-bit signed integer times ulp(hi) * 2^-54.
     k = rng.integers(-(1 << 53), (1 << 53) + 1, size=hi.size).astype(np.float64)
     lo = k * np.ldexp(ulp_above(hi), -54)
-    # Correction of workstream F (docs/worklog.md), to conform to protocol §4: below |hi| = 2^-968
+    # Correction of workstream F (docs/worklogs/2026-11-29-workstream-f-pin-d34c317-gate.md), to conform to protocol §4: below |hi| = 2^-968
     # the grid step ulp(hi) 2^-54 is below 2^-1074 and the product above underflows to 0. There
     # the representable values of [-ulp(hi)/2, ulp(hi)/2] are the multiples m 2^-1074 with
     # |m| <= M (tiny_lo_bound), and lo is one of them, uniformly: m comes from a second draw of

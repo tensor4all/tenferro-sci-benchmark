@@ -18,7 +18,7 @@
 //! Functions returning `SpecialResult` report errors out of band: an `Err` is written as NaN
 //! (there is no value) with status 1 in the `.status` sidecar; `Ok(v)` is written as `v`.
 //!
-//! Choices (recorded for the user in docs/worklog.md):
+//! Choices (recorded for the user in docs/worklogs/2026-11-28-workstream-b-rust-arms.md):
 //! * `exp1`/`expn` are the SciPy-named functions of `scipy_compat`. The crate also has
 //!   `logint::e1` and `logint::expint` (different code: e1 returns fixed constants within 1e-3
 //!   of 0.1, 0.5, 1, 2 and 5, src/logint.rs:304-314); they are not measured.

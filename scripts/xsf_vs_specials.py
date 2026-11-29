@@ -6,7 +6,7 @@ Usage (from the repository root, after both eval runs exist):
 
     uv run --python 3.12 python -I scripts/xsf_vs_specials.py \\
         --specials data/results/zen3plus-cpu/cpu/accuracy/20261128_082324/eval/specials --xsf data/results/zen3plus-cpu/cpu/accuracy/20261128_092902/eval/xsf \\
-        --xsf-real data/results/zen3plus-cpu/cpu/accuracy/20261128_092902/eval/xsf-real --out docs/xsf-vs-specials.md
+        --xsf-real data/results/zen3plus-cpu/cpu/accuracy/20261128_092902/eval/xsf-real --out result/zen3plus-cpu/cpu/xsf_vs_specials.md
 
 Inputs: the `eval` outputs (`<root>/<set>/<stem>.out`) of the arms `specials` (f64), `xsf`
 (SciPy's entry points) and `xsf-real` (cephes `kn` and the real `lambertw`, the entry points the

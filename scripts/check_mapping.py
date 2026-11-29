@@ -5,7 +5,7 @@ is caught as a mapping error and not scored as an inaccuracy.
 
 Usage (from the repository root, after the arms are built):
 
-    uv run --python 3.12 python -I scripts/check_mapping.py --out docs/mapping-check
+    uv run --python 3.12 python -I scripts/check_mapping.py --out result/zen3plus-cpu/cpu/mapping_check_rust
     uv run --python 3.12 python -I scripts/check_mapping.py --arm-bin <exe> --arm-name <name> \\
         --out <dir> --no-notes            # e.g. the negative controls in tests/mapping-controls
 

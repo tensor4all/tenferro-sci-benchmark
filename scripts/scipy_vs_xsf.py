@@ -8,7 +8,7 @@ Usage (from the repository root, after both eval runs exist and the xsf checkout
 
     uv run --python 3.12 python -I scripts/scipy_vs_xsf.py \\
         --scipy data/results/zen3plus-cpu/cpu/accuracy/20261128_220204/eval/scipy --xsf data/results/zen3plus-cpu/cpu/accuracy/20261128_092902/eval/xsf \\
-        --out docs/scipy-vs-xsf.md
+        --out result/zen3plus-cpu/cpu/scipy_vs_xsf.md
 
 "Bit-identical" compares the 64-bit patterns; "same value" also counts any two NaNs as equal.
 Errors are in ulps of the exact value (benchlib.scoring.f64_ulp_error) where the oracle is a

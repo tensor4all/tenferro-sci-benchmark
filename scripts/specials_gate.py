@@ -3,7 +3,7 @@ documentation states (crates/specials/src/lib.rs at the pin), over R ∪ B ∪ W
 contract mismatches of the run.
 
     uv run --python 3.12 python -I scripts/specials_gate.py \\
-        --eval data/results/<profile>/cpu/accuracy/<timestamp>/eval/specials --score data/results/<profile>/cpu/accuracy/<timestamp>/score/score.json --out docs/specials-gate.md
+        --eval data/results/<profile>/cpu/accuracy/<timestamp>/eval/specials --score data/results/<profile>/cpu/accuracy/<timestamp>/score/score.json --out result/zen3plus-cpu/cpu/specials_gate.md
 
 The documented bounds are transcribed below (`BOUNDS`, with their lib.rs lines at the pin) and
 applied per point, in the units of protocol §5:
@@ -26,7 +26,7 @@ applied per point, in the units of protocol §5:
   and `2^-9` for W-1, the two-word range of `branch_sqrt`). Elsewhere the `f64` kernels are
   documented as xsf's ("agree with scipy.special to within a few ulp", lib.rs:7-9): no numeric
   bound, so the accuracy is not gated (status NO BOUND, the measured maximum shown); their bit
-  identity with xsf is in docs/specials-before-after.md.
+  identity with xsf is in result/zen3plus-cpu/cpu/specials_before_after.md.
 
 Status: FAIL where the maximum exceeds the bound, or where the run has a class or contract
 mismatch (§7: "no classification mismatch against the documented contract"; a class mismatch

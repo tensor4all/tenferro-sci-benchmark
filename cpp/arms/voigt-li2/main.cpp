@@ -17,7 +17,7 @@
 // |ln x| / (1 - x) * 2^-54 absolute for x < 0.5 (about 9 ulp of the result near x = 2^-54, less
 // elsewhere) and under 0.06 ulp for x > 2^53. Because that error is the adapter's, the entry is
 // listed `derived`; its accuracy is attributable to the library only where 1 - x is exact
-// (docs/worklog.md, workstream C, splits the error by that). There is no identity that avoids
+// (docs/worklogs/2026-11-28-workstream-c-cxx-arms.md, splits the error by that). There is no identity that avoids
 // the rounding without reimplementing the function.
 //
 // spence(x < 0) is Li2(z > 1), complex; the library's real Li2 returns the real part there (the
