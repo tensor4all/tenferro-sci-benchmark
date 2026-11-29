@@ -54,8 +54,10 @@ julia_precompile() {
 # fixed environment and flags. Its own SHA-256 (recorded by run_eval.py) covers build-info.json and
 # the package image through the comment lines.
 julia_wrapper() {
-  local bin="$1" proj="$2" mod="$3" info="${4:-}" img f so
+  local bin="$1" proj="$2" mod="$3" info="${4:-}" img f so up
   mkdir -p "$(dirname "$bin")"
+  # The wrapper finds the repository root from its own location: one `..` per directory of $bin.
+  up="$(dirname "$bin" | awk -F/ '{s = ""; for (i = 1; i <= NF; i++) s = s "/.."; print substr(s, 2)}')"
   img="$(julia_env "$JULIA_BIN" "${JULIA_FLAGS[@]}" --project="$proj" -e \
     "print(join(Base.find_all_in_cache_path(Base.identify_package(\"$mod\")), ' '))")"
   {
@@ -67,7 +69,7 @@ julia_wrapper() {
       so="${f%.ji}.so"
       [ -f "$so" ] && echo "# package image $(basename "$so") sha256 $(sha256sum "$so" | cut -d' ' -f1)"
     done
-    echo 'H="$(cd "$(dirname "$0")/../../../.." && pwd)"'
+    echo "H=\"\$(cd \"\$(dirname \"\$0\")/$up\" && pwd)\""
     echo "exec env -u JULIA_PROJECT -u JULIA_NUM_THREADS -u JULIA_CPU_TARGET -u JULIA_IMAGE_THREADS \\"
     echo "  JULIA_DEPOT_PATH=\"\$H/extern/deps/julia-depot:$JULIA_HOME/share/julia\" JULIA_LOAD_PATH='@:@stdlib' \\"
     echo "  JULIA_PKG_OFFLINE=true JULIA_PKG_PRECOMPILE_AUTO=0 OPENBLAS_NUM_THREADS=1 \\"
