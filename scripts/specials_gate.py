@@ -13,7 +13,12 @@ applied per point, in the units of protocol §5:
   absolute term next to the zeros (j0 j1 y0 y1 ci chi expi), the allowance at a point is
   `rel |y| + abs(x)`, read as "rel plus abs" for every point (away from the zeros the absolute term
   is negligible against `rel |y|`); the column "max / bound" is the largest ratio of the error
-  to that allowance. Results below 2^-969 (a subnormal low word) are documented as having `f64`
+  to that allowance. `yn` (from b26ba74): `(4 |n| + 128) 2^-106 M_n(x)` for `|n| >= 2`, with the
+  modulus `M_n = sqrt(J_n^2 + Y_n^2)`; it is checked first with the smaller
+  `max(|Y_n|, sqrt(2/(pi x)))` (`M_n >= |Y_n|`, and `x M_n^2 >= 2/pi` for `n >= 1`, Watson §13.74),
+  and only the points over that are checked again with `M_n` from Arb (`J_n` by `bessel_j`, `Y_n`
+  the oracle's value; "modulus by Arb" in the per-order table); `yn(0, .)` and `yn(±1, .)` take
+  the bound of `y0` and `y1`. Results below 2^-969 (a subnormal low word) are documented as having `f64`
   accuracy and are shown apart, not gated. Lambert W's bound holds "up to x + 1/e = 1e-33": closer
   points are shown apart, not gated.
 * **f64**: the mapping table states a bound only for `kn` (`1.25 |n| + 16` ulp, per order) and the
@@ -50,6 +55,7 @@ from benchlib import meta, scoring  # noqa: E402
 from benchlib.functions import CLS_FINITE, FUNCS, ORDERS, stem  # noqa: E402
 
 U106 = 2.0**106
+YN_ARB: dict = {}  # order -> points whose yn allowance was computed with Arb's M_n
 Z0 = -0.36787944117144232160
 INV_E = 0.36787944117144232159552377016146086744581113103176
 
@@ -82,7 +88,7 @@ DF64 = {
     "k0e": (1e-30, None, "lib.rs:99", "1e-30 (results below 1e-292: f64 accuracy)"),
     "k1e": (1e-30, None, "lib.rs:99", "1e-30 (results below 1e-292: f64 accuracy)"),
     "kn": (None, None, "lib.rs:101", "(3.5 |n| + 40) 2^-106 (results below about 1e-292: subnormal low word)"),
-    "yn": (2e-29, None, "lib.rs:102", "2e-29"),
+    "yn": (None, None, "lib.rs:102, 2906-2938", "(4 |n| + 128) 2^-106 times M_n = sqrt(J_n^2 + Y_n^2) for |n| >= 2; n = 0, 1 as y0, y1"),
     "exp1": (1e-29, None, "lib.rs:56", "1e-29 (x below about 670: the result has a normal low word)"),
     "expi": (1e-29, c_abs, "lib.rs:57", "1e-29, plus an absolute 2e-31 next to its zero at 0.3725"),
     "scaled_exp1": (1e-29, None, "lib.rs:58", "1e-29"),
@@ -97,9 +103,9 @@ DF64 = {
     "lambertwm1": (1e-30, None, "lib.rs:65", "1e-30 (up to x + 1/e = 1e-33 from the branch point)"),
 }
 F64_SOURCE = {
-    "kn": ("lib.rs:101, 2862", "1.25 |n| + 16 ulp"),
-    "lambertw0": ("lib.rs:1202-1203", "4 ulp next to the branch point (z - Z0 < 2^-8); elsewhere xsf's kernel"),
-    "lambertwm1": ("lib.rs:1202-1203", "4 ulp next to the branch point (z - Z0 < 2^-9); elsewhere xsf's kernel"),
+    "kn": ("lib.rs:101, 2866", "1.25 |n| + 16 ulp"),
+    "lambertw0": ("lib.rs:1204-1205", "4 ulp next to the branch point (z - Z0 < 2^-8); elsewhere xsf's kernel"),
+    "lambertwm1": ("lib.rs:1204-1205", "4 ulp next to the branch point (z - Z0 < 2^-9); elsewhere xsf's kernel"),
 }
 F64_NONE = ("lib.rs:7-9", "xsf's kernel (\"agree with scipy.special to within a few ulp\"): no number")
 BRANCH = {"lambertw0": 2.0**-8, "lambertwm1": 2.0**-9}
@@ -111,6 +117,27 @@ def kn_df64_units(n: int) -> float:
 
 def kn_f64_ulp(n: int) -> float:
     return 1.25 * abs(n) + 16.0
+
+
+def yn_df64_units(n: int) -> float:
+    """The units of 2^-106 M_n of yn's documented Df64 bound (|n| >= 2)."""
+    return 4.0 * abs(n) + 128.0
+
+
+def yn_modulus_arb(n: int, xh: float, xl: float, y: float) -> float:
+    """M_n(x) = sqrt(J_n(x)^2 + Y_n(x)^2) to a few digits, with J_n from Arb at x = xh + xl and
+    Y_n the oracle's value."""
+    from flint import arb, ctx
+
+    p = 128
+    while True:
+        ctx.prec = p
+        j = (arb(xh) + arb(xl)).bessel_j(abs(n))
+        if j.is_finite() and j.rad() < (abs(j.mid()) + arb(abs(y))) * arb(2) ** -40:
+            return float((j * j + arb(y) ** 2).sqrt().mid())
+        p *= 2
+        if p > 1 << 16:
+            raise RuntimeError(f"J_{n}({xh!r} + {xl!r}) does not converge")
 
 
 def load(set_: str, st: str, eval_dir: Path):
@@ -139,6 +166,19 @@ def df64_points(a, rec, x, name, order):
     rel, absf, _, _ = DF64[name]
     if name == "kn":
         allow = np.full(e.shape, kn_df64_units(order))
+    elif name == "yn" and abs(order) <= 1:
+        y = np.abs(rec["rn"][main])
+        allow = 2e-29 * U106 + j_abs(xh[main]) / y * U106
+    elif name == "yn":
+        y = np.abs(rec["rn"][main])
+        c = yn_df64_units(order)
+        with np.errstate(over="ignore", divide="ignore"):
+            low = np.sqrt(2.0 / (np.pi * xh[main]))
+        allow = c * np.maximum(1.0, low / y)
+        for i in np.nonzero(e > allow)[0]:
+            m = yn_modulus_arb(order, float(xh[main][i]), float(xl[main][i]), float(rec["rn"][main][i]))
+            allow[i] = c * max(1.0, m / float(y[i]))
+            YN_ARB[order] = YN_ARB.get(order, 0) + 1
     else:
         allow = np.full(e.shape, rel * U106)
         if absf is not None:
@@ -265,7 +305,10 @@ def main() -> int:
                     "max_bounded": float(e[fin].max()) if fin.any() else None,
                     "ratio": float((e[fin] / al[fin]).max()) if fin.any() else None,
                     "over": int((e[fin] > al[fin]).sum()) if fin.any() else 0,
-                    "bound_units": (kn_df64_units(n) if typ == "df64" else kn_f64_ulp(n)) if name == "kn" else None,
+                    "bound_units": ((kn_df64_units(n) if typ == "df64" else kn_f64_ulp(n)) if name == "kn" else
+                                    (yn_df64_units(n) if abs(n) >= 2 else 2e-29 * U106) if name == "yn" and typ == "df64"
+                                    else None),
+                    "modulus_by_arb": YN_ARB.pop(n, 0) if name == "yn" and typ == "df64" else None,
                     "low_group_max": low_max, "near_branch_max": near_max,
                     "class": cls, "contract": con, "contract_checked": checked, "class_pairs": pairs,
                     "class_allowed": ccount[1] + ccount[2], "class_contract": ccount[1], "class_kn": ccount[2],
@@ -344,8 +387,10 @@ def main() -> int:
         if stt == "FAIL":
             fails.append(r)
     L += ["", "## Per order (kn, yn, expn)", "",
-          "| function | type | n | bound | max | max / bound | over | class | worst input (set) |",
-          "| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |"]
+          "Bound: units of 2^-106 (relative; for yn with |n| >= 2, of 2^-106 M_n). \"modulus by Arb\": yn points",
+          "over the bound with max(|Y_n|, sqrt(2/(pi x))) in place of M_n, checked again with Arb's M_n.", "",
+          "| function | type | n | bound | max | max / bound | over | class | modulus by Arb | worst input (set) |",
+          "| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |"]
     for r in rows:
         if not FUNCS[r["function"]].has_order:
             continue
@@ -355,7 +400,8 @@ def main() -> int:
                 bnd = DF64[r["function"]][0] * U106
             w = p["worst"]
             L.append(f"| {r['function']} | {r['type']} | {p['order']} | {fmt(bnd) if bnd is not None else '–'} | {fmt(p['max'])} | "
-                     f"{fmt(p['ratio'])} | {p['over']} | {p['class']} | {'–' if w is None else w['input'] + ' (' + w['set'] + ')'} |")
+                     f"{fmt(p['ratio'])} | {p['over']} | {p['class']} | "
+                     f"{'–' if p['modulus_by_arb'] is None else p['modulus_by_arb']} | {'–' if w is None else w['input'] + ' (' + w['set'] + ')'} |")
     L += ["", "## Class mismatches allowed by the documentation", "",
           "Not counted as failures; listed so that each can be checked (\"covered by the contract\" are the documented",
           "special values of arms/specials/contract.yaml, counted per row in the table above and not listed here).", ""]
@@ -426,6 +472,17 @@ def class_points(a, rec, x, typ: str, name: str, n, rules, xsf_out=None) -> tupl
         m = kn_allowed(hi, rec, oc, ac, typ, n)
         allowed |= m
         why[m] = "kn overflow within the bound of f64::MAX"
+    if typ == "df64" and name == "yn":
+        # a zero where the documented allowance covers |y|: y0's for n <= 1, else
+        # (4 |n| + 128) 2^-106 max(|y|, sqrt(2/(pi x))) <= (4 |n| + 128) 2^-106 M_n
+        with np.errstate(invalid="ignore", over="ignore", divide="ignore"):
+            if abs(n) <= 1:
+                lim = 2e-29 * np.abs(rec["rn"]) + j_abs(xh)
+            else:
+                lim = yn_df64_units(n) / U106 * np.maximum(np.abs(rec["rn"]), np.sqrt(2.0 / (np.pi * xh)))
+            m = (oc == CLS_FINITE) & ((ac == scoring.CLS_POS_ZERO) | (ac == scoring.CLS_NEG_ZERO)) & (np.abs(rec["rn"]) <= lim)
+        allowed |= m
+        why[m] = "zero within the documented absolute error"
     if typ == "df64" and DF64[name][1] is not None:
         absf = DF64[name][1]
         with np.errstate(invalid="ignore", over="ignore"):
