@@ -17,11 +17,11 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "scripts"))
 
 import numpy as np  # noqa: E402
 
-from benchlib import fp, scoring  # noqa: E402
+from benchlib import fp, scoring, layout  # noqa: E402
 from benchlib.functions import CLS_FINITE  # noqa: E402
 
 
@@ -47,8 +47,8 @@ def main() -> int:
          "| arm | set | points 1-x exact | max | mean | points 1-x inexact | max | mean |",
          "| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |"]
     for set_ in ("R", "B"):
-        x = np.fromfile(ROOT / "inputs" / "data" / set_ / "spence.f64.bin", dtype="<f8")
-        rec = np.load(ROOT / "oracle" / "data" / set_ / "spence.f64.npy", mmap_mode="r")
+        x = np.fromfile(layout.INPUT_DATA / set_ / "spence.f64.bin", dtype="<f8")
+        rec = np.load(layout.ORACLE_DATA / set_ / "spence.f64.npy", mmap_mode="r")
         ex = exact_one_minus(x)
         okc = scoring.resolved(rec, "f64") & (scoring.oracle_class(rec, "f64") == CLS_FINITE)
         for root in args.roots:

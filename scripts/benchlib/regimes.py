@@ -2,7 +2,7 @@
 
 A *regime* of a (function, order, type) is a magnitude band of its R inputs in which the measured
 library (`specials` at the pin) takes one algorithm branch, plus one `mixed` regime over the
-whole domain. The bands are derived from `inputs/switch_points.yaml` by one rule:
+whole domain. The bands are derived from `data/instances/switch_points.yaml` by one rule:
 
 * **Cuts.** Every switch-point entry of the function whose `type` is the code path of the type
   (f64: the xsf kernels; df64: the generic code) and whose `orders` (when present) contain the
@@ -54,7 +54,7 @@ MIXED = "mixed"
 
 
 def rng_for(key: str) -> np.random.Generator:
-    """The same construction as inputs/gen_inputs.py, on a timing-specific key."""
+    """The same construction as scripts/gen_inputs.py, on a timing-specific key."""
     words = hashlib.sha256(key.encode()).digest()
     ints = [int.from_bytes(words[i : i + 4], "little") for i in range(0, 16, 4)]
     return np.random.Generator(np.random.PCG64(np.random.SeedSequence([SEED, *ints])))

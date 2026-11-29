@@ -1,5 +1,5 @@
-"""The input generators of inputs/gen_inputs.py (docs/protocol.md §4), on small counts, and
-the generated files against inputs/manifest.json when they exist."""
+"""The input generators of scripts/gen_inputs.py (docs/protocol.md §4), on small counts, and
+the generated files against data/instances/manifest.json when they exist."""
 
 import importlib.util
 import json
@@ -10,11 +10,11 @@ import numpy as np
 import pytest
 from flint import arb, ctx
 
-from benchlib import fp, meta
+from benchlib import fp, meta, layout
 from benchlib.functions import FUNCS
 
 ROOT = Path(__file__).resolve().parents[1]
-_spec = importlib.util.spec_from_file_location("gen_inputs", ROOT / "inputs" / "gen_inputs.py")
+_spec = importlib.util.spec_from_file_location("gen_inputs", ROOT / "scripts" / "gen_inputs.py")
 gen = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(gen)
 
@@ -208,15 +208,15 @@ def test_overflow_threshold_is_where_rounding_overflows():
     assert below < bound <= at
 
 
-MANIFEST = ROOT / "inputs" / "manifest.json"
+MANIFEST = layout.INPUTS_MANIFEST
 
 
-@pytest.mark.skipif(not (ROOT / "inputs" / "data").exists(), reason="inputs not generated")
+@pytest.mark.skipif(not (layout.INPUT_DATA).exists(), reason="inputs not generated")
 def test_generated_files_match_the_manifest():
     m = json.loads(MANIFEST.read_text())
     assert m["measured_pin"] == meta.measured_pin()
     for f in m["files"]:
-        p = ROOT / f["path"]
+        p = layout.resolve_recorded(f["path"])
         assert p.stat().st_size == f["bytes"], p
         if f["set"] == "B" or f["function"] == "j0":  # hashing all of R takes a minute
             assert meta.sha256_file(p) == f["sha256"], p

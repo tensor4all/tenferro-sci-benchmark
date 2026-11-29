@@ -1,4 +1,4 @@
-"""scripts/analyze_timing.py and benchlib/timestats.py: the bootstrap interval, the A/A gate at its
+"""scripts/analyze_timing.py and scripts/benchlib/timestats.py: the bootstrap interval, the A/A gate at its
 edges, and the rejection of attempts that are not CLEAN."""
 
 import json

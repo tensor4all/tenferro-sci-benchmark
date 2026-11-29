@@ -1,4 +1,4 @@
-"""Re-locate the file:line of every entry of inputs/switch_points.yaml from one tenferro-sci-rs
+"""Re-locate the file:line of every entry of data/instances/switch_points.yaml from one tenferro-sci-rs
 commit to another by a line-level diff of each source file, and list the entries whose line lies
 in a changed block (those need reading by hand).
 
@@ -22,8 +22,14 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-YAML = ROOT / "inputs" / "switch_points.yaml"
-DEFAULT_CHECKOUT = "/root/projects/tensor4all-rust/tenferro-sci-rs/.claude/worktrees/specials-integration"
+sys.path.insert(0, str(ROOT / "scripts"))
+
+from benchlib import layout  # noqa: E402
+
+YAML = layout.SWITCH_POINTS
+# A tenferro-sci-rs checkout that has both commits (the clone made by scripts/setup_extern_deps.sh
+# has the history of its source).
+DEFAULT_CHECKOUT = str(layout.TENFERRO_SCI_RS)
 
 
 def show(checkout: str, rev: str, path: str) -> list[str]:

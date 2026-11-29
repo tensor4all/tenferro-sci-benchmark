@@ -14,14 +14,20 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 from collections import Counter
 from pathlib import Path
 
 import numpy as np
 
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+
+from benchlib import layout  # noqa: E402
+
 
 def key(f: dict) -> tuple:
-    return (f["set"], f["path"])
+    return (f["set"], layout.recorded_key(f["path"]))
 
 
 def main() -> int:
@@ -64,7 +70,7 @@ def main() -> int:
                 continue
             words = 2 if ".df64." in name else 1
             a = np.fromfile(op, dtype="<u8").reshape(-1, words)
-            b = np.fromfile(r["path"], dtype="<u8").reshape(-1, words)
+            b = np.fromfile(layout.resolve_recorded(r["path"]), dtype="<u8").reshape(-1, words)
             n = min(len(a), len(b))
             same_index = np.all(a[:n] == b[:n], axis=1)
             keys_b = {tuple(v) for v in b.tolist()}

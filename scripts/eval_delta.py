@@ -1,14 +1,14 @@
 """Evaluate arms only on the points of an input file that changed since an earlier run, and splice
 the outputs: every other point keeps the earlier run's output for the bit-identical input.
 
-    ai-run build --mem 6G --jobs 6 -- uv run --python 3.12 python -I scripts/eval_delta.py \\
+    uv run --python 3.12 python -I scripts/eval_delta.py \\
         --run runs/<run> --sets R --arms arb106,boost-float128 \\
-        --from runs/2026-11-28-eval-c --old-inputs inputs/data/v2-c6a6284 \\
-        --old-inputs-manifest inputs/data/v1-d072559/manifest.json --manifest manifest-R-delta.json
+        --from runs/2026-11-28-eval-c --old-inputs data/instances/v2-c6a6284 \\
+        --old-inputs-manifest data/instances/v1-d072559/manifest.json --manifest manifest-R-delta.json
 
 A file `<arm>/<set>/<stem>` of what the arm lists is spliced when:
 
-* its current input (`inputs/manifest.json`) differs from the one a source run (`--from`, every
+* its current input (`data/instances/manifest.json`) differs from the one a source run (`--from`, every
   `manifest*.json` in it whose `eval_dir` is `eval`) evaluated, and that source lists it with exit
   0 and an `output_sha256` that the file on disk still has;
 * the source ran the arm's current binary (`arms/<arm>/bin/<arm>`, same path and SHA-256);
@@ -45,7 +45,6 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import numpy as np  # noqa: E402
@@ -95,7 +94,7 @@ def run_eval_file(exe: Path, j: dict, src: Path, out: Path, timeout: float):
 def splice_one(job: dict, run: Path, timeout: float, verify: bool) -> dict:
     j, exe, src = job["job"], job["exe"], job["source"]
     words = 1 if j["type"] == "f64" else 2
-    new_in = ROOT / "inputs" / "data" / j["set"] / f"{j['stem']}.bin"
+    new_in = layout.INPUT_DATA / j["set"] / f"{j['stem']}.bin"
     rn, ro, ev, count = plan(new_in, src["old_input"], words)
     res = {k: j[k] for k in ("arm", "set", "stem", "function", "type", "order")}
     old_out = np.fromfile(src["output"], dtype="<f8").reshape(-1, words)
@@ -183,10 +182,10 @@ def main() -> int:
         sys.exit("at most 6 parallel arm processes on this host")
     run = Path(args.run)
     sets = args.sets.split(",")
-    cur = {f["path"]: f["sha256"] for f in json.loads((ROOT / "inputs" / "manifest.json").read_text())["files"]}
-    known = {meta.sha256_file(ROOT / "inputs" / "manifest.json"): cur}
+    cur = {layout.recorded_key(f["path"]): f["sha256"] for f in json.loads(layout.INPUTS_MANIFEST.read_text())["files"]}
+    known = {meta.sha256_file(layout.INPUTS_MANIFEST): cur}
     for p in args.old_inputs_manifest:
-        known[meta.sha256_file(Path(p))] = {f["path"]: f["sha256"] for f in json.loads(Path(p).read_text())["files"]}
+        known[meta.sha256_file(Path(p))] = {layout.recorded_key(f["path"]): f["sha256"] for f in json.loads(Path(p).read_text())["files"]}
 
     # Source outputs by (arm, set, stem); the latest source given wins.
     avail, unavail = {}, {}
@@ -202,7 +201,7 @@ def main() -> int:
                 k = (f["arm"], f["set"], f["stem"])
                 a = m["arms"][f["arm"]]
                 rec = {"run": str(srun), "manifest": mp.name, "binary": a["binary"], "binary_sha256": a["binary_sha256"],
-                       "input_sha256": used.get(f"inputs/data/{f['set']}/{f['stem']}.bin")}
+                       "input_sha256": used.get(layout.input_key(f["set"], f["stem"]))}
                 if f["exit"] == 0 and "output_sha256" in f:
                     avail[k] = {**rec, "output_sha256": f["output_sha256"],
                                 "output": srun / "eval" / f["arm"] / f["set"] / f"{f['stem']}.out"}
@@ -220,7 +219,7 @@ def main() -> int:
         exe = layout.arm_exe(arm)
         info = json.loads(layout.arm_build_info(arm).read_text())
         bsha = meta.sha256_file(exe)
-        listed, js = jobs_for(arm, exe, sets, ROOT / "inputs" / "data")
+        listed, js = jobs_for(arm, exe, sets, layout.INPUT_DATA)
         arms_doc[arm] = {"build_info": info, "binary": str(exe.relative_to(ROOT)), "binary_sha256": bsha, "list": listed}
         for j in js:
             key = f"{j['arm']}/{j['set']}/{j['stem']}"
@@ -231,7 +230,7 @@ def main() -> int:
                 skipped.append({**j, "reason": hit})
                 continue
             k = (j["arm"], j["set"], j["stem"])
-            inp = f"inputs/data/{j['set']}/{j['stem']}.bin"
+            inp = layout.input_key(j["set"], j["stem"])
             s = avail.get(k)
             if s is None:
                 u = unavail.get(k, {"reason": "no source output"})
@@ -262,8 +261,8 @@ def main() -> int:
         "kind": "eval (accuracy only, no timing): delta evaluation of the changed points, spliced with an earlier run's outputs",
         "campaign": meta.git_state(),
         "measured_pin": meta.measured_pin(),
-        "inputs_manifest_sha256": meta.sha256_file(ROOT / "inputs" / "manifest.json"),
-        "oracle_manifest_sha256": meta.sha256_file(ROOT / "oracle" / "manifest.json"),
+        "inputs_manifest_sha256": meta.sha256_file(layout.INPUTS_MANIFEST),
+        "oracle_manifest_sha256": meta.sha256_file(layout.ORACLE_MANIFEST),
         "host": host(),
         "jobs": args.jobs,
         "sets": sets,

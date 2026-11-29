@@ -24,7 +24,7 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "scripts"))
 
 from benchlib import layout  # noqa: E402
 from benchlib.functions import FUNCS, ORDERS, stem  # noqa: E402
@@ -49,7 +49,7 @@ def main() -> int:
                 f, ty = e["function"], e["type"]
                 w = 2 if ty == "df64" else 1
                 for n in (orders if FUNCS[f].has_order else [None]):
-                    src = ROOT / "inputs" / "data" / "R" / f"{stem(f, n, ty)}.bin"
+                    src = layout.INPUT_DATA / "R" / f"{stem(f, n, ty)}.bin"
                     inp, out = td / "in.bin", td / "out.bin"
                     inp.write_bytes(src.read_bytes()[: args.points * 8 * w])
                     o = ["--order", str(n)] if n is not None else []

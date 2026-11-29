@@ -1,19 +1,19 @@
-"""The reference of docs/protocol.md §3 for every input file of `inputs/manifest.json`.
+"""The reference of docs/protocol.md §3 for every input file of `data/instances/manifest.json`.
 
 Usage (from the repository root, through ai-run on the shared machine):
 
     # cost estimate on a deterministic sample, no data written
-    ai-run build --mem 3G -- ~/.local/bin/uv run --python 3.12 python -I oracle/oracle.py \\
-        --sample 300 --report oracle/cost-sample.json
+    uv run --python 3.12 python -I scripts/oracle.py \\
+        --sample 300 --report data/oracle/cost-sample.json
     # the full generation
-    ai-run build --mem 4G -- ~/.local/bin/uv run --python 3.12 python -I oracle/oracle.py
+    uv run --python 3.12 python -I scripts/oracle.py
 
 Per input it writes one record (`benchlib.arbref.RECORD_DTYPE` plus the MPFR and cost fields of
-`OUT_DTYPE`) to `oracle/data/<set>/<stem>.npy`: the correctly rounded f64, the nearest normalized
+`OUT_DTYPE`) to `data/oracle/<set>/<stem>.npy`: the correctly rounded f64, the nearest normalized
 double-double, the class, kappa for the condition-aware functions, the resolved flags, and the
-MPFR value where MPFR provides the function. The committed outputs are `oracle/manifest.json`
+MPFR value where MPFR provides the function. The committed outputs are `data/oracle/manifest.json`
 (versions, the input manifest's hash, the campaign commit, per-file counts, unresolved counts,
-the precision histogram, the cost, the output SHA-256) and `oracle/mpfr-report.{json,md}` (every
+the precision histogram, the cost, the output SHA-256) and `data/oracle/mpfr-report.{json,md}` (every
 MPFR comparison count and every disagreement).
 
 `--merge` keeps the records of every file whose input is unchanged and computes only the others
@@ -24,8 +24,8 @@ SHA-256 must be the old manifest's `inputs_manifest_sha256`) equals the current 
 `.npy` still has the recorded SHA-256. The merged manifest lists every file with
 `input_sha256` and `reused: true|false`; the run's totals are under `last_run`.
 
-    ai-run build --mem 4G -- ~/.local/bin/uv run --python 3.12 python -I oracle/oracle.py \
-        --merge --legacy-inputs-manifest inputs/data/v1-d072559/manifest.json
+    uv run --python 3.12 python -I scripts/oracle.py \
+        --merge --legacy-inputs-manifest data/instances/v1-d072559/manifest.json
 
 `--point-archive INPUTS_DIR --point-archive-oracle ORACLE_DIR` (with `--merge`) also reuses
 records point by point in the files that still have to be computed: where the archive holds the
@@ -56,11 +56,11 @@ import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "scripts"))
 
 import numpy as np  # noqa: E402
 
-from benchlib import arbref, fp, meta, mpfrref  # noqa: E402
+from benchlib import arbref, fp, meta, mpfrref, layout  # noqa: E402
 from benchlib.functions import CLS_FINITE  # noqa: E402
 
 OUT_DTYPE = np.dtype(
@@ -74,7 +74,7 @@ OUT_DTYPE = np.dtype(
 )
 
 CHUNK = 2048
-DATA = ROOT / "oracle" / "data"
+DATA = layout.ORACLE_DATA
 
 
 def load_slice(path: Path, typ: str, idx: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
@@ -200,7 +200,7 @@ def main() -> None:
     state = meta.git_state()
     if state["dirty"] and not args.allow_dirty:
         raise SystemExit("refusing: the campaign checkout has uncommitted changes")
-    in_manifest_path = ROOT / "inputs" / "manifest.json"
+    in_manifest_path = layout.INPUTS_MANIFEST
     in_manifest = json.loads(in_manifest_path.read_text())
     sets = args.sets.split(",")
     only = set(args.only.split(",")) if args.only else None
@@ -216,11 +216,11 @@ def main() -> None:
             raise SystemExit("--merge and --sample exclude each other")
         reused, old_summary = reusable_entries(in_manifest, args.legacy_inputs_manifest)
         left = [f["path"] for f in in_manifest["files"] if f["set"] not in sets and not f["set"].endswith("-tags")
-                and f["path"] not in reused]
+                and layout.recorded_key(f["path"]) not in reused]
         if left:
             # They would be dropped from the merged manifest (workstream F ran into it with W).
             raise SystemExit(f"--merge: {len(left)} changed files outside --sets {args.sets} (e.g. {left[0]}); add their set")
-        entries = [f for f in entries if f["path"] not in reused]
+        entries = [f for f in entries if layout.recorded_key(f["path"]) not in reused]
         print(f"merge: {len(reused)} files reused, {len(entries)} to compute", flush=True)
 
     archive = None
@@ -232,9 +232,9 @@ def main() -> None:
     inputs = {}
     plans = {}
     for f in entries:
-        p = ROOT / f["path"]
+        p = layout.resolve_recorded(f["path"])
         if meta.sha256_file(p) != f["sha256"]:
-            raise SystemExit(f"{p}: SHA-256 differs from inputs/manifest.json")
+            raise SystemExit(f"{p}: SHA-256 differs from data/instances/manifest.json")
         idx = np.arange(f["count"])
         if args.sample and f["set"] == "R":
             idx = np.unique(np.linspace(0, f["count"] - 1, args.sample).astype(np.int64))
@@ -293,7 +293,7 @@ def main() -> None:
                 st["output"] = str(p.relative_to(ROOT))
                 st["sha256"] = meta.sha256_file(p)
             per_file.append(st)
-            hi, lo = load_slice(ROOT / f["path"], f["type"], idx)
+            hi, lo = load_slice(layout.resolve_recorded(f["path"]), f["type"], idx)
             all_dis.extend(disagreements(f, rec, hi, lo, idx))
             del rec, chunks, hi, lo
             el = time.time() - t0
@@ -348,7 +348,7 @@ def main() -> None:
         summary["projected_wall_s_at_workers"] = round(tot / args.workers, 1)
         summary["files"] = sorted(proj, key=lambda p: -p["projected_cpu_s"])
         summary["disagreements"] = all_dis
-        out = Path(args.report) if args.report else ROOT / "oracle" / "cost-sample.json"
+        out = Path(args.report) if args.report else layout.ORACLE / "cost-sample.json"
         out.write_text(json.dumps(summary, indent=1) + "\n")
         print(json.dumps({k: v for k, v in summary.items() if k not in ("files", "disagreements")}, indent=1))
         print("top files:")
@@ -382,8 +382,8 @@ def main() -> None:
                         "cpu_mpfr_s and mpfr_compared cover both; the per-file t_*_s and mpfr_compared are over the "
                         "whole file (the reused records keep their old costs), t_*_s_run and mpfr_compared_run this run's",
             }
-        order = {f["path"]: i for i, f in enumerate(in_manifest["files"])}
-        per_file = sorted(keep + per_file, key=lambda st: order[st["input"]])
+        order = {layout.recorded_key(f["path"]): i for i, f in enumerate(in_manifest["files"])}
+        per_file = sorted(keep + per_file, key=lambda st: order[layout.recorded_key(st["input"])])
         summary["last_run"] = last_run
         summary["previous_runs"] = old_summary.get("previous_runs", []) + [
             {k: old_summary[k] for k in old_summary if k not in ("files", "previous_runs", "_disagreements")}
@@ -397,7 +397,7 @@ def main() -> None:
         for k in ("wall_s", "workers", "children_maxrss_mb"):
             summary.pop(k, None)
     summary["files"] = per_file
-    (ROOT / "oracle" / "manifest.json").write_text(json.dumps(summary, indent=1) + "\n")
+    (layout.ORACLE_MANIFEST).write_text(json.dumps(summary, indent=1) + "\n")
     write_mpfr_report(per_file, all_dis, summary)
     print(json.dumps({k: v for k, v in summary.items() if k != "files"}, indent=1))
     if bad_checks:
@@ -411,7 +411,7 @@ CHECK_FIELDS = [n for n in OUT_DTYPE.names if n not in ("t_arb", "t_mpfr")]
 def point_archive(inputs_dir: Path, oracle_dir: Path) -> dict:
     """The archived previous oracle manifest's entries by input path, with the archive dirs."""
     man = json.loads((oracle_dir / "manifest.json").read_text())
-    return {"inputs": inputs_dir, "oracle": oracle_dir, "entries": {st["input"]: st for st in man["files"]},
+    return {"inputs": inputs_dir, "oracle": oracle_dir, "entries": {layout.recorded_key(st["input"]): st for st in man["files"]},
             "manifest_sha256": meta.sha256_file(oracle_dir / "manifest.json")}
 
 
@@ -425,7 +425,7 @@ def _keys(path: Path, typ: str) -> list:
 def point_plan(f: dict, path: Path, archive: dict, n_check: int, check_all_below: int) -> dict | None:
     """Which points of the input file at `path` reuse an archived record (bit-identical input
     words), which are computed, and which reused ones are recomputed as a check."""
-    st = archive["entries"].get(f["path"])
+    st = archive["entries"].get(layout.recorded_key(f["path"]))
     if st is None or "output" not in st or "input_sha256" not in st:
         return None
     name = Path(f["path"]).name
@@ -492,29 +492,29 @@ def merge_points(computed: np.ndarray, plan: dict, f: dict) -> tuple[np.ndarray,
 def reusable_entries(in_manifest: dict, legacy: str | None) -> tuple[dict, dict]:
     """The entries of the current oracle manifest that still describe the current inputs, by
     input path; and the old manifest (with its MPFR disagreements under `_disagreements`)."""
-    old = json.loads((ROOT / "oracle" / "manifest.json").read_text())
+    old = json.loads((layout.ORACLE_MANIFEST).read_text())
     legacy_sha = None
     if any("input_sha256" not in st for st in old["files"]):
         if legacy is None:
             raise SystemExit("the oracle manifest has entries without input_sha256: pass --legacy-inputs-manifest")
         if meta.sha256_file(Path(legacy)) != old["inputs_manifest_sha256"]:
             raise SystemExit(f"{legacy} is not the inputs manifest the oracle manifest was made from")
-        legacy_sha = {f["path"]: f["sha256"] for f in json.loads(Path(legacy).read_text())["files"]}
-    rep = ROOT / "oracle" / "mpfr-report.json"
+        legacy_sha = {layout.recorded_key(f["path"]): f["sha256"] for f in json.loads(Path(legacy).read_text())["files"]}
+    rep = layout.ORACLE / "mpfr-report.json"
     old["_disagreements"] = json.loads(rep.read_text())["disagreements"] if rep.exists() else []
-    current = {f["path"]: f["sha256"] for f in in_manifest["files"]}
+    current = {layout.recorded_key(f["path"]): f["sha256"] for f in in_manifest["files"]}
     out = {}
     for st in old["files"]:
-        src = st.get("input_sha256") or legacy_sha.get(st["input"])
-        npy = ROOT / st.get("output", "")
+        src = st.get("input_sha256") or legacy_sha.get(layout.recorded_key(st["input"]))
+        npy = layout.resolve_recorded(st.get("output", ""))
         if (
             src is not None
-            and current.get(st["input"]) == src
+            and current.get(layout.recorded_key(st["input"])) == src
             and "output" in st
             and npy.exists()
             and meta.sha256_file(npy) == st["sha256"]
         ):
-            out[st["input"]] = {**st, "input_sha256": src}
+            out[layout.recorded_key(st["input"])] = {**st, "input_sha256": src}
     return out, old
 
 
@@ -532,14 +532,14 @@ def write_mpfr_report(per_file: list, dis: list, summary: dict) -> None:
         ],
         "disagreements": dis,
     }
-    (ROOT / "oracle" / "mpfr-report.json").write_text(json.dumps(rep, indent=1) + "\n")
+    (layout.ORACLE / "mpfr-report.json").write_text(json.dumps(rep, indent=1) + "\n")
     lines = [
         "# MPFR cross-check of the Arb oracle",
         "",
-        "Generated by `oracle/oracle.py`; do not edit. Every point whose oracle class is finite and",
+        "Generated by `scripts/oracle.py`; do not edit. Every point whose oracle class is finite and",
         "whose f64 is resolved is compared with MPFR's correctly rounded f64 where MPFR provides the",
         "function (docs/protocol.md §3). `mpfr-y0y1-recurrence` rows are not MPFR's `yn` (too slow",
-        "there, see `benchlib/mpfrref.py`) and are listed apart.",
+        "there, see `scripts/benchlib/mpfrref.py`) and are listed apart.",
         "",
         f"Campaign commit `{summary['campaign']['commit']}`; python-flint {rep['versions']['python_flint']}"
         f" (FLINT {rep['versions']['flint']}), gmpy2 {rep['versions']['gmpy2']} ({rep['versions']['mpfr']}).",
@@ -567,7 +567,7 @@ def write_mpfr_report(per_file: list, dis: list, summary: dict) -> None:
                 f"| {d['set']} | {fn} | {d['type']} | {d['index']} | `{d['input_hi']}` | `{d['input_lo']}`"
                 f" | `{d['arb']}` | `{d['mpfr']}` | {d['method']} | {d['f64_steps_apart']} |"
             )
-    (ROOT / "oracle" / "mpfr-report.md").write_text("\n".join(lines) + "\n")
+    (layout.ORACLE / "mpfr-report.md").write_text("\n".join(lines) + "\n")
 
 
 if __name__ == "__main__":

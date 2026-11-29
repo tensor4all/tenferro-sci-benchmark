@@ -1,7 +1,7 @@
-"""inputs/switch_points.yaml against the pinned tenferro-sci-rs source: every file:line holds the
+"""data/instances/switch_points.yaml against the pinned tenferro-sci-rs source: every file:line holds the
 comparison the entry names, and every value is the f64 of its literal. The source is read with
-`git show <pin>:<file>` from the checkout in $SPECIALS_CHECKOUT (default: the integration
-worktree), so the working tree's state does not matter."""
+`git show <pin>:<file>` from the checkout in $SPECIALS_CHECKOUT (default: extern/tenferro-sci-rs,
+made by scripts/setup_extern_deps.sh), so the working tree's state does not matter."""
 
 import math
 import os
@@ -11,13 +11,15 @@ from pathlib import Path
 import pytest
 import yaml
 
+from benchlib import layout
+
 ROOT = Path(__file__).resolve().parents[1]
-DOC = yaml.safe_load((ROOT / "inputs" / "switch_points.yaml").read_text())
+DOC = yaml.safe_load((layout.SWITCH_POINTS).read_text())
 PIN = (ROOT / "pins" / "tenferro-sci-rs.rev").read_text().strip()
 CHECKOUT = Path(
     os.environ.get(
         "SPECIALS_CHECKOUT",
-        "/root/projects/tensor4all-rust/tenferro-sci-rs/.claude/worktrees/specials-integration",
+        str(layout.TENFERRO_SCI_RS),
     )
 )
 _cache: dict[str, list[str]] = {}
@@ -87,11 +89,11 @@ def test_counts_per_function():
 
 
 def test_derived_f64_values_recompute():
-    """The binary64 derived points of version 2 (inputs/derive_switch_points.py) equal the YAML.
+    """The binary64 derived points of version 2 (scripts/derive_switch_points.py) equal the YAML.
     The Arb ones (kn rescaling) are not recomputed here (bisection with Arb at K_1000)."""
     import sys
 
-    sys.path.insert(0, str(ROOT / "inputs"))
+    sys.path.insert(0, str(ROOT / "scripts"))
     import derive_switch_points as d
 
     def values(fn, file_suffix, line, orders=None):
@@ -119,7 +121,7 @@ def test_derived_version3_values_recompute():
     quarter path unreachable at every campaign order."""
     import sys
 
-    sys.path.insert(0, str(ROOT / "inputs"))
+    sys.path.insert(0, str(ROOT / "scripts"))
     import derive_switch_points as d
     from benchlib import fp
     from benchlib.functions import ORDERS

@@ -1,4 +1,4 @@
-"""The W generator (inputs/gen_w.py): neighbourhood construction, seed choice, deduplication and
+"""The W generator (scripts/gen_w.py): neighbourhood construction, seed choice, deduplication and
 determinism, on synthetic data."""
 
 import math
@@ -9,7 +9,7 @@ from pathlib import Path
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "inputs"))
+sys.path.insert(0, str(ROOT / "scripts"))
 
 import gen_w  # noqa: E402
 

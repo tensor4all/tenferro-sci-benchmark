@@ -2,7 +2,7 @@
 
 Usage (from the repository root, on a committed checkout, after the arms' R and B outputs exist):
 
-    ai-run build --mem 4G -- uv run --python 3.12 python -I inputs/gen_w.py \\
+    uv run --python 3.12 python -I scripts/gen_w.py \\
         --eval-root runs/<run>/eval
 
 Definition (fixed before the first W generation whose data is kept; docs/worklog.md, workstream E):
@@ -24,15 +24,15 @@ Definition (fixed before the first W generation whose data is kept; docs/worklog
     `hi` in the binade `2^e`; `ulp(hi)` is `2^-1074` for subnormal `hi`).
 * **One round.** The search evaluates the neighbourhood of every seed once (no re-centring on a
   worse neighbour). Budget: at most 100 * 42 = 4200 candidates per cell.
-* **Shared set.** A W file (`inputs/data/W/<stem>.bin`) is the union over the arms' cells of
+* **Shared set.** A W file (`data/instances/W/<stem>.bin`) is the union over the arms' cells of
   that (function, order, type), in a fixed order (arms by name, seeds by rank, then `k` and `s`),
   without duplicates and without the points already in R or B of that stem. Every arm that
   provides the function is evaluated on the whole file, so one arm's worst neighbourhoods are
   measured for all. The tags (`W/<stem>.tags.json`) name every (arm, seed, step) that produced
   each point.
 
-The run appends the W files to `inputs/manifest.json` (replacing earlier W entries) with the
-definition, the seed run and the counts under `W`, and writes `inputs/data/W/seeds.json` (every
+The run appends the W files to `data/instances/manifest.json` (replacing earlier W entries) with the
+definition, the seed run and the counts under `W`, and writes `data/instances/W/seeds.json` (every
 seed: arm, set, index, input, error).
 
 `--union` (a further round on new outputs, workstream F) keeps every point of the existing W file
@@ -53,18 +53,17 @@ import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT))
-sys.path.insert(0, str(ROOT / "inputs"))
+sys.path.insert(0, str(ROOT / "scripts"))
 
 import numpy as np  # noqa: E402
 
-from benchlib import fp, meta, scoring  # noqa: E402
+from benchlib import fp, meta, scoring, layout  # noqa: E402
 from benchlib.arbref import exact_input  # noqa: E402
 from benchlib.functions import CLS_FINITE, file_keys, stem  # noqa: E402
 
 SEEDS = 100
 KMAX = 20
-DATA = ROOT / "inputs" / "data"
+DATA = layout.INPUT_DATA
 
 
 # ---------------------------------------------------------------------------
@@ -245,7 +244,7 @@ def main() -> None:
             st = stem(name, order, typ)
             recs, xs = {}, {}
             for set_ in ("R", "B"):
-                op = ROOT / "oracle" / "data" / set_ / f"{st}.npy"
+                op = layout.ORACLE_DATA / set_ / f"{st}.npy"
                 if op.exists():
                     recs[set_] = np.load(op)
                     xs[set_] = np.fromfile(DATA / set_ / f"{st}.bin", dtype="<f8")
@@ -295,7 +294,7 @@ def main() -> None:
     (DATA / "W" / "seeds.json").write_text(json.dumps(seed_doc) + "\n")
     if args.no_manifest:
         return
-    mpath = ROOT / "inputs" / "manifest.json"
+    mpath = layout.INPUTS_MANIFEST
     man = json.loads(mpath.read_text())
     previous = []
     if args.union:
@@ -303,7 +302,7 @@ def main() -> None:
             previous = man["W"].get("previous", []) + [{k: v for k, v in man["W"].items() if k != "previous"}]
         # W files of stems without seeds this round stay as they are.
         done = {c["stem"] for c in cells}
-        files += [(f["set"], f["function"], f["order"], f["type"], ROOT / f["path"], f["count"])
+        files += [(f["set"], f["function"], f["order"], f["type"], layout.resolve_recorded(f["path"]), f["count"])
                   for f in man["files"] if f["set"] in ("W", "W-tags")
                   and Path(f["path"]).name.removesuffix(".tags.json").removesuffix(".bin") not in done]
     man["files"] = [f for f in man["files"] if f["set"] not in ("W", "W-tags")] + [
@@ -312,7 +311,7 @@ def main() -> None:
         for s, n, o, t, p, c in files
     ]
     man["W"] = {
-        "generator": "inputs/gen_w.py",
+        "generator": "scripts/gen_w.py",
         "union_with_existing": args.union,
         "campaign": state,
         "measured_pin": meta.measured_pin(),

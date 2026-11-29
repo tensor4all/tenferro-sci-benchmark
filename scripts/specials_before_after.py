@@ -22,7 +22,7 @@ it.
 Bit identity counts the points whose 64-bit patterns are equal; "same value" also counts two NaNs
 with different payloads as equal. The input ranges where the last pin's f64 code is documented
 to differ from xsf (`fixed_mask`, from the d34c317 source, whose f64 code b26ba74 keeps, and
-inputs/switch_points.yaml) are given
+data/instances/switch_points.yaml) are given
 per function; every point outside them must have the same value as xsf.
 """
 
@@ -35,12 +35,12 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "scripts"))
 
 import numpy as np  # noqa: E402
 import yaml  # noqa: E402
 
-from benchlib import meta  # noqa: E402
+from benchlib import meta, layout  # noqa: E402
 from benchlib.functions import FUNCS, ORDERS, stem  # noqa: E402
 
 Z0 = -0.36787944117144232160
@@ -48,8 +48,8 @@ SETS = ("R", "B", "W")
 
 
 def _yaml_values() -> dict:
-    """Per-order derived f64 switch points of inputs/switch_points.yaml used for the fixed ranges."""
-    doc = yaml.safe_load((ROOT / "inputs" / "switch_points.yaml").read_text())
+    """Per-order derived f64 switch points of data/instances/switch_points.yaml used for the fixed ranges."""
+    doc = yaml.safe_load((layout.SWITCH_POINTS).read_text())
     out = {"kn_guard": {}, "yn_step": {}, "exprel": None, "cosh": None}
     for e in doc["entries"]:
         if e["type"] != "f64" or e["kind"] != "derived":
@@ -75,11 +75,11 @@ FIXED_LABEL = {
     "k1e": "x < 2^-1021 (ln_half)",
     "kn": "x > 2 or n > 31 (the recurrence from k0e, k1e: xsf's series is kept only for x <= 2, n <= 31, "
           "lib.rs:101); x < 2^-1021 (ln_half); x <= the series overflow test (n = 2..31), per order from "
-          "inputs/switch_points.yaml",
+          "data/instances/switch_points.yaml",
     "expn": "n > 50 (the large-n expansion no longer stops on a small term, xsf/expn.rs:9-12)",
     "y1": "0 < x <= 2^-1024 (-(2/pi)/x)",
     "yn": "0 < x <= 2^-1024 (through y1); 0 < x <= where the recurrence's last step overflows (rescaled by 2^-64; "
-          "per order from inputs/switch_points.yaml)",
+          "per order from data/instances/switch_points.yaml)",
     "lambertw0": "z - Z0 < 2^-8 (branch_sqrt), z = Z0",
     "lambertwm1": "z - Z0 < 2^-9 (branch_sqrt), z = Z0; x = ±0 (-inf, lib.rs:1197)",
     "exprel": f"x > {SW['exprel']!r} (expm1 overflows: e^x in two halves)",
@@ -195,7 +195,7 @@ def bit_identity(name: str, prev_dir: Path, last_dir: Path, xsf: dict) -> list[d
     others = ["xsf"] + (["xsf-real"] if name in ("kn", "lambertw0", "lambertwm1") else [])
     for order, st in stems_of(name, "f64"):
         for set_ in SETS:
-            ip = ROOT / "inputs" / "data" / set_ / f"{st}.bin"
+            ip = layout.INPUT_DATA / set_ / f"{st}.bin"
             if not ip.exists():
                 continue
             x = np.fromfile(ip, dtype="<f8")

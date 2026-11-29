@@ -4,7 +4,7 @@
 Subcommands (from the repository root; every Python call is `uv run --python 3.12 python -I`):
 
     # 1. plan (reads the eval outputs; heavy I/O, so through ai-run build)
-    ai-run build --mem 3G -- uv run --python 3.12 python -I scripts/time_suite.py plan \\
+    uv run --python 3.12 python -I scripts/time_suite.py plan \\
         --run runs/<run> --eval-run runs/2026-11-29-eval-g [--orders ...] [--cost-from DIR]
     # 2. the measurement commands of a suite (A or B), one per chunk still without a CLEAN attempt
     uv run --python 3.12 python -I scripts/time_suite.py commands --run runs/<run> --suite A
@@ -13,12 +13,12 @@ Subcommands (from the repository root; every Python call is `uv run --python 3.1
     # 4. progress
     uv run --python 3.12 python -I scripts/time_suite.py status --run runs/<run>
     # dry run (no measurement; tiny settings, several workers; numbers are a cost estimate only)
-    ai-run build --mem 4G --jobs 6 -- uv run --python 3.12 python -I scripts/time_suite.py run \\
+    uv run --python 3.12 python -I scripts/time_suite.py run \\
         --run <scratch-run> --suite DRY --chunk all --dry --workers 6 \\
         --prime-ms 20 --reps 3 --min-rep-ms 10
 
 **Cells.** A cell is (arm, function, order, type, regime, mode). The regimes and their arrays are
-`inputs/timing-arrays.json` (inputs/gen_timing_arrays.py, rule in benchlib/regimes.py). Every arm
+`data/instances/timing-arrays.json` (scripts/gen_timing_arrays.py, rule in scripts/benchlib/regimes.py). Every arm
 that has an `eval` output on R for the (function, order, type) in the eval run gets every regime,
 in both modes, except SciPy (throughput only: §6 times it as one ufunc call per array).
 `--orders`, `--latency mixed` and `--min-band-points` select a smaller cell list (an open
@@ -87,7 +87,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "scripts"))
 
 import numpy as np  # noqa: E402
 
@@ -97,7 +97,7 @@ from benchlib.functions import FUNCS, ORDERS  # noqa: E402
 FORMAL = {"prime_ms": 500.0, "reps": 15, "min_rep_ms": 200.0}
 MEASURE_CPUS = "8"
 DEFAULT_MEM = "2G"
-ARRAYS_MANIFEST = ROOT / "inputs" / "timing-arrays.json"
+ARRAYS_MANIFEST = layout.TIMING_ARRAYS_MANIFEST
 
 JULIA_ARMS = ("julia-specialfunctions", "julia-bessels", "julia-lambertw")
 DROP_STATUS = {arm: "a library error is an exception, which ends `time` (Julia timed loops do not catch; workstream D)"
@@ -241,7 +241,7 @@ def drop_mask(arm: str, function: str, n: int | None, ty: str, st: str, ix: np.n
     """1 where the array's input is left out for this arm (see DROP_STATUS, DROP_STATUS_FUNCS)."""
     bad = status[ix] != 0
     if (arm, function) in DROP_STATUS_FUNCS:
-        x = np.fromfile(ROOT / "inputs" / "data" / "R" / f"{st}.bin", dtype="<f8")
+        x = np.fromfile(layout.INPUT_DATA / "R" / f"{st}.bin", dtype="<f8")
         x = regimes.hi_words(x, ty)[ix]
         bad &= gsl_small_x_overflow(n, x)
     return bad.astype(np.uint8)
@@ -317,7 +317,7 @@ def cmd_plan(args) -> int:
         sys.exit("refusing to plan on a checkout with uncommitted changes (the plan names the commit)")
     am = json.loads(ARRAYS_MANIFEST.read_text())
     if am["measured_pin"] != meta.measured_pin():
-        sys.exit("inputs/timing-arrays.json is for another pin; regenerate it")
+        sys.exit("data/instances/timing-arrays.json is for another pin; regenerate it")
     settings = dict(FORMAL)
     orders = set(int(n) for n in args.orders.split(",")) if args.orders else set(ORDERS)
     arms_sel = args.arms.split(",") if args.arms else sorted(p.name for p in (eval_run / "eval").iterdir() if p.is_dir())
@@ -357,10 +357,10 @@ def cmd_plan(args) -> int:
                 for r in stems[st]["regimes"]:
                     if r["r_points"] < args.min_band_points and r["regime"] != regimes.MIXED:
                         continue
-                    apath = ROOT / "inputs" / "data" / "T" / st / f"{r['regime']}.bin"
+                    apath = layout.INPUT_DATA / "T" / st / f"{r['regime']}.bin"
                     ipath = apath.with_suffix(".idx")
                     if sha_bytes(apath.read_bytes()) != r["bin_sha256"] or sha_bytes(ipath.read_bytes()) != r["idx_sha256"]:
-                        sys.exit(f"{apath}: differs from inputs/timing-arrays.json; regenerate the arrays")
+                        sys.exit(f"{apath}: differs from data/instances/timing-arrays.json; regenerate the arrays")
                     ix = np.frombuffer(ipath.read_bytes(), dtype="<u4").astype(np.int64)
                     dropped = 0
                     array = rel(apath)
@@ -375,7 +375,7 @@ def cmd_plan(args) -> int:
                                               "reason": f"every input of the array is left out ({dreason})"})
                             continue
                         if raw_cache[0] != st:
-                            raw_cache[:] = [st, np.fromfile(ROOT / "inputs" / "data" / "R" / f"{st}.bin", dtype="<f8")]
+                            raw_cache[:] = [st, np.fromfile(layout.INPUT_DATA / "R" / f"{st}.bin", dtype="<f8")]
                         raw = raw_cache[1]
                         vp = run / "arrays" / arm / st / f"{r['regime']}.bin"
                         vp.parent.mkdir(parents=True, exist_ok=True)
@@ -461,7 +461,7 @@ def cmd_plan(args) -> int:
 
 # What a chunk's measurement depends on: later commits that touch none of these (the worklog, the
 # committed plan or results of earlier chunks) leave a plan valid.
-CODE_PATHS = ("scripts/time_suite.py", "benchlib", "inputs/timing-arrays.json", "inputs/manifest.json", "arms", "pins")
+CODE_PATHS = ("scripts/time_suite.py", "benchlib", "data/instances/timing-arrays.json", "data/instances/manifest.json", "arms", "pins")
 
 
 def same_code(commit: str) -> bool:

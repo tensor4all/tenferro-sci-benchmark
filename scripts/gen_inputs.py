@@ -2,12 +2,12 @@
 
 Usage (from the repository root; heavy, so through ai-run on the shared machine):
 
-    ai-run build --mem 2G -- ~/.local/bin/uv run --python 3.12 python -I inputs/gen_inputs.py
+    uv run --python 3.12 python -I scripts/gen_inputs.py
 
-Writes `inputs/data/{R,B}/<stem>.bin` (raw little-endian binary64 in the layout of
+Writes `data/instances/{R,B}/<stem>.bin` (raw little-endian binary64 in the layout of
 docs/arm-contract.md: one value per f64 input, `hi, lo` per Df64 input), a tag sidecar
-`inputs/data/B/<stem>.tags.json` naming where each B point comes from, and the committed manifest
-`inputs/manifest.json` (generator commit, seed, versions, counts, SHA-256 of every file).
+`data/instances/B/<stem>.tags.json` naming where each B point comes from, and the committed manifest
+`data/instances/manifest.json` (generator commit, seed, versions, counts, SHA-256 of every file).
 `<stem>` is `<function>.<type>` or `<function>.n<order>.<type>` (`benchlib.functions.stem`).
 
 R (random), per file 2^20 points:
@@ -38,20 +38,20 @@ import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "scripts"))
 
 import numpy as np  # noqa: E402
 import yaml  # noqa: E402
 from flint import arb, ctx  # noqa: E402
 
-from benchlib import fp, meta  # noqa: E402
+from benchlib import fp, meta, layout  # noqa: E402
 from benchlib.arbref import exact_input  # noqa: E402
 from benchlib.functions import EVAL, FUNCS, ORDERS, file_keys, stem  # noqa: E402
 
 SEED = 20261128
 R_COUNT = 1 << 20
-DATA = ROOT / "inputs" / "data"
-SWITCH_YAML = ROOT / "inputs" / "switch_points.yaml"
+DATA = layout.INPUT_DATA
+SWITCH_YAML = layout.SWITCH_POINTS
 NAN = fp.from_bits(0x7FF8000000000000)
 
 INV_E_F64 = -0.36787944117144233  # RN(-1/e), 1.2e-17 below -1/e (outside the real domain)
@@ -208,7 +208,7 @@ class Points:
 def load_switch_points() -> list[dict]:
     doc = yaml.safe_load(SWITCH_YAML.read_text())
     if doc["pinned_commit"] != meta.measured_pin():
-        raise SystemExit("inputs/switch_points.yaml is not for the pinned tenferro-sci-rs commit")
+        raise SystemExit("data/instances/switch_points.yaml is not for the pinned tenferro-sci-rs commit")
     return doc["entries"]
 
 
@@ -536,14 +536,14 @@ def main() -> None:
         return
     manifest = {
         "protocol_version": meta.PROTOCOL_VERSION,
-        "generator": "inputs/gen_inputs.py",
+        "generator": "scripts/gen_inputs.py",
         "campaign": state,
         "measured_pin": meta.measured_pin(),
         "seed": SEED,
         "r_count": R_COUNT,
         "orders": list(ORDERS),
         "bessel_zeros": args.zeros,
-        "switch_points": {"file": "inputs/switch_points.yaml", "per_function": switch_counts},
+        "switch_points": {"file": "data/instances/switch_points.yaml", "per_function": switch_counts},
         "versions": meta.versions(),
         "layout": "raw little-endian binary64; f64: one value per input; df64: hi, lo per input",
         "elapsed_s": round(time.time() - t0, 1),
@@ -561,14 +561,14 @@ def main() -> None:
             for s, n, o, t, p, c in files
         ],
     }
-    out = ROOT / "inputs" / "manifest.json"
+    out = layout.INPUTS_MANIFEST
     if out.exists():
-        # Set W (inputs/gen_w.py) is not written here: keep its entries, each checked against
+        # Set W (scripts/gen_w.py) is not written here: keep its entries, each checked against
         # its file, and its section.
         old = json.loads(out.read_text())
         keep = [f for f in old["files"] if f["set"] in ("W", "W-tags")]
         for f in keep:
-            if meta.sha256_file(ROOT / f["path"]) != f["sha256"]:
+            if meta.sha256_file(layout.resolve_recorded(f["path"])) != f["sha256"]:
                 raise SystemExit(f"{f['path']}: SHA-256 differs from the W entry of {out}")
         manifest["files"] += keep
         if "W" in old:

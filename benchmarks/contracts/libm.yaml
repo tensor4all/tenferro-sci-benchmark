@@ -1,6 +1,6 @@
 # libm 0.2.16: documented special values (the fdlibm comments kept in src/math/j0.rs:32-35, :54,
 # j1.rs:33-35, jn.rs:17-18): j0(nan) = nan, j0(0) = 1, j0(inf) = 0; y0(0) = -inf, y0(x<0) = NaN,
 # y0(inf) = 0; j1(0) = 0; y0(0) = y1(0) = yn(n,0) = -inf, y0/y1/yn(x<0) = NaN. Every one agrees
-# with the mathematical class of benchlib/functions.py (an unsigned limit 0 matches +0), so no
+# with the mathematical class of scripts/benchlib/functions.py (an unsigned limit 0 matches +0), so no
 # rule is needed. The file exists so the scorer reports "no rule" rather than "no contract file".
 []

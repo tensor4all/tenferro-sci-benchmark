@@ -1,6 +1,6 @@
 # The documented values of SPECFUN (ACM TOMS 715, as extracted by build.sh into
 # obj/toms715_dp.f; line numbers are in the original 715 file) at the special inputs where they
-# differ from the mathematical class of benchlib/functions.py. XINF is the packets' DATA constant
+# differ from the mathematical class of scripts/benchlib/functions.py. XINF is the packets' DATA constant
 # 1.79D308 = 0x1.fdcf158adbb99p+1023 (a finite number, not +inf). Ranges such as "XINF for |X| > XMAX" (BESI0, BESI1)
 # or "zero for X > XMAX" (BESY0, BESY1) cannot be written as input selectors and are left to the
 # oracle comparison.

@@ -3,7 +3,7 @@ describe the current inputs and binaries, and record every reuse with its eviden
 
     uv run --python 3.12 python -I scripts/link_reused.py --run runs/<new> \\
         --from runs/2026-11-28-eval-b --from runs/2026-11-28-eval-c --from runs/2026-11-28-eval-d \\
-        --old-inputs-manifest inputs/data/v1-d072559/manifest.json
+        --old-inputs-manifest data/instances/v1-d072559/manifest.json
 
 An output `<from>/eval/<arm>/<set>/<stem>.out` of a source run is linked into
 `<run>/eval/<arm>/<set>/` when all of these hold:
@@ -13,7 +13,7 @@ An output `<from>/eval/<arm>/<set>/<stem>.out` of a source run is linked into
   disk still has that SHA-256 (its `.status` sidecar is linked with it);
 * the source ran the arm's own binary (`arms/<arm>/bin/<arm>`, not an archived build), and that
   binary still has the SHA-256 the source run recorded;
-* the input file has the same SHA-256 now (`inputs/manifest.json`) as in the inputs manifest the
+* the input file has the same SHA-256 now (`data/instances/manifest.json`) as in the inputs manifest the
   source run used (`--old-inputs-manifest`, checked against the run's `inputs_manifest_sha256`,
   or the current inputs manifest when the run recorded that one).
 
@@ -34,7 +34,7 @@ from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "scripts"))
 
 from benchlib import layout, meta  # noqa: E402
 
@@ -58,11 +58,11 @@ def main() -> int:
     run = Path(args.run)
     own = own_files(run)
     sets = None if args.sets is None else set(args.sets.split(","))
-    cur_inputs = json.loads((ROOT / "inputs" / "manifest.json").read_text())
-    cur_sha = {f["path"]: f["sha256"] for f in cur_inputs["files"]}
-    known = {meta.sha256_file(ROOT / "inputs" / "manifest.json"): cur_sha}
+    cur_inputs = json.loads((layout.INPUTS_MANIFEST).read_text())
+    cur_sha = {layout.recorded_key(f["path"]): f["sha256"] for f in cur_inputs["files"]}
+    known = {meta.sha256_file(layout.INPUTS_MANIFEST): cur_sha}
     for p in args.old_inputs_manifest:
-        known[meta.sha256_file(Path(p))] = {f["path"]: f["sha256"] for f in json.loads(Path(p).read_text())["files"]}
+        known[meta.sha256_file(Path(p))] = {layout.recorded_key(f["path"]): f["sha256"] for f in json.loads(Path(p).read_text())["files"]}
 
     links, unavailable, refused = [], [], Counter()
     done: set = set()
@@ -79,13 +79,13 @@ def main() -> int:
         bin_ok = {}
         for arm, a in m["arms"].items():
             exe = layout.resolve_recorded(a["binary"])
-            bin_ok[arm] = (a["binary"] == f"arms/{arm}/bin/{arm}" and exe.exists()
+            bin_ok[arm] = (exe == layout.arm_exe(arm) and exe.exists()
                            and meta.sha256_file(exe) == a["binary_sha256"])
         for f in m["files"]:
             key = (f["arm"], f["set"], f["stem"])
             if key in own or key in done or (sets is not None and f["set"] not in sets):
                 continue
-            inp = f"inputs/data/{f['set']}/{f['stem']}.bin"
+            inp = layout.input_key(f["set"], f["stem"])
             if not bin_ok[f["arm"]]:
                 refused["binary changed"] += 1
                 continue
@@ -111,7 +111,7 @@ def main() -> int:
                           "input_sha256": cur_sha[inp], "status_errors": f.get("status_errors")})
         for f in m.get("files_skipped", []):
             key = (f["arm"], f["set"], f["stem"])
-            inp = f"inputs/data/{f['set']}/{f['stem']}.bin"
+            inp = layout.input_key(f["set"], f["stem"])
             if key not in own and key not in done and old_sha.get(inp) == cur_sha.get(inp) and (sets is None or f["set"] in sets):
                 unavailable.append({**{k: f[k] for k in ("arm", "set", "stem")}, "source": str(src), "reason": f"skipped: {f['reason']}"})
     seen: set = set()
@@ -120,7 +120,7 @@ def main() -> int:
     doc = {
         "campaign": meta.git_state(),
         "sources": args.sources,
-        "inputs_manifest_sha256": meta.sha256_file(ROOT / "inputs" / "manifest.json"),
+        "inputs_manifest_sha256": meta.sha256_file(layout.INPUTS_MANIFEST),
         "rule": "linked when the binary, the input file and the output file have the SHA-256 the source run recorded",
         "linked": links,
         "unavailable": unavailable,

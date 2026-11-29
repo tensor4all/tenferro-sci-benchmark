@@ -47,7 +47,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "scripts"))
 
 import numpy as np  # noqa: E402
 
@@ -147,10 +147,10 @@ def yn_modulus_arb(n: int, xh: float, xl: float, y: float) -> float:
 
 def load(set_: str, st: str, eval_dir: Path):
     out = eval_dir / set_ / f"{st}.out"
-    rp = ROOT / "oracle" / "data" / set_ / f"{st}.npy"
+    rp = layout.ORACLE_DATA / set_ / f"{st}.npy"
     if not out.exists() or not rp.exists():
         return None
-    return (np.fromfile(out, dtype="<f8"), np.load(rp), np.fromfile(ROOT / "inputs" / "data" / set_ / f"{st}.bin", dtype="<f8"))
+    return (np.fromfile(out, dtype="<f8"), np.load(rp), np.fromfile(layout.INPUT_DATA / set_ / f"{st}.bin", dtype="<f8"))
 
 
 def df64_points(a, rec, x, name, order):

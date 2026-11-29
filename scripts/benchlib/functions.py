@@ -4,7 +4,7 @@ Classification codes (`CLS_*`) describe the mathematical value at an input:
 
 * `FINITE`: a nonzero real value, which the oracle evaluates in Arb (its rounding may still
   underflow to zero or overflow to infinity; that is the class of the rounded value, see
-  `oracle/oracle.py`).
+  `scripts/oracle.py`).
 * `POS_ZERO`, `NEG_ZERO`: the value (or the one-sided limit at a signed zero or an infinity) is
   zero with that sign.
 * `ZERO`: the limit is zero with no sign (an oscillating function at infinity, such as

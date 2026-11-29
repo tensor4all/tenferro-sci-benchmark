@@ -1,5 +1,5 @@
 # xsf at 31177fd: the values its headers document at special inputs where they differ from the
-# mathematical class (benchlib/functions.py). The Cephes headers carry "ERROR MESSAGES" tables
+# mathematical class (scripts/benchlib/functions.py). The Cephes headers carry "ERROR MESSAGES" tables
 # (condition, value returned); they are read literally. Other headers document no values.
 
 - {function: k0, input: negative, expected: "+inf", source: "include/xsf/cephes/k0.h ERROR MESSAGES: 'K0 domain  x <= 0  INFINITY'"}

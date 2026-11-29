@@ -1,4 +1,4 @@
-"""The timed arrays of protocol §6 (benchlib/regimes.py, inputs/gen_timing_arrays.py): the band
+"""The timed arrays of protocol §6 (scripts/benchlib/regimes.py, scripts/gen_timing_arrays.py): the band
 rule, the draws (determinism, subset of R with the right indices, band membership) and the
 expected hash of a cell."""
 
@@ -12,14 +12,14 @@ import pytest
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "inputs"))
+sys.path.insert(0, str(ROOT / "scripts"))
 
 import gen_timing_arrays  # noqa: E402
 
-from benchlib import regimes  # noqa: E402
+from benchlib import regimes, layout  # noqa: E402
 
-T = ROOT / "inputs" / "data" / "T"
-MAN = ROOT / "inputs" / "timing-arrays.json"
+T = layout.INPUT_DATA / "T"
+MAN = layout.TIMING_ARRAYS_MANIFEST
 
 
 def entry(function, typ, value, mirror=False, orders=None, kind="branch"):
@@ -134,9 +134,9 @@ def test_expected_hash_is_the_eval_layout_at_the_indices():
     assert regimes.expected_sha256(out, "f64", idx) == hashlib.sha256(out[idx].astype("<f8").tobytes()).hexdigest()
 
 
-# --- the generated arrays (skipped without inputs/data) -----------------------------------------
+# --- the generated arrays (skipped without data/instances) -----------------------------------------
 
-needs_data = pytest.mark.skipif(not (T.exists() and MAN.exists()), reason="inputs/data/T not generated")
+needs_data = pytest.mark.skipif(not (T.exists() and MAN.exists()), reason="data/instances/T not generated")
 
 
 @needs_data
@@ -144,7 +144,7 @@ needs_data = pytest.mark.skipif(not (T.exists() and MAN.exists()), reason="input
 def test_generated_arrays_are_r_at_their_indices_and_in_band(st):
     man = {s["stem"]: s for s in json.loads(MAN.read_text())["stems"]}[st]
     typ = man["type"]
-    raw = np.fromfile(ROOT / "inputs" / "data" / "R" / f"{st}.bin", dtype="<f8")
+    raw = np.fromfile(layout.INPUT_DATA / "R" / f"{st}.bin", dtype="<f8")
     h = regimes.hi_words(raw, typ)
     key = np.abs(h) if man["key"] == "abs" else h
     for r in man["regimes"]:
@@ -166,8 +166,8 @@ def test_generated_arrays_are_r_at_their_indices_and_in_band(st):
 
 @needs_data
 def test_manifest_regenerates():
-    doc = yaml.safe_load((ROOT / "inputs" / "switch_points.yaml").read_text())
+    doc = yaml.safe_load((layout.SWITCH_POINTS).read_text())
     man = {s["stem"]: s for s in json.loads(MAN.read_text())["stems"]}
     for st, (f, n, typ) in {"y1.f64": ("y1", None, "f64"), "expn.n51.df64": ("expn", 51, "df64")}.items():
-        raw = np.fromfile(ROOT / "inputs" / "data" / "R" / f"{st}.bin", dtype="<f8")
+        raw = np.fromfile(layout.INPUT_DATA / "R" / f"{st}.bin", dtype="<f8")
         assert gen_timing_arrays.build(doc["entries"], f, n, typ, raw, None) == man[st]

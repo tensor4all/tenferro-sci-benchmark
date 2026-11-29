@@ -2,13 +2,13 @@
 
 Usage (from the repository root, after the arms are built from a committed checkout):
 
-    ai-run build --mem 6G --jobs 6 -- uv run --python 3.12 python -I scripts/run_eval.py \\
+    uv run --python 3.12 python -I scripts/run_eval.py \\
         --run runs/<run> --jobs 6
-    ai-run build --mem 6G --jobs 6 -- uv run --python 3.12 python -I scripts/run_eval.py \\
+    uv run --python 3.12 python -I scripts/run_eval.py \\
         --run <scratch> --sample-points 65536 --allow-dirty      # cost estimate only
 
 For each arm, `<arm> list` gives the (function, type) pairs; each is evaluated on every file of
-each set (`inputs/data/<set>/<stem>.bin`, all orders) into
+each set (`data/instances/<set>/<stem>.bin`, all orders) into
 `<run>/eval/<arm>/<set>/<stem>.out` (and `.out.status`), the layout `scripts/score.py` reads.
 Up to `--jobs` single-threaded arm processes run at once. `--skip PATTERN=REASON` leaves out
 files whose `<arm>/<set>/<stem>` matches (for example one whose evaluation is infeasible); they
@@ -20,7 +20,7 @@ run directory (default `manifest.json`), so that a run directory can hold severa
 build of ARM (`DIR/ARM` and `DIR/build-info.json`), for example the previous pin's `specials`.
 
 `<run>/manifest.json` records the campaign commit, the measured pin, each arm's build-info,
-binary SHA-256 and `list`, the SHA-256 of `inputs/manifest.json` and `oracle/manifest.json`,
+binary SHA-256 and `list`, the SHA-256 of `data/instances/manifest.json` and `data/oracle/manifest.json`,
 the host, and per file the arm's exit status, the SHA-256 of its output and the number of status
 errors. With `--sample-points N` only the first N points of each R file are evaluated (B files
 whole), and the CPU time is scaled to the full set as an estimate; such a run is not a result.
@@ -42,7 +42,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "scripts"))
 
 from benchlib import meta, layout  # noqa: E402
 from benchlib.functions import FUNCS, ORDERS, stem  # noqa: E402
@@ -123,7 +123,7 @@ def main() -> int:
     ap.add_argument("--sets", default="R,B")
     ap.add_argument("--jobs", type=int, default=6)
     ap.add_argument("--timeout", type=float, default=1800.0, help="seconds per file")
-    ap.add_argument("--inputs", default=str(ROOT / "inputs" / "data"))
+    ap.add_argument("--inputs", default=str(layout.INPUT_DATA))
     ap.add_argument("--sample-points", type=int, default=None)
     ap.add_argument("--allow-dirty", action="store_true", help="only with --sample-points")
     ap.add_argument("--skip", action="append", default=[], metavar="PATTERN=REASON",
@@ -191,8 +191,8 @@ def main() -> int:
         "kind": "eval (accuracy only, no timing)" if args.sample_points is None else f"cost estimate, first {args.sample_points} points of each R file",
         "campaign": state,
         "measured_pin": meta.measured_pin(),
-        "inputs_manifest_sha256": meta.sha256_file(ROOT / "inputs" / "manifest.json"),
-        "oracle_manifest_sha256": meta.sha256_file(ROOT / "oracle" / "manifest.json"),
+        "inputs_manifest_sha256": meta.sha256_file(layout.INPUTS_MANIFEST),
+        "oracle_manifest_sha256": meta.sha256_file(layout.ORACLE_MANIFEST),
         "host": host(),
         "jobs": args.jobs,
         "sets": sets,

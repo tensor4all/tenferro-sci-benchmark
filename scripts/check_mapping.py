@@ -34,7 +34,7 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "scripts"))
 
 import numpy as np  # noqa: E402
 import yaml  # noqa: E402
@@ -213,8 +213,8 @@ def main() -> int:
     ap.add_argument("--arm-name", default=None)
     ap.add_argument("--notes", default=str(layout.MAPPING_NOTES))
     ap.add_argument("--no-notes", action="store_true", help="ignore the explanations (negative controls)")
-    ap.add_argument("--oracle", default=str(ROOT / "oracle" / "data"))
-    ap.add_argument("--inputs", default=str(ROOT / "inputs" / "data"))
+    ap.add_argument("--oracle", default=str(layout.ORACLE_DATA))
+    ap.add_argument("--inputs", default=str(layout.INPUT_DATA))
     args = ap.parse_args()
 
     if args.arm_bin:

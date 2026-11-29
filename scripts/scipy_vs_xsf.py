@@ -27,7 +27,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "scripts"))
 
 import numpy as np  # noqa: E402
 
@@ -102,8 +102,8 @@ def compare(name: str, order, set_: str, sroot: Path, xroot: Path) -> dict | Non
     if not (ps.exists() and px.exists()):
         return None
     s, o = np.fromfile(ps, dtype="<f8"), np.fromfile(px, dtype="<f8")
-    x = np.fromfile(ROOT / "inputs" / "data" / set_ / f"{st}.bin", dtype="<f8")
-    rec = np.load(ROOT / "oracle" / "data" / set_ / f"{st}.npy", mmap_mode="r")
+    x = np.fromfile(layout.INPUT_DATA / set_ / f"{st}.bin", dtype="<f8")
+    rec = np.load(layout.ORACLE_DATA / set_ / f"{st}.npy", mmap_mode="r")
     bit = s.view(np.uint64) == o.view(np.uint64)
     same = bit | (np.isnan(s) & np.isnan(o))
     diff = ~same

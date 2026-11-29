@@ -1,20 +1,20 @@
-"""Generate the timed arrays of docs/protocol.md §6 from set R (the rule is in benchlib/regimes.py).
+"""Generate the timed arrays of docs/protocol.md §6 from set R (the rule is in scripts/benchlib/regimes.py).
 
 Usage (from the repository root):
 
-    ai-run build --mem 2G -- uv run --python 3.12 python -I inputs/gen_timing_arrays.py
+    uv run --python 3.12 python -I scripts/gen_timing_arrays.py
 
-For every R file `inputs/data/R/<stem>.bin` (checked against `inputs/manifest.json` first) and
+For every R file `data/instances/R/<stem>.bin` (checked against `data/instances/manifest.json` first) and
 every regime of its (function, order, type), writes
 
-* `inputs/data/T/<stem>/<regime>.bin`: the 4096 inputs, in the eval layout (raw little-endian
+* `data/instances/T/<stem>/<regime>.bin`: the 4096 inputs, in the eval layout (raw little-endian
   binary64; `hi, lo` per Df64 input), and
-* `inputs/data/T/<stem>/<regime>.idx`: their indices into the R file (little-endian uint32),
+* `data/instances/T/<stem>/<regime>.idx`: their indices into the R file (little-endian uint32),
 
-and the committed manifest `inputs/timing-arrays.json`: the switch-point file and pin, per stem
+and the committed manifest `data/instances/timing-arrays.json`: the switch-point file and pin, per stem
 the key (`abs`/`signed`), the cuts (hex and decimal), the entries they come from, and per regime
 its bounds, its R population, the number of distinct inputs, and the SHA-256 of both files.
-The data is regenerated, not committed (`inputs/data/` is ignored); the SHA-256s pin it.
+The data is regenerated, not committed (`data/instances/` is ignored); the SHA-256s pin it.
 """
 
 from __future__ import annotations
@@ -26,20 +26,20 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "scripts"))
 
 import numpy as np  # noqa: E402
 import yaml  # noqa: E402
 
-from benchlib import meta, regimes  # noqa: E402
+from benchlib import meta, regimes, layout  # noqa: E402
 from benchlib.functions import file_keys, stem  # noqa: E402
 
-DATA = ROOT / "inputs" / "data"
-MANIFEST = ROOT / "inputs" / "timing-arrays.json"
+DATA = layout.INPUT_DATA
+MANIFEST = layout.TIMING_ARRAYS_MANIFEST
 
 
 def r_sha256s() -> dict[str, str]:
-    m = json.loads((ROOT / "inputs" / "manifest.json").read_text())
+    m = json.loads((layout.INPUTS_MANIFEST).read_text())
     return {Path(f["path"]).stem: f["sha256"] for f in m["files"] if f["set"] == "R"}
 
 
@@ -91,9 +91,9 @@ def main() -> int:
     state = meta.git_state()
     if state["dirty"] and not (args.allow_dirty or args.check):
         sys.exit("refusing: the campaign checkout has uncommitted changes")
-    doc = yaml.safe_load((ROOT / "inputs" / "switch_points.yaml").read_text())
+    doc = yaml.safe_load((layout.SWITCH_POINTS).read_text())
     if doc["pinned_commit"] != meta.measured_pin():
-        sys.exit("inputs/switch_points.yaml is not for the pinned tenferro-sci-rs commit")
+        sys.exit("data/instances/switch_points.yaml is not for the pinned tenferro-sci-rs commit")
     entries = doc["entries"]
     shas = r_sha256s()
     stems = []
@@ -102,17 +102,17 @@ def main() -> int:
             st = stem(name, order, typ)
             p = DATA / "R" / f"{st}.bin"
             if meta.sha256_file(p) != shas[st]:
-                sys.exit(f"{p}: SHA-256 differs from inputs/manifest.json")
+                sys.exit(f"{p}: SHA-256 differs from data/instances/manifest.json")
             raw = np.fromfile(p, dtype="<f8")
             stems.append(build(entries, name, order, typ, raw, None if args.check else DATA / "T"))
     out = {
         "protocol_version": meta.PROTOCOL_VERSION,
-        "generator": "inputs/gen_timing_arrays.py",
-        "rule": "benchlib/regimes.py",
+        "generator": "scripts/gen_timing_arrays.py",
+        "rule": "scripts/benchlib/regimes.py",
         "campaign": state,
         "measured_pin": meta.measured_pin(),
-        "switch_points_sha256": meta.sha256_file(ROOT / "inputs" / "switch_points.yaml"),
-        "inputs_manifest_sha256": meta.sha256_file(ROOT / "inputs" / "manifest.json"),
+        "switch_points_sha256": meta.sha256_file(layout.SWITCH_POINTS),
+        "inputs_manifest_sha256": meta.sha256_file(layout.INPUTS_MANIFEST),
         "seed": regimes.SEED,
         "array_points": regimes.ARRAY_POINTS,
         "layout": "T/<stem>/<regime>.bin: eval layout (binary64 LE); .idx: uint32 LE indices into R/<stem>.bin",

@@ -10,7 +10,7 @@ Usage (from the repository root, after both eval runs exist):
 
 Inputs: the `eval` outputs (`<root>/<set>/<stem>.out`) of the arms `specials` (f64), `xsf`
 (SciPy's entry points) and `xsf-real` (cephes `kn` and the real `lambertw`, the entry points the
-port follows), the oracle (`oracle/data`) and the inputs (`inputs/data`). The specific findings
+port follows), the oracle (`data/oracle`) and the inputs (`data/instances`). The specific findings
 (a)-(f) also run the three arm executables on single inputs (`arms/<arm>/bin/<arm> eval`) and
 evaluate the oracle there (benchlib.arbref). Writes the Markdown report (generated; do not
 edit) and a JSON file next to it.
@@ -33,7 +33,7 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "scripts"))
 
 import numpy as np  # noqa: E402
 
@@ -72,8 +72,8 @@ def compare(name: str, order: int | None, set_: str, roots: dict[str, Path]) -> 
     s = load(roots["specials"], set_, st)
     if s is None:
         return None
-    x = np.fromfile(ROOT / "inputs" / "data" / set_ / f"{st}.bin", dtype="<f8")
-    rec = np.load(ROOT / "oracle" / "data" / set_ / f"{st}.npy", mmap_mode="r")
+    x = np.fromfile(layout.INPUT_DATA / set_ / f"{st}.bin", dtype="<f8")
+    rec = np.load(layout.ORACLE_DATA / set_ / f"{st}.npy", mmap_mode="r")
     es = errors(s, rec)
     out = {"function": name, "order": order, "set": set_, "points": int(s.size), "vs": {}}
     for other in counterpart(name):
@@ -166,8 +166,8 @@ def count_in(name: str, order: int | None, set_: str, roots: dict, arms: list[st
     """Per arm: how many points of one file, selected by `sel(x, rec)`, are finite, +inf, -inf,
     NaN, 0, and the maximum ulp error among them."""
     st = stem(name, order, "f64")
-    x = np.fromfile(ROOT / "inputs" / "data" / set_ / f"{st}.bin", dtype="<f8")
-    rec = np.load(ROOT / "oracle" / "data" / set_ / f"{st}.npy", mmap_mode="r")
+    x = np.fromfile(layout.INPUT_DATA / set_ / f"{st}.bin", dtype="<f8")
+    rec = np.load(layout.ORACLE_DATA / set_ / f"{st}.npy", mmap_mode="r")
     m = sel(x, rec)
     res = {"function": name, "order": order, "set": set_, "selected": int(m.sum())}
     for a in arms:

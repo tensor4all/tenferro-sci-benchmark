@@ -1,9 +1,9 @@
-"""The derived switch points of inputs/switch_points.yaml (version 2 at tenferro-sci-rs c4f6c2e,
+"""The derived switch points of data/instances/switch_points.yaml (version 2 at tenferro-sci-rs c4f6c2e,
 version 3 at d34c317) that are not a literal of the source: each is computed here, printed as
 YAML-ready hex floats, and copied into the YAML (tests/test_switch_points.py recomputes the
 binary64 ones and checks the Arb ones at the value and its next_up).
 
-    uv run --python 3.12 python -I inputs/derive_switch_points.py
+    uv run --python 3.12 python -I scripts/derive_switch_points.py
 
 * `y1_inv_overflow`: the largest x with `RN(1/x) = +inf` (xsf/j1.rs `(1.0 / x).is_infinite()`;
   the branch is taken at and below it).
@@ -51,7 +51,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "scripts"))
 
 from benchlib import fp  # noqa: E402
 

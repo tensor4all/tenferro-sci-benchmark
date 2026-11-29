@@ -1,5 +1,5 @@
 # The documented values of `specials` (tenferro-sci-rs at pins/tenferro-sci-rs.rev) at the special
-# inputs where they differ from the mathematical class of benchlib/functions.py. The scorer
+# inputs where they differ from the mathematical class of scripts/benchlib/functions.py. The scorer
 # (scripts/score.py) checks each rule on the matching inputs, apart from the oracle comparison.
 # Sources are file:line at the pin, in extern/tenferro-sci-rs/crates/specials/src/lib.rs.
 #
