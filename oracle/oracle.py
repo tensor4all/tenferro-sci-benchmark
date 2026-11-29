@@ -279,7 +279,8 @@ def main() -> None:
             if plan is not None:
                 st.update({"points_reused": int(len(plan["reuse_new"])), "points_computed": int(len(plan["compute"])),
                            "points_checked": int(len(plan["check"])), "check_mismatch": plan["mismatch"],
-                           "reused_from": plan["source"]})
+                           "t_arb_s_run": plan["t_arb_s_run"], "t_mpfr_s_run": plan["t_mpfr_s_run"],
+                           "mpfr_compared_run": plan["mpfr_compared_run"], "reused_from": plan["source"]})
             if not args.sample:
                 p = DATA / f["set"] / f"{Path(f['path']).name[: -len('.bin')]}.npy"
                 p.parent.mkdir(parents=True, exist_ok=True)
@@ -301,8 +302,9 @@ def main() -> None:
     rusage = resource.getrusage(resource.RUSAGE_CHILDREN)
     bad_checks = [st["input"] for st in per_file if st.get("check_mismatch")]
 
-    cpu_arb = sum(s["t_arb_s"] for s in per_file)
-    cpu_mpfr = sum(s["t_mpfr_s"] for s in per_file)
+    # This run's cost: for point-merged files only the points computed here (and the check).
+    cpu_arb = sum(s.get("t_arb_s_run", s["t_arb_s"]) for s in per_file)
+    cpu_mpfr = sum(s.get("t_mpfr_s_run", s["t_mpfr_s"]) for s in per_file)
     summary = {
         "protocol_version": meta.PROTOCOL_VERSION,
         "campaign": state,
@@ -316,7 +318,7 @@ def main() -> None:
         "children_maxrss_mb": round(rusage.ru_maxrss / 1024, 1),
         "points": total_points,
         "unresolved": sum(s["unresolved"] for s in per_file),
-        "mpfr_compared": sum(s["mpfr_compared"] for s in per_file),
+        "mpfr_compared": sum(s.get("mpfr_compared_run", s["mpfr_compared"]) for s in per_file),
         "mpfr_disagree": len(all_dis),
     }
     if args.sample:
@@ -371,8 +373,9 @@ def main() -> None:
                 "points_computed": sum(st["points_computed"] for st in pf),
                 "points_checked": sum(st["points_checked"] for st in pf),
                 "check_mismatch": sum(st["check_mismatch"] for st in pf),
-                "note": "points = computed + checked (the check recomputes reused points); cpu_arb_s and "
-                        "cpu_mpfr_s of this run cover both, the per-file t_*_s sums include the reused records' old costs",
+                "note": "points = computed + checked (the check recomputes reused points); this run's cpu_arb_s, "
+                        "cpu_mpfr_s and mpfr_compared cover both; the per-file t_*_s and mpfr_compared are over the "
+                        "whole file (the reused records keep their old costs), t_*_s_run and mpfr_compared_run this run's",
             }
         order = {f["path"]: i for i, f in enumerate(in_manifest["files"])}
         per_file = sorted(keep + per_file, key=lambda st: order[st["input"]])
@@ -455,6 +458,10 @@ def merge_points(computed: np.ndarray, plan: dict, f: dict) -> tuple[np.ndarray,
     part of `computed` is compared with the archived records it recomputed."""
     old = np.load(plan["old_rec"])
     nc = len(plan["compute"])
+    plan["t_arb_s_run"] = round(float(computed["t_arb"].astype(np.float64).sum()) / 1e6, 3)
+    plan["t_mpfr_s_run"] = round(float(computed["t_mpfr"].astype(np.float64).sum()) / 1e6, 3)
+    plan["mpfr_compared_run"] = int(((computed["mpfr_m"] != mpfrref.METHOD_NONE)
+                                     & (computed["mpfr_m"] != mpfrref.METHOD_UNSTABLE)).sum())
     rec = np.zeros(f["count"], dtype=OUT_DTYPE)
     rec[plan["reuse_new"]] = old[plan["reuse_old"]]
     rec[plan["compute"]] = computed[:nc]
