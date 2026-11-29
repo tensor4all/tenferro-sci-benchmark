@@ -59,6 +59,11 @@ other sessions' builds can run between chunks. The estimate per cell is the arm'
 plus the priming (whole passes until `prime_ms`) plus `reps` repetitions of whole passes reaching
 `min_rep_ms`, with the pass time from a dry run (`--cost-from`) or a default per arm.
 
+**Commit.** The plan records its campaign commit (clean). A formal `run` needs a clean checkout
+whose measured code (`CODE_PATHS`: this script, benchlib, the arrays and inputs manifests, arms,
+pins) is the same as at that commit, so committing the worklog or finished chunks in between does
+not invalidate the plan; the binaries and arrays are also checked by SHA-256 against the plan.
+
 **Attempts.** Each run of a chunk is an attempt (`<run>/suite-<S>/chunk-<KKK>/attempt-<N>/`, one
 JSON per cell and `chunk.json`) with its own `ai-run` report (`<run>/suite-<S>/reports/`). An
 attempt is never overwritten. scripts/analyze_timing.py uses, per chunk, the latest attempt whose
@@ -460,6 +465,16 @@ def cmd_plan(args) -> int:
 # ---------------------------------------------------------------------------
 
 
+# What a chunk's measurement depends on: later commits that touch none of these (the worklog, the
+# committed plan or results of earlier chunks) leave a plan valid.
+CODE_PATHS = ("scripts/time_suite.py", "benchlib", "inputs/timing-arrays.json", "inputs/manifest.json", "arms", "pins")
+
+
+def same_code(commit: str) -> bool:
+    r = subprocess.run(["git", "-C", str(ROOT), "diff", "--quiet", commit, "HEAD", "--", *CODE_PATHS])
+    return r.returncode == 0
+
+
 def time_argv(plan: dict, c: dict, s: dict) -> list[str]:
     exe = absp(plan["arms"][c["arm"]]["binary"])
     a = [str(exe), "time", "--function", c["function"], "--type", c["type"], "--input", str(absp(c["array"]))]
@@ -523,8 +538,8 @@ def cmd_run(args) -> int:
         if args.workers != 1:
             sys.exit("a formal run is sequential")
         state = meta.git_state()
-        if (state["dirty"] or state["commit"] != plan["campaign"]["commit"]) and not args.allow_dirty:
-            sys.exit("the checkout is not the plan's campaign commit, clean")
+        if (state["dirty"] or plan["campaign"]["dirty"] or not same_code(plan["campaign"]["commit"])) and not args.allow_dirty:
+            sys.exit("the checkout must be clean, and the measured code (CODE_PATHS) as at the plan's campaign commit")
         if args.report is None:
             sys.exit("--report (the ai-run report path of this attempt) is required")
     for arm, a in plan["arms"].items():

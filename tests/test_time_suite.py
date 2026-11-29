@@ -163,3 +163,8 @@ def test_which_attempt_counts(tmp_path):
     write_report(tmp_path, "A", 0, 5)
     assert time_suite.valid_attempt(tmp_path, plan, "A", 0) == 5
     assert time_suite.chunk_attempts(tmp_path, "A", 0) == [1, 2, 3, 4, 5]
+
+
+def test_same_code_compares_the_measured_paths():
+    assert time_suite.same_code("HEAD")
+    assert not time_suite.same_code("cfa95b1")  # before scripts/time_suite.py existed
