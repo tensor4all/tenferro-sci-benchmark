@@ -124,6 +124,11 @@ def yn_df64_units(n: int) -> float:
     return 4.0 * abs(n) + 128.0
 
 
+def yn_lower(x):
+    """sqrt(2/(pi x)), a lower bound of M_n(x) for n >= 1; written so that pi x cannot overflow."""
+    return np.sqrt(2.0 / np.pi) / np.sqrt(x)
+
+
 def yn_modulus_arb(n: int, xh: float, xl: float, y: float) -> float:
     """M_n(x) = sqrt(J_n(x)^2 + Y_n(x)^2) to a few digits, with J_n from Arb at x = xh + xl and
     Y_n the oracle's value."""
@@ -173,7 +178,7 @@ def df64_points(a, rec, x, name, order):
         y = np.abs(rec["rn"][main])
         c = yn_df64_units(order)
         with np.errstate(over="ignore", divide="ignore"):
-            lower = np.sqrt(2.0 / np.pi) / np.sqrt(xh[main])  # pi x overflows above f64::MAX / pi
+            lower = yn_lower(xh[main])
         allow = c * np.maximum(1.0, lower / y)
         for i in np.nonzero(e > allow)[0]:
             m = yn_modulus_arb(order, float(xh[main][i]), float(xl[main][i]), float(rec["rn"][main][i]))
@@ -479,7 +484,7 @@ def class_points(a, rec, x, typ: str, name: str, n, rules, xsf_out=None) -> tupl
             if abs(n) <= 1:
                 lim = 2e-29 * np.abs(rec["rn"]) + j_abs(xh)
             else:
-                lim = yn_df64_units(n) / U106 * np.maximum(np.abs(rec["rn"]), np.sqrt(2.0 / np.pi) / np.sqrt(xh))
+                lim = yn_df64_units(n) / U106 * np.maximum(np.abs(rec["rn"]), yn_lower(xh))
             m = (oc == CLS_FINITE) & ((ac == scoring.CLS_POS_ZERO) | (ac == scoring.CLS_NEG_ZERO)) & (np.abs(rec["rn"]) <= lim)
         allowed |= m
         why[m] = "zero within the documented absolute error"
