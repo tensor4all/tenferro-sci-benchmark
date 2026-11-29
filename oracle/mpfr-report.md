@@ -5,16 +5,16 @@ whose f64 is resolved is compared with MPFR's correctly rounded f64 where MPFR p
 function (docs/protocol.md §3). `mpfr-y0y1-recurrence` rows are not MPFR's `yn` (too slow
 there, see `benchlib/mpfrref.py`) and are listed apart.
 
-Campaign commit `a13f722ecd9ad490eaf845c31ebbaaff5a8aed66`; python-flint 0.9.0 (FLINT 3.6.0), gmpy2 2.3.2 (MPFR 4.2.2).
+Campaign commit `2a30d1d495abd85956043391824203774bef0cde`; python-flint 0.9.0 (FLINT 3.6.0), gmpy2 2.3.2 (MPFR 4.2.2).
 
-**48523457 points compared, 48523457 agree, 0 disagree.**
+**48522825 points compared, 48522825 agree, 0 disagree.**
 
 | Set | Function | Type | Method | Compared | Agree |
 | --- | --- | --- | --- | ---: | ---: |
 | R | j0 | f64 | mpfr | 1048576 | 1048576 |
 | R | j0 | df64 | mpfr | 545032 | 545032 |
 | R | j1 | f64 | mpfr | 1048576 | 1048576 |
-| R | j1 | df64 | mpfr | 1035351 | 1035351 |
+| R | j1 | df64 | mpfr | 1034584 | 1034584 |
 | R | y0 | f64 | mpfr | 1048576 | 1048576 |
 | R | y0 | df64 | mpfr | 1048576 | 1048576 |
 | R | y1 | f64 | mpfr | 1048576 | 1048576 |
@@ -68,45 +68,45 @@ Campaign commit `a13f722ecd9ad490eaf845c31ebbaaff5a8aed66`; python-flint 0.9.0 (
 | B | j1 | f64 | mpfr | 5046 | 5046 |
 | B | j1 | df64 | mpfr | 6090 | 6090 |
 | B | y0 | f64 | mpfr | 5024 | 5024 |
-| B | y0 | df64 | mpfr | 6048 | 6048 |
+| B | y0 | df64 | mpfr | 6049 | 6049 |
 | B | y1 | f64 | mpfr | 5032 | 5032 |
-| B | y1 | df64 | mpfr | 6056 | 6056 |
+| B | y1 | df64 | mpfr | 6057 | 6057 |
 | B | yn (n=0) | f64 | mpfr | 33 | 33 |
-| B | yn (n=0) | df64 | mpfr | 65 | 65 |
+| B | yn (n=0) | df64 | mpfr | 66 | 66 |
 | B | yn (n=1) | f64 | mpfr | 38 | 38 |
-| B | yn (n=1) | df64 | mpfr | 70 | 70 |
+| B | yn (n=1) | df64 | mpfr | 71 | 71 |
 | B | yn (n=2) | f64 | mpfr | 38 | 38 |
-| B | yn (n=2) | df64 | mpfr | 70 | 70 |
+| B | yn (n=2) | df64 | mpfr | 75 | 75 |
 | B | yn (n=3) | f64 | mpfr | 38 | 38 |
-| B | yn (n=3) | df64 | mpfr | 70 | 70 |
+| B | yn (n=3) | df64 | mpfr | 75 | 75 |
 | B | yn (n=5) | f64 | mpfr | 38 | 38 |
-| B | yn (n=5) | df64 | mpfr | 70 | 70 |
+| B | yn (n=5) | df64 | mpfr | 75 | 75 |
 | B | yn (n=10) | f64 | mpfr | 38 | 38 |
-| B | yn (n=10) | df64 | mpfr | 70 | 70 |
+| B | yn (n=10) | df64 | mpfr | 75 | 75 |
 | B | yn (n=20) | f64 | mpfr | 38 | 38 |
-| B | yn (n=20) | df64 | mpfr | 70 | 70 |
+| B | yn (n=20) | df64 | mpfr | 75 | 75 |
 | B | yn (n=31) | f64 | mpfr | 38 | 38 |
-| B | yn (n=31) | df64 | mpfr | 70 | 70 |
+| B | yn (n=31) | df64 | mpfr | 75 | 75 |
 | B | yn (n=32) | f64 | mpfr | 38 | 38 |
-| B | yn (n=32) | df64 | mpfr | 70 | 70 |
-| B | yn (n=50) | f64 | mpfr | 38 | 38 |
-| B | yn (n=50) | df64 | mpfr | 70 | 70 |
-| B | yn (n=51) | f64 | mpfr | 38 | 38 |
-| B | yn (n=51) | df64 | mpfr | 70 | 70 |
-| B | yn (n=100) | f64 | mpfr | 38 | 38 |
-| B | yn (n=100) | df64 | mpfr | 70 | 70 |
+| B | yn (n=32) | df64 | mpfr | 75 | 75 |
+| B | yn (n=50) | f64 | mpfr | 41 | 41 |
+| B | yn (n=50) | df64 | mpfr | 78 | 78 |
+| B | yn (n=51) | f64 | mpfr | 41 | 41 |
+| B | yn (n=51) | df64 | mpfr | 78 | 78 |
+| B | yn (n=100) | f64 | mpfr | 41 | 41 |
+| B | yn (n=100) | df64 | mpfr | 78 | 78 |
 | B | yn (n=200) | f64 | mpfr | 1 | 1 |
-| B | yn (n=200) | f64 | mpfr-y0y1-recurrence | 37 | 37 |
+| B | yn (n=200) | f64 | mpfr-y0y1-recurrence | 43 | 43 |
 | B | yn (n=200) | df64 | mpfr | 1 | 1 |
-| B | yn (n=200) | df64 | mpfr-y0y1-recurrence | 69 | 69 |
+| B | yn (n=200) | df64 | mpfr-y0y1-recurrence | 84 | 84 |
 | B | yn (n=500) | f64 | mpfr | 1 | 1 |
-| B | yn (n=500) | f64 | mpfr-y0y1-recurrence | 37 | 37 |
+| B | yn (n=500) | f64 | mpfr-y0y1-recurrence | 43 | 43 |
 | B | yn (n=500) | df64 | mpfr | 1 | 1 |
-| B | yn (n=500) | df64 | mpfr-y0y1-recurrence | 69 | 69 |
+| B | yn (n=500) | df64 | mpfr-y0y1-recurrence | 84 | 84 |
 | B | yn (n=1000) | f64 | mpfr | 1 | 1 |
-| B | yn (n=1000) | f64 | mpfr-y0y1-recurrence | 37 | 37 |
+| B | yn (n=1000) | f64 | mpfr-y0y1-recurrence | 43 | 43 |
 | B | yn (n=1000) | df64 | mpfr | 1 | 1 |
-| B | yn (n=1000) | df64 | mpfr-y0y1-recurrence | 69 | 69 |
+| B | yn (n=1000) | df64 | mpfr-y0y1-recurrence | 84 | 84 |
 | B | exp1 | f64 | mpfr | 22 | 22 |
 | B | exp1 | df64 | mpfr | 39 | 39 |
 | B | expi | f64 | mpfr | 45 | 45 |
