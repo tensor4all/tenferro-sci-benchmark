@@ -124,3 +124,18 @@ def test_build_file_is_deterministic():
     d1 = gen_w.build_file("df64", {"x": [{"set": "R", "index": 0, "hi": 0.3, "lo": -2.0**-58}]}, set())
     d2 = gen_w.build_file("df64", {"x": [{"set": "R", "index": 0, "hi": 0.3, "lo": -2.0**-58}]}, set())
     assert d1 == d2 and len(d1[0]) == 42
+
+
+def test_union_keeps_existing_points_first_and_adds_only_new_ones():
+    seeds = {"a": [{"set": "R", "index": 0, "hi": 1.5, "lo": 0.0}]}
+    first, _, _ = gen_w.build_file("f64", seeds, set())
+    old_pts = [(1.0, 0.0), first[0], (2.0, 0.0)]  # one existing point is also a candidate
+    old_tags = ["old0", "old1", "old2"]
+    rb = {gen_w.key_of(2.0, 0.0, "f64"), gen_w.key_of(first[1][0], 0.0, "f64")}  # now in R or B
+    pts, tags, counts, n_new, in_rb = gen_w.union_file("f64", seeds, rb, old_pts, old_tags)
+    assert pts[:3] == old_pts and tags[:3] == old_tags
+    assert in_rb == 1  # (2.0) kept although it is now in B
+    new = pts[3:]
+    assert n_new == len(new) == len(first) - 2  # first[0] already in W, first[1] in R/B
+    assert len({gen_w.key_of(h, l, "f64") for h, l in pts}) == len(pts)
+    assert first[0] not in new and (first[1][0], 0.0) not in new

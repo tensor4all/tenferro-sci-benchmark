@@ -34,6 +34,13 @@ Definition (fixed before the first W generation whose data is kept; docs/worklog
 The run appends the W files to `inputs/manifest.json` (replacing earlier W entries) with the
 definition, the seed run and the counts under `W`, and writes `inputs/data/W/seeds.json` (every
 seed: arm, set, index, input, error).
+
+`--union` (a further round on new outputs, workstream F) keeps every point of the existing W file
+first, in its order and with its tags, and appends only the new candidates: those in neither the
+existing W file nor R or B. The definition of a round is unchanged. The manifest's `W` section is
+the new round's, with the earlier sections under `previous` and per file `points_existing`,
+`points_new` and `existing_in_rb` (existing W points that are now also in R or B, kept so that W
+only grows).
 """
 
 from __future__ import annotations
@@ -188,6 +195,17 @@ def build_file(typ: str, seeds: dict[str, list[dict]], existing: set[int], kmax:
     return [pts[k] for k in order], ["|".join(tags[k]) for k in order], counts
 
 
+def union_file(typ: str, seeds: dict[str, list[dict]], rb: set[int], old_pts: list, old_tags: list[str],
+               kmax: int = KMAX):
+    """`build_file` with the points of an existing W file kept first (`--union`): the new points
+    are the candidates in neither R, B nor the existing file. Returns (points, tags, counts, the
+    number of new points, the number of existing points that are in R or B)."""
+    old_keys = {key_of(h, l, typ) for h, l in old_pts}
+    in_rb = sum(1 for k in old_keys if k in rb)
+    pts, tags, counts = build_file(typ, seeds, rb | old_keys, kmax)
+    return old_pts + pts, old_tags + tags, counts, len(pts), in_rb
+
+
 def existing_keys(st: str, typ: str) -> set[int]:
     out: set[int] = set()
     for set_ in ("R", "B"):
@@ -210,6 +228,7 @@ def main() -> None:
     ap.add_argument("--only", default=None, help="comma-separated function names (testing)")
     ap.add_argument("--allow-dirty", action="store_true", help="testing only")
     ap.add_argument("--no-manifest", action="store_true")
+    ap.add_argument("--union", action="store_true", help="keep the existing W points and add only new ones")
     args = ap.parse_args()
     state = meta.git_state()
     if state["dirty"] and not args.allow_dirty:
@@ -254,22 +273,39 @@ def main() -> None:
                                      "error": c["error"]})
             if not seeds:
                 continue
-            pts, tags, counts = build_file(typ, seeds, existing_keys(st, typ), args.kmax)
-            arr = np.array([v for p in pts for v in (p if typ == "df64" else p[:1])], dtype="<f8")
+            rb = existing_keys(st, typ)
+            old_pts, old_tags = [], []
             p = DATA / "W" / f"{st}.bin"
+            if args.union and p.exists():
+                a = np.fromfile(p, dtype="<f8")
+                old_pts = [(float(h), 0.0) for h in a] if typ == "f64" else [(float(h), float(l)) for h, l in zip(a[0::2], a[1::2])]
+                old_tags = json.loads(p.with_suffix(".tags.json").read_text())
+                assert len(old_tags) == len(old_pts), p
+            pts, tags, counts, n_new, in_rb = union_file(typ, seeds, rb, old_pts, old_tags, args.kmax)
+            arr = np.array([v for p in pts for v in (p if typ == "df64" else p[:1])], dtype="<f8")
             p.parent.mkdir(parents=True, exist_ok=True)
             arr.tofile(p)
             tp = p.with_suffix(".tags.json")
             tp.write_text(json.dumps(tags))
             files.append(("W", name, order, typ, p, len(pts)))
             files.append(("W-tags", name, order, typ, tp, len(pts)))
-            cells.append({"stem": st, "points": len(pts), "arms": counts})
+            cells.append({"stem": st, "points": len(pts), "arms": counts,
+                          **({"points_existing": len(old_pts), "points_new": n_new, "existing_in_rb": in_rb} if args.union else {})})
             print(f"[{time.time() - t0:7.1f}s] W/{st}: {len(pts)} points from {len(seeds)} arms", flush=True)
     (DATA / "W" / "seeds.json").write_text(json.dumps(seed_doc) + "\n")
     if args.no_manifest:
         return
     mpath = ROOT / "inputs" / "manifest.json"
     man = json.loads(mpath.read_text())
+    previous = []
+    if args.union:
+        if "W" in man:
+            previous = man["W"].get("previous", []) + [{k: v for k, v in man["W"].items() if k != "previous"}]
+        # W files of stems without seeds this round stay as they are.
+        done = {c["stem"] for c in cells}
+        files += [(f["set"], f["function"], f["order"], f["type"], ROOT / f["path"], f["count"])
+                  for f in man["files"] if f["set"] in ("W", "W-tags")
+                  and Path(f["path"]).name.removesuffix(".tags.json").removesuffix(".bin") not in done]
     man["files"] = [f for f in man["files"] if f["set"] not in ("W", "W-tags")] + [
         {"set": s, "function": n, "order": o, "type": t, "path": str(p.relative_to(ROOT)), "count": c,
          "bytes": p.stat().st_size, "sha256": meta.sha256_file(p)}
@@ -277,6 +313,7 @@ def main() -> None:
     ]
     man["W"] = {
         "generator": "inputs/gen_w.py",
+        "union_with_existing": args.union,
         "campaign": state,
         "measured_pin": meta.measured_pin(),
         "eval_root": str(eval_root),
@@ -292,6 +329,11 @@ def main() -> None:
         "seeds_file_sha256": meta.sha256_file(DATA / "W" / "seeds.json"),
         "elapsed_s": round(time.time() - t0, 1),
     }
+    if args.union:
+        man["W"]["points_existing"] = sum(c["points_existing"] for c in cells)
+        man["W"]["points_new"] = sum(c["points_new"] for c in cells)
+        man["W"]["existing_in_rb"] = sum(c["existing_in_rb"] for c in cells)
+        man["W"]["previous"] = previous
     mpath.write_text(json.dumps(man, indent=1) + "\n")
     print(f"wrote {mpath}: {len(files) // 2} W files, {man['W']['points']} points, {man['W']['candidates']} candidates")
 
