@@ -36,6 +36,9 @@ item (see the worklog).
 | `scripts/eval_delta.py` | Evaluates only the points of a changed input and splices them with an earlier run's outputs (checked against whole-file evaluations with `--verify`) |
 | `scripts/specials_gate.py` | The §7 gate: `specials` against the bounds of its lib.rs (`docs/specials-gate.md`) |
 | `scripts/relocate_switch_points.py` | Re-locates the switch points' file:line from one tenferro-sci-rs commit to another |
+| `inputs/gen_timing_arrays.py` | The timed arrays of protocol §6 (regimes from the switch points, 4096 R points each with their R indices; rule in `benchlib/regimes.py`); `inputs/timing-arrays.json` is committed, the arrays are not |
+| `scripts/time_suite.py` | The timing suite: `plan` (cells, expected hashes from an eval run, chunks), `commands` (one `ai-run measure --cpus 8` job per chunk), `run` (one chunk; outputs checked against `eval` bit for bit), `status` |
+| `scripts/analyze_timing.py` | Medians with bootstrap intervals, the A/A gate, CLEAN-only chunks, the generated timing tables |
 | `runs/` | Run directories (manifest, raw samples, ai-run reports) |
 | `result/` | Pages generated from runs |
 
