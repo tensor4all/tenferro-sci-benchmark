@@ -45,13 +45,13 @@ SETS = ("R", "B", "W")
 def _yaml_values() -> dict:
     """Per-order derived f64 switch points of inputs/switch_points.yaml used for the fixed ranges."""
     doc = yaml.safe_load((ROOT / "inputs" / "switch_points.yaml").read_text())
-    out = {"kn_guard": {}, "kn_rescale": {}, "yn_step": {}, "exprel": None, "cosh": None}
+    out = {"kn_guard": {}, "yn_step": {}, "exprel": None, "cosh": None}
     for e in doc["entries"]:
         if e["type"] != "f64" or e["kind"] != "derived":
             continue
         v = float.fromhex(e["value"])
-        if e["function"] == "kn" and e["file"].endswith("xsf/kn.rs"):
-            (out["kn_rescale"] if "next.is_finite" in e["expr"] else out["kn_guard"])[e["orders"][0]] = v
+        if e["function"] == "kn" and e["file"].endswith("xsf/kn.rs") and "next.is_finite" not in e["expr"]:
+            out["kn_guard"][e["orders"][0]] = v
         elif e["function"] == "yn" and e["file"].endswith("xsf/yn.rs"):
             out["yn_step"][e["orders"][0]] = v
         elif e["function"] == "exprel" and e["file"].endswith("xsf/log_exp.rs"):
@@ -68,13 +68,15 @@ FIXED_LABEL = {
     "k0e": "x < 2^-1021 (ln_half)",
     "k1": "x < 2^-1021 (ln_half)",
     "k1e": "x < 2^-1021 (ln_half)",
-    "kn": "x < 2^-1021 (ln_half); x <= the series overflow test (n = 2..31); x < where exp(x) K_n(x) overflows "
-          "(the rescaled recurrence), per order from inputs/switch_points.yaml",
+    "kn": "x > 2 or n > 31 (the recurrence from k0e, k1e: xsf's series is kept only for x <= 2, n <= 31, "
+          "lib.rs:101); x < 2^-1021 (ln_half); x <= the series overflow test (n = 2..31), per order from "
+          "inputs/switch_points.yaml",
+    "expn": "n > 50 (the large-n expansion no longer stops on a small term, xsf/expn.rs:9-12)",
     "y1": "0 < x <= 2^-1024 (-(2/pi)/x)",
     "yn": "0 < x <= 2^-1024 (through y1); 0 < x <= where the recurrence's last step overflows (rescaled by 2^-64; "
           "per order from inputs/switch_points.yaml)",
     "lambertw0": "z - Z0 < 2^-8 (branch_sqrt), z = Z0",
-    "lambertwm1": "z - Z0 < 2^-9 (branch_sqrt), z = Z0",
+    "lambertwm1": "z - Z0 < 2^-9 (branch_sqrt), z = Z0; x = ±0 (-inf, lib.rs:1195)",
     "exprel": f"x > {SW['exprel']!r} (expm1 overflows: e^x in two halves)",
     "shi": f"|x| > {SW['cosh']!r} (cosh overflows: e^x/2 in two halves)",
     "chi": f"|x| > {SW['cosh']!r} (cosh overflows: e^x/2 in two halves)",
@@ -86,12 +88,12 @@ def fixed_mask(name: str, order, x: np.ndarray) -> np.ndarray | None:
         if name in ("k0", "k0e", "k1", "k1e"):
             return x < 2.0**-1021
         if name == "kn":
-            m = x < 2.0**-1021
+            m = (x > 2.0) | (order > 31) | (x < 2.0**-1021)
             if order in SW["kn_guard"]:
                 m |= x <= SW["kn_guard"][order]
-            if order in SW["kn_rescale"]:
-                m |= x < SW["kn_rescale"][order]
             return m
+        if name == "expn":
+            return np.full(x.shape, order > 50)
         if name == "y1":
             return (x > 0) & (x <= 2.0**-1024)
         if name == "yn":
@@ -101,7 +103,8 @@ def fixed_mask(name: str, order, x: np.ndarray) -> np.ndarray | None:
             return m
         if name in ("lambertw0", "lambertwm1"):
             lim = 2.0**-8 if name == "lambertw0" else 2.0**-9
-            return (x >= Z0) & (x - Z0 < lim)
+            m = (x >= Z0) & (x - Z0 < lim)
+            return m | (x == 0.0) if name == "lambertwm1" else m
         if name == "exprel":
             return x > SW["exprel"]
         if name in ("shi", "chi"):
