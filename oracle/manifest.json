@@ -1,11 +1,11 @@
 {
  "protocol_version": 1,
  "campaign": {
-  "commit": "2a30d1d495abd85956043391824203774bef0cde",
+  "commit": "10b88e49cd229d0720e40c01478f6ee804f696ca",
   "dirty": false
  },
  "measured_pin": "d34c3173923df53d115118290fc74cd097905874",
- "inputs_manifest_sha256": "8f4620b2386662eb49d95f2ff1f0567717711b6359b2dfd904affa3b9029c0a4",
+ "inputs_manifest_sha256": "a1366cb0447c20e9b20b310404318d1a8b2f6a87c69b0ab5fc6549030e72e61e",
  "versions": {
   "python": "3.12.16",
   "python_flint": "0.9.0",
@@ -18,35 +18,35 @@
   "pyyaml": "6.0.4",
   "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.35"
  },
- "cpu_arb_s": 14448.2,
- "cpu_mpfr_s": 5116.8,
- "points": 145100132,
+ "cpu_arb_s": 14452.5,
+ "cpu_mpfr_s": 5118.4,
+ "points": 145102280,
  "unresolved": 0,
- "mpfr_compared": 48522825,
+ "mpfr_compared": 48524450,
  "mpfr_disagree": 0,
  "last_run": {
   "campaign": {
-   "commit": "2a30d1d495abd85956043391824203774bef0cde",
+   "commit": "10b88e49cd229d0720e40c01478f6ee804f696ca",
    "dirty": false
   },
   "workers": 6,
-  "wall_s": 71.1,
-  "cpu_arb_s": 312.5,
-  "cpu_mpfr_s": 93.4,
-  "children_maxrss_mb": 1151.7,
-  "points": 1767391,
+  "wall_s": 4.6,
+  "cpu_arb_s": 7.2,
+  "cpu_mpfr_s": 2.1,
+  "children_maxrss_mb": 61.2,
+  "points": 13964,
   "unresolved": 0,
-  "mpfr_compared": 593287,
+  "mpfr_compared": 3929,
   "mpfr_disagree": 0,
-  "files_computed": 115,
-  "files_reused": 293,
+  "files_computed": 15,
+  "files_reused": 393,
   "point_reuse": {
    "archive_inputs": "inputs/data/v2-c6a6284",
    "archive_oracle": "oracle/data/v2-c6a6284",
-   "files": 115,
-   "points_reused": 68535603,
-   "points_computed": 1734756,
-   "points_checked": 32635,
+   "files": 15,
+   "points_reused": 231092,
+   "points_computed": 2148,
+   "points_checked": 11816,
    "check_mismatch": 0,
    "note": "points = computed + checked (the check recomputes reused points); this run's cpu_arb_s, cpu_mpfr_s and mpfr_compared cover both; the per-file t_*_s and mpfr_compared are over the whole file (the reused records keep their old costs), t_*_s_run and mpfr_compared_run this run's"
   }
@@ -169,6 +169,60 @@
     "files_computed": 136,
     "files_reused": 272
    }
+  },
+  {
+   "protocol_version": 1,
+   "campaign": {
+    "commit": "2a30d1d495abd85956043391824203774bef0cde",
+    "dirty": false
+   },
+   "measured_pin": "d34c3173923df53d115118290fc74cd097905874",
+   "inputs_manifest_sha256": "8f4620b2386662eb49d95f2ff1f0567717711b6359b2dfd904affa3b9029c0a4",
+   "versions": {
+    "python": "3.12.16",
+    "python_flint": "0.9.0",
+    "flint": "3.6.0",
+    "gmpy2": "2.3.2",
+    "mpfr": "MPFR 4.2.2",
+    "gmp": "GMP 6.3.0",
+    "numpy": "2.5.5",
+    "mpmath": "1.4.1",
+    "pyyaml": "6.0.4",
+    "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.35"
+   },
+   "cpu_arb_s": 14448.2,
+   "cpu_mpfr_s": 5116.8,
+   "points": 145100132,
+   "unresolved": 0,
+   "mpfr_compared": 48522825,
+   "mpfr_disagree": 0,
+   "last_run": {
+    "campaign": {
+     "commit": "2a30d1d495abd85956043391824203774bef0cde",
+     "dirty": false
+    },
+    "workers": 6,
+    "wall_s": 71.1,
+    "cpu_arb_s": 312.5,
+    "cpu_mpfr_s": 93.4,
+    "children_maxrss_mb": 1151.7,
+    "points": 1767391,
+    "unresolved": 0,
+    "mpfr_compared": 593287,
+    "mpfr_disagree": 0,
+    "files_computed": 115,
+    "files_reused": 293,
+    "point_reuse": {
+     "archive_inputs": "inputs/data/v2-c6a6284",
+     "archive_oracle": "oracle/data/v2-c6a6284",
+     "files": 115,
+     "points_reused": 68535603,
+     "points_computed": 1734756,
+     "points_checked": 32635,
+     "check_mismatch": 0,
+     "note": "points = computed + checked (the check recomputes reused points); this run's cpu_arb_s, cpu_mpfr_s and mpfr_compared cover both; the per-file t_*_s and mpfr_compared are over the whole file (the reused records keep their old costs), t_*_s_run and mpfr_compared_run this run's"
+    }
+   }
   }
  ],
  "files": [
@@ -262,7 +316,7 @@
    "output": "oracle/data/R/j0.df64.npy",
    "sha256": "f044869ff9dbe14ab0dd318694c38c7414b630fa31d399c7fa4fad267bd9a605",
    "input_sha256": "23d83f92ef40b2d7cffcf31dc7062ed203a917c6cacdd56fb4bba7fc0755b92f",
-   "reused": false
+   "reused": true
   },
   {
    "count": 1048576,
@@ -354,7 +408,7 @@
    "output": "oracle/data/R/j1.df64.npy",
    "sha256": "1e6049536b7465912396653383c1758e107615961c2503f42ea83a62ee32913b",
    "input_sha256": "6105e9808e37e706f5d23447fe998c9489cc0fd9304a440f52ff667db26667f8",
-   "reused": false
+   "reused": true
   },
   {
    "count": 1048576,
@@ -439,7 +493,7 @@
    "output": "oracle/data/R/y0.df64.npy",
    "sha256": "de64df01b647c53aaccb969536696dcc1e1417506ff2d6fc2ae96e137a233531",
    "input_sha256": "1266e138333ab44659a26cf2e4e761983004da7b3979ae61308d10e0fa2b34e2",
-   "reused": false
+   "reused": true
   },
   {
    "count": 1048576,
@@ -524,7 +578,7 @@
    "output": "oracle/data/R/y1.df64.npy",
    "sha256": "cfa51d7e310a5bd70938188d3a3cc1465def331d86dc51d2a7cd450499661bb0",
    "input_sha256": "d6c067d3b556ff189d6f6fc49d1fe9dbb76fe169dfbe5c28026cdd9570d3136c",
-   "reused": false
+   "reused": true
   },
   {
    "count": 1048576,
@@ -604,7 +658,7 @@
    "output": "oracle/data/R/i0.df64.npy",
    "sha256": "68a8c25e0892b4d2a40b95dd2596ddfeaecb7c3d52222fed3cb08687e03d5fc1",
    "input_sha256": "e63e2dee69210652b042f81f4bbc8674c6137689746c6824068539dcc439a2f6",
-   "reused": false
+   "reused": true
   },
   {
    "count": 1048576,
@@ -683,7 +737,7 @@
    "output": "oracle/data/R/i1.df64.npy",
    "sha256": "ccec2a311301c3483d5cc3bb3ce187dbb4f2d81a521ecc5dd5298ca82704a164",
    "input_sha256": "ac001f4874c0e2379ae32ad07f5af3aed1c39ab10272d1d1d843d856f2a7c0e4",
-   "reused": false
+   "reused": true
   },
   {
    "count": 1048576,
@@ -761,7 +815,7 @@
    "output": "oracle/data/R/i0e.df64.npy",
    "sha256": "f7ee3ca43aa5c40cafa248d5ef3188410e7c1b4c1207accb4bce6456034b0f9d",
    "input_sha256": "111e2b44f11b824eb3c00eda2dabb1ced433420d85ed86562f33b347952b75f5",
-   "reused": false
+   "reused": true
   },
   {
    "count": 1048576,
@@ -837,7 +891,7 @@
    "output": "oracle/data/R/i1e.df64.npy",
    "sha256": "b08cb1f5440263305672e7c64d8fc34e4a98842fe7aa5673efa88883b9e1ff47",
    "input_sha256": "3a85ea8a1bcea46364d11c2a277c1efde823b3e4545537456e5c56bf2bf5163c",
-   "reused": false
+   "reused": true
   },
   {
    "count": 1048576,
@@ -914,7 +968,7 @@
    "output": "oracle/data/R/k0.df64.npy",
    "sha256": "a34a5cce66e77c73f35e51c488735ee61078794ccc515f607eede7ba660eab8e",
    "input_sha256": "e059ee73297e889e874cb6ea04ca335fba9dcba51e2a58aa47be42bf39957ce0",
-   "reused": false
+   "reused": true
   },
   {
    "count": 1048576,
@@ -990,7 +1044,7 @@
    "output": "oracle/data/R/k1.df64.npy",
    "sha256": "b7e9d9b2b207581526e4d3125d8ef769daa9583e7a3f3eaf23cf7eecf6e0ba5b",
    "input_sha256": "d313bf38b274dbde073cfccb6cee0c9aa5640cffcf85d97a89fc713822726efc",
-   "reused": false
+   "reused": true
   },
   {
    "count": 1048576,
@@ -1067,7 +1121,7 @@
    "output": "oracle/data/R/k0e.df64.npy",
    "sha256": "26591d0f55a70a3cbf8a850132998b55a349da26649135ec50a0806fff37271a",
    "input_sha256": "21d97d642f43ede02e94b4abd703ddc729891c9655cb2ae7cee3626c87f77fdf",
-   "reused": false
+   "reused": true
   },
   {
    "count": 1048576,
@@ -1142,7 +1196,7 @@
    "output": "oracle/data/R/k1e.df64.npy",
    "sha256": "9dd2cf3f2b3ce145870f6f50af7afd61ba1394c79bfcbffaa0c521ee163aedeb",
    "input_sha256": "c7681faf5620296a9d107cae1b8aea8be00982bb1bab9bb376f7ed99f8caef88",
-   "reused": false
+   "reused": true
   },
   {
    "count": 1048576,
@@ -1219,7 +1273,7 @@
    "output": "oracle/data/R/kn.n0.df64.npy",
    "sha256": "05885357b2982ca4d8716c5a7ec900dea5ad78bea8d4619cab718984d98c8a07",
    "input_sha256": "0824cd1f8665a46cce4de5c46fff86ad59b08fc89d8e7c80b73e81113da9aa13",
-   "reused": false
+   "reused": true
   },
   {
    "count": 1048576,
@@ -1295,7 +1349,7 @@
    "output": "oracle/data/R/kn.n1.df64.npy",
    "sha256": "3a8fc94e62c9c2419cff2133996f60b42a82e9c012bfaa0243cec657469c7c1d",
    "input_sha256": "f20f365369013a6821c109d3f0186b666905bc0e8b66bcbc7c94bed8e68201e3",
-   "reused": false
+   "reused": true
   },
   {
    "count": 1048576,
@@ -1371,7 +1425,7 @@
    "output": "oracle/data/R/kn.n2.df64.npy",
    "sha256": "acb9bfff8e58e205aed0b35ff0562be3f915ba94b1ccdec135ad5adb1f416ee5",
    "input_sha256": "7c50c05490bcdeea881c055586d16baa4ca09e91a7fef4be64221c975461ec36",
-   "reused": false
+   "reused": true
   },
   {
    "count": 1048576,
@@ -1447,7 +1501,7 @@
    "output": "oracle/data/R/kn.n3.df64.npy",
    "sha256": "08678a38f23ba3421c375a3fb55db070b9c4b9695a7510b568c3d81331c85369",
    "input_sha256": "9559ebe4879d95ac4e692a4eb49f9698d8dac8abb305562aeca70926b8d591c0",
-   "reused": false
+   "reused": true
   },
   {
    "count": 1048576,
@@ -1523,7 +1577,7 @@
    "output": "oracle/data/R/kn.n5.df64.npy",
    "sha256": "8e57908777ce07cc4ba183b07cf2394f8b134c1e99aa6081eb1e1d8b280ba112",
    "input_sha256": "1da332f4365537eada72c50d2c8074fd23bfa1091313555e2fb7727850c1e5bd",
-   "reused": false
+   "reused": true
   },
   {
    "count": 1048576,
@@ -1599,7 +1653,7 @@
    "output": "oracle/data/R/kn.n10.df64.npy",
    "sha256": "2ac549f8d16db9084d926c026c0725775f9fca27dcc3289fb3c65d42012269fe",
    "input_sha256": "e840ab3ee695ff440ac16905bd803139f4e4fb0fc8055a79c04aee8b52a837c4",
-   "reused": false
+   "reused": true
   },
   {
    "count": 1048576,
@@ -1675,7 +1729,7 @@
    "output": "oracle/data/R/kn.n20.df64.npy",
    "sha256": "e45c8eaa65042704c9058205394cdfece95d9805f508a2ed16fcac05d3ea884b",
    "input_sha256": "df4425f481fa736240137d3588ba4e27295d41d2a024053adce2926010cc7c58",
-   "reused": false
+   "reused": true
   },
   {
    "count": 1048576,
@@ -1751,7 +1805,7 @@
    "output": "oracle/data/R/kn.n31.df64.npy",
    "sha256": "839df6d8c7c6fd475eea5419493a186c90daa925032076272ee73603ea51279b",
    "input_sha256": "31e780499bedd6393bf72e531d52d089e20a486fe29d2a37daa11469b9e8b161",
-   "reused": false
+   "reused": true
   },
   {
    "count": 1048576,
@@ -1827,7 +1881,7 @@
    "output": "oracle/data/R/kn.n32.df64.npy",
    "sha256": "8f205fffb02c657552e47953afb6935be3cc573aa8d030a83855dd07465d92ea",
    "input_sha256": "e5c58e302a9961ac91b9613b2c8e18df05d67c9ea94feadd155cbd2140968b08",
-   "reused": false
+   "reused": true
   },
   {
    "count": 1048576,
@@ -1903,7 +1957,7 @@
    "output": "oracle/data/R/kn.n50.df64.npy",
    "sha256": "8930922e41068a3e5a2cd95c80e657b9225f4058837b142ceae8d2ef91870c59",
    "input_sha256": "0b83aaa29ed08e7cdd1d2414bcf8d0aa236386af31992d4419ebb864a32cce9a",
-   "reused": false
+   "reused": true
   },
   {
    "count": 1048576,
@@ -1979,7 +2033,7 @@
    "output": "oracle/data/R/kn.n51.df64.npy",
    "sha256": "ec9ee5785f19f87dd7003306d3a5e9380449e2d39c4f005f5e9a84bf284d2628",
    "input_sha256": "db6dd48b2d724c4e9278389c63ebb48cd0da296e4cedb1cb0ca7bcbcd10cac59",
-   "reused": false
+   "reused": true
   },
   {
    "count": 1048576,
@@ -2055,7 +2109,7 @@
    "output": "oracle/data/R/kn.n100.df64.npy",
    "sha256": "889c038ec2bb97998904e546b57615bde01abac87ab29cc38a94ca294e7d7a72",
    "input_sha256": "72da58c75c057b9b8426c95683d2ae917b8370a7fd3cd206d572de23802444a2",
-   "reused": false
+   "reused": true
   },
   {
    "count": 1048576,
@@ -2131,7 +2185,7 @@
    "output": "oracle/data/R/kn.n200.df64.npy",
    "sha256": "351118b545549cd0fa3fc513a503dd814120eda8360286c50741ab8c7a526b59",
    "input_sha256": "839ea9db13b79d1e32988c3046dbfcf3e449f251eab21c1abaed6515e643ea11",
-   "reused": false
+   "reused": true
   },
   {
    "count": 1048576,
@@ -2207,7 +2261,7 @@
    "output": "oracle/data/R/kn.n500.df64.npy",
    "sha256": "6e614b5908a230c3d41bbfd8581d171351a529828a97a46df03550637d2eb1dd",
    "input_sha256": "d209f6caa8a69ff08f2006922a7d6dac7f4441f6e9412c7be76dd74b7be3e852",
-   "reused": false
+   "reused": true
   },
   {
    "count": 1048576,
@@ -2283,7 +2337,7 @@
    "output": "oracle/data/R/kn.n1000.df64.npy",
    "sha256": "ab72f5e7b8a7bf46e5e189197329923dabe90e699d5de8d8361ba57877f4d857",
    "input_sha256": "4a3f2fc4c26324494d4da4dd52bf04cee1552c5079cf29c4889434a98544c6ab",
-   "reused": false
+   "reused": true
   },
   {
    "count": 1048576,
@@ -2368,7 +2422,7 @@
    "output": "oracle/data/R/yn.n0.df64.npy",
    "sha256": "0bd463b3fb66baa52b7e1ec41ac5d6f6bdeffe8d8f6b415f3c54069ef5b5fc40",
    "input_sha256": "26e13c4d96f00908136f46e462a84cc6479071646ccd9a7d70465a883c3498ff",
-   "reused": false
+   "reused": true
   },
   {
    "count": 1048576,
@@ -2453,7 +2507,7 @@
    "output": "oracle/data/R/yn.n1.df64.npy",
    "sha256": "f3160f41d0e841058cec4eaa56668746c6b7297d825f9a2b9cfc4dc2e8b7269f",
    "input_sha256": "cf989caedd59f19515446755b9e543fb4e52ba8d9be0491167a4f3a8973f8f05",
-   "reused": false
+   "reused": true
   },
   {
    "count": 1048576,
@@ -2538,7 +2592,7 @@
    "output": "oracle/data/R/yn.n2.df64.npy",
    "sha256": "355f3bbd4c9aa814f7178114e57ea09af6035994f4c47bf3b4d90a1fd7d0abc6",
    "input_sha256": "62da7d20c3808a6ab7213ec095cd1b4d519c64decc97fe0b149fd1d6adff4437",
-   "reused": false
+   "reused": true
   },
   {
    "count": 1048576,
@@ -2623,7 +2677,7 @@
    "output": "oracle/data/R/yn.n3.df64.npy",
    "sha256": "eec41c17f330dfe4edd9acb77ee35323dafc1585469ad9df265e048d1a5e84f9",
    "input_sha256": "a46cbd843abaa28fc9fff935ccdec1b349e30fc39b1622cf322ca658c403e355",
-   "reused": false
+   "reused": true
   },
   {
    "count": 1048576,
@@ -2708,7 +2762,7 @@
    "output": "oracle/data/R/yn.n5.df64.npy",
    "sha256": "4155704725ea06ff8ed967941a7ae3722916c1e64d07671d7998e9b69dd437a4",
    "input_sha256": "a07eb2614e7124bbe4eb658338072d51b9d1f9dedb7c20bf1fee110d25ffeea3",
-   "reused": false
+   "reused": true
   },
   {
    "count": 1048576,
@@ -2793,7 +2847,7 @@
    "output": "oracle/data/R/yn.n10.df64.npy",
    "sha256": "4fe2e35c565c15028d1dc3883f699215fa9d930f4cab61b275b1519b5ebf9255",
    "input_sha256": "05229b41d3baae3b5f6421ea1624e1c0ce3268c6fb52024c15a203b15ba39d79",
-   "reused": false
+   "reused": true
   },
   {
    "count": 1048576,
@@ -2878,7 +2932,7 @@
    "output": "oracle/data/R/yn.n20.df64.npy",
    "sha256": "30ac36fc65f01e7f31d6acf1666316c82d4cd75a47ef28f439b1c52bacc89daf",
    "input_sha256": "334c3e4ab3972807e2cabcd725e397a845a3d65551a9ca3cccdd1614aee23196",
-   "reused": false
+   "reused": true
   },
   {
    "count": 1048576,
@@ -2963,7 +3017,7 @@
    "output": "oracle/data/R/yn.n31.df64.npy",
    "sha256": "50c1cc58edbdb8fca03a5b19854af0e2bdc698dc612325d9284531913b5b3144",
    "input_sha256": "99e2aa578e06d5ace09791b95ea11e9389254c59665aae1470f12813f846c574",
-   "reused": false
+   "reused": true
   },
   {
    "count": 1048576,
@@ -3048,7 +3102,7 @@
    "output": "oracle/data/R/yn.n32.df64.npy",
    "sha256": "8f4fad7782c898ff74c556328fa06df4d6377bb3f8d20c1abd7c816ed3e57468",
    "input_sha256": "a1c3d9f3e538ee89e58a313835300c51ca28d352263f677208dfd6fef4fad791",
-   "reused": false
+   "reused": true
   },
   {
    "count": 1048576,
@@ -3133,7 +3187,7 @@
    "output": "oracle/data/R/yn.n50.df64.npy",
    "sha256": "34138e5a3414ccc4519f93b2e954b307896c8c7a4da4efcd43fc5bb49839553d",
    "input_sha256": "49698015535d3c8e68cf0a22b9fc6c905fd72f98b45621b29f178f09a2764586",
-   "reused": false
+   "reused": true
   },
   {
    "count": 1048576,
@@ -3218,7 +3272,7 @@
    "output": "oracle/data/R/yn.n51.df64.npy",
    "sha256": "f23fa7c493a5d3e6ba3ac61576c7ff928ac55e1f573becc4e6dff6ddaf57f6cc",
    "input_sha256": "71669370fedb3cfbe37ad401ec994c49c2a00ec68e6c568edab558b5abaae2d1",
-   "reused": false
+   "reused": true
   },
   {
    "count": 1048576,
@@ -3303,7 +3357,7 @@
    "output": "oracle/data/R/yn.n100.df64.npy",
    "sha256": "b1b6712f31bc172a0558d4e0a21a4095bfd80031391b0a71332ff14ea9772a46",
    "input_sha256": "cf8b49af39fa6c3a7cbdc5c7bd2ec9e5416b0fd4fde67d21e4af108ec61f2436",
-   "reused": false
+   "reused": true
   },
   {
    "count": 1048576,
@@ -3397,7 +3451,7 @@
    "output": "oracle/data/R/yn.n200.df64.npy",
    "sha256": "0c92d69f854c7ba254d8f9aa7b0b1a8b29924e269a9d26db3e43a9d423e2afcf",
    "input_sha256": "7451a11972ccf2729f0eb1dc9c5c4d908a3d6fcec8ba2dc6a8fdca3da24c2171",
-   "reused": false
+   "reused": true
   },
   {
    "count": 1048576,
@@ -3493,7 +3547,7 @@
    "output": "oracle/data/R/yn.n500.df64.npy",
    "sha256": "eaa3da4529ca8c5b894f0f570725a1747a9810c2a2dc5b8e4ab6936d5fc8b8d1",
    "input_sha256": "674600692a2d8400ee8035fecb877769d5b3f6d4b974401eb3f9f4086fa9a295",
-   "reused": false
+   "reused": true
   },
   {
    "count": 1048576,
@@ -3591,7 +3645,7 @@
    "output": "oracle/data/R/yn.n1000.df64.npy",
    "sha256": "c04ae7444ceda8c82c82fbd5c53feb7b75dfe3bde6da630a80de8bc24dc5c283",
    "input_sha256": "ae293ccf5bf4aec0271b0dac2f995b4a0db15eea69f5fc3e8b49a8a12915f8ce",
-   "reused": false
+   "reused": true
   },
   {
    "count": 1048576,
@@ -3677,7 +3731,7 @@
    "output": "oracle/data/R/exp1.df64.npy",
    "sha256": "f9e4a1d448815f70a2f902fe7f59bb775000799245892477c8550423610f8dba",
    "input_sha256": "9bd06d17cebaab87b83692f0d676181a86ccbbec34b7eb0645d8f4d7679f7989",
-   "reused": false
+   "reused": true
   },
   {
    "count": 1048576,
@@ -3763,7 +3817,7 @@
    "output": "oracle/data/R/expi.df64.npy",
    "sha256": "900c9c115a8419ae22fe7d1b71806e9d064a2541476f2038c4a12a6dc92f7174",
    "input_sha256": "5a07f37070cf41235a72f9d524edbcc2c2e997aa50dc7f866abe749923c73852",
-   "reused": false
+   "reused": true
   },
   {
    "count": 1048576,
@@ -3841,7 +3895,7 @@
    "output": "oracle/data/R/scaled_exp1.df64.npy",
    "sha256": "1bd70c4732b7651fd80374f335ecf13697d2e4c6d35fae0bfc00af6905857546",
    "input_sha256": "24dce0843e78d119a18d3adff2b53e7bc969b869e192c8929513fad53bb33e32",
-   "reused": false
+   "reused": true
   },
   {
    "count": 1048576,
@@ -3918,7 +3972,7 @@
    "output": "oracle/data/R/expn.n0.df64.npy",
    "sha256": "8d9187cacfa955d93d0c078ee79be958fcc9983f61aa01dfb791c9b622f69ba5",
    "input_sha256": "e268d371c703e518dc3ed651efcccada4f052cdde694cbc437319d5bff1ad416",
-   "reused": false
+   "reused": true
   },
   {
    "count": 1048576,
@@ -4004,7 +4058,7 @@
    "output": "oracle/data/R/expn.n1.df64.npy",
    "sha256": "12f60371c86623251bbd3e5ac288e5d16e474353fda14ae3fc2bc3313284b8f4",
    "input_sha256": "be8c06ae351e18438740299ff3bec6e5f20e49a88c6daa08eaeac99de672aa93",
-   "reused": false
+   "reused": true
   },
   {
    "count": 1048576,
@@ -4082,7 +4136,7 @@
    "output": "oracle/data/R/expn.n2.df64.npy",
    "sha256": "5673919a20415173f85b45ca0cd2704641c2841c36fb2ee75a66a437a4976da8",
    "input_sha256": "15aa27a4d875852ededf7f316d92bbe613325af2f42ad0a7e824230cd824483a",
-   "reused": false
+   "reused": true
   },
   {
    "count": 1048576,
@@ -4160,7 +4214,7 @@
    "output": "oracle/data/R/expn.n3.df64.npy",
    "sha256": "334b0b52930c6fb2e8897d37e33c29d8e2c1df4600ba66f70c7be67a47a3108e",
    "input_sha256": "5e2201864db5208dd6dc864b019150140646bd328328800327c692edc33131e5",
-   "reused": false
+   "reused": true
   },
   {
    "count": 1048576,
@@ -4238,7 +4292,7 @@
    "output": "oracle/data/R/expn.n5.df64.npy",
    "sha256": "1f4fa6fd85d66682c68b593ab4617e29a87f600f55d0952bb2269ff3616e7d7e",
    "input_sha256": "279654293206ef7aa44880bc7a36cd72c1822a7b3d1c258ff8346f63c97d4279",
-   "reused": false
+   "reused": true
   },
   {
    "count": 1048576,
@@ -4314,7 +4368,7 @@
    "output": "oracle/data/R/expn.n10.df64.npy",
    "sha256": "34ddaf0f87d22574147e2ad3b154fd6c3e0177f35e7dfde0477ca3af3af63b66",
    "input_sha256": "227dce0c2421bdc884d3763458f1722d935fd4672bf563942fec53043811a65f",
-   "reused": false
+   "reused": true
   },
   {
    "count": 1048576,
@@ -4390,7 +4444,7 @@
    "output": "oracle/data/R/expn.n20.df64.npy",
    "sha256": "dcbdd4d2ee27896f67346e63a51cba98707e88078a8e3a467da0f6223e58b35b",
    "input_sha256": "6d8a52d06b1a21c26481390c465b640415ff5ca745fd4244e0e38e5ad759cd3d",
-   "reused": false
+   "reused": true
   },
   {
    "count": 1048576,
@@ -4466,7 +4520,7 @@
    "output": "oracle/data/R/expn.n31.df64.npy",
    "sha256": "c93c0adbd3c84ede2e7bea6102856bf560ddac757ce8af559187fdfc6730ed6e",
    "input_sha256": "576701e1ca36e2984b1db81363659e4b3e107809eee3dbfae08b115b76b22da4",
-   "reused": false
+   "reused": true
   },
   {
    "count": 1048576,
@@ -4542,7 +4596,7 @@
    "output": "oracle/data/R/expn.n32.df64.npy",
    "sha256": "323a012af179444ea312d607bcdecfe7eb0a648bc6b37c5793435619f384b8a8",
    "input_sha256": "ac499a86ab78ed954b4c98b6c35d71557501824a12d2491eeb10c84f3daec6d0",
-   "reused": false
+   "reused": true
   },
   {
    "count": 1048576,
@@ -4618,7 +4672,7 @@
    "output": "oracle/data/R/expn.n50.df64.npy",
    "sha256": "8be96e5cf04cb334fc19d401c27e0498441fcd9bdb1d162162016b78b0e61e13",
    "input_sha256": "dc0592b64ee9a45b7dc7e42f40b7491bf93c82a54a5dda6092cb463300aa65fa",
-   "reused": false
+   "reused": true
   },
   {
    "count": 1048576,
@@ -4694,7 +4748,7 @@
    "output": "oracle/data/R/expn.n51.df64.npy",
    "sha256": "e742f4ec699533ccf33057ce7413a11ecb4a98045bee980feaa0147555e77b36",
    "input_sha256": "d5d3cc8b9d4f9429347eb669c0198d655c2ee48bac562ef789e499453c00dcee",
-   "reused": false
+   "reused": true
   },
   {
    "count": 1048576,
@@ -4770,7 +4824,7 @@
    "output": "oracle/data/R/expn.n100.df64.npy",
    "sha256": "98e0f76e304a65e81e2c5bea58b9807124d0ce852ab01157fd324d5f2936c8eb",
    "input_sha256": "670e1123ad6cc7e4d1203bdc619ae64c6d506340f1bcc7a6b8290048ebbc7f52",
-   "reused": false
+   "reused": true
   },
   {
    "count": 1048576,
@@ -4846,7 +4900,7 @@
    "output": "oracle/data/R/expn.n200.df64.npy",
    "sha256": "1613e88202dfa243e6c503440c9b7672a89c4489a774ce70b9f26c1f316dccad",
    "input_sha256": "fce1f90045b4e658d150ffd6cc082daf79c21fb89ffe1a08835888a94ba5ba97",
-   "reused": false
+   "reused": true
   },
   {
    "count": 1048576,
@@ -4922,7 +4976,7 @@
    "output": "oracle/data/R/expn.n500.df64.npy",
    "sha256": "1f757f58ccab002c87c78f5f24fefbb01009278e81762bb7b39c241825d2d053",
    "input_sha256": "df13001ad0cf583bb8e6686728129a0e71a33da22102aecfcfaa1cbc3eed8e74",
-   "reused": false
+   "reused": true
   },
   {
    "count": 1048576,
@@ -4998,7 +5052,7 @@
    "output": "oracle/data/R/expn.n1000.df64.npy",
    "sha256": "d185b48bdd615e822426a6e1ef7a2af29025d2e8f326c2b7b5b3b5a9cff91062",
    "input_sha256": "f42651db3992be9ec99e4f781a3099c6add5f29935ea56a87913c4b7591450da",
-   "reused": false
+   "reused": true
   },
   {
    "count": 1048576,
@@ -5072,7 +5126,7 @@
    "output": "oracle/data/R/si.df64.npy",
    "sha256": "47f378cf0cdb84be3c7a392ec7c659d37c48616c50f95b7f182b5914aaf7f4d5",
    "input_sha256": "1dd5caf326a6e7491b4ba9f1b937bfe53003b84153949b47b3b9a723f1724edb",
-   "reused": false
+   "reused": true
   },
   {
    "count": 1048576,
@@ -5145,7 +5199,7 @@
    "output": "oracle/data/R/ci.df64.npy",
    "sha256": "04dbbf2f8da45b85e8d67c550c660110fcf719f55ca53115d6db8d69fcc61592",
    "input_sha256": "82294052cd4c8e0845a39c28ee1d62b9b3d4928783352ed4f81369fef4488802",
-   "reused": false
+   "reused": true
   },
   {
    "count": 1048576,
@@ -5222,7 +5276,7 @@
    "output": "oracle/data/R/shi.df64.npy",
    "sha256": "25097133e289d8d90a6e8c1b0463cb93328bd86cc84733af1968f14425f9d67f",
    "input_sha256": "e632c4b4e33ef43ac0533c28fc1e9e714364a3956110ca0214566041606f8837",
-   "reused": false
+   "reused": true
   },
   {
    "count": 1048576,
@@ -5298,7 +5352,7 @@
    "output": "oracle/data/R/chi.df64.npy",
    "sha256": "34ecd48e7190f1d87640fb23fe58ceecd0fb972732924e4efa4729cd94fb0aac",
    "input_sha256": "227a45ff7d48fa1b83bb4a8c22e9fe5bfae295269041278ba428a1188bc30034",
-   "reused": false
+   "reused": true
   },
   {
    "count": 1048576,
@@ -5381,7 +5435,7 @@
    "output": "oracle/data/R/spence.df64.npy",
    "sha256": "c9f5337e87ca6e62099bef0bd2579b6f555c2f2f5858873ac9fb86d2eb25b910",
    "input_sha256": "ac609c343ba5ca26f56a884a5aa989c68566fa6187978d41cd07d3985f2d3f95",
-   "reused": false
+   "reused": true
   },
   {
    "count": 1048576,
@@ -5460,7 +5514,7 @@
    "output": "oracle/data/R/exprel.df64.npy",
    "sha256": "0ba69ac4a7ace1b5f8281e38daf1d750d2e1ccfa95504a5d192abe43ad185795",
    "input_sha256": "0f756600b131c339639edc26b53e4c21b7cde39d44d2edc65c85802e98f71e00",
-   "reused": false
+   "reused": true
   },
   {
    "count": 1048576,
@@ -5534,7 +5588,7 @@
    "output": "oracle/data/R/lambertw0.df64.npy",
    "sha256": "fab2ebc8ba2633a25285ff353eb7911ab9a834fc97aacfcc304b861e5aea328c",
    "input_sha256": "19bdab1bbe4d2b181c600b1883d86dbbb7c49a1ce82c01555b64f891459744a3",
-   "reused": false
+   "reused": true
   },
   {
    "count": 1048576,
@@ -5831,7 +5885,7 @@
    "output": "oracle/data/B/y0.df64.npy",
    "sha256": "3931232437b3ae2c39ec989479ba3a98000bcd417c8defe5c4382898cce9256d",
    "input_sha256": "d6bcf4387b6edafd4ae2356fb43594550df2f0c7471aaaeb8b7149f31e94e569",
-   "reused": false
+   "reused": true
   },
   {
    "count": 5040,
@@ -5916,7 +5970,7 @@
    "output": "oracle/data/B/y1.df64.npy",
    "sha256": "2a48ca5ab7bba89a1487781f0013ab86ea8a2ca8c8ee9490a4d0bf8afcec919b",
    "input_sha256": "864ccac9901c3868b225477681648a3d2a1f9f27bd25bf79de944b5ff99c28c2",
-   "reused": false
+   "reused": true
   },
   {
    "count": 45,
@@ -6248,7 +6302,7 @@
    "output": "oracle/data/B/k0.df64.npy",
    "sha256": "66d133fe9375202d56229ea95043f4518a86585e04ca980c34ac521dc5f50b81",
    "input_sha256": "b92d31aedf432a2321e677c5ebccaeab2a3051b418a2654702902d3e293295d4",
-   "reused": false
+   "reused": true
   },
   {
    "count": 44,
@@ -6324,7 +6378,7 @@
    "output": "oracle/data/B/k1.df64.npy",
    "sha256": "39593cd96114b38f6cb5a1f6e7d6d911fb5e9282a927d79bde560fd31726369d",
    "input_sha256": "1135f747ffa7416a2a9caae4a26ad8bfff53d0e363dee4587de89673290d5844",
-   "reused": false
+   "reused": true
   },
   {
    "count": 23,
@@ -6399,7 +6453,7 @@
    "output": "oracle/data/B/k0e.df64.npy",
    "sha256": "88d90ac4087187e9a6dddcc47d7d9e1ff1e413e66472ff380c6902eae8d045ef",
    "input_sha256": "27810fa2a51fc4f27532ea9f47ba0e8c5ad601672570ca64e56587087c1e2cf6",
-   "reused": false
+   "reused": true
   },
   {
    "count": 31,
@@ -6475,7 +6529,7 @@
    "output": "oracle/data/B/k1e.df64.npy",
    "sha256": "02f2aa8b4910a829b7d12d191ea9e4a49072cf7c0b34345724b641f192bfc3b2",
    "input_sha256": "2ba7dc5fd2d1acd2c60a5ae81cfafcd03c3f20b5da167a425858164e881ae96c",
-   "reused": false
+   "reused": true
   },
   {
    "count": 39,
@@ -6551,7 +6605,7 @@
    "output": "oracle/data/B/kn.n0.df64.npy",
    "sha256": "7a0e4346054ebffbcc09efb8bfc899995e178db3ff623c794409a0821a08ca74",
    "input_sha256": "896e547c53f10bc2ebbc169797fa08449626da2409b6f9a61655188e73527043",
-   "reused": false
+   "reused": true
   },
   {
    "count": 44,
@@ -6627,7 +6681,7 @@
    "output": "oracle/data/B/kn.n1.df64.npy",
    "sha256": "2ef1cf713f8594dc0ba5980a42e5a716581c8ac41863e78c97fc6411da2040fb",
    "input_sha256": "1135f747ffa7416a2a9caae4a26ad8bfff53d0e363dee4587de89673290d5844",
-   "reused": false
+   "reused": true
   },
   {
    "count": 47,
@@ -6703,7 +6757,7 @@
    "output": "oracle/data/B/kn.n2.df64.npy",
    "sha256": "713ca440ad7751e5c29f84a2b4fc6c8ad6a602463b3af614329b081076dd8f4d",
    "input_sha256": "ba7eeae983c839d6ab51c3a41717beecec25e16a639dc01af7ad5c11d33c0a1e",
-   "reused": false
+   "reused": true
   },
   {
    "count": 44,
@@ -6778,7 +6832,7 @@
    "output": "oracle/data/B/kn.n3.df64.npy",
    "sha256": "d13465218859102ef2b8e73e3d11b56d8c032ab28ea89cca871b7b1c8255ce50",
    "input_sha256": "c69888a3b0792032a431f2ac932f2df0d09c473a256fe8ff2582dea46b436149",
-   "reused": false
+   "reused": true
   },
   {
    "count": 45,
@@ -6853,7 +6907,7 @@
    "output": "oracle/data/B/kn.n5.df64.npy",
    "sha256": "277bc064b175531b518bbd53fdc8e5ef305e489f277d8ab4a569f5b8bc11b47b",
    "input_sha256": "64b08656994e7047632f1aa02d653835c198962c59f92f341dfd9eed7e578906",
-   "reused": false
+   "reused": true
   },
   {
    "count": 44,
@@ -6928,7 +6982,7 @@
    "output": "oracle/data/B/kn.n10.df64.npy",
    "sha256": "6417bd41ca2bd2598ad9cd7c8f8d460fabe2fb36c8559845b029eae5650c8eca",
    "input_sha256": "b17be12c8d1be78a8db83ffdb90c2583f4f3acbe20fab60cb9efdf8243ba34b8",
-   "reused": false
+   "reused": true
   },
   {
    "count": 45,
@@ -7003,7 +7057,7 @@
    "output": "oracle/data/B/kn.n20.df64.npy",
    "sha256": "3c1b5272c1a7df2b6923643e9ff9a93eb5f338284b2596c4a960e4799f5e2a3f",
    "input_sha256": "3ca6abdab7b6fa45ce9accf464ed41f438cd7f58f4d8916272750e18b1932fe5",
-   "reused": false
+   "reused": true
   },
   {
    "count": 47,
@@ -7078,7 +7132,7 @@
    "output": "oracle/data/B/kn.n31.df64.npy",
    "sha256": "50383921ff11ee6f84b70e28981265e8c37b0fc7315ee4dca2b2819724665d52",
    "input_sha256": "39908c4f95d549a3da23cb8f63ea3c38cf9a8a99be8a61e50b257bed0b5caf62",
-   "reused": false
+   "reused": true
   },
   {
    "count": 47,
@@ -7153,7 +7207,7 @@
    "output": "oracle/data/B/kn.n32.df64.npy",
    "sha256": "9ccc874fc677a1cc1fedd26ad63934fa5b21fe6135582bb35b403bd15ad83d12",
    "input_sha256": "c557ff2cf8f8d40c1f14ee691703c2a9cb154a78f45cca74b53262c5eaebb931",
-   "reused": false
+   "reused": true
   },
   {
    "count": 47,
@@ -7228,7 +7282,7 @@
    "output": "oracle/data/B/kn.n50.df64.npy",
    "sha256": "96c67bf40d99d3b4cc9b6c30eb5112cdd3837b01788c37b21d485ef88c5d3107",
    "input_sha256": "604d7558b0580d2379af2442f32b6c56a7103a71ed8a51508dd88b5b2db0c4d1",
-   "reused": false
+   "reused": true
   },
   {
    "count": 47,
@@ -7303,7 +7357,7 @@
    "output": "oracle/data/B/kn.n51.df64.npy",
    "sha256": "fa3a3bd2e70affff330792c889a5f4b90d84497426c165ba58d545a83e369599",
    "input_sha256": "3585747b97965066cdbd40c6540d916f0343315be921ef8e4514617049be4baa",
-   "reused": false
+   "reused": true
   },
   {
    "count": 47,
@@ -7378,7 +7432,7 @@
    "output": "oracle/data/B/kn.n100.df64.npy",
    "sha256": "2d97f9ff90e35094b567df69cc8f9cca526576b66475bc1c7b272736e65c3fb7",
    "input_sha256": "bdd94848eb9ef33bce75a897d6f564375c36594fde202cb9dd1629d8aaf4a092",
-   "reused": false
+   "reused": true
   },
   {
    "count": 47,
@@ -7453,7 +7507,7 @@
    "output": "oracle/data/B/kn.n200.df64.npy",
    "sha256": "4e0e338ea44f13c243378a6eed717e614d4a988334ecc60970d835f88cf66704",
    "input_sha256": "31b6a6482d85ddb5ca14c4dd11d1419d704bcc0154299de4247a692da050e977",
-   "reused": false
+   "reused": true
   },
   {
    "count": 47,
@@ -7528,7 +7582,7 @@
    "output": "oracle/data/B/kn.n500.df64.npy",
    "sha256": "73811d4a856a4325d28a896da31a73a4e003bc6b8fb94010a5bc866e909642b3",
    "input_sha256": "89eedaed209554242dc5cc35f165f42533019596e0d95a456a55469043cf72a2",
-   "reused": false
+   "reused": true
   },
   {
    "count": 47,
@@ -7603,7 +7657,7 @@
    "output": "oracle/data/B/kn.n1000.df64.npy",
    "sha256": "c12d36818321cc8127929af8f71c1bbb4f655426cd50e3ed56fbf88a364f5647",
    "input_sha256": "8bab27a428abc358c4cad6817efe5f11cb11f61c69f9a0bc0c25142192d1e16f",
-   "reused": false
+   "reused": true
   },
   {
    "count": 41,
@@ -7687,7 +7741,7 @@
    "output": "oracle/data/B/yn.n0.df64.npy",
    "sha256": "09accd5cf4650bdb876e1a4c19c22f39fbcc86321544a3cc1bc97c37c8531a72",
    "input_sha256": "4b366aa4bbcc9ee3779b0e8d22790213f6952c0486aaa90cb296db1d6f7e8546",
-   "reused": false
+   "reused": true
   },
   {
    "count": 46,
@@ -7771,7 +7825,7 @@
    "output": "oracle/data/B/yn.n1.df64.npy",
    "sha256": "6b8adf17fad67ee10b83efb4819f0528cc32278aeb35a12794ea86064b680c3b",
    "input_sha256": "9b376999049fadc6098322cbaf999f56138b5f5ea32a4ead058c19125c6072e5",
-   "reused": false
+   "reused": true
   },
   {
    "count": 46,
@@ -7855,7 +7909,7 @@
    "output": "oracle/data/B/yn.n2.df64.npy",
    "sha256": "3b51b51d5dcb55b3cf5b0dd7e54ff62d624dd3075a90034d0424d89bba17574e",
    "input_sha256": "0f3c2e6b37c7387b853e13b7f2acb2898493dcfb7cc7b5eafec34147607e2ecf",
-   "reused": false
+   "reused": true
   },
   {
    "count": 46,
@@ -7939,7 +7993,7 @@
    "output": "oracle/data/B/yn.n3.df64.npy",
    "sha256": "cf11a1fd0a7e3bf057448cdbd6b48b47fad4fc3f9a44bdf684eb3db216802d8a",
    "input_sha256": "bb9591b7942905a4b0eb7fc1e82cc3a12f0eaaf3befc702f149e2197e1f8475d",
-   "reused": false
+   "reused": true
   },
   {
    "count": 46,
@@ -8023,7 +8077,7 @@
    "output": "oracle/data/B/yn.n5.df64.npy",
    "sha256": "08c35028470c911f47e3c1b3e66c3ce1a9bbd2cc7008ac0b2aac01e8af3600bc",
    "input_sha256": "1825efbca35848478886c941b011a006cd6117bc1ff0f3593f9805321d810d22",
-   "reused": false
+   "reused": true
   },
   {
    "count": 46,
@@ -8107,7 +8161,7 @@
    "output": "oracle/data/B/yn.n10.df64.npy",
    "sha256": "ad99f011cb68fd85a0a07daeb4c329a0e6de5c7bc512c2bc8a56417027a4fab2",
    "input_sha256": "2876bcadb9d78cb5f5bd9b36f4e8b318addaec25ee5e274a4e0ad910afaa966c",
-   "reused": false
+   "reused": true
   },
   {
    "count": 46,
@@ -8191,7 +8245,7 @@
    "output": "oracle/data/B/yn.n20.df64.npy",
    "sha256": "f87c7dd35b1e2fdc680f4cbb9fc2c9f3df62e00caf59cffb834e87e48a6bfa9d",
    "input_sha256": "fba123451f7e368052284a19c3e7096ae7ef7b9f16aa41efd9c70c569b85b4b6",
-   "reused": false
+   "reused": true
   },
   {
    "count": 46,
@@ -8274,7 +8328,7 @@
    "output": "oracle/data/B/yn.n31.df64.npy",
    "sha256": "88d5049136e6735e57d5df0aafc745b62ffb97ea67798622906b768fc24b9bea",
    "input_sha256": "979db3788c4b5da6982af2c6505d4b6aa766dbda98b58c3fb05af9731268edf6",
-   "reused": false
+   "reused": true
   },
   {
    "count": 46,
@@ -8357,7 +8411,7 @@
    "output": "oracle/data/B/yn.n32.df64.npy",
    "sha256": "566d47d6fe4a7a7179e26115496adf5620e8716755fbb5cb80b3c753f6ca1251",
    "input_sha256": "0304aa98992f894dfe1e923f8d0d9e9b54f8c5673e5f77c867dd09b0120c3bd7",
-   "reused": false
+   "reused": true
   },
   {
    "count": 49,
@@ -8405,7 +8459,7 @@
    "output": "oracle/data/B/yn.n50.f64.npy",
    "sha256": "be508111b6ec86da06672f99840e11bc53e884182c3bd3e8681ec086eba93c2b",
    "input_sha256": "90f47c95f20bb44150cd582e1c490d6cc36e9953a74e4d1cc1fac12e404eb4e0",
-   "reused": false
+   "reused": true
   },
   {
    "count": 86,
@@ -8453,7 +8507,7 @@
    "output": "oracle/data/B/yn.n50.df64.npy",
    "sha256": "b71928855d12b1f62272625d222f134f00a6616420e09752f00afb0feaebe426",
    "input_sha256": "aa404e6ef032732b5544b65f06ea4dea99a4c12b0f96adc33345e2f8383eaec5",
-   "reused": false
+   "reused": true
   },
   {
    "count": 49,
@@ -8501,7 +8555,7 @@
    "output": "oracle/data/B/yn.n51.f64.npy",
    "sha256": "6fba540a89735d5863f3ad8724840b9d6cd2e93b93ef1d12fab974b8efaa1faa",
    "input_sha256": "948ebde8b9bdeffba1ee661d5d470a997e22158e2aa17c2d47d3c2610cb3757b",
-   "reused": false
+   "reused": true
   },
   {
    "count": 86,
@@ -8549,7 +8603,7 @@
    "output": "oracle/data/B/yn.n51.df64.npy",
    "sha256": "1ec408d45c314b9f4be244b56879d547aab8c74faafbad3e48a745102c85c08b",
    "input_sha256": "2a7d28411557ed0d5804f42c6437297702a08d09e07ed9ab8402a8bb6a32420a",
-   "reused": false
+   "reused": true
   },
   {
    "count": 49,
@@ -8597,7 +8651,7 @@
    "output": "oracle/data/B/yn.n100.f64.npy",
    "sha256": "8ff116518b9c8b9c6e5d78a4f73dce207b5d09685a5748b0294ee58d58c27ad9",
    "input_sha256": "5f994a8add1be5f8b3d8a7b3984eb7facc6e21ffccb070991388de2a39d5b8ef",
-   "reused": false
+   "reused": true
   },
   {
    "count": 86,
@@ -8645,7 +8699,7 @@
    "output": "oracle/data/B/yn.n100.df64.npy",
    "sha256": "6b3ca54b835cc9ac7c2601115aea560f4c69b057ae76b0c1b800abdd7d1a0730",
    "input_sha256": "bdf4f0f2d9f970c4557128b02b0bb1863036b355b9f2ce783e52c2f7a7a0d479",
-   "reused": false
+   "reused": true
   },
   {
    "count": 52,
@@ -8697,7 +8751,7 @@
    "output": "oracle/data/B/yn.n200.f64.npy",
    "sha256": "54e572163914d11aa8f42f9b8a906ef7bdd5db6f6c7805efc8c4776c8bc814f4",
    "input_sha256": "d0e2a0a39c0526b774da64a78745677607e7bc3e66de08978606e34fd5feddc2",
-   "reused": false
+   "reused": true
   },
   {
    "count": 93,
@@ -8749,7 +8803,7 @@
    "output": "oracle/data/B/yn.n200.df64.npy",
    "sha256": "00fb9dd2080459da6814791a7e3349b17aae81cde05ee93b2c170c4bd5b8ea86",
    "input_sha256": "6cca55d3278af5ad2f99609b3bb98abb4bfc002f323af3074906a36f8c5dda1a",
-   "reused": false
+   "reused": true
   },
   {
    "count": 52,
@@ -8802,7 +8856,7 @@
    "output": "oracle/data/B/yn.n500.f64.npy",
    "sha256": "86d7b5e2534ac03f50efdee8b00b64d900319d6b51136f54b7249c0534d6308a",
    "input_sha256": "75ae67f59322a0b61d21d4c821bdf8fcddda4e88bcdbbd5637e800be3338074c",
-   "reused": false
+   "reused": true
   },
   {
    "count": 93,
@@ -8854,7 +8908,7 @@
    "output": "oracle/data/B/yn.n500.df64.npy",
    "sha256": "d82960a74ade80bb3a671a66e5b9fd8489432160535a7d60ec16c1d295f47e2e",
    "input_sha256": "200702cb108647aae7498a3674503438803ce7ff48c1ac0de487409372722714",
-   "reused": false
+   "reused": true
   },
   {
    "count": 52,
@@ -8907,7 +8961,7 @@
    "output": "oracle/data/B/yn.n1000.f64.npy",
    "sha256": "62c2ab9115ff44f89c83524249fa863762a6f4ecedc001a6eee62c5cc25b09e1",
    "input_sha256": "e2881740d35a7fd1f6868bcedf38bd5f06d8e2e0f35ea997320d05ea05f21901",
-   "reused": false
+   "reused": true
   },
   {
    "count": 93,
@@ -8960,7 +9014,7 @@
    "output": "oracle/data/B/yn.n1000.df64.npy",
    "sha256": "e823f40a558248c00ede00edcfe984f1a906349ae64d11ffc67de5c95f27f1b1",
    "input_sha256": "f5ef43d21af468b8de7b1d2f212fc68b0297da058fa9ed533b91626103dcf1d5",
-   "reused": false
+   "reused": true
   },
   {
    "count": 30,
@@ -10283,7 +10337,7 @@
    "output": "oracle/data/B/shi.f64.npy",
    "sha256": "99c9532a6cac433a8b1c0bd50b15bbd6f092c32fbc61cf882be127e3dfface85",
    "input_sha256": "b5c411cb123b4f923ed16298f398b173345fb3ad2b68c729af6bcb8bdd29f46b",
-   "reused": false
+   "reused": true
   },
   {
    "count": 207,
@@ -10328,7 +10382,7 @@
    "output": "oracle/data/B/shi.df64.npy",
    "sha256": "aa93aa4f7ae7e3360d9e7abc4783001d0f8bc4f982f4fa0f2cfaeda20fd8533c",
    "input_sha256": "1e4012518450b7158cada89e2f43d0a0f8fec3ff796df01fb26a5cb4c813e4d1",
-   "reused": false
+   "reused": true
   },
   {
    "count": 93,
@@ -10372,7 +10426,7 @@
    "output": "oracle/data/B/chi.f64.npy",
    "sha256": "f5ffab56b2eada7c066514e670222358ede2b986a6992cffb034b60be265adb8",
    "input_sha256": "5267928ffc35535384aea622a826d7c3e963131e9fcf3c85c0ec3c2ee85dacd0",
-   "reused": false
+   "reused": true
   },
   {
    "count": 189,
@@ -10416,7 +10470,7 @@
    "output": "oracle/data/B/chi.df64.npy",
    "sha256": "37eda80458f2717219c92ea952055b6c792c22228030dbfe861c3a5ccc69f901",
    "input_sha256": "18ff8dd3069642ea8243e25e140136316dc215873b98a62ea5cadafb339c7911",
-   "reused": false
+   "reused": true
   },
   {
    "count": 23,
@@ -10534,7 +10588,7 @@
    "output": "oracle/data/B/exprel.f64.npy",
    "sha256": "077e7168f9423bdcae4697d18a22193a2befdb98600d6eef176a0aaea7699bfd",
    "input_sha256": "3f60a19bdfb2ce1b47c746dcbcce1e8bca5347479e4a8a2ec1f173cab15362ab",
-   "reused": false
+   "reused": true
   },
   {
    "count": 82,
@@ -10579,7 +10633,7 @@
    "output": "oracle/data/B/exprel.df64.npy",
    "sha256": "789ccc982cf511871d26ef7cc5354494103c38c4d46bb7c71c11dd43da178aed",
    "input_sha256": "8289f9e1daccbb2eed455fbbaa82ae96eb2a3ee8709632be0510b816f9b3bd0d",
-   "reused": false
+   "reused": true
   },
   {
    "count": 99,
@@ -10966,28 +11020,28 @@
    "reused": true
   },
   {
-   "count": 15822,
-   "finite": 15822,
+   "count": 15906,
+   "finite": 15906,
    "special_or_outside_domain": 0,
    "unresolved": 0,
    "unresolved_f64": 0,
    "unresolved_dd": 0,
    "precision_histogram": {
-    "256": 13600,
+    "256": 13684,
     "512": 2222
    },
-   "kappa": 15822,
-   "mpfr_compared": 15822,
-   "mpfr_agree": 15822,
+   "kappa": 15906,
+   "mpfr_compared": 15906,
+   "mpfr_agree": 15906,
    "mpfr_disagree": 0,
    "mpfr_by_method": {
     "mpfr": {
-     "count": 15822,
-     "agree": 15822
+     "count": 15906,
+     "agree": 15906
     }
    },
-   "t_arb_s": 4.673,
-   "t_mpfr_s": 0.793,
+   "t_arb_s": 4.684,
+   "t_mpfr_s": 0.795,
    "t_arb_max_ms": 1.57,
    "t_mpfr_max_ms": 0.49,
    "set": "W",
@@ -10995,11 +11049,24 @@
    "order": null,
    "type": "df64",
    "input": "inputs/data/W/y1.df64.bin",
-   "input_count": 15822,
+   "input_count": 15906,
+   "points_reused": 15822,
+   "points_computed": 84,
+   "points_checked": 256,
+   "check_mismatch": 0,
+   "t_arb_s_run": 0.088,
+   "t_mpfr_s_run": 0.016,
+   "mpfr_compared_run": 340,
+   "reused_from": {
+    "input": "inputs/data/v2-c6a6284/W/y1.df64.bin",
+    "record": "oracle/data/v2-c6a6284/W/y1.df64.npy",
+    "record_sha256": "841798b0f2d9b5589f4668c67d206fc34951f8a91a5db487b54d773c97fa90c5",
+    "archive_manifest_sha256": "9869b82e2309796ab17e84b586408ca05060e380d5da7a38b9ac1164d0baa6fb"
+   },
    "output": "oracle/data/W/y1.df64.npy",
-   "sha256": "841798b0f2d9b5589f4668c67d206fc34951f8a91a5db487b54d773c97fa90c5",
-   "input_sha256": "1ada942a05e6122c581abfca45a8e76cbc40c87c1a7cfa0bfc79f48c508c4ebc",
-   "reused": true
+   "sha256": "430efa3c410947dd03e2bc139615c52418074d9a00fee799dec1c75cb7817b41",
+   "input_sha256": "b83352212e1b12e1bba1f42813439763e36a245feb2212565f89b9a979c46553",
+   "reused": false
   },
   {
    "count": 34762,
@@ -11338,22 +11405,22 @@
    "reused": true
   },
   {
-   "count": 16593,
-   "finite": 16593,
+   "count": 16677,
+   "finite": 16677,
    "special_or_outside_domain": 0,
    "unresolved": 0,
    "unresolved_f64": 0,
    "unresolved_dd": 0,
    "precision_histogram": {
-    "256": 16593
+    "256": 16677
    },
    "kappa": 0,
    "mpfr_compared": 0,
    "mpfr_agree": 0,
    "mpfr_disagree": 0,
    "mpfr_by_method": {},
-   "t_arb_s": 2.115,
-   "t_mpfr_s": 0.142,
+   "t_arb_s": 2.122,
+   "t_mpfr_s": 0.143,
    "t_arb_max_ms": 0.42,
    "t_mpfr_max_ms": 0.07,
    "set": "W",
@@ -11361,11 +11428,24 @@
    "order": null,
    "type": "df64",
    "input": "inputs/data/W/k1.df64.bin",
-   "input_count": 16593,
+   "input_count": 16677,
+   "points_reused": 16593,
+   "points_computed": 84,
+   "points_checked": 256,
+   "check_mismatch": 0,
+   "t_arb_s_run": 0.039,
+   "t_mpfr_s_run": 0.003,
+   "mpfr_compared_run": 0,
+   "reused_from": {
+    "input": "inputs/data/v2-c6a6284/W/k1.df64.bin",
+    "record": "oracle/data/v2-c6a6284/W/k1.df64.npy",
+    "record_sha256": "44189a9e46428932b7ad3ba3c40d29b57d60e19aa1abac5abae7b09fbdf6472e",
+    "archive_manifest_sha256": "9869b82e2309796ab17e84b586408ca05060e380d5da7a38b9ac1164d0baa6fb"
+   },
    "output": "oracle/data/W/k1.df64.npy",
-   "sha256": "44189a9e46428932b7ad3ba3c40d29b57d60e19aa1abac5abae7b09fbdf6472e",
-   "input_sha256": "5d53aef7dc398a7358398655e38df2dea74520df03ab26e83f9fee294c9836aa",
-   "reused": true
+   "sha256": "d1464a14e23ad1c123150f6d3a57c82ac173188872b68533205a171529f19bda",
+   "input_sha256": "637881d109ea5eccc0c7459cc94a749d0a99a974a36cb5a9b4f25d71c452bf38",
+   "reused": false
   },
   {
    "count": 18928,
@@ -11522,14 +11602,14 @@
    "reused": true
   },
   {
-   "count": 16674,
-   "finite": 16674,
+   "count": 16758,
+   "finite": 16758,
    "special_or_outside_domain": 0,
    "unresolved": 0,
    "unresolved_f64": 0,
    "unresolved_dd": 0,
    "precision_histogram": {
-    "256": 12474,
+    "256": 12558,
     "512": 4200
    },
    "kappa": 0,
@@ -11537,8 +11617,8 @@
    "mpfr_agree": 0,
    "mpfr_disagree": 0,
    "mpfr_by_method": {},
-   "t_arb_s": 4.056,
-   "t_mpfr_s": 0.146,
+   "t_arb_s": 4.068,
+   "t_mpfr_s": 0.147,
    "t_arb_max_ms": 1.27,
    "t_mpfr_max_ms": 0.05,
    "set": "W",
@@ -11546,11 +11626,24 @@
    "order": 0,
    "type": "df64",
    "input": "inputs/data/W/kn.n0.df64.bin",
-   "input_count": 16674,
+   "input_count": 16758,
+   "points_reused": 16674,
+   "points_computed": 84,
+   "points_checked": 256,
+   "check_mismatch": 0,
+   "t_arb_s_run": 0.07,
+   "t_mpfr_s_run": 0.003,
+   "mpfr_compared_run": 0,
+   "reused_from": {
+    "input": "inputs/data/v2-c6a6284/W/kn.n0.df64.bin",
+    "record": "oracle/data/v2-c6a6284/W/kn.n0.df64.npy",
+    "record_sha256": "d8c36bdd026781c6c28413a358831fe6a55de33f515ed285f5a131984a868d35",
+    "archive_manifest_sha256": "9869b82e2309796ab17e84b586408ca05060e380d5da7a38b9ac1164d0baa6fb"
+   },
    "output": "oracle/data/W/kn.n0.df64.npy",
-   "sha256": "d8c36bdd026781c6c28413a358831fe6a55de33f515ed285f5a131984a868d35",
-   "input_sha256": "c0ae7bf885f4aee525950f50f98e0ac5ab01ca97e06de8147f9995d495b1e6af",
-   "reused": true
+   "sha256": "9924ebca2290e078ed025da9202eb288ca3e9a0ab4b7f8d62cb10d445238e700",
+   "input_sha256": "04b723b2a944b4677bc9c1dec84487eb858143adcb87a7ef17658fcd9746f41e",
+   "reused": false
   },
   {
    "count": 32506,
@@ -11584,14 +11677,14 @@
    "reused": true
   },
   {
-   "count": 16415,
-   "finite": 16415,
+   "count": 16545,
+   "finite": 16545,
    "special_or_outside_domain": 0,
    "unresolved": 0,
    "unresolved_f64": 0,
    "unresolved_dd": 0,
    "precision_histogram": {
-    "256": 16373,
+    "256": 16503,
     "512": 42
    },
    "kappa": 0,
@@ -11599,8 +11692,8 @@
    "mpfr_agree": 0,
    "mpfr_disagree": 0,
    "mpfr_by_method": {},
-   "t_arb_s": 3.016,
-   "t_mpfr_s": 0.138,
+   "t_arb_s": 3.033,
+   "t_mpfr_s": 0.14,
    "t_arb_max_ms": 23.93,
    "t_mpfr_max_ms": 0.05,
    "set": "W",
@@ -11608,11 +11701,24 @@
    "order": 1,
    "type": "df64",
    "input": "inputs/data/W/kn.n1.df64.bin",
-   "input_count": 16415,
+   "input_count": 16545,
+   "points_reused": 16415,
+   "points_computed": 130,
+   "points_checked": 256,
+   "check_mismatch": 0,
+   "t_arb_s_run": 0.129,
+   "t_mpfr_s_run": 0.006,
+   "mpfr_compared_run": 0,
+   "reused_from": {
+    "input": "inputs/data/v2-c6a6284/W/kn.n1.df64.bin",
+    "record": "oracle/data/v2-c6a6284/W/kn.n1.df64.npy",
+    "record_sha256": "f260655d8426b381e634512b15a59075864aea2337a0af0058713a4b84237663",
+    "archive_manifest_sha256": "9869b82e2309796ab17e84b586408ca05060e380d5da7a38b9ac1164d0baa6fb"
+   },
    "output": "oracle/data/W/kn.n1.df64.npy",
-   "sha256": "f260655d8426b381e634512b15a59075864aea2337a0af0058713a4b84237663",
-   "input_sha256": "6e03afc183c9ee5857d91c33103f1efd18f02f991f464cab92abb196c74bbebb",
-   "reused": true
+   "sha256": "017b97707027b1d18c1bc3a1e11b662ee2349c1ec54ebd97be8f593810eb4e38",
+   "input_sha256": "bcd051eac6cfe2b8ef8f5ef57a5eb6cb6eadabba6b1457e64913be207ed2c7d7",
+   "reused": false
   },
   {
    "count": 35063,
@@ -12438,39 +12544,52 @@
    "reused": true
   },
   {
-   "count": 19152,
-   "finite": 19152,
+   "count": 19194,
+   "finite": 19194,
    "special_or_outside_domain": 0,
    "unresolved": 0,
    "unresolved_f64": 0,
    "unresolved_dd": 0,
    "precision_histogram": {
-    "256": 19152
+    "256": 19194
    },
-   "kappa": 19152,
-   "mpfr_compared": 19152,
-   "mpfr_agree": 19152,
+   "kappa": 19194,
+   "mpfr_compared": 19194,
+   "mpfr_agree": 19194,
    "mpfr_disagree": 0,
    "mpfr_by_method": {
     "mpfr": {
-     "count": 19152,
-     "agree": 19152
+     "count": 19194,
+     "agree": 19194
     }
    },
-   "t_arb_s": 4.176,
-   "t_mpfr_s": 0.671,
-   "t_arb_max_ms": 1.3,
-   "t_mpfr_max_ms": 0.12,
+   "t_arb_s": 4.191,
+   "t_mpfr_s": 0.673,
+   "t_arb_max_ms": 10.59,
+   "t_mpfr_max_ms": 0.51,
    "set": "W",
    "function": "yn",
    "order": 0,
    "type": "df64",
    "input": "inputs/data/W/yn.n0.df64.bin",
-   "input_count": 19152,
+   "input_count": 19194,
+   "points_reused": 19152,
+   "points_computed": 42,
+   "points_checked": 256,
+   "check_mismatch": 0,
+   "t_arb_s_run": 0.073,
+   "t_mpfr_s_run": 0.011,
+   "mpfr_compared_run": 298,
+   "reused_from": {
+    "input": "inputs/data/v2-c6a6284/W/yn.n0.df64.bin",
+    "record": "oracle/data/v2-c6a6284/W/yn.n0.df64.npy",
+    "record_sha256": "b769e38faaf66971c7d57e99afbe933d164cd431a7a7ff4781775840d39cdbb4",
+    "archive_manifest_sha256": "9869b82e2309796ab17e84b586408ca05060e380d5da7a38b9ac1164d0baa6fb"
+   },
    "output": "oracle/data/W/yn.n0.df64.npy",
-   "sha256": "b769e38faaf66971c7d57e99afbe933d164cd431a7a7ff4781775840d39cdbb4",
-   "input_sha256": "7c66b2d228cbe685c7bd368d975b07079b67d62f964a9520b5013c711ce7db61",
-   "reused": true
+   "sha256": "f07df61d71ba6c58796cca6cb03354d7cd7bfa0620646326abebdb04661c5a47",
+   "input_sha256": "f5e0f27fa8b7777324211d85bb118f933343505b1e5b9500b5a9f62fa787203f",
+   "reused": false
   },
   {
    "count": 20494,
@@ -12509,39 +12628,52 @@
    "reused": true
   },
   {
-   "count": 19008,
-   "finite": 19008,
+   "count": 19110,
+   "finite": 19110,
    "special_or_outside_domain": 0,
    "unresolved": 0,
    "unresolved_f64": 0,
    "unresolved_dd": 0,
    "precision_histogram": {
-    "256": 19008
+    "256": 19110
    },
-   "kappa": 19008,
-   "mpfr_compared": 19008,
-   "mpfr_agree": 19008,
+   "kappa": 19110,
+   "mpfr_compared": 19110,
+   "mpfr_agree": 19110,
    "mpfr_disagree": 0,
    "mpfr_by_method": {
     "mpfr": {
-     "count": 19008,
-     "agree": 19008
+     "count": 19110,
+     "agree": 19110
     }
    },
-   "t_arb_s": 4.357,
-   "t_mpfr_s": 0.7,
-   "t_arb_max_ms": 2.68,
-   "t_mpfr_max_ms": 0.14,
+   "t_arb_s": 4.379,
+   "t_mpfr_s": 0.703,
+   "t_arb_max_ms": 10.51,
+   "t_mpfr_max_ms": 0.48,
    "set": "W",
    "function": "yn",
    "order": 1,
    "type": "df64",
    "input": "inputs/data/W/yn.n1.df64.bin",
-   "input_count": 19008,
+   "input_count": 19110,
+   "points_reused": 19008,
+   "points_computed": 102,
+   "points_checked": 256,
+   "check_mismatch": 0,
+   "t_arb_s_run": 0.08,
+   "t_mpfr_s_run": 0.013,
+   "mpfr_compared_run": 358,
+   "reused_from": {
+    "input": "inputs/data/v2-c6a6284/W/yn.n1.df64.bin",
+    "record": "oracle/data/v2-c6a6284/W/yn.n1.df64.npy",
+    "record_sha256": "710eb133728bae88b1637dd4c6d2ba4d3965180236980b8dae9349683c969acf",
+    "archive_manifest_sha256": "9869b82e2309796ab17e84b586408ca05060e380d5da7a38b9ac1164d0baa6fb"
+   },
    "output": "oracle/data/W/yn.n1.df64.npy",
-   "sha256": "710eb133728bae88b1637dd4c6d2ba4d3965180236980b8dae9349683c969acf",
-   "input_sha256": "745cba26a3a0b6bcb76a04fb17b1af129d22049c0c9b8f0ef22e6421e878422e",
-   "reused": true
+   "sha256": "6d8e2324c4d79ac6775901291c12cfb79018bb088f39360ea0c6083cf09ff19e",
+   "input_sha256": "35bcfcd0b44ab76841a74bf39c8f047c3b3a5ce1856a707087ed3cacf3c0ac47",
+   "reused": false
   },
   {
    "count": 16536,
@@ -13039,28 +13171,28 @@
    "reused": true
   },
   {
-   "count": 14814,
-   "finite": 14814,
+   "count": 14919,
+   "finite": 14919,
    "special_or_outside_domain": 0,
    "unresolved": 0,
    "unresolved_f64": 0,
-   "unresolved_dd": 14730,
+   "unresolved_dd": 14835,
    "precision_histogram": {
-    "128": 14730,
+    "128": 14835,
     "256": 84
    },
-   "kappa": 14814,
-   "mpfr_compared": 14814,
-   "mpfr_agree": 14814,
+   "kappa": 14919,
+   "mpfr_compared": 14919,
+   "mpfr_agree": 14919,
    "mpfr_disagree": 0,
    "mpfr_by_method": {
     "mpfr": {
-     "count": 14814,
-     "agree": 14814
+     "count": 14919,
+     "agree": 14919
     }
    },
-   "t_arb_s": 1.34,
-   "t_mpfr_s": 1.497,
+   "t_arb_s": 1.371,
+   "t_mpfr_s": 1.516,
    "t_arb_max_ms": 1.38,
    "t_mpfr_max_ms": 18.92,
    "set": "W",
@@ -13068,11 +13200,24 @@
    "order": 50,
    "type": "f64",
    "input": "inputs/data/W/yn.n50.f64.bin",
-   "input_count": 14814,
+   "input_count": 14919,
+   "points_reused": 14814,
+   "points_computed": 105,
+   "points_checked": 256,
+   "check_mismatch": 0,
+   "t_arb_s_run": 0.068,
+   "t_mpfr_s_run": 0.072,
+   "mpfr_compared_run": 361,
+   "reused_from": {
+    "input": "inputs/data/v2-c6a6284/W/yn.n50.f64.bin",
+    "record": "oracle/data/v2-c6a6284/W/yn.n50.f64.npy",
+    "record_sha256": "210de8c81380cb21dc7f042b324e6a72be6f3ca7fc2f9699b95a907f9daaae02",
+    "archive_manifest_sha256": "9869b82e2309796ab17e84b586408ca05060e380d5da7a38b9ac1164d0baa6fb"
+   },
    "output": "oracle/data/W/yn.n50.f64.npy",
-   "sha256": "210de8c81380cb21dc7f042b324e6a72be6f3ca7fc2f9699b95a907f9daaae02",
-   "input_sha256": "5b43faa6203ae2f4a0f82268f1f03173b01d8d437b05ebf1dfa5fe69bdb512e0",
-   "reused": true
+   "sha256": "45030145b589a8502ea76200f940a5841abed092de3fca97c8fb98ff39b57acc",
+   "input_sha256": "497d1da14d139fb03f69f3a0093345cd98cda80eeeaa26d62ad489f118733da9",
+   "reused": false
   },
   {
    "count": 16590,
@@ -13111,40 +13256,53 @@
    "reused": true
   },
   {
-   "count": 17922,
-   "finite": 17922,
+   "count": 18026,
+   "finite": 18026,
    "special_or_outside_domain": 0,
    "unresolved": 0,
    "unresolved_f64": 0,
-   "unresolved_dd": 17880,
+   "unresolved_dd": 17984,
    "precision_histogram": {
-    "128": 17880,
+    "128": 17984,
     "256": 42
    },
-   "kappa": 17922,
-   "mpfr_compared": 17922,
-   "mpfr_agree": 17922,
+   "kappa": 18026,
+   "mpfr_compared": 18026,
+   "mpfr_agree": 18026,
    "mpfr_disagree": 0,
    "mpfr_by_method": {
     "mpfr": {
-     "count": 17922,
-     "agree": 17922
+     "count": 18026,
+     "agree": 18026
     }
    },
-   "t_arb_s": 1.523,
-   "t_mpfr_s": 0.902,
-   "t_arb_max_ms": 0.81,
+   "t_arb_s": 1.548,
+   "t_mpfr_s": 0.918,
+   "t_arb_max_ms": 1.03,
    "t_mpfr_max_ms": 1.82,
    "set": "W",
    "function": "yn",
    "order": 51,
    "type": "f64",
    "input": "inputs/data/W/yn.n51.f64.bin",
-   "input_count": 17922,
+   "input_count": 18026,
+   "points_reused": 17922,
+   "points_computed": 104,
+   "points_checked": 256,
+   "check_mismatch": 0,
+   "t_arb_s_run": 0.047,
+   "t_mpfr_s_run": 0.029,
+   "mpfr_compared_run": 360,
+   "reused_from": {
+    "input": "inputs/data/v2-c6a6284/W/yn.n51.f64.bin",
+    "record": "oracle/data/v2-c6a6284/W/yn.n51.f64.npy",
+    "record_sha256": "b728988b91cb8408ec6f63a76f563358696cbdd7d30139301a2f183792fa317a",
+    "archive_manifest_sha256": "9869b82e2309796ab17e84b586408ca05060e380d5da7a38b9ac1164d0baa6fb"
+   },
    "output": "oracle/data/W/yn.n51.f64.npy",
-   "sha256": "b728988b91cb8408ec6f63a76f563358696cbdd7d30139301a2f183792fa317a",
-   "input_sha256": "e36f6f713a5703ebb326579acb44d266a38dde9da7315d713d96353471a5c13a",
-   "reused": true
+   "sha256": "d638b38db1e503f6ed89cd3b90063ecaa13dcfe9aa9fdf352fb84e084a4ca466",
+   "input_sha256": "63d04039c761217f14118dae319f7722c2f156249397712336223c12f659329b",
+   "reused": false
   },
   {
    "count": 16044,
@@ -13183,28 +13341,28 @@
    "reused": true
   },
   {
-   "count": 16200,
-   "finite": 16200,
+   "count": 16316,
+   "finite": 16316,
    "special_or_outside_domain": 0,
    "unresolved": 0,
    "unresolved_f64": 0,
-   "unresolved_dd": 16200,
+   "unresolved_dd": 16316,
    "precision_histogram": {
-    "128": 16158,
+    "128": 16274,
     "256": 42
    },
-   "kappa": 16200,
-   "mpfr_compared": 16200,
-   "mpfr_agree": 16200,
+   "kappa": 16316,
+   "mpfr_compared": 16316,
+   "mpfr_agree": 16316,
    "mpfr_disagree": 0,
    "mpfr_by_method": {
     "mpfr": {
-     "count": 16200,
-     "agree": 16200
+     "count": 16316,
+     "agree": 16316
     }
    },
-   "t_arb_s": 1.331,
-   "t_mpfr_s": 4.904,
+   "t_arb_s": 1.359,
+   "t_mpfr_s": 4.939,
    "t_arb_max_ms": 0.99,
    "t_mpfr_max_ms": 91.59,
    "set": "W",
@@ -13212,11 +13370,24 @@
    "order": 100,
    "type": "f64",
    "input": "inputs/data/W/yn.n100.f64.bin",
-   "input_count": 16200,
+   "input_count": 16316,
+   "points_reused": 16200,
+   "points_computed": 116,
+   "points_checked": 256,
+   "check_mismatch": 0,
+   "t_arb_s_run": 0.049,
+   "t_mpfr_s_run": 0.139,
+   "mpfr_compared_run": 372,
+   "reused_from": {
+    "input": "inputs/data/v2-c6a6284/W/yn.n100.f64.bin",
+    "record": "oracle/data/v2-c6a6284/W/yn.n100.f64.npy",
+    "record_sha256": "a1deeeef3da4c2623fd5f7a9e5b19fb356ca2ca9c4b3fa6ebb2c41c918431675",
+    "archive_manifest_sha256": "9869b82e2309796ab17e84b586408ca05060e380d5da7a38b9ac1164d0baa6fb"
+   },
    "output": "oracle/data/W/yn.n100.f64.npy",
-   "sha256": "a1deeeef3da4c2623fd5f7a9e5b19fb356ca2ca9c4b3fa6ebb2c41c918431675",
-   "input_sha256": "6c3560f103d0225bfdd6a364f76fbaaf1f5baddcfce83039c7ec5c4663b7981f",
-   "reused": true
+   "sha256": "3007908f6e1f531ec32adede18f66aafd879136c83e44b48838ccc3c5fd91c14",
+   "input_sha256": "288ad9dac254dff822034eb5fbd98f99c18382ff04a2e12f2acb946617ea45da",
+   "reused": false
   },
   {
    "count": 16548,
@@ -13254,19 +13425,19 @@
    "reused": true
   },
   {
-   "count": 15192,
-   "finite": 15192,
+   "count": 15424,
+   "finite": 15424,
    "special_or_outside_domain": 0,
    "unresolved": 0,
    "unresolved_f64": 0,
-   "unresolved_dd": 14982,
+   "unresolved_dd": 15214,
    "precision_histogram": {
-    "128": 14898,
+    "128": 15130,
     "256": 294
    },
-   "kappa": 15192,
-   "mpfr_compared": 15192,
-   "mpfr_agree": 15192,
+   "kappa": 15424,
+   "mpfr_compared": 15424,
+   "mpfr_agree": 15424,
    "mpfr_disagree": 0,
    "mpfr_by_method": {
     "mpfr": {
@@ -13274,24 +13445,37 @@
      "agree": 13860
     },
     "mpfr-y0y1-recurrence": {
-     "count": 1332,
-     "agree": 1332
+     "count": 1564,
+     "agree": 1564
     }
    },
-   "t_arb_s": 1.485,
-   "t_mpfr_s": 0.825,
+   "t_arb_s": 1.637,
+   "t_mpfr_s": 0.962,
    "t_arb_max_ms": 1.55,
-   "t_mpfr_max_ms": 0.49,
+   "t_mpfr_max_ms": 1.0,
    "set": "W",
    "function": "yn",
    "order": 200,
    "type": "f64",
    "input": "inputs/data/W/yn.n200.f64.bin",
-   "input_count": 15192,
+   "input_count": 15424,
+   "points_reused": 15192,
+   "points_computed": 232,
+   "points_checked": 256,
+   "check_mismatch": 0,
+   "t_arb_s_run": 0.2,
+   "t_mpfr_s_run": 0.162,
+   "mpfr_compared_run": 488,
+   "reused_from": {
+    "input": "inputs/data/v2-c6a6284/W/yn.n200.f64.bin",
+    "record": "oracle/data/v2-c6a6284/W/yn.n200.f64.npy",
+    "record_sha256": "80706eaeee2e7379e68abc2394c2dedb63903dd50b8091d9827349a754e54336",
+    "archive_manifest_sha256": "9869b82e2309796ab17e84b586408ca05060e380d5da7a38b9ac1164d0baa6fb"
+   },
    "output": "oracle/data/W/yn.n200.f64.npy",
-   "sha256": "80706eaeee2e7379e68abc2394c2dedb63903dd50b8091d9827349a754e54336",
-   "input_sha256": "5b8627a4b5d811705218de24a8eb941b2460ac8db4cf5a60a892e1132e84e3ba",
-   "reused": true
+   "sha256": "6d63bc4dcf4ab2d87dc125b7ba50e6f7aa32f808015da1d0c03158e50ae7f6a6",
+   "input_sha256": "96059a27f0716051e2b175fbe0bff05c7ca5a494f22356cdfe75cb78c67468a5",
+   "reused": false
   },
   {
    "count": 16632,
@@ -13375,20 +13559,20 @@
    "reused": true
   },
   {
-   "count": 14028,
-   "finite": 14028,
+   "count": 14448,
+   "finite": 14448,
    "special_or_outside_domain": 0,
    "unresolved": 0,
    "unresolved_f64": 0,
    "unresolved_dd": 0,
    "precision_histogram": {
-    "256": 9156,
+    "256": 9576,
     "512": 2184,
     "1024": 2688
    },
-   "kappa": 14028,
-   "mpfr_compared": 14028,
-   "mpfr_agree": 14028,
+   "kappa": 14448,
+   "mpfr_compared": 14448,
+   "mpfr_agree": 14448,
    "mpfr_disagree": 0,
    "mpfr_by_method": {
     "mpfr": {
@@ -13396,24 +13580,37 @@
      "agree": 6720
     },
     "mpfr-y0y1-recurrence": {
-     "count": 7308,
-     "agree": 7308
+     "count": 7728,
+     "agree": 7728
     }
    },
-   "t_arb_s": 28.856,
-   "t_mpfr_s": 3.646,
+   "t_arb_s": 29.488,
+   "t_mpfr_s": 4.76,
    "t_arb_max_ms": 11.58,
-   "t_mpfr_max_ms": 3.1,
+   "t_mpfr_max_ms": 3.41,
    "set": "W",
    "function": "yn",
    "order": 500,
    "type": "df64",
    "input": "inputs/data/W/yn.n500.df64.bin",
-   "input_count": 14028,
+   "input_count": 14448,
+   "points_reused": 14028,
+   "points_computed": 420,
+   "points_checked": 256,
+   "check_mismatch": 0,
+   "t_arb_s_run": 1.092,
+   "t_mpfr_s_run": 1.171,
+   "mpfr_compared_run": 676,
+   "reused_from": {
+    "input": "inputs/data/v2-c6a6284/W/yn.n500.df64.bin",
+    "record": "oracle/data/v2-c6a6284/W/yn.n500.df64.npy",
+    "record_sha256": "f23854b26ad549e3c0696c8380afa3e0ad7ec44879e5d742b38c0a0ac5091278",
+    "archive_manifest_sha256": "9869b82e2309796ab17e84b586408ca05060e380d5da7a38b9ac1164d0baa6fb"
+   },
    "output": "oracle/data/W/yn.n500.df64.npy",
-   "sha256": "f23854b26ad549e3c0696c8380afa3e0ad7ec44879e5d742b38c0a0ac5091278",
-   "input_sha256": "b063efb9b99db2e4c3636de95a1f8b4b34b3872ac990c8bd1957c38b10a3ae48",
-   "reused": true
+   "sha256": "d62f6c3cf34c6927652c3ea45ad5e377d62664f4b9bf6c6f1e8b94ec6cb4325d",
+   "input_sha256": "83f189fd6b98da04af64e63464e066764b5c1ecf3401d7bed83eff4106d690e3",
+   "reused": false
   },
   {
    "count": 13818,
@@ -13458,8 +13655,8 @@
    "reused": true
   },
   {
-   "count": 13818,
-   "finite": 13818,
+   "count": 14238,
+   "finite": 14238,
    "special_or_outside_domain": 0,
    "unresolved": 0,
    "unresolved_f64": 0,
@@ -13467,11 +13664,11 @@
    "precision_histogram": {
     "256": 8568,
     "512": 504,
-    "1024": 4746
+    "1024": 5166
    },
-   "kappa": 13818,
-   "mpfr_compared": 13818,
-   "mpfr_agree": 13818,
+   "kappa": 14238,
+   "mpfr_compared": 14238,
+   "mpfr_agree": 14238,
    "mpfr_disagree": 0,
    "mpfr_by_method": {
     "mpfr": {
@@ -13479,12 +13676,12 @@
      "agree": 5628
     },
     "mpfr-y0y1-recurrence": {
-     "count": 8190,
-     "agree": 8190
+     "count": 8610,
+     "agree": 8610
     }
    },
-   "t_arb_s": 43.392,
-   "t_mpfr_s": 6.348,
+   "t_arb_s": 46.726,
+   "t_mpfr_s": 6.627,
    "t_arb_max_ms": 17.28,
    "t_mpfr_max_ms": 1.66,
    "set": "W",
@@ -13492,11 +13689,24 @@
    "order": 1000,
    "type": "df64",
    "input": "inputs/data/W/yn.n1000.df64.bin",
-   "input_count": 13818,
+   "input_count": 14238,
+   "points_reused": 13818,
+   "points_computed": 420,
+   "points_checked": 256,
+   "check_mismatch": 0,
+   "t_arb_s_run": 3.96,
+   "t_mpfr_s_run": 0.375,
+   "mpfr_compared_run": 676,
+   "reused_from": {
+    "input": "inputs/data/v2-c6a6284/W/yn.n1000.df64.bin",
+    "record": "oracle/data/v2-c6a6284/W/yn.n1000.df64.npy",
+    "record_sha256": "2021078929f6dc6ec57529e35c4d750ab82c8af971c67d074d034b0dde82a470",
+    "archive_manifest_sha256": "9869b82e2309796ab17e84b586408ca05060e380d5da7a38b9ac1164d0baa6fb"
+   },
    "output": "oracle/data/W/yn.n1000.df64.npy",
-   "sha256": "2021078929f6dc6ec57529e35c4d750ab82c8af971c67d074d034b0dde82a470",
-   "input_sha256": "75c145406bbbe162965a51885130b11f635d808f56b566a77e892fc6a8ea162f",
-   "reused": true
+   "sha256": "f45529d30fb9117d026fffecc93931d776da9328b14f1dd626f4f6cd98dedae4",
+   "input_sha256": "72b7a176c77b7c797b3a53af04c580b041d27d4d057bcb94c4df805f80056e51",
+   "reused": false
   },
   {
    "count": 24728,
@@ -13731,21 +13941,21 @@
    "reused": true
   },
   {
-   "count": 16302,
-   "finite": 16302,
+   "count": 16403,
+   "finite": 16403,
    "special_or_outside_domain": 0,
    "unresolved": 0,
    "unresolved_f64": 0,
    "unresolved_dd": 0,
    "precision_histogram": {
-    "256": 16302
+    "256": 16403
    },
    "kappa": 0,
    "mpfr_compared": 0,
    "mpfr_agree": 0,
    "mpfr_disagree": 0,
    "mpfr_by_method": {},
-   "t_arb_s": 0.481,
+   "t_arb_s": 0.483,
    "t_mpfr_s": 0.111,
    "t_arb_max_ms": 0.17,
    "t_mpfr_max_ms": 0.08,
@@ -13754,11 +13964,24 @@
    "order": 0,
    "type": "df64",
    "input": "inputs/data/W/expn.n0.df64.bin",
-   "input_count": 16302,
+   "input_count": 16403,
+   "points_reused": 16302,
+   "points_computed": 101,
+   "points_checked": 256,
+   "check_mismatch": 0,
+   "t_arb_s_run": 0.01,
+   "t_mpfr_s_run": 0.002,
+   "mpfr_compared_run": 0,
+   "reused_from": {
+    "input": "inputs/data/v2-c6a6284/W/expn.n0.df64.bin",
+    "record": "oracle/data/v2-c6a6284/W/expn.n0.df64.npy",
+    "record_sha256": "a47362ca5e2576e4431808789507656b43119ccc0190da1ac091f54b13c1eb3e",
+    "archive_manifest_sha256": "9869b82e2309796ab17e84b586408ca05060e380d5da7a38b9ac1164d0baa6fb"
+   },
    "output": "oracle/data/W/expn.n0.df64.npy",
-   "sha256": "a47362ca5e2576e4431808789507656b43119ccc0190da1ac091f54b13c1eb3e",
-   "input_sha256": "96eb9cb2e868b0140e6bafd16536c5a6e921c5c23032971705c8addf0efca5a6",
-   "reused": true
+   "sha256": "29da52ccc073f7c69b16a22002a4b428eadce5ef1da17a97644e0e0b55000a53",
+   "input_sha256": "d5898d7cfe462d809b1727cb5b5881a17bfc9886ff885f6c79a644dd98caeac7",
+   "reused": false
   },
   {
    "count": 21956,
@@ -14844,21 +15067,21 @@
    "reused": true
   },
   {
-   "count": 8232,
-   "finite": 8232,
+   "count": 8274,
+   "finite": 8274,
    "special_or_outside_domain": 0,
    "unresolved": 0,
    "unresolved_f64": 0,
    "unresolved_dd": 0,
    "precision_histogram": {
-    "256": 8232
+    "256": 8274
    },
-   "kappa": 8232,
+   "kappa": 8274,
    "mpfr_compared": 0,
    "mpfr_agree": 0,
    "mpfr_disagree": 0,
    "mpfr_by_method": {},
-   "t_arb_s": 0.996,
+   "t_arb_s": 0.999,
    "t_mpfr_s": 0.067,
    "t_arb_max_ms": 0.38,
    "t_mpfr_max_ms": 0.11,
@@ -14867,11 +15090,24 @@
    "order": null,
    "type": "df64",
    "input": "inputs/data/W/chi.df64.bin",
-   "input_count": 8232,
+   "input_count": 8274,
+   "points_reused": 8232,
+   "points_computed": 42,
+   "points_checked": 8232,
+   "check_mismatch": 0,
+   "t_arb_s_run": 1.309,
+   "t_mpfr_s_run": 0.09,
+   "mpfr_compared_run": 0,
+   "reused_from": {
+    "input": "inputs/data/v2-c6a6284/W/chi.df64.bin",
+    "record": "oracle/data/v2-c6a6284/W/chi.df64.npy",
+    "record_sha256": "f062b546780cfa8db49c8179e9315de6a8de632169e6b5ac2e057f1100ab8f02",
+    "archive_manifest_sha256": "9869b82e2309796ab17e84b586408ca05060e380d5da7a38b9ac1164d0baa6fb"
+   },
    "output": "oracle/data/W/chi.df64.npy",
-   "sha256": "f062b546780cfa8db49c8179e9315de6a8de632169e6b5ac2e057f1100ab8f02",
-   "input_sha256": "fe58e7a660ae592bd1ae47e18a275b5778ef6678f2871f6914d09b54d3093926",
-   "reused": true
+   "sha256": "7ff1133f74392f92d8736b86fe78ba16eef458c53ea54e58ba25bf8c5b250ef7",
+   "input_sha256": "e449634c9eae1a3a7280981cdd243638f2f8ac85251f2a4bf96380b4022c03da",
+   "reused": false
   },
   {
    "count": 12598,
@@ -14944,22 +15180,22 @@
    "reused": true
   },
   {
-   "count": 10920,
-   "finite": 10920,
+   "count": 11002,
+   "finite": 11002,
    "special_or_outside_domain": 0,
    "unresolved": 0,
    "unresolved_f64": 0,
-   "unresolved_dd": 10920,
+   "unresolved_dd": 11002,
    "precision_histogram": {
-    "128": 10920
+    "128": 11002
    },
    "kappa": 0,
    "mpfr_compared": 0,
    "mpfr_agree": 0,
    "mpfr_disagree": 0,
    "mpfr_by_method": {},
-   "t_arb_s": 0.19,
-   "t_mpfr_s": 0.071,
+   "t_arb_s": 0.191,
+   "t_mpfr_s": 0.072,
    "t_arb_max_ms": 0.14,
    "t_mpfr_max_ms": 0.04,
    "set": "W",
@@ -14967,11 +15203,24 @@
    "order": null,
    "type": "f64",
    "input": "inputs/data/W/exprel.f64.bin",
-   "input_count": 10920,
+   "input_count": 11002,
+   "points_reused": 10920,
+   "points_computed": 82,
+   "points_checked": 256,
+   "check_mismatch": 0,
+   "t_arb_s_run": 0.006,
+   "t_mpfr_s_run": 0.002,
+   "mpfr_compared_run": 0,
+   "reused_from": {
+    "input": "inputs/data/v2-c6a6284/W/exprel.f64.bin",
+    "record": "oracle/data/v2-c6a6284/W/exprel.f64.npy",
+    "record_sha256": "f33f32e0d05448120f111a734f9f2b392690e09fa3d63a44f7f9e2e0a1228afc",
+    "archive_manifest_sha256": "9869b82e2309796ab17e84b586408ca05060e380d5da7a38b9ac1164d0baa6fb"
+   },
    "output": "oracle/data/W/exprel.f64.npy",
-   "sha256": "f33f32e0d05448120f111a734f9f2b392690e09fa3d63a44f7f9e2e0a1228afc",
-   "input_sha256": "721b4d2a13be44d30b35c5a52dd149bd21ced5b5978ddb8c1a7f2a4468e62ae3",
-   "reused": true
+   "sha256": "29e96ac254a3e44889628b2768f1e34975509dd51abef68cd22405b1aeaf12b4",
+   "input_sha256": "2680047d3980a45b88636b494139ecbe68a312bd81254fb28023bb90a7e1f151",
+   "reused": false
   },
   {
    "count": 4200,

@@ -5,9 +5,9 @@ whose f64 is resolved is compared with MPFR's correctly rounded f64 where MPFR p
 function (docs/protocol.md §3). `mpfr-y0y1-recurrence` rows are not MPFR's `yn` (too slow
 there, see `benchlib/mpfrref.py`) and are listed apart.
 
-Campaign commit `2a30d1d495abd85956043391824203774bef0cde`; python-flint 0.9.0 (FLINT 3.6.0), gmpy2 2.3.2 (MPFR 4.2.2).
+Campaign commit `10b88e49cd229d0720e40c01478f6ee804f696ca`; python-flint 0.9.0 (FLINT 3.6.0), gmpy2 2.3.2 (MPFR 4.2.2).
 
-**48522825 points compared, 48522825 agree, 0 disagree.**
+**48524450 points compared, 48524450 agree, 0 disagree.**
 
 | Set | Function | Type | Method | Compared | Agree |
 | --- | --- | --- | --- | ---: | ---: |
@@ -122,11 +122,11 @@ Campaign commit `2a30d1d495abd85956043391824203774bef0cde`; python-flint 0.9.0 (
 | W | y0 | f64 | mpfr | 13510 | 13510 |
 | W | y0 | df64 | mpfr | 16212 | 16212 |
 | W | y1 | f64 | mpfr | 12749 | 12749 |
-| W | y1 | df64 | mpfr | 15822 | 15822 |
+| W | y1 | df64 | mpfr | 15906 | 15906 |
 | W | yn (n=0) | f64 | mpfr | 18616 | 18616 |
-| W | yn (n=0) | df64 | mpfr | 19152 | 19152 |
+| W | yn (n=0) | df64 | mpfr | 19194 | 19194 |
 | W | yn (n=1) | f64 | mpfr | 20494 | 20494 |
-| W | yn (n=1) | df64 | mpfr | 19008 | 19008 |
+| W | yn (n=1) | df64 | mpfr | 19110 | 19110 |
 | W | yn (n=2) | f64 | mpfr | 16536 | 16536 |
 | W | yn (n=2) | df64 | mpfr | 16170 | 16170 |
 | W | yn (n=3) | f64 | mpfr | 18468 | 18468 |
@@ -141,24 +141,24 @@ Campaign commit `2a30d1d495abd85956043391824203774bef0cde`; python-flint 0.9.0 (
 | W | yn (n=31) | df64 | mpfr | 15708 | 15708 |
 | W | yn (n=32) | f64 | mpfr | 16620 | 16620 |
 | W | yn (n=32) | df64 | mpfr | 16590 | 16590 |
-| W | yn (n=50) | f64 | mpfr | 14814 | 14814 |
+| W | yn (n=50) | f64 | mpfr | 14919 | 14919 |
 | W | yn (n=50) | df64 | mpfr | 16590 | 16590 |
-| W | yn (n=51) | f64 | mpfr | 17922 | 17922 |
+| W | yn (n=51) | f64 | mpfr | 18026 | 18026 |
 | W | yn (n=51) | df64 | mpfr | 16044 | 16044 |
-| W | yn (n=100) | f64 | mpfr | 16200 | 16200 |
+| W | yn (n=100) | f64 | mpfr | 16316 | 16316 |
 | W | yn (n=100) | df64 | mpfr | 16548 | 16548 |
 | W | yn (n=200) | f64 | mpfr | 13860 | 13860 |
-| W | yn (n=200) | f64 | mpfr-y0y1-recurrence | 1332 | 1332 |
+| W | yn (n=200) | f64 | mpfr-y0y1-recurrence | 1564 | 1564 |
 | W | yn (n=200) | df64 | mpfr | 11214 | 11214 |
 | W | yn (n=200) | df64 | mpfr-y0y1-recurrence | 5418 | 5418 |
 | W | yn (n=500) | f64 | mpfr | 13482 | 13482 |
 | W | yn (n=500) | f64 | mpfr-y0y1-recurrence | 546 | 546 |
 | W | yn (n=500) | df64 | mpfr | 6720 | 6720 |
-| W | yn (n=500) | df64 | mpfr-y0y1-recurrence | 7308 | 7308 |
+| W | yn (n=500) | df64 | mpfr-y0y1-recurrence | 7728 | 7728 |
 | W | yn (n=1000) | f64 | mpfr | 12348 | 12348 |
 | W | yn (n=1000) | f64 | mpfr-y0y1-recurrence | 1470 | 1470 |
 | W | yn (n=1000) | df64 | mpfr | 5628 | 5628 |
-| W | yn (n=1000) | df64 | mpfr-y0y1-recurrence | 8190 | 8190 |
+| W | yn (n=1000) | df64 | mpfr-y0y1-recurrence | 8610 | 8610 |
 | W | exp1 | f64 | mpfr | 24728 | 24728 |
 | W | exp1 | df64 | mpfr | 20916 | 20916 |
 | W | expi | f64 | mpfr | 15301 | 15301 |

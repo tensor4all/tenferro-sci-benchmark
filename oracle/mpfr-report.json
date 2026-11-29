@@ -1,6 +1,6 @@
 {
  "campaign": {
-  "commit": "2a30d1d495abd85956043391824203774bef0cde",
+  "commit": "10b88e49cd229d0720e40c01478f6ee804f696ca",
   "dirty": false
  },
  "versions": {
@@ -9,8 +9,8 @@
   "gmpy2": "2.3.2",
   "mpfr": "MPFR 4.2.2"
  },
- "compared": 48522825,
- "agree": 48522825,
+ "compared": 48524450,
+ "agree": 48524450,
  "disagree": 0,
  "files": [
   {
@@ -1551,13 +1551,13 @@
    "function": "y1",
    "order": null,
    "type": "df64",
-   "mpfr_compared": 15822,
-   "mpfr_agree": 15822,
+   "mpfr_compared": 15906,
+   "mpfr_agree": 15906,
    "mpfr_disagree": 0,
    "mpfr_by_method": {
     "mpfr": {
-     "count": 15822,
-     "agree": 15822
+     "count": 15906,
+     "agree": 15906
     }
    }
   },
@@ -1581,13 +1581,13 @@
    "function": "yn",
    "order": 0,
    "type": "df64",
-   "mpfr_compared": 19152,
-   "mpfr_agree": 19152,
+   "mpfr_compared": 19194,
+   "mpfr_agree": 19194,
    "mpfr_disagree": 0,
    "mpfr_by_method": {
     "mpfr": {
-     "count": 19152,
-     "agree": 19152
+     "count": 19194,
+     "agree": 19194
     }
    }
   },
@@ -1611,13 +1611,13 @@
    "function": "yn",
    "order": 1,
    "type": "df64",
-   "mpfr_compared": 19008,
-   "mpfr_agree": 19008,
+   "mpfr_compared": 19110,
+   "mpfr_agree": 19110,
    "mpfr_disagree": 0,
    "mpfr_by_method": {
     "mpfr": {
-     "count": 19008,
-     "agree": 19008
+     "count": 19110,
+     "agree": 19110
     }
    }
   },
@@ -1836,13 +1836,13 @@
    "function": "yn",
    "order": 50,
    "type": "f64",
-   "mpfr_compared": 14814,
-   "mpfr_agree": 14814,
+   "mpfr_compared": 14919,
+   "mpfr_agree": 14919,
    "mpfr_disagree": 0,
    "mpfr_by_method": {
     "mpfr": {
-     "count": 14814,
-     "agree": 14814
+     "count": 14919,
+     "agree": 14919
     }
    }
   },
@@ -1866,13 +1866,13 @@
    "function": "yn",
    "order": 51,
    "type": "f64",
-   "mpfr_compared": 17922,
-   "mpfr_agree": 17922,
+   "mpfr_compared": 18026,
+   "mpfr_agree": 18026,
    "mpfr_disagree": 0,
    "mpfr_by_method": {
     "mpfr": {
-     "count": 17922,
-     "agree": 17922
+     "count": 18026,
+     "agree": 18026
     }
    }
   },
@@ -1896,13 +1896,13 @@
    "function": "yn",
    "order": 100,
    "type": "f64",
-   "mpfr_compared": 16200,
-   "mpfr_agree": 16200,
+   "mpfr_compared": 16316,
+   "mpfr_agree": 16316,
    "mpfr_disagree": 0,
    "mpfr_by_method": {
     "mpfr": {
-     "count": 16200,
-     "agree": 16200
+     "count": 16316,
+     "agree": 16316
     }
    }
   },
@@ -1926,8 +1926,8 @@
    "function": "yn",
    "order": 200,
    "type": "f64",
-   "mpfr_compared": 15192,
-   "mpfr_agree": 15192,
+   "mpfr_compared": 15424,
+   "mpfr_agree": 15424,
    "mpfr_disagree": 0,
    "mpfr_by_method": {
     "mpfr": {
@@ -1935,8 +1935,8 @@
      "agree": 13860
     },
     "mpfr-y0y1-recurrence": {
-     "count": 1332,
-     "agree": 1332
+     "count": 1564,
+     "agree": 1564
     }
    }
   },
@@ -1983,8 +1983,8 @@
    "function": "yn",
    "order": 500,
    "type": "df64",
-   "mpfr_compared": 14028,
-   "mpfr_agree": 14028,
+   "mpfr_compared": 14448,
+   "mpfr_agree": 14448,
    "mpfr_disagree": 0,
    "mpfr_by_method": {
     "mpfr": {
@@ -1992,8 +1992,8 @@
      "agree": 6720
     },
     "mpfr-y0y1-recurrence": {
-     "count": 7308,
-     "agree": 7308
+     "count": 7728,
+     "agree": 7728
     }
    }
   },
@@ -2021,8 +2021,8 @@
    "function": "yn",
    "order": 1000,
    "type": "df64",
-   "mpfr_compared": 13818,
-   "mpfr_agree": 13818,
+   "mpfr_compared": 14238,
+   "mpfr_agree": 14238,
    "mpfr_disagree": 0,
    "mpfr_by_method": {
     "mpfr": {
@@ -2030,8 +2030,8 @@
      "agree": 5628
     },
     "mpfr-y0y1-recurrence": {
-     "count": 8190,
-     "agree": 8190
+     "count": 8610,
+     "agree": 8610
     }
    }
   },
