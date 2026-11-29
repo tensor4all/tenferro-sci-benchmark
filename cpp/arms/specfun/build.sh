@@ -51,7 +51,7 @@ DEPS="[{\"name\": \"toms715\", \"version\": \"TOMS 715\", \"source\": \"$URL\", 
 compile_harness
 rec gfortran "${FFLAGS_ARM[@]}" -std=legacy -c "$OUT" -o cpp/arms/specfun/obj/toms715_dp.o
 rec gfortran "${FFLAGS_ARM[@]}" -J cpp/arms/specfun/obj -c cpp/arms/specfun/specfun_c.f90 -o cpp/arms/specfun/obj/specfun_c.o
-rec g++ "${CXXFLAGS_ARM[@]}" -I"$HARNESS/include" -Iarms/specfun/obj -c cpp/arms/specfun/main.cpp -o cpp/arms/specfun/obj/main.o
+rec g++ "${CXXFLAGS_ARM[@]}" -I"$HARNESS/include" -Icpp/arms/specfun/obj -c cpp/arms/specfun/main.cpp -o cpp/arms/specfun/obj/main.o
 rec g++ cpp/arms/specfun/obj/main.o cpp/arms/specfun/obj/harness.o cpp/arms/specfun/obj/specfun_c.o cpp/arms/specfun/obj/toms715_dp.o -lgfortran -o cpp/arms/specfun/bin/specfun
 write_info
 run_recorded

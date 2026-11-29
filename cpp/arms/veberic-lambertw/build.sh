@@ -15,7 +15,7 @@ L="$DEPS_DIR/lambertw-veberic/src"
 DEPS="[{\"name\": \"LambertW\", \"version\": \"$COMMIT\", \"source\": \"https://github.com/DarkoVeberic/LambertW.git\", \"commit\": \"$(git -C "$L" rev-parse HEAD)\", \"licence\": \"BSD-2-Clause (LICENSE-BSD-2C.txt) or GPL-2.0 (README); file headers GPL-3.0-or-later\", \"used\": \"LambertW.cc, LambertW.h, Horner.h\"}]"
 compile_harness
 rec g++ "${CXXFLAGS_ARM[@]}" -I"$L" -c "$L/LambertW.cc" -o cpp/arms/veberic-lambertw/obj/LambertW.o
-rec g++ "${CXXFLAGS_ARM[@]}" -I"$HARNESS/include" -Iarms/veberic-lambertw/obj -I"$L" -c cpp/arms/veberic-lambertw/main.cpp -o cpp/arms/veberic-lambertw/obj/main.o
+rec g++ "${CXXFLAGS_ARM[@]}" -I"$HARNESS/include" -Icpp/arms/veberic-lambertw/obj -I"$L" -c cpp/arms/veberic-lambertw/main.cpp -o cpp/arms/veberic-lambertw/obj/main.o
 rec g++ cpp/arms/veberic-lambertw/obj/main.o cpp/arms/veberic-lambertw/obj/harness.o cpp/arms/veberic-lambertw/obj/LambertW.o -o cpp/arms/veberic-lambertw/bin/veberic-lambertw
 write_info
 run_recorded

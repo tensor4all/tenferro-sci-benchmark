@@ -17,7 +17,7 @@ DEPS="[$FLINT_DEP, $GMP_DEP, $MPFR_DEP]"
 EXTRA_JSON='{"working_precision_bits": 106, "df64_input": "the exact ball hi + lo (arf_add at ARF_PREC_EXACT, radius 0)", "df64_output": "midpoint: hi = RN(mid), lo = RN(mid - hi); a non-finite ball is NaN with status 1", "flint_cflags": "FLINT Makefile _CFLAGS = -g -O2 -DNDEBUG (configure adds -g)"}'
 F="${FLINT_PREFIX#$ROOT/}"; M="${MPFR_PREFIX#$ROOT/}"; G="${GMP_PREFIX#$ROOT/}"
 compile_harness
-rec g++ "${CXXFLAGS_ARM[@]}" -I"$HARNESS/include" -Iarms/arb106/obj -I"$F/include" -I"$M/include" -I"$G/include" -c cpp/arms/arb106/main.cpp -o cpp/arms/arb106/obj/main.o
+rec g++ "${CXXFLAGS_ARM[@]}" -I"$HARNESS/include" -Icpp/arms/arb106/obj -I"$F/include" -I"$M/include" -I"$G/include" -c cpp/arms/arb106/main.cpp -o cpp/arms/arb106/obj/main.o
 rec g++ cpp/arms/arb106/obj/main.o cpp/arms/arb106/obj/harness.o "$F/lib/libflint.a" "$M/lib/libmpfr.a" "$G/lib/libgmp.a" -lpthread -lm -o cpp/arms/arb106/bin/arb106
 write_info
 run_recorded

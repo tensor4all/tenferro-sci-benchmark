@@ -15,7 +15,7 @@ DEPS="[$GSL_DEP]"
 P="$DEPS_DIR/gsl-$GSL_VER/prefix"
 EXTRA_JSON='{"error_handling": "plain gsl_sf_* forms; gsl_set_error_handler records the error (status 1) instead of aborting"}'
 compile_harness
-rec g++ "${CXXFLAGS_ARM[@]}" -I"$HARNESS/include" -Iarms/gsl/obj -I"$P/include" -c cpp/arms/gsl/main.cpp -o cpp/arms/gsl/obj/main.o
+rec g++ "${CXXFLAGS_ARM[@]}" -I"$HARNESS/include" -Icpp/arms/gsl/obj -I"$P/include" -c cpp/arms/gsl/main.cpp -o cpp/arms/gsl/obj/main.o
 rec g++ cpp/arms/gsl/obj/main.o cpp/arms/gsl/obj/harness.o "$P/lib/libgsl.a" "$P/lib/libgslcblas.a" -lm -o cpp/arms/gsl/bin/gsl
 write_info
 run_recorded
