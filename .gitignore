@@ -16,7 +16,6 @@ scripts/julia/*/bin/
 scripts/julia/*/build-info.json
 scripts/scipy_arm/bin/
 scripts/scipy_arm/build-info.json
-tests/mapping-controls/bin/
 tests/mapping-controls-cxx/bin/
 tests/mapping-controls-julia/bin/
 
