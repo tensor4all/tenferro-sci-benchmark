@@ -1,0 +1,317 @@
+{
+ "run": "runs/2026-11-29-eval-f",
+ "campaign": {
+  "commit": "99985640bd1fbb9f5b918814d13783aad31cec33",
+  "dirty": false
+ },
+ "measured_pin": "d34c3173923df53d115118290fc74cd097905874",
+ "manifests": [
+  {
+   "file": "manifest-8560122.json",
+   "sha256": "1819cdf4911581de28325cfc7635134fb4a591db13b8327c556b8c08787e437c",
+   "campaign": {
+    "commit": "7e085975e8503daf6aed3eea1941e8b6c775e97d",
+    "dirty": false
+   },
+   "sets": [
+    "R",
+    "B",
+    "W"
+   ],
+   "arms": [
+    "specials"
+   ],
+   "specials_pin": {
+    "specials": "8560122a75c740b15483b51b3209537a52db8d8b"
+   },
+   "eval_dir": "eval-8560122",
+   "kind": "eval (accuracy only, no timing)",
+   "files": 408,
+   "failed": 0,
+   "skipped": 0,
+   "unavailable": 0,
+   "include": [],
+   "inputs_manifest_sha256": "a1366cb0447c20e9b20b310404318d1a8b2f6a87c69b0ab5fc6549030e72e61e",
+   "oracle_manifest_sha256": "0d8030bb02e60542af7f5bad14a7c7dfd42bd92e50d4f07d9a5bd459f2954cc9"
+  },
+  {
+   "file": "manifest-B.json",
+   "sha256": "856730659ed7a4f3be071983f81b4fc9e180d0c6045cc600c738e6998c052fca",
+   "campaign": {
+    "commit": "47e7765976146cf9039c20fddaa9833ef7de5d23",
+    "dirty": false
+   },
+   "sets": [
+    "B"
+   ],
+   "arms": [
+    "arb106",
+    "boost",
+    "boost-cpp_double_double",
+    "boost-float128",
+    "boost-nopromote",
+    "glibc",
+    "gsl",
+    "julia-bessels",
+    "julia-lambertw",
+    "julia-specialfunctions",
+    "lambert_w",
+    "libm",
+    "libquadmath",
+    "mpfr106",
+    "puruspe",
+    "russell_lab",
+    "scipy",
+    "scirs2-special",
+    "specfun",
+    "veberic-lambertw",
+    "voigt-li2",
+    "xsf",
+    "xsf-real"
+   ],
+   "specials_pin": {},
+   "eval_dir": "eval",
+   "kind": "eval (accuracy only, no timing)",
+   "files": 224,
+   "failed": 0,
+   "skipped": 0,
+   "unavailable": 0,
+   "include": [
+    "*/B/y0.df64",
+    "*/B/y1.df64",
+    "*/B/k0.df64",
+    "*/B/k1.df64",
+    "*/B/k0e.df64",
+    "*/B/k1e.df64",
+    "*/B/kn.n0.df64",
+    "*/B/kn.n1.df64",
+    "*/B/kn.n2.df64",
+    "*/B/kn.n3.df64",
+    "*/B/kn.n5.df64",
+    "*/B/kn.n10.df64",
+    "*/B/kn.n20.df64",
+    "*/B/kn.n31.df64",
+    "*/B/kn.n32.df64",
+    "*/B/kn.n50.df64",
+    "*/B/kn.n51.df64",
+    "*/B/kn.n100.df64",
+    "*/B/kn.n200.df64",
+    "*/B/kn.n500.df64",
+    "*/B/kn.n1000.df64",
+    "*/B/yn.n0.df64",
+    "*/B/yn.n1.df64",
+    "*/B/yn.n2.df64",
+    "*/B/yn.n3.df64",
+    "*/B/yn.n5.df64",
+    "*/B/yn.n10.df64",
+    "*/B/yn.n20.df64",
+    "*/B/yn.n31.df64",
+    "*/B/yn.n32.df64",
+    "*/B/yn.n50.f64",
+    "*/B/yn.n50.df64",
+    "*/B/yn.n51.f64",
+    "*/B/yn.n51.df64",
+    "*/B/yn.n100.f64",
+    "*/B/yn.n100.df64",
+    "*/B/yn.n200.f64",
+    "*/B/yn.n200.df64",
+    "*/B/yn.n500.f64",
+    "*/B/yn.n500.df64",
+    "*/B/yn.n1000.f64",
+    "*/B/yn.n1000.df64",
+    "*/B/shi.f64",
+    "*/B/shi.df64",
+    "*/B/chi.f64",
+    "*/B/chi.df64",
+    "*/B/exprel.f64",
+    "*/B/exprel.df64"
+   ],
+   "inputs_manifest_sha256": "8f4620b2386662eb49d95f2ff1f0567717711b6359b2dfd904affa3b9029c0a4",
+   "oracle_manifest_sha256": "2d4dfbfa6577ade10b80b72160808e700337e32daba550bbf6779f726e1ad04a"
+  },
+  {
+   "file": "manifest-R-delta.json",
+   "sha256": "2fd670ef2430768b2ebab6aaf9f9839baa78f29d4f372c1a66070b11f7c2e13d",
+   "campaign": {
+    "commit": "47e7765976146cf9039c20fddaa9833ef7de5d23",
+    "dirty": false
+   },
+   "sets": [
+    "R"
+   ],
+   "arms": [
+    "arb106",
+    "boost-cpp_double_double",
+    "boost-float128",
+    "libquadmath",
+    "mpfr106"
+   ],
+   "specials_pin": {},
+   "eval_dir": "eval",
+   "kind": "eval (accuracy only, no timing): delta evaluation of the changed points, spliced with an earlier run's outputs",
+   "files": 201,
+   "failed": 0,
+   "skipped": 0,
+   "unavailable": 15,
+   "include": [],
+   "inputs_manifest_sha256": "8f4620b2386662eb49d95f2ff1f0567717711b6359b2dfd904affa3b9029c0a4",
+   "oracle_manifest_sha256": "2d4dfbfa6577ade10b80b72160808e700337e32daba550bbf6779f726e1ad04a"
+  },
+  {
+   "file": "manifest-W-delta.json",
+   "sha256": "c33d3f4a829219fb9ae69864100ad3f607739f3caa62a29f0966f914a105cbb8",
+   "campaign": {
+    "commit": "7e085975e8503daf6aed3eea1941e8b6c775e97d",
+    "dirty": false
+   },
+   "sets": [
+    "W"
+   ],
+   "arms": [
+    "arb106",
+    "boost",
+    "boost-cpp_double_double",
+    "boost-float128",
+    "boost-nopromote",
+    "glibc",
+    "gsl",
+    "julia-bessels",
+    "julia-lambertw",
+    "julia-specialfunctions",
+    "lambert_w",
+    "libm",
+    "libquadmath",
+    "mpfr106",
+    "puruspe",
+    "russell_lab",
+    "scipy",
+    "scirs2-special",
+    "specfun",
+    "veberic-lambertw",
+    "voigt-li2",
+    "xsf",
+    "xsf-real"
+   ],
+   "specials_pin": {},
+   "eval_dir": "eval",
+   "kind": "eval (accuracy only, no timing): delta evaluation of the changed points, spliced with an earlier run's outputs",
+   "files": 88,
+   "failed": 0,
+   "skipped": 0,
+   "unavailable": 2,
+   "include": [],
+   "inputs_manifest_sha256": "a1366cb0447c20e9b20b310404318d1a8b2f6a87c69b0ab5fc6549030e72e61e",
+   "oracle_manifest_sha256": "0d8030bb02e60542af7f5bad14a7c7dfd42bd92e50d4f07d9a5bd459f2954cc9"
+  },
+  {
+   "file": "manifest-W.json",
+   "sha256": "f27d80f6fbaad2882c14ccca26cda5382f6d458613c3fec79114b19778015300",
+   "campaign": {
+    "commit": "7e085975e8503daf6aed3eea1941e8b6c775e97d",
+    "dirty": false
+   },
+   "sets": [
+    "W"
+   ],
+   "arms": [
+    "specials"
+   ],
+   "specials_pin": {
+    "specials": "d34c3173923df53d115118290fc74cd097905874"
+   },
+   "eval_dir": "eval",
+   "kind": "eval (accuracy only, no timing)",
+   "files": 136,
+   "failed": 0,
+   "skipped": 0,
+   "unavailable": 0,
+   "include": [],
+   "inputs_manifest_sha256": "a1366cb0447c20e9b20b310404318d1a8b2f6a87c69b0ab5fc6549030e72e61e",
+   "oracle_manifest_sha256": "0d8030bb02e60542af7f5bad14a7c7dfd42bd92e50d4f07d9a5bd459f2954cc9"
+  },
+  {
+   "file": "manifest-c4f6c2e.json",
+   "sha256": "c4808a21e5bda5933dc7b3d41f8961aba9127869d5f93ff138f548239771894c",
+   "campaign": {
+    "commit": "7e085975e8503daf6aed3eea1941e8b6c775e97d",
+    "dirty": false
+   },
+   "sets": [
+    "R",
+    "B",
+    "W"
+   ],
+   "arms": [
+    "specials"
+   ],
+   "specials_pin": {
+    "specials": "c4f6c2eaebe7a7994abdea4503d0037671b475e5"
+   },
+   "eval_dir": "eval-c4f6c2e",
+   "kind": "eval (accuracy only, no timing)",
+   "files": 408,
+   "failed": 0,
+   "skipped": 0,
+   "unavailable": 0,
+   "include": [],
+   "inputs_manifest_sha256": "a1366cb0447c20e9b20b310404318d1a8b2f6a87c69b0ab5fc6549030e72e61e",
+   "oracle_manifest_sha256": "0d8030bb02e60542af7f5bad14a7c7dfd42bd92e50d4f07d9a5bd459f2954cc9"
+  },
+  {
+   "file": "manifest.json",
+   "sha256": "f09abf505382adfb689e4a74601602f8c88506c13a267f3ef254b3ef369c97ee",
+   "campaign": {
+    "commit": "47e7765976146cf9039c20fddaa9833ef7de5d23",
+    "dirty": false
+   },
+   "sets": [
+    "R",
+    "B"
+   ],
+   "arms": [
+    "specials"
+   ],
+   "specials_pin": {
+    "specials": "d34c3173923df53d115118290fc74cd097905874"
+   },
+   "eval_dir": "eval",
+   "kind": "eval (accuracy only, no timing)",
+   "files": 272,
+   "failed": 0,
+   "skipped": 0,
+   "unavailable": 0,
+   "include": [],
+   "inputs_manifest_sha256": "8f4620b2386662eb49d95f2ff1f0567717711b6359b2dfd904affa3b9029c0a4",
+   "oracle_manifest_sha256": "2d4dfbfa6577ade10b80b72160808e700337e32daba550bbf6779f726e1ad04a"
+  }
+ ],
+ "reused": {
+  "file": "reused.json",
+  "sha256": "6f162cde53cb483ba301dd54c39cda07a39284019f2a7c3834a4ed3e410a08fc",
+  "linked": 1989,
+  "unavailable": 1,
+  "sources": {
+   "runs/2026-11-29-eval-e": {
+    "measured_pin": "c4f6c2eaebe7a7994abdea4503d0037671b475e5",
+    "manifest_sha256": "e2b84ccab2339647ce7ad37f8429a2d7e1a17136a1dfeb15ae496f72eefaf708"
+   },
+   "runs/2026-11-28-eval-b": {
+    "measured_pin": "8560122a75c740b15483b51b3209537a52db8d8b",
+    "manifest_sha256": "d099581b10ea7f399599da088af78139d403032b996c3d1d3264c0fc2327a103"
+   },
+   "runs/2026-11-28-eval-c": {
+    "measured_pin": "8560122a75c740b15483b51b3209537a52db8d8b",
+    "manifest_sha256": "045b7b47d8be743e6abfea850f02dbc4744fb140b0f54106b477d4c37f11cc0c"
+   },
+   "runs/2026-11-28-eval-d": {
+    "measured_pin": "8560122a75c740b15483b51b3209537a52db8d8b",
+    "manifest_sha256": "c00a8cca1560702fda846f83655154e8b53f995406dc0b2dab6e30d75f14a4ce"
+   }
+  }
+ },
+ "pins_involved": [
+  "8560122a75c740b15483b51b3209537a52db8d8b",
+  "c4f6c2eaebe7a7994abdea4503d0037671b475e5",
+  "d34c3173923df53d115118290fc74cd097905874"
+ ]
+}

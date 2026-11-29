@@ -1,0 +1,5965 @@
+{
+ "protocol_version": 1,
+ "kind": "eval (accuracy only, no timing)",
+ "campaign": {
+  "commit": "47e7765976146cf9039c20fddaa9833ef7de5d23",
+  "dirty": false
+ },
+ "measured_pin": "d34c3173923df53d115118290fc74cd097905874",
+ "inputs_manifest_sha256": "8f4620b2386662eb49d95f2ff1f0567717711b6359b2dfd904affa3b9029c0a4",
+ "oracle_manifest_sha256": "2d4dfbfa6577ade10b80b72160808e700337e32daba550bbf6779f726e1ad04a",
+ "host": {
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+  "cpu": "AMD Ryzen 9 6900HX with Radeon Graphics",
+  "nproc": 16
+ },
+ "jobs": 6,
+ "sets": [
+  "B"
+ ],
+ "arms": {
+  "libm": {
+   "build_info": {
+    "arm": "libm",
+    "library": "libm (rust-lang/compiler-builtins; musl/FreeBSD msun port)",
+    "version": "0.2.16",
+    "licence": "MIT",
+    "language": "Rust",
+    "compiler": "rustc 1.98.1 (48a229cea 2026-09-01) (LLVM 22.1.8, host x86_64-unknown-linux-gnu)",
+    "flags": "cargo build --release --locked; RUSTFLAGS=\"\"; profile.release codegen-units=1, debug=0, lto=\"fat\", opt-level=3, panic=\"abort\"",
+    "cargo": "cargo 1.98.1 (797e8a9bc 2026-08-05)",
+    "crates": [
+     {
+      "name": "libm",
+      "version": "0.2.16",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "checksum": "b6d2cec3eae94f9f509c767b45932f1ada8350c4bdb85af2fcab4a3c14807981"
+     }
+    ],
+    "cargo_lock_sha256": "1a7ac2aaf286ed2d602fb0d40ad5ff0cca3bcd6fc2461e8a3b507c396b5808bc",
+    "campaign": {
+     "commit": "dc5ab83367cb0ad61d17535753272d0a8290742b",
+     "dirty": false
+    },
+    "harness": "arms/rust-harness",
+    "panic_probe": "bin/libm-panic-probe: the same source built with profile eval-probe (release, panic=unwind); eval uses it only to list the inputs that panic"
+   },
+   "binary": "arms/libm/bin/libm",
+   "binary_sha256": "73fccf2c2faa035f36cb7532d888e66746a1124805c549791d81beedafc39f4e",
+   "panic_probe_sha256": "47fe399f19e0a6dcebdd05e1e809fd70a9a21567455e739451f3ecd9ecb88e1f",
+   "list": [
+    {
+     "function": "j0",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": false
+    },
+    {
+     "function": "j1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": false
+    },
+    {
+     "function": "y0",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": false
+    },
+    {
+     "function": "y1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": false
+    },
+    {
+     "function": "yn",
+     "type": "f64",
+     "derived": false,
+     "order": true,
+     "status": false
+    }
+   ]
+  },
+  "puruspe": {
+   "build_info": {
+    "arm": "puruspe",
+    "library": "puruspe",
+    "version": "0.4.4",
+    "licence": "MIT OR Apache-2.0",
+    "language": "Rust",
+    "compiler": "rustc 1.98.1 (48a229cea 2026-09-01) (LLVM 22.1.8, host x86_64-unknown-linux-gnu)",
+    "flags": "cargo build --release --locked; RUSTFLAGS=\"\"; profile.release codegen-units=1, debug=0, lto=\"fat\", opt-level=3, panic=\"abort\"",
+    "cargo": "cargo 1.98.1 (797e8a9bc 2026-08-05)",
+    "crates": [
+     {
+      "name": "puruspe",
+      "version": "0.4.4",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "checksum": "2c9d62b4ad8b456f2ac8a171567bd475cae8cecd53ff5a46fce4f261eef17648"
+     }
+    ],
+    "cargo_lock_sha256": "586438dbb7969e6d51a5b1bf1108b731af3d1cf92c3efa2b406fb565e9a9358e",
+    "campaign": {
+     "commit": "dc5ab83367cb0ad61d17535753272d0a8290742b",
+     "dirty": false
+    },
+    "harness": "arms/rust-harness",
+    "panic_probe": "bin/puruspe-panic-probe: the same source built with profile eval-probe (release, panic=unwind); eval uses it only to list the inputs that panic"
+   },
+   "binary": "arms/puruspe/bin/puruspe",
+   "binary_sha256": "ee154c1c5f10556ec8a6fa32607bcd32c3110c87f0887c512cb6fa6ab0a9b9b3",
+   "panic_probe_sha256": "dc9c0939ffc57777625620b2c54286f57a504e906bc9cf992415cce4e5c6fe31",
+   "list": [
+    {
+     "function": "j0",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": false
+    },
+    {
+     "function": "j1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": false
+    },
+    {
+     "function": "y0",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": false
+    },
+    {
+     "function": "y1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": false
+    },
+    {
+     "function": "i0",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": false
+    },
+    {
+     "function": "i1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": false
+    },
+    {
+     "function": "k0",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": false
+    },
+    {
+     "function": "k1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": false
+    },
+    {
+     "function": "kn",
+     "type": "f64",
+     "derived": false,
+     "order": true,
+     "status": false
+    },
+    {
+     "function": "yn",
+     "type": "f64",
+     "derived": false,
+     "order": true,
+     "status": false
+    }
+   ]
+  },
+  "lambert_w": {
+   "build_info": {
+    "arm": "lambert_w",
+    "library": "lambert_w",
+    "version": "2.1.12",
+    "licence": "MIT OR Apache-2.0",
+    "language": "Rust",
+    "compiler": "rustc 1.98.1 (48a229cea 2026-09-01) (LLVM 22.1.8, host x86_64-unknown-linux-gnu)",
+    "flags": "cargo build --release --locked; RUSTFLAGS=\"\"; profile.release codegen-units=1, debug=0, lto=\"fat\", opt-level=3, panic=\"abort\"",
+    "cargo": "cargo 1.98.1 (797e8a9bc 2026-08-05)",
+    "crates": [
+     {
+      "name": "lambert_w",
+      "version": "2.1.12",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "checksum": "bc34a81983c0c71f38f750e8d1a6b285dced4052ded45fb63bf91d890a76a57c"
+     },
+     {
+      "name": "libm",
+      "version": "0.2.16",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "checksum": "b6d2cec3eae94f9f509c767b45932f1ada8350c4bdb85af2fcab4a3c14807981"
+     }
+    ],
+    "cargo_lock_sha256": "1dacceb9cdea51ade715852d333f39da03f4febb360352e6dd6e013b24eca446",
+    "campaign": {
+     "commit": "dc5ab83367cb0ad61d17535753272d0a8290742b",
+     "dirty": false
+    },
+    "harness": "arms/rust-harness",
+    "panic_probe": "bin/lambert_w-panic-probe: the same source built with profile eval-probe (release, panic=unwind); eval uses it only to list the inputs that panic"
+   },
+   "binary": "arms/lambert_w/bin/lambert_w",
+   "binary_sha256": "891661d8a73d844e7dbcaa46f9dec5d701ca28fd20d02735dad2940adba949ad",
+   "panic_probe_sha256": "afab8554d04836344b0876b676bcab3f57a788e5a36db41926cf235bcfd430c2",
+   "list": [
+    {
+     "function": "lambertw0",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": false
+    },
+    {
+     "function": "lambertwm1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": false
+    }
+   ]
+  },
+  "scirs2-special": {
+   "build_info": {
+    "arm": "scirs2-special",
+    "library": "scirs2-special (SciRS2)",
+    "version": "0.6.5",
+    "licence": "Apache-2.0",
+    "language": "Rust",
+    "compiler": "rustc 1.98.1 (48a229cea 2026-09-01) (LLVM 22.1.8, host x86_64-unknown-linux-gnu)",
+    "flags": "cargo build --release --locked; RUSTFLAGS=\"\"; profile.release codegen-units=1, debug=0, lto=\"fat\", opt-level=3, panic=\"abort\"",
+    "cargo": "cargo 1.98.1 (797e8a9bc 2026-08-05)",
+    "crates": [
+     {
+      "name": "scirs2-special",
+      "version": "0.6.5",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "checksum": "94350d85540394d20e3eec505052ed052df28c7c0e0d77bebc02d7a9533d2670"
+     },
+     {
+      "name": "scirs2-core",
+      "version": "0.6.5",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "checksum": "f7d5e6d0c09bd4a0307e073f6526d8b7b534e0fd9cd9ee644a73e169e08b45bd"
+     }
+    ],
+    "cargo_lock_sha256": "3218c44ab6f018022f3642de24b2035dcb1ff9b433d20d0beef0051587a04846",
+    "campaign": {
+     "commit": "dc5ab83367cb0ad61d17535753272d0a8290742b",
+     "dirty": false
+    },
+    "harness": "arms/rust-harness",
+    "panic_probe": "bin/scirs2-special-panic-probe: the same source built with profile eval-probe (release, panic=unwind); eval uses it only to list the inputs that panic"
+   },
+   "binary": "arms/scirs2-special/bin/scirs2-special",
+   "binary_sha256": "b003ca89a014512906986569df4c99ac85e9c48bea02f6df1ad8c019cca82574",
+   "panic_probe_sha256": "65ed2655fcc94db2f47566346da3a7314341b5799613e99cf3a2c5e40ce68346",
+   "list": [
+    {
+     "function": "j0",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": false
+    },
+    {
+     "function": "j1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": false
+    },
+    {
+     "function": "y0",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": false
+    },
+    {
+     "function": "y1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": false
+    },
+    {
+     "function": "i0",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": false
+    },
+    {
+     "function": "i1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": false
+    },
+    {
+     "function": "i0e",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": false
+    },
+    {
+     "function": "i1e",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": false
+    },
+    {
+     "function": "k0",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": false
+    },
+    {
+     "function": "k1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": false
+    },
+    {
+     "function": "k0e",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": false
+    },
+    {
+     "function": "k1e",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": false
+    },
+    {
+     "function": "yn",
+     "type": "f64",
+     "derived": false,
+     "order": true,
+     "status": false
+    },
+    {
+     "function": "exp1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "expn",
+     "type": "f64",
+     "derived": false,
+     "order": true,
+     "status": true
+    },
+    {
+     "function": "si",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "ci",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "shi",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "chi",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "spence",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "exprel",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": false
+    },
+    {
+     "function": "lambertw0",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    }
+   ]
+  },
+  "russell_lab": {
+   "build_info": {
+    "arm": "russell_lab",
+    "library": "russell_lab (Russell)",
+    "version": "5.6.0",
+    "licence": "MIT",
+    "language": "Rust",
+    "compiler": "rustc 1.98.1 (48a229cea 2026-09-01) (LLVM 22.1.8, host x86_64-unknown-linux-gnu)",
+    "flags": "cargo build --release --locked; RUSTFLAGS=\"\"; profile.release codegen-units=1, debug=0, lto=\"fat\", opt-level=3, panic=\"abort\"",
+    "cargo": "cargo 1.98.1 (797e8a9bc 2026-08-05)",
+    "crates": [
+     {
+      "name": "russell_lab",
+      "version": "5.6.0",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "checksum": "6c5c6cb6a8c54f76ae1bbd00f01cae2614a2d5855197e921d1de96c200f92f54"
+     }
+    ],
+    "cargo_lock_sha256": "1ac4e1ed960e8ad4065d1adf1c6ad736ce178a98b05d87c1ea03f0d495f52815",
+    "campaign": {
+     "commit": "dc5ab83367cb0ad61d17535753272d0a8290742b",
+     "dirty": false
+    },
+    "harness": "arms/rust-harness",
+    "panic_probe": "bin/russell_lab-panic-probe: the same source built with profile eval-probe (release, panic=unwind); eval uses it only to list the inputs that panic"
+   },
+   "binary": "arms/russell_lab/bin/russell_lab",
+   "binary_sha256": "4130be63da486fd34df6075909db744e7e4a072446f713f4e90684904621ca8f",
+   "panic_probe_sha256": "879a92ae6ad996436c5f22a975d83071c65d16ed8612ba87817ea6ee47938a66",
+   "list": [
+    {
+     "function": "j0",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": false
+    },
+    {
+     "function": "j1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": false
+    },
+    {
+     "function": "y0",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": false
+    },
+    {
+     "function": "y1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": false
+    },
+    {
+     "function": "i0",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": false
+    },
+    {
+     "function": "i1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": false
+    },
+    {
+     "function": "k0",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": false
+    },
+    {
+     "function": "k1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": false
+    },
+    {
+     "function": "kn",
+     "type": "f64",
+     "derived": false,
+     "order": true,
+     "status": false
+    },
+    {
+     "function": "yn",
+     "type": "f64",
+     "derived": false,
+     "order": true,
+     "status": false
+    }
+   ]
+  },
+  "xsf": {
+   "build_info": {
+    "arm": "xsf",
+    "library": "scipy/xsf (C++ headers)",
+    "version": "31177fd9a458539cf05c04d215341245d0245e53",
+    "licence": "BSD-3-Clause (xsf LICENSE; bundled code per LICENSES_bundled.txt)",
+    "language": "C++",
+    "compiler": "g++ (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0",
+    "flags": "g++ -std=c++17 -O2 -DNDEBUG -Iarms/cxx-harness/include -c arms/cxx-harness/src/harness.cpp -o arms/xsf/obj/harness.o && g++ -std=c++17 -O2 -DNDEBUG -DSP_SPECFUN_ERROR -Iarms/cxx-harness/include -Iarms/xsf -Iarms/xsf/obj -Iarms/_deps/xsf-31177fd/src/include -c arms/xsf/main.cpp -o arms/xsf/obj/main.o && g++ arms/xsf/obj/main.o arms/xsf/obj/harness.o -o arms/xsf/bin/xsf",
+    "commands": [
+     "g++ -std=c++17 -O2 -DNDEBUG -Iarms/cxx-harness/include -c arms/cxx-harness/src/harness.cpp -o arms/xsf/obj/harness.o",
+     "g++ -std=c++17 -O2 -DNDEBUG -DSP_SPECFUN_ERROR -Iarms/cxx-harness/include -Iarms/xsf -Iarms/xsf/obj -Iarms/_deps/xsf-31177fd/src/include -c arms/xsf/main.cpp -o arms/xsf/obj/main.o",
+     "g++ arms/xsf/obj/main.o arms/xsf/obj/harness.o -o arms/xsf/bin/xsf"
+    ],
+    "deps": [
+     {
+      "name": "xsf",
+      "version": "31177fd9a458539cf05c04d215341245d0245e53",
+      "source": "https://github.com/scipy/xsf.git",
+      "commit": "31177fd9a458539cf05c04d215341245d0245e53",
+      "licence": "BSD-3-Clause"
+     }
+    ],
+    "glibc": "ldd (Ubuntu GLIBC 2.35-0ubuntu3.18) 2.35",
+    "campaign": {
+     "commit": "3ec0e8396adb081ea51a50e8950d70c40d152730",
+     "dirty": false
+    },
+    "harness": "arms/cxx-harness",
+    "scipy_entry_points": "scipy v1.16.3 scipy/special/_special_ufuncs.cpp and xsf_wrappers.cpp",
+    "sf_error": "compiled with -DSP_SPECFUN_ERROR; xsf::set_error records the status (arms/xsf/sf_error.hpp)"
+   },
+   "binary": "arms/xsf/bin/xsf",
+   "binary_sha256": "b6d26fdb15f86c57fda05cd4455427a9650e6fad46d3369dc6f10d35076a7bc8",
+   "panic_probe_sha256": null,
+   "list": [
+    {
+     "function": "j0",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "j1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "y0",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "y1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "i0",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "i1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "i0e",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "i1e",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "k0",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "k1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "k0e",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "k1e",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "kn",
+     "type": "f64",
+     "derived": false,
+     "order": true,
+     "status": true
+    },
+    {
+     "function": "yn",
+     "type": "f64",
+     "derived": false,
+     "order": true,
+     "status": true
+    },
+    {
+     "function": "exp1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "expi",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "scaled_exp1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "expn",
+     "type": "f64",
+     "derived": false,
+     "order": true,
+     "status": true
+    },
+    {
+     "function": "si",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "ci",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "shi",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "chi",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "spence",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "exprel",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "lambertw0",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "lambertwm1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    }
+   ]
+  },
+  "xsf-real": {
+   "build_info": {
+    "arm": "xsf-real",
+    "library": "scipy/xsf (C++ headers)",
+    "version": "31177fd9a458539cf05c04d215341245d0245e53",
+    "licence": "BSD-3-Clause (xsf LICENSE; bundled code per LICENSES_bundled.txt)",
+    "language": "C++",
+    "compiler": "g++ (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0",
+    "flags": "g++ -std=c++17 -O2 -DNDEBUG -Iarms/cxx-harness/include -c arms/cxx-harness/src/harness.cpp -o arms/xsf-real/obj/harness.o && g++ -std=c++17 -O2 -DNDEBUG -DSP_SPECFUN_ERROR -Iarms/cxx-harness/include -Iarms/xsf -Iarms/xsf-real/obj -Iarms/_deps/xsf-31177fd/src/include -c arms/xsf-real/main.cpp -o arms/xsf-real/obj/main.o && g++ arms/xsf-real/obj/main.o arms/xsf-real/obj/harness.o -o arms/xsf-real/bin/xsf-real",
+    "commands": [
+     "g++ -std=c++17 -O2 -DNDEBUG -Iarms/cxx-harness/include -c arms/cxx-harness/src/harness.cpp -o arms/xsf-real/obj/harness.o",
+     "g++ -std=c++17 -O2 -DNDEBUG -DSP_SPECFUN_ERROR -Iarms/cxx-harness/include -Iarms/xsf -Iarms/xsf-real/obj -Iarms/_deps/xsf-31177fd/src/include -c arms/xsf-real/main.cpp -o arms/xsf-real/obj/main.o",
+     "g++ arms/xsf-real/obj/main.o arms/xsf-real/obj/harness.o -o arms/xsf-real/bin/xsf-real"
+    ],
+    "deps": [
+     {
+      "name": "xsf",
+      "version": "31177fd9a458539cf05c04d215341245d0245e53",
+      "source": "https://github.com/scipy/xsf.git",
+      "commit": "31177fd9a458539cf05c04d215341245d0245e53",
+      "licence": "BSD-3-Clause"
+     }
+    ],
+    "glibc": "ldd (Ubuntu GLIBC 2.35-0ubuntu3.18) 2.35",
+    "campaign": {
+     "commit": "3ec0e8396adb081ea51a50e8950d70c40d152730",
+     "dirty": false
+    },
+    "harness": "arms/cxx-harness",
+    "scipy_entry_points": "scipy v1.16.3 scipy/special/_special_ufuncs.cpp and xsf_wrappers.cpp",
+    "sf_error": "compiled with -DSP_SPECFUN_ERROR; xsf::set_error records the status (arms/xsf/sf_error.hpp)"
+   },
+   "binary": "arms/xsf-real/bin/xsf-real",
+   "binary_sha256": "c3191fc3a9b1f30f51857768f56d557f195f1d2c3fd4015a80fb31b6db5344a6",
+   "panic_probe_sha256": null,
+   "list": [
+    {
+     "function": "kn",
+     "type": "f64",
+     "derived": false,
+     "order": true,
+     "status": true
+    },
+    {
+     "function": "lambertw0",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "lambertwm1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    }
+   ]
+  },
+  "boost": {
+   "build_info": {
+    "arm": "boost",
+    "library": "Boost.Math (header-only), Boost 1.92.0",
+    "version": "1.92.0",
+    "licence": "BSL-1.0",
+    "language": "C++",
+    "compiler": "g++ (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0",
+    "flags": "g++ -std=c++17 -O2 -DNDEBUG -Iarms/cxx-harness/include -c arms/cxx-harness/src/harness.cpp -o arms/boost/obj/harness.o && g++ -std=c++17 -O2 -DNDEBUG -DBOOST_ARM_VARIANT=1 -Iarms/cxx-harness/include -Iarms/boost/obj -isystem arms/_deps/boost-1.92.0/src/boost_1_92_0 -c arms/boost/main.cpp -o arms/boost/obj/main.o && g++ arms/boost/obj/main.o arms/boost/obj/harness.o -o arms/boost/bin/boost",
+    "commands": [
+     "g++ -std=c++17 -O2 -DNDEBUG -Iarms/cxx-harness/include -c arms/cxx-harness/src/harness.cpp -o arms/boost/obj/harness.o",
+     "g++ -std=c++17 -O2 -DNDEBUG -DBOOST_ARM_VARIANT=1 -Iarms/cxx-harness/include -Iarms/boost/obj -isystem arms/_deps/boost-1.92.0/src/boost_1_92_0 -c arms/boost/main.cpp -o arms/boost/obj/main.o",
+     "g++ arms/boost/obj/main.o arms/boost/obj/harness.o -o arms/boost/bin/boost"
+    ],
+    "deps": [
+     {
+      "name": "boost",
+      "version": "1.92.0",
+      "source": "https://archives.boost.io/release/1.92.0/source/boost_1_92_0.tar.bz2",
+      "sha256": "5c1d40cb8e19adbf740a4ec2da35b3e58f3f5804b1dce44deb53df72193cbc6c",
+      "licence": "BSL-1.0",
+      "used": "headers (boost/math, boost/multiprecision)"
+     }
+    ],
+    "glibc": "ldd (Ubuntu GLIBC 2.35-0ubuntu3.18) 2.35",
+    "campaign": {
+     "commit": "3ec0e8396adb081ea51a50e8950d70c40d152730",
+     "dirty": false
+    },
+    "harness": "arms/cxx-harness",
+    "policy": "default except domain/pole/overflow/evaluation/rounding_error = errno_on_error",
+    "promote_double": true,
+    "evaluation_type": "double promoted to long double (x87, 64-bit significand)"
+   },
+   "binary": "arms/boost/bin/boost",
+   "binary_sha256": "886fbd5e9efa4e96ea432a44ef6371392678d849b1c6429d13e042390683e7b4",
+   "panic_probe_sha256": null,
+   "list": [
+    {
+     "function": "j0",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "j1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "y0",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "y1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "i0",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "i1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "k0",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "k1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "kn",
+     "type": "f64",
+     "derived": false,
+     "order": true,
+     "status": true
+    },
+    {
+     "function": "yn",
+     "type": "f64",
+     "derived": false,
+     "order": true,
+     "status": true
+    },
+    {
+     "function": "exp1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "expi",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "expn",
+     "type": "f64",
+     "derived": false,
+     "order": true,
+     "status": true
+    },
+    {
+     "function": "lambertw0",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "lambertwm1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    }
+   ]
+  },
+  "boost-nopromote": {
+   "build_info": {
+    "arm": "boost-nopromote",
+    "library": "Boost.Math (header-only), Boost 1.92.0",
+    "version": "1.92.0",
+    "licence": "BSL-1.0",
+    "language": "C++",
+    "compiler": "g++ (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0",
+    "flags": "g++ -std=c++17 -O2 -DNDEBUG -Iarms/cxx-harness/include -c arms/cxx-harness/src/harness.cpp -o arms/boost-nopromote/obj/harness.o && g++ -std=c++17 -O2 -DNDEBUG -DBOOST_ARM_VARIANT=2 -Iarms/cxx-harness/include -Iarms/boost-nopromote/obj -isystem arms/_deps/boost-1.92.0/src/boost_1_92_0 -c arms/boost/main.cpp -o arms/boost-nopromote/obj/main.o && g++ arms/boost-nopromote/obj/main.o arms/boost-nopromote/obj/harness.o -o arms/boost-nopromote/bin/boost-nopromote",
+    "commands": [
+     "g++ -std=c++17 -O2 -DNDEBUG -Iarms/cxx-harness/include -c arms/cxx-harness/src/harness.cpp -o arms/boost-nopromote/obj/harness.o",
+     "g++ -std=c++17 -O2 -DNDEBUG -DBOOST_ARM_VARIANT=2 -Iarms/cxx-harness/include -Iarms/boost-nopromote/obj -isystem arms/_deps/boost-1.92.0/src/boost_1_92_0 -c arms/boost/main.cpp -o arms/boost-nopromote/obj/main.o",
+     "g++ arms/boost-nopromote/obj/main.o arms/boost-nopromote/obj/harness.o -o arms/boost-nopromote/bin/boost-nopromote"
+    ],
+    "deps": [
+     {
+      "name": "boost",
+      "version": "1.92.0",
+      "source": "https://archives.boost.io/release/1.92.0/source/boost_1_92_0.tar.bz2",
+      "sha256": "5c1d40cb8e19adbf740a4ec2da35b3e58f3f5804b1dce44deb53df72193cbc6c",
+      "licence": "BSL-1.0",
+      "used": "headers (boost/math, boost/multiprecision)"
+     }
+    ],
+    "glibc": "ldd (Ubuntu GLIBC 2.35-0ubuntu3.18) 2.35",
+    "campaign": {
+     "commit": "3ec0e8396adb081ea51a50e8950d70c40d152730",
+     "dirty": false
+    },
+    "harness": "arms/cxx-harness",
+    "policy": "default except domain/pole/overflow/evaluation/rounding_error = errno_on_error, promote_double<false>",
+    "promote_double": false,
+    "evaluation_type": "double"
+   },
+   "binary": "arms/boost-nopromote/bin/boost-nopromote",
+   "binary_sha256": "a94b4510d102d9b1d4b6f865e6721d201ca5a7b2c05e55141006fffc6110272c",
+   "panic_probe_sha256": null,
+   "list": [
+    {
+     "function": "j0",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "j1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "y0",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "y1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "i0",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "i1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "k0",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "k1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "kn",
+     "type": "f64",
+     "derived": false,
+     "order": true,
+     "status": true
+    },
+    {
+     "function": "yn",
+     "type": "f64",
+     "derived": false,
+     "order": true,
+     "status": true
+    },
+    {
+     "function": "exp1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "expi",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "expn",
+     "type": "f64",
+     "derived": false,
+     "order": true,
+     "status": true
+    },
+    {
+     "function": "lambertw0",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "lambertwm1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    }
+   ]
+  },
+  "boost-float128": {
+   "build_info": {
+    "arm": "boost-float128",
+    "library": "Boost.Math (header-only), Boost 1.92.0",
+    "version": "1.92.0",
+    "licence": "BSL-1.0",
+    "language": "C++",
+    "compiler": "g++ (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0",
+    "flags": "g++ -std=c++17 -O2 -DNDEBUG -Iarms/cxx-harness/include -c arms/cxx-harness/src/harness.cpp -o arms/boost-float128/obj/harness.o && g++ -std=c++17 -O2 -DNDEBUG -fext-numeric-literals -DBOOST_ARM_VARIANT=3 -Iarms/cxx-harness/include -Iarms/boost-float128/obj -isystem arms/_deps/boost-1.92.0/src/boost_1_92_0 -c arms/boost/main.cpp -o arms/boost-float128/obj/main.o && g++ arms/boost-float128/obj/main.o arms/boost-float128/obj/harness.o -lquadmath -o arms/boost-float128/bin/boost-float128",
+    "commands": [
+     "g++ -std=c++17 -O2 -DNDEBUG -Iarms/cxx-harness/include -c arms/cxx-harness/src/harness.cpp -o arms/boost-float128/obj/harness.o",
+     "g++ -std=c++17 -O2 -DNDEBUG -fext-numeric-literals -DBOOST_ARM_VARIANT=3 -Iarms/cxx-harness/include -Iarms/boost-float128/obj -isystem arms/_deps/boost-1.92.0/src/boost_1_92_0 -c arms/boost/main.cpp -o arms/boost-float128/obj/main.o",
+     "g++ arms/boost-float128/obj/main.o arms/boost-float128/obj/harness.o -lquadmath -o arms/boost-float128/bin/boost-float128"
+    ],
+    "deps": [
+     {
+      "name": "boost",
+      "version": "1.92.0",
+      "source": "https://archives.boost.io/release/1.92.0/source/boost_1_92_0.tar.bz2",
+      "sha256": "5c1d40cb8e19adbf740a4ec2da35b3e58f3f5804b1dce44deb53df72193cbc6c",
+      "licence": "BSL-1.0",
+      "used": "headers (boost/math, boost/multiprecision)"
+     }
+    ],
+    "glibc": "ldd (Ubuntu GLIBC 2.35-0ubuntu3.18) 2.35",
+    "campaign": {
+     "commit": "3ec0e8396adb081ea51a50e8950d70c40d152730",
+     "dirty": false
+    },
+    "harness": "arms/cxx-harness",
+    "policy": "default except domain/pole/overflow/evaluation/rounding_error = errno_on_error",
+    "evaluation_type": "boost::multiprecision::float128 (__float128, libquadmath)",
+    "df64_input": "(__float128)hi + (__float128)lo (exact when the pair fits in 113 bits)",
+    "df64_output": "hi = RN(y), lo = RN(y - hi)"
+   },
+   "binary": "arms/boost-float128/bin/boost-float128",
+   "binary_sha256": "f5e2f2a3dc8971c512515c673f594cd5abb661da847576695c722da7f9a2eb39",
+   "panic_probe_sha256": null,
+   "list": [
+    {
+     "function": "j0",
+     "type": "df64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "j1",
+     "type": "df64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "y0",
+     "type": "df64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "y1",
+     "type": "df64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "i0",
+     "type": "df64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "i1",
+     "type": "df64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "k0",
+     "type": "df64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "k1",
+     "type": "df64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "kn",
+     "type": "df64",
+     "derived": false,
+     "order": true,
+     "status": true
+    },
+    {
+     "function": "yn",
+     "type": "df64",
+     "derived": false,
+     "order": true,
+     "status": true
+    },
+    {
+     "function": "exp1",
+     "type": "df64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "expi",
+     "type": "df64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "expn",
+     "type": "df64",
+     "derived": false,
+     "order": true,
+     "status": true
+    },
+    {
+     "function": "lambertw0",
+     "type": "df64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "lambertwm1",
+     "type": "df64",
+     "derived": false,
+     "order": false,
+     "status": true
+    }
+   ]
+  },
+  "boost-cpp_double_double": {
+   "build_info": {
+    "arm": "boost-cpp_double_double",
+    "library": "Boost.Math (header-only), Boost 1.92.0",
+    "version": "1.92.0",
+    "licence": "BSL-1.0",
+    "language": "C++",
+    "compiler": "g++ (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0",
+    "flags": "g++ -std=c++17 -O2 -DNDEBUG -Iarms/cxx-harness/include -c arms/cxx-harness/src/harness.cpp -o arms/boost-cpp_double_double/obj/harness.o && g++ -std=c++17 -O2 -DNDEBUG -DBOOST_ARM_VARIANT=4 -Iarms/cxx-harness/include -Iarms/boost-cpp_double_double/obj -isystem arms/_deps/boost-1.92.0/src/boost_1_92_0 -c arms/boost/main.cpp -o arms/boost-cpp_double_double/obj/main.o && g++ arms/boost-cpp_double_double/obj/main.o arms/boost-cpp_double_double/obj/harness.o -o arms/boost-cpp_double_double/bin/boost-cpp_double_double",
+    "commands": [
+     "g++ -std=c++17 -O2 -DNDEBUG -Iarms/cxx-harness/include -c arms/cxx-harness/src/harness.cpp -o arms/boost-cpp_double_double/obj/harness.o",
+     "g++ -std=c++17 -O2 -DNDEBUG -DBOOST_ARM_VARIANT=4 -Iarms/cxx-harness/include -Iarms/boost-cpp_double_double/obj -isystem arms/_deps/boost-1.92.0/src/boost_1_92_0 -c arms/boost/main.cpp -o arms/boost-cpp_double_double/obj/main.o",
+     "g++ arms/boost-cpp_double_double/obj/main.o arms/boost-cpp_double_double/obj/harness.o -o arms/boost-cpp_double_double/bin/boost-cpp_double_double"
+    ],
+    "deps": [
+     {
+      "name": "boost",
+      "version": "1.92.0",
+      "source": "https://archives.boost.io/release/1.92.0/source/boost_1_92_0.tar.bz2",
+      "sha256": "5c1d40cb8e19adbf740a4ec2da35b3e58f3f5804b1dce44deb53df72193cbc6c",
+      "licence": "BSL-1.0",
+      "used": "headers (boost/math, boost/multiprecision)"
+     }
+    ],
+    "glibc": "ldd (Ubuntu GLIBC 2.35-0ubuntu3.18) 2.35",
+    "campaign": {
+     "commit": "3ec0e8396adb081ea51a50e8950d70c40d152730",
+     "dirty": false
+    },
+    "harness": "arms/cxx-harness",
+    "policy": "default except domain/pole/overflow/evaluation/rounding_error = errno_on_error",
+    "evaluation_type": "boost::multiprecision::cpp_double_double (cpp_double_fp_backend<double>)",
+    "df64_input": "the pair (hi, lo) as the backend",
+    "df64_output": "the backend pair as is"
+   },
+   "binary": "arms/boost-cpp_double_double/bin/boost-cpp_double_double",
+   "binary_sha256": "79c9a3788de02b81d31d3e765e0b1376dc0b24d00d405b25075cbddb70685453",
+   "panic_probe_sha256": null,
+   "list": [
+    {
+     "function": "j0",
+     "type": "df64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "j1",
+     "type": "df64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "y0",
+     "type": "df64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "y1",
+     "type": "df64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "i0",
+     "type": "df64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "i1",
+     "type": "df64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "k0",
+     "type": "df64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "k1",
+     "type": "df64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "kn",
+     "type": "df64",
+     "derived": false,
+     "order": true,
+     "status": true
+    },
+    {
+     "function": "yn",
+     "type": "df64",
+     "derived": false,
+     "order": true,
+     "status": true
+    },
+    {
+     "function": "exp1",
+     "type": "df64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "expi",
+     "type": "df64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "expn",
+     "type": "df64",
+     "derived": false,
+     "order": true,
+     "status": true
+    },
+    {
+     "function": "lambertw0",
+     "type": "df64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "lambertwm1",
+     "type": "df64",
+     "derived": false,
+     "order": false,
+     "status": true
+    }
+   ]
+  },
+  "glibc": {
+   "build_info": {
+    "arm": "glibc",
+    "library": "GNU C Library libm (system)",
+    "version": "2.35",
+    "licence": "LGPL-2.1-or-later",
+    "language": "C (called from C++)",
+    "compiler": "g++ (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0",
+    "flags": "g++ -std=c++17 -O2 -DNDEBUG -Iarms/cxx-harness/include -c arms/cxx-harness/src/harness.cpp -o arms/glibc/obj/harness.o && g++ -std=c++17 -O2 -DNDEBUG -Iarms/cxx-harness/include -Iarms/glibc/obj -c arms/glibc/main.cpp -o arms/glibc/obj/main.o && g++ arms/glibc/obj/main.o arms/glibc/obj/harness.o -lm -o arms/glibc/bin/glibc",
+    "commands": [
+     "g++ -std=c++17 -O2 -DNDEBUG -Iarms/cxx-harness/include -c arms/cxx-harness/src/harness.cpp -o arms/glibc/obj/harness.o",
+     "g++ -std=c++17 -O2 -DNDEBUG -Iarms/cxx-harness/include -Iarms/glibc/obj -c arms/glibc/main.cpp -o arms/glibc/obj/main.o",
+     "g++ arms/glibc/obj/main.o arms/glibc/obj/harness.o -lm -o arms/glibc/bin/glibc"
+    ],
+    "deps": [
+     {
+      "name": "libm",
+      "version": "2.35",
+      "source": "system (/usr/lib/x86_64-linux-gnu/libm.so.6)",
+      "sha256": "045fdb0436a8fb0d651f039e3444a9cbffc011d379c82b979cebf43571053eca",
+      "licence": "LGPL-2.1-or-later"
+     }
+    ],
+    "glibc": "ldd (Ubuntu GLIBC 2.35-0ubuntu3.18) 2.35",
+    "campaign": {
+     "commit": "3ec0e8396adb081ea51a50e8950d70c40d152730",
+     "dirty": false
+    },
+    "harness": "arms/cxx-harness"
+   },
+   "binary": "arms/glibc/bin/glibc",
+   "binary_sha256": "f2eba48ef7e9111f4805140986b3e0b3b795af5310e7ff612382e222480a609b",
+   "panic_probe_sha256": null,
+   "list": [
+    {
+     "function": "j0",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "j1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "y0",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "y1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "yn",
+     "type": "f64",
+     "derived": false,
+     "order": true,
+     "status": true
+    }
+   ]
+  },
+  "libquadmath": {
+   "build_info": {
+    "arm": "libquadmath",
+    "library": "GCC libquadmath (system GCC)",
+    "version": "gcc 11.4.0 (libquadmath.so.0.0.0)",
+    "licence": "LGPL-2.1-or-later",
+    "language": "C (called from C++)",
+    "compiler": "g++ (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0",
+    "flags": "g++ -std=c++17 -O2 -DNDEBUG -Iarms/cxx-harness/include -c arms/cxx-harness/src/harness.cpp -o arms/libquadmath/obj/harness.o && g++ -std=c++17 -O2 -DNDEBUG -Iarms/cxx-harness/include -Iarms/libquadmath/obj -c arms/libquadmath/main.cpp -o arms/libquadmath/obj/main.o && g++ arms/libquadmath/obj/main.o arms/libquadmath/obj/harness.o -lquadmath -o arms/libquadmath/bin/libquadmath",
+    "commands": [
+     "g++ -std=c++17 -O2 -DNDEBUG -Iarms/cxx-harness/include -c arms/cxx-harness/src/harness.cpp -o arms/libquadmath/obj/harness.o",
+     "g++ -std=c++17 -O2 -DNDEBUG -Iarms/cxx-harness/include -Iarms/libquadmath/obj -c arms/libquadmath/main.cpp -o arms/libquadmath/obj/main.o",
+     "g++ arms/libquadmath/obj/main.o arms/libquadmath/obj/harness.o -lquadmath -o arms/libquadmath/bin/libquadmath"
+    ],
+    "deps": [
+     {
+      "name": "libquadmath",
+      "version": "gcc 11.4.0 (libquadmath.so.0.0.0)",
+      "source": "system (/usr/lib/x86_64-linux-gnu/libquadmath.so.0.0.0)",
+      "sha256": "a962d0383ce4c2a39a81017ffd9e5b51f32fd314e411c09ddd6da21593079a8c",
+      "licence": "LGPL-2.1-or-later"
+     }
+    ],
+    "glibc": "ldd (Ubuntu GLIBC 2.35-0ubuntu3.18) 2.35",
+    "campaign": {
+     "commit": "3ec0e8396adb081ea51a50e8950d70c40d152730",
+     "dirty": false
+    },
+    "harness": "arms/cxx-harness"
+   },
+   "binary": "arms/libquadmath/bin/libquadmath",
+   "binary_sha256": "daa00855a4c76c11d32cc07351beb68868913278d748c374babce31ae1d3bec0",
+   "panic_probe_sha256": null,
+   "list": [
+    {
+     "function": "j0",
+     "type": "df64",
+     "derived": false,
+     "order": false,
+     "status": false
+    },
+    {
+     "function": "j1",
+     "type": "df64",
+     "derived": false,
+     "order": false,
+     "status": false
+    },
+    {
+     "function": "y0",
+     "type": "df64",
+     "derived": false,
+     "order": false,
+     "status": false
+    },
+    {
+     "function": "y1",
+     "type": "df64",
+     "derived": false,
+     "order": false,
+     "status": false
+    },
+    {
+     "function": "yn",
+     "type": "df64",
+     "derived": false,
+     "order": true,
+     "status": false
+    }
+   ]
+  },
+  "specfun": {
+   "build_info": {
+    "arm": "specfun",
+    "library": "SPECFUN (W. J. Cody), ACM TOMS Algorithm 715",
+    "version": "TOMS 715 (netlib 715.gz, SHA-256 20b54bd1fc540544045d96c4090dc38dfe909d8c62699824d88c1d07c5652448)",
+    "licence": "ACM Software Copyright and License Agreement (netlib.org/toms: 'Use of ACM Algorithms is subject to the ACM Software Copyright and License Agreement')",
+    "language": "Fortran 77 (gfortran), called from C++ through bind(C) wrappers",
+    "compiler": "g++ (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0; GNU Fortran (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0",
+    "flags": "g++ -std=c++17 -O2 -DNDEBUG -Iarms/cxx-harness/include -c arms/cxx-harness/src/harness.cpp -o arms/specfun/obj/harness.o && gfortran -O2 -std=legacy -c arms/specfun/obj/toms715_dp.f -o arms/specfun/obj/toms715_dp.o && gfortran -O2 -J arms/specfun/obj -c arms/specfun/specfun_c.f90 -o arms/specfun/obj/specfun_c.o && g++ -std=c++17 -O2 -DNDEBUG -Iarms/cxx-harness/include -Iarms/specfun/obj -c arms/specfun/main.cpp -o arms/specfun/obj/main.o && g++ arms/specfun/obj/main.o arms/specfun/obj/harness.o arms/specfun/obj/specfun_c.o arms/specfun/obj/toms715_dp.o -lgfortran -o arms/specfun/bin/specfun",
+    "commands": [
+     "g++ -std=c++17 -O2 -DNDEBUG -Iarms/cxx-harness/include -c arms/cxx-harness/src/harness.cpp -o arms/specfun/obj/harness.o",
+     "gfortran -O2 -std=legacy -c arms/specfun/obj/toms715_dp.f -o arms/specfun/obj/toms715_dp.o",
+     "gfortran -O2 -J arms/specfun/obj -c arms/specfun/specfun_c.f90 -o arms/specfun/obj/specfun_c.o",
+     "g++ -std=c++17 -O2 -DNDEBUG -Iarms/cxx-harness/include -Iarms/specfun/obj -c arms/specfun/main.cpp -o arms/specfun/obj/main.o",
+     "g++ arms/specfun/obj/main.o arms/specfun/obj/harness.o arms/specfun/obj/specfun_c.o arms/specfun/obj/toms715_dp.o -lgfortran -o arms/specfun/bin/specfun"
+    ],
+    "deps": [
+     {
+      "name": "toms715",
+      "version": "TOMS 715",
+      "source": "https://netlib.org/toms/715.gz",
+      "sha256": "20b54bd1fc540544045d96c4090dc38dfe909d8c62699824d88c1d07c5652448",
+      "licence": "ACM Software Copyright and License Agreement",
+      "extracted": "CALCEI 5543 6057; CALCI0 7669 7939; CALCI1 8324 8597; CALJY0 9287 9726; CALJY1 10055 10470; CALCK0 10471 10753; CALCK1 11022 11296; ",
+      "extracted_sha256": "764d9cb07cbfaf6acae5f1053d833cf67e7e75019744382d9018dfc64afad611",
+      "edit": "CD in columns 1-2 -> blanks (the file's documented double-precision selection)"
+     }
+    ],
+    "glibc": "ldd (Ubuntu GLIBC 2.35-0ubuntu3.18) 2.35",
+    "campaign": {
+     "commit": "3ec0e8396adb081ea51a50e8950d70c40d152730",
+     "dirty": false
+    },
+    "harness": "arms/cxx-harness"
+   },
+   "binary": "arms/specfun/bin/specfun",
+   "binary_sha256": "da41c1a3f5884162610dc2c6d688deaaa0920f1df38b6fcae5641211fc26d79a",
+   "panic_probe_sha256": null,
+   "list": [
+    {
+     "function": "j0",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": false
+    },
+    {
+     "function": "j1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": false
+    },
+    {
+     "function": "y0",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": false
+    },
+    {
+     "function": "y1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": false
+    },
+    {
+     "function": "i0",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": false
+    },
+    {
+     "function": "i1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": false
+    },
+    {
+     "function": "i0e",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": false
+    },
+    {
+     "function": "i1e",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": false
+    },
+    {
+     "function": "k0",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": false
+    },
+    {
+     "function": "k1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": false
+    },
+    {
+     "function": "k0e",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": false
+    },
+    {
+     "function": "k1e",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": false
+    },
+    {
+     "function": "expi",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": false
+    },
+    {
+     "function": "exp1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": false
+    }
+   ]
+  },
+  "voigt-li2": {
+   "build_info": {
+    "arm": "voigt-li2",
+    "library": "Polylogarithm (Alexander Voigt), polylogarithm::Li2(double)",
+    "version": "7.0.0",
+    "licence": "MIT",
+    "language": "C++",
+    "compiler": "g++ (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0",
+    "flags": "g++ -std=c++17 -O2 -DNDEBUG -Iarms/cxx-harness/include -c arms/cxx-harness/src/harness.cpp -o arms/voigt-li2/obj/harness.o && g++ -std=c++17 -O2 -DNDEBUG -Iarms/_deps/polylogarithm-7.0.0/src/polylogarithm-7.0.0/src/cpp -c arms/_deps/polylogarithm-7.0.0/src/polylogarithm-7.0.0/src/cpp/Li2.cpp -o arms/voigt-li2/obj/Li2.o && g++ -std=c++17 -O2 -DNDEBUG -Iarms/cxx-harness/include -Iarms/voigt-li2/obj -Iarms/_deps/polylogarithm-7.0.0/src/polylogarithm-7.0.0/src/cpp -c arms/voigt-li2/main.cpp -o arms/voigt-li2/obj/main.o && g++ arms/voigt-li2/obj/main.o arms/voigt-li2/obj/harness.o arms/voigt-li2/obj/Li2.o -o arms/voigt-li2/bin/voigt-li2",
+    "commands": [
+     "g++ -std=c++17 -O2 -DNDEBUG -Iarms/cxx-harness/include -c arms/cxx-harness/src/harness.cpp -o arms/voigt-li2/obj/harness.o",
+     "g++ -std=c++17 -O2 -DNDEBUG -Iarms/_deps/polylogarithm-7.0.0/src/polylogarithm-7.0.0/src/cpp -c arms/_deps/polylogarithm-7.0.0/src/polylogarithm-7.0.0/src/cpp/Li2.cpp -o arms/voigt-li2/obj/Li2.o",
+     "g++ -std=c++17 -O2 -DNDEBUG -Iarms/cxx-harness/include -Iarms/voigt-li2/obj -Iarms/_deps/polylogarithm-7.0.0/src/polylogarithm-7.0.0/src/cpp -c arms/voigt-li2/main.cpp -o arms/voigt-li2/obj/main.o",
+     "g++ arms/voigt-li2/obj/main.o arms/voigt-li2/obj/harness.o arms/voigt-li2/obj/Li2.o -o arms/voigt-li2/bin/voigt-li2"
+    ],
+    "deps": [
+     {
+      "name": "polylogarithm",
+      "version": "7.0.0",
+      "source": "https://github.com/Expander/polylogarithm/archive/refs/tags/v7.0.0.tar.gz",
+      "sha256": "0dad8e0fa4757bf18cf72dbf679182ec4c62d1373e1df140b2a4155051683ad9",
+      "licence": "MIT",
+      "used": "src/cpp/Li2.cpp",
+      "Li2.cpp_sha256": "82504ca8a682b1b8afdb60172cd9834ae105095a78f513e122b74e1c5a04b9da"
+     }
+    ],
+    "glibc": "ldd (Ubuntu GLIBC 2.35-0ubuntu3.18) 2.35",
+    "campaign": {
+     "commit": "3ec0e8396adb081ea51a50e8950d70c40d152730",
+     "dirty": false
+    },
+    "harness": "arms/cxx-harness"
+   },
+   "binary": "arms/voigt-li2/bin/voigt-li2",
+   "binary_sha256": "59863b4239883bd3e74a8876052edeac0176b6b9ecc87c96a099a45323cc8f84",
+   "panic_probe_sha256": null,
+   "list": [
+    {
+     "function": "spence",
+     "type": "f64",
+     "derived": true,
+     "order": false,
+     "status": false
+    }
+   ]
+  },
+  "veberic-lambertw": {
+   "build_info": {
+    "arm": "veberic-lambertw",
+    "library": "LambertW (Darko Veberic), utl::LambertW<branch>",
+    "version": "c214605a70eba6015f124a86aabf204a612f2ac0",
+    "licence": "BSD-2-Clause option of the README's dual GPL-2.0 / BSD-2-Clause licence (file headers: GPL-3.0-or-later)",
+    "language": "C++",
+    "compiler": "g++ (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0",
+    "flags": "g++ -std=c++17 -O2 -DNDEBUG -Iarms/cxx-harness/include -c arms/cxx-harness/src/harness.cpp -o arms/veberic-lambertw/obj/harness.o && g++ -std=c++17 -O2 -DNDEBUG -Iarms/_deps/lambertw-veberic/src -c arms/_deps/lambertw-veberic/src/LambertW.cc -o arms/veberic-lambertw/obj/LambertW.o && g++ -std=c++17 -O2 -DNDEBUG -Iarms/cxx-harness/include -Iarms/veberic-lambertw/obj -Iarms/_deps/lambertw-veberic/src -c arms/veberic-lambertw/main.cpp -o arms/veberic-lambertw/obj/main.o && g++ arms/veberic-lambertw/obj/main.o arms/veberic-lambertw/obj/harness.o arms/veberic-lambertw/obj/LambertW.o -o arms/veberic-lambertw/bin/veberic-lambertw",
+    "commands": [
+     "g++ -std=c++17 -O2 -DNDEBUG -Iarms/cxx-harness/include -c arms/cxx-harness/src/harness.cpp -o arms/veberic-lambertw/obj/harness.o",
+     "g++ -std=c++17 -O2 -DNDEBUG -Iarms/_deps/lambertw-veberic/src -c arms/_deps/lambertw-veberic/src/LambertW.cc -o arms/veberic-lambertw/obj/LambertW.o",
+     "g++ -std=c++17 -O2 -DNDEBUG -Iarms/cxx-harness/include -Iarms/veberic-lambertw/obj -Iarms/_deps/lambertw-veberic/src -c arms/veberic-lambertw/main.cpp -o arms/veberic-lambertw/obj/main.o",
+     "g++ arms/veberic-lambertw/obj/main.o arms/veberic-lambertw/obj/harness.o arms/veberic-lambertw/obj/LambertW.o -o arms/veberic-lambertw/bin/veberic-lambertw"
+    ],
+    "deps": [
+     {
+      "name": "LambertW",
+      "version": "c214605a70eba6015f124a86aabf204a612f2ac0",
+      "source": "https://github.com/DarkoVeberic/LambertW.git",
+      "commit": "c214605a70eba6015f124a86aabf204a612f2ac0",
+      "licence": "BSD-2-Clause (LICENSE-BSD-2C.txt) or GPL-2.0 (README); file headers GPL-3.0-or-later",
+      "used": "LambertW.cc, LambertW.h, Horner.h"
+     }
+    ],
+    "glibc": "ldd (Ubuntu GLIBC 2.35-0ubuntu3.18) 2.35",
+    "campaign": {
+     "commit": "3ec0e8396adb081ea51a50e8950d70c40d152730",
+     "dirty": false
+    },
+    "harness": "arms/cxx-harness"
+   },
+   "binary": "arms/veberic-lambertw/bin/veberic-lambertw",
+   "binary_sha256": "c98dfefe004de2025141fcddd69e350260acb891855f95c6e5c8c20782407bcb",
+   "panic_probe_sha256": null,
+   "list": [
+    {
+     "function": "lambertw0",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": false
+    },
+    {
+     "function": "lambertwm1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": false
+    }
+   ]
+  },
+  "gsl": {
+   "build_info": {
+    "arm": "gsl",
+    "library": "GNU Scientific Library",
+    "version": "2.8",
+    "licence": "GPL-3.0-or-later",
+    "language": "C (called from C++)",
+    "compiler": "g++ (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0; gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0",
+    "flags": "g++ -std=c++17 -O2 -DNDEBUG -Iarms/cxx-harness/include -c arms/cxx-harness/src/harness.cpp -o arms/gsl/obj/harness.o && g++ -std=c++17 -O2 -DNDEBUG -Iarms/cxx-harness/include -Iarms/gsl/obj -Iarms/_deps/gsl-2.8/prefix/include -c arms/gsl/main.cpp -o arms/gsl/obj/main.o && g++ arms/gsl/obj/main.o arms/gsl/obj/harness.o arms/_deps/gsl-2.8/prefix/lib/libgsl.a arms/_deps/gsl-2.8/prefix/lib/libgslcblas.a -lm -o arms/gsl/bin/gsl",
+    "commands": [
+     "g++ -std=c++17 -O2 -DNDEBUG -Iarms/cxx-harness/include -c arms/cxx-harness/src/harness.cpp -o arms/gsl/obj/harness.o",
+     "g++ -std=c++17 -O2 -DNDEBUG -Iarms/cxx-harness/include -Iarms/gsl/obj -Iarms/_deps/gsl-2.8/prefix/include -c arms/gsl/main.cpp -o arms/gsl/obj/main.o",
+     "g++ arms/gsl/obj/main.o arms/gsl/obj/harness.o arms/_deps/gsl-2.8/prefix/lib/libgsl.a arms/_deps/gsl-2.8/prefix/lib/libgslcblas.a -lm -o arms/gsl/bin/gsl"
+    ],
+    "deps": [
+     {
+      "name": "gsl",
+      "version": "2.8",
+      "source": "https://ftp.gnu.org/gnu/gsl/gsl-2.8.tar.gz",
+      "sha256": "6a99eeed15632c6354895b1dd542ed5a855c0f15d9ad1326c6fe2b2c9e423190",
+      "licence": "GPL-3.0-or-later",
+      "build": "./configure --prefix=arms/_deps/gsl-2.8/prefix --disable-shared --enable-static CC=gcc CFLAGS=-O2\\ -DNDEBUG && make -j4 && make install",
+      "libgsl.a_sha256": "5a3e561797f39637bd9e7371bac356950481d5765af7eb8c78323832f914067b"
+     }
+    ],
+    "glibc": "ldd (Ubuntu GLIBC 2.35-0ubuntu3.18) 2.35",
+    "campaign": {
+     "commit": "3ec0e8396adb081ea51a50e8950d70c40d152730",
+     "dirty": false
+    },
+    "harness": "arms/cxx-harness",
+    "error_handling": "plain gsl_sf_* forms; gsl_set_error_handler records the error (status 1) instead of aborting"
+   },
+   "binary": "arms/gsl/bin/gsl",
+   "binary_sha256": "4f3b21ec0b40618d1ec6376e903fd073dcea50342e728dedc1f5d7869756fa9c",
+   "panic_probe_sha256": null,
+   "list": [
+    {
+     "function": "j0",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "j1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "y0",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "y1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "i0",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "i1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "i0e",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "i1e",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "k0",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "k1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "k0e",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "k1e",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "kn",
+     "type": "f64",
+     "derived": false,
+     "order": true,
+     "status": true
+    },
+    {
+     "function": "yn",
+     "type": "f64",
+     "derived": false,
+     "order": true,
+     "status": true
+    },
+    {
+     "function": "exp1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "expi",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "expn",
+     "type": "f64",
+     "derived": false,
+     "order": true,
+     "status": true
+    },
+    {
+     "function": "si",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "ci",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "shi",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "chi",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "spence",
+     "type": "f64",
+     "derived": true,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "exprel",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "lambertw0",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "lambertwm1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    }
+   ]
+  },
+  "mpfr106": {
+   "build_info": {
+    "arm": "mpfr106",
+    "library": "GNU MPFR at 106-bit precision (on GMP)",
+    "version": "MPFR 4.2.2, GMP 6.3.0",
+    "licence": "LGPL-3.0-or-later (MPFR); LGPL-3.0-or-later OR GPL-2.0-or-later (GMP)",
+    "language": "C (called from C++)",
+    "compiler": "g++ (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0; gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0",
+    "flags": "g++ -std=c++17 -O2 -DNDEBUG -Iarms/cxx-harness/include -c arms/cxx-harness/src/harness.cpp -o arms/mpfr106/obj/harness.o && g++ -std=c++17 -O2 -DNDEBUG -Iarms/cxx-harness/include -Iarms/mpfr106/obj -Iarms/_deps/mpfr-4.2.2/prefix/include -Iarms/_deps/gmp-6.3.0/prefix/include -c arms/mpfr106/main.cpp -o arms/mpfr106/obj/main.o && g++ arms/mpfr106/obj/main.o arms/mpfr106/obj/harness.o arms/_deps/mpfr-4.2.2/prefix/lib/libmpfr.a arms/_deps/gmp-6.3.0/prefix/lib/libgmp.a -o arms/mpfr106/bin/mpfr106",
+    "commands": [
+     "g++ -std=c++17 -O2 -DNDEBUG -Iarms/cxx-harness/include -c arms/cxx-harness/src/harness.cpp -o arms/mpfr106/obj/harness.o",
+     "g++ -std=c++17 -O2 -DNDEBUG -Iarms/cxx-harness/include -Iarms/mpfr106/obj -Iarms/_deps/mpfr-4.2.2/prefix/include -Iarms/_deps/gmp-6.3.0/prefix/include -c arms/mpfr106/main.cpp -o arms/mpfr106/obj/main.o",
+     "g++ arms/mpfr106/obj/main.o arms/mpfr106/obj/harness.o arms/_deps/mpfr-4.2.2/prefix/lib/libmpfr.a arms/_deps/gmp-6.3.0/prefix/lib/libgmp.a -o arms/mpfr106/bin/mpfr106"
+    ],
+    "deps": [
+     {
+      "name": "gmp",
+      "version": "6.3.0",
+      "source": "https://ftp.gnu.org/gnu/gmp/gmp-6.3.0.tar.xz",
+      "sha256": "a3c2b80201b89e68616f4ad30bc66aee4927c3ce50e33929ca819d5c43538898",
+      "licence": "LGPL-3.0-or-later OR GPL-2.0-or-later",
+      "build": "./configure --prefix=arms/_deps/gmp-6.3.0/prefix --disable-shared --enable-static --host=x86_64-pc-linux-gnu CFLAGS=-O2\\ -DNDEBUG && make -j4 && make check -j4 && make install",
+      "check": "# TOTAL: 8 # PASS:  8 # SKIP:  0 # XFAIL: 0 # FAIL:  0 # ERROR: 0 # TOTAL: 53 # PASS:  53 # SKIP:  0 # XFAIL: 0 # FAIL:  0 # ERROR: 0 # TOTAL: 64 # PASS:  64 # SKIP:  0 # XFAIL: 0 # FAIL:  0 # ERROR: 0 # TOTAL: 15 # PASS:  15 # SKIP:  0 # XFAIL: 0 # FAIL:  0 # ERROR: 0 # TOTAL: 28 # PASS:  28 # SKIP:  0 # XFAIL: 0 # FAIL:  0 # ERROR: 0 # TOTAL: 7 # PASS:  7 # SKIP:  0 # XFAIL: 0 # FAIL:  0 # ERROR: 0 # TOTAL: 3 # PASS:  3 # SKIP:  0 # XFAIL: 0 # FAIL:  0 # ERROR: 0 # TOTAL: 0 # PASS:  0 # SKIP:  0 # XFAIL: 0 # FAIL:  0 # ERROR: 0 ",
+      "libgmp.a_sha256": "b3ea6a160c83397626418ff047762903003f9444eb52204143431ef5e8bbfec1"
+     },
+     {
+      "name": "mpfr",
+      "version": "4.2.2",
+      "source": "https://www.mpfr.org/mpfr-4.2.2/mpfr-4.2.2.tar.xz",
+      "sha256": "b67ba0383ef7e8a8563734e2e889ef5ec3c3b898a01d00fa0a6869ad81c6ce01",
+      "licence": "LGPL-3.0-or-later",
+      "build": "./configure --prefix=arms/_deps/mpfr-4.2.2/prefix --disable-shared --enable-static --with-gmp=arms/_deps/gmp-6.3.0/prefix CFLAGS=-O2\\ -DNDEBUG && make -j4 && make check -j4 && make install",
+      "check": "# TOTAL: 198 # PASS:  198 # SKIP:  0 # XFAIL: 0 # FAIL:  0 # ERROR: 0 ",
+      "libmpfr.a_sha256": "e13232ce22fd3286b7c2bdc1b7a1b515be9cb53c2aa53451f6079ee2523396f9"
+     }
+    ],
+    "glibc": "ldd (Ubuntu GLIBC 2.35-0ubuntu3.18) 2.35",
+    "campaign": {
+     "commit": "3ec0e8396adb081ea51a50e8950d70c40d152730",
+     "dirty": false
+    },
+    "harness": "arms/cxx-harness",
+    "working_precision_bits": 106,
+    "df64_input": "hi + lo added exactly (mpfr_add at 2300 bits, then mpfr_prec_round to mpfr_min_prec)",
+    "df64_output": "hi = mpfr_get_d(y, RNDN), lo = mpfr_get_d(y - hi, RNDN) (y - hi exact)"
+   },
+   "binary": "arms/mpfr106/bin/mpfr106",
+   "binary_sha256": "0e31602a944e65a31cbd5b20babd1e7452d2d5922f25c46ece5e93ae8caa79fd",
+   "panic_probe_sha256": null,
+   "list": [
+    {
+     "function": "j0",
+     "type": "df64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "j1",
+     "type": "df64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "y0",
+     "type": "df64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "y1",
+     "type": "df64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "yn",
+     "type": "df64",
+     "derived": false,
+     "order": true,
+     "status": true
+    },
+    {
+     "function": "expi",
+     "type": "df64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "exp1",
+     "type": "df64",
+     "derived": true,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "spence",
+     "type": "df64",
+     "derived": true,
+     "order": false,
+     "status": true
+    }
+   ]
+  },
+  "arb106": {
+   "build_info": {
+    "arm": "arb106",
+    "library": "Arb (FLINT) at 106-bit precision",
+    "version": "FLINT 3.6.0 (MPFR 4.2.2, GMP 6.3.0)",
+    "licence": "LGPL-3.0-or-later (FLINT, MPFR); LGPL-3.0-or-later OR GPL-2.0-or-later (GMP)",
+    "language": "C (called from C++)",
+    "compiler": "g++ (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0; gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0",
+    "flags": "g++ -std=c++17 -O2 -DNDEBUG -Iarms/cxx-harness/include -c arms/cxx-harness/src/harness.cpp -o arms/arb106/obj/harness.o && g++ -std=c++17 -O2 -DNDEBUG -Iarms/cxx-harness/include -Iarms/arb106/obj -Iarms/_deps/flint-3.6.0/prefix/include -Iarms/_deps/mpfr-4.2.2/prefix/include -Iarms/_deps/gmp-6.3.0/prefix/include -c arms/arb106/main.cpp -o arms/arb106/obj/main.o && g++ arms/arb106/obj/main.o arms/arb106/obj/harness.o arms/_deps/flint-3.6.0/prefix/lib/libflint.a arms/_deps/mpfr-4.2.2/prefix/lib/libmpfr.a arms/_deps/gmp-6.3.0/prefix/lib/libgmp.a -lpthread -lm -o arms/arb106/bin/arb106",
+    "commands": [
+     "g++ -std=c++17 -O2 -DNDEBUG -Iarms/cxx-harness/include -c arms/cxx-harness/src/harness.cpp -o arms/arb106/obj/harness.o",
+     "g++ -std=c++17 -O2 -DNDEBUG -Iarms/cxx-harness/include -Iarms/arb106/obj -Iarms/_deps/flint-3.6.0/prefix/include -Iarms/_deps/mpfr-4.2.2/prefix/include -Iarms/_deps/gmp-6.3.0/prefix/include -c arms/arb106/main.cpp -o arms/arb106/obj/main.o",
+     "g++ arms/arb106/obj/main.o arms/arb106/obj/harness.o arms/_deps/flint-3.6.0/prefix/lib/libflint.a arms/_deps/mpfr-4.2.2/prefix/lib/libmpfr.a arms/_deps/gmp-6.3.0/prefix/lib/libgmp.a -lpthread -lm -o arms/arb106/bin/arb106"
+    ],
+    "deps": [
+     {
+      "name": "flint",
+      "version": "3.6.0",
+      "source": "https://github.com/flintlib/flint/releases/download/v3.6.0/flint-3.6.0.tar.gz",
+      "sha256": "b95e2c7792f5eea4a1c8d2d42c4098434756832e57a094b295eb5dfdc9b4c36b",
+      "licence": "LGPL-3.0-or-later",
+      "build": "./configure --prefix=arms/_deps/flint-3.6.0/prefix --disable-shared --enable-static --host=x86_64-pc-linux-gnu --with-gmp=arms/_deps/gmp-6.3.0/prefix --with-mpfr=arms/_deps/mpfr-4.2.2/prefix CFLAGS=-O2\\ -DNDEBUG && make -j4 && make install",
+      "libflint.a_sha256": "92ff11839a605d42ab6d023422bc4161214130458793fb57b14213293c7b549d"
+     },
+     {
+      "name": "gmp",
+      "version": "6.3.0",
+      "source": "https://ftp.gnu.org/gnu/gmp/gmp-6.3.0.tar.xz",
+      "sha256": "a3c2b80201b89e68616f4ad30bc66aee4927c3ce50e33929ca819d5c43538898",
+      "licence": "LGPL-3.0-or-later OR GPL-2.0-or-later",
+      "build": "./configure --prefix=arms/_deps/gmp-6.3.0/prefix --disable-shared --enable-static --host=x86_64-pc-linux-gnu CFLAGS=-O2\\ -DNDEBUG && make -j4 && make check -j4 && make install",
+      "check": "# TOTAL: 8 # PASS:  8 # SKIP:  0 # XFAIL: 0 # FAIL:  0 # ERROR: 0 # TOTAL: 53 # PASS:  53 # SKIP:  0 # XFAIL: 0 # FAIL:  0 # ERROR: 0 # TOTAL: 64 # PASS:  64 # SKIP:  0 # XFAIL: 0 # FAIL:  0 # ERROR: 0 # TOTAL: 15 # PASS:  15 # SKIP:  0 # XFAIL: 0 # FAIL:  0 # ERROR: 0 # TOTAL: 28 # PASS:  28 # SKIP:  0 # XFAIL: 0 # FAIL:  0 # ERROR: 0 # TOTAL: 7 # PASS:  7 # SKIP:  0 # XFAIL: 0 # FAIL:  0 # ERROR: 0 # TOTAL: 3 # PASS:  3 # SKIP:  0 # XFAIL: 0 # FAIL:  0 # ERROR: 0 # TOTAL: 0 # PASS:  0 # SKIP:  0 # XFAIL: 0 # FAIL:  0 # ERROR: 0 ",
+      "libgmp.a_sha256": "b3ea6a160c83397626418ff047762903003f9444eb52204143431ef5e8bbfec1"
+     },
+     {
+      "name": "mpfr",
+      "version": "4.2.2",
+      "source": "https://www.mpfr.org/mpfr-4.2.2/mpfr-4.2.2.tar.xz",
+      "sha256": "b67ba0383ef7e8a8563734e2e889ef5ec3c3b898a01d00fa0a6869ad81c6ce01",
+      "licence": "LGPL-3.0-or-later",
+      "build": "./configure --prefix=arms/_deps/mpfr-4.2.2/prefix --disable-shared --enable-static --with-gmp=arms/_deps/gmp-6.3.0/prefix CFLAGS=-O2\\ -DNDEBUG && make -j4 && make check -j4 && make install",
+      "check": "# TOTAL: 198 # PASS:  198 # SKIP:  0 # XFAIL: 0 # FAIL:  0 # ERROR: 0 ",
+      "libmpfr.a_sha256": "e13232ce22fd3286b7c2bdc1b7a1b515be9cb53c2aa53451f6079ee2523396f9"
+     }
+    ],
+    "glibc": "ldd (Ubuntu GLIBC 2.35-0ubuntu3.18) 2.35",
+    "campaign": {
+     "commit": "3ec0e8396adb081ea51a50e8950d70c40d152730",
+     "dirty": false
+    },
+    "harness": "arms/cxx-harness",
+    "working_precision_bits": 106,
+    "df64_input": "the exact ball hi + lo (arf_add at ARF_PREC_EXACT, radius 0)",
+    "df64_output": "midpoint: hi = RN(mid), lo = RN(mid - hi); a non-finite ball is NaN with status 1",
+    "flint_cflags": "FLINT Makefile _CFLAGS = -g -O2 -DNDEBUG (configure adds -g)"
+   },
+   "binary": "arms/arb106/bin/arb106",
+   "binary_sha256": "e3b253273c731f5a563cc76f2f07557ea51911cdfe2a50fba701e1e87f32fa72",
+   "panic_probe_sha256": null,
+   "list": [
+    {
+     "function": "j0",
+     "type": "df64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "j1",
+     "type": "df64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "y0",
+     "type": "df64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "y1",
+     "type": "df64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "i0",
+     "type": "df64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "i1",
+     "type": "df64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "k0",
+     "type": "df64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "k1",
+     "type": "df64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "k0e",
+     "type": "df64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "k1e",
+     "type": "df64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "kn",
+     "type": "df64",
+     "derived": false,
+     "order": true,
+     "status": true
+    },
+    {
+     "function": "yn",
+     "type": "df64",
+     "derived": false,
+     "order": true,
+     "status": true
+    },
+    {
+     "function": "exp1",
+     "type": "df64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "expi",
+     "type": "df64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "expn",
+     "type": "df64",
+     "derived": false,
+     "order": true,
+     "status": true
+    },
+    {
+     "function": "si",
+     "type": "df64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "ci",
+     "type": "df64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "shi",
+     "type": "df64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "chi",
+     "type": "df64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "spence",
+     "type": "df64",
+     "derived": true,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "lambertw0",
+     "type": "df64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "lambertwm1",
+     "type": "df64",
+     "derived": false,
+     "order": false,
+     "status": true
+    }
+   ]
+  },
+  "julia-specialfunctions": {
+   "build_info": {
+    "arm": "julia-specialfunctions",
+    "library": "SpecialFunctions.jl (JuliaMath)",
+    "version": "SpecialFunctions 2.9.2",
+    "licence": "MIT (SpecialFunctions.jl LICENSE.md); AMOS via OpenSpecFun_jll (public domain), OpenLibm (BSD-style, MIT, ISC)",
+    "language": "Julia",
+    "compiler": "Julia 1.12.7 (commit 6d172b025e4), LLVM 18.1.7, JIT for znver3",
+    "flags": "/root/.julia/juliaup/julia-1.12.7+0.x64.linux.gnu/bin/julia --startup-file=no --history-file=no --color=no --threads=1,0 --gcthreads=1 -O2 --check-bounds=auto --compiled-modules=yes --pkgimages=yes --project=arms/julia-specialfunctions -e 'using ArmSpecialFunctions; exit(ArmSpecialFunctions.main(ARGS))'",
+    "julia": {
+     "version": "1.12.7",
+     "commit": "6d172b025e4befc4d274d9fbc9339917a8a86b65",
+     "home": "/root/.julia/juliaup/julia-1.12.7+0.x64.linux.gnu",
+     "binaries_sha256": {
+      "bin/julia": "582718c20c563d824b88a08e2a9d0afcf5015b3053f425697cecc79ec4e9ea36",
+      "lib/libjulia.so.1.12.7": "59edaa8de00fcac7309a3589e387cde9d44d9a741c4cbc0a055be209883e3ded",
+      "lib/julia/libjulia-internal.so.1.12.7": "e36f5186f293ebc66ee8a5ebf0ee29cd6bf5e72ccf091f5a58ab44b59fdf52c5",
+      "lib/julia/libjulia-codegen.so.1.12.7": "eb3f37c97b141619fb08a4fb933c8f7d4fe64b41f0c1804717e04054913feda2",
+      "lib/julia/sys.so": "03041fa63edac21123a7d4ced06364243c5b9653f4ceb6ba618f69876eefa66f"
+     },
+     "versioninfo": "Julia Version 1.12.7\nCommit 6d172b025e4 (2026-08-15 08:05 UTC)\nBuild Info:\n  Official https://julialang.org release\nPlatform Info:\n  OS: Linux (x86_64-linux-gnu)\n  CPU: 16 \u00d7 AMD Ryzen 9 6900HX with Radeon Graphics\n  WORD_SIZE: 64\n  LLVM: libLLVM-18.1.7 (ORCJIT, znver3)\n  GC: Built with stock GC\nThreads: 1 default, 0 interactive, 1 GC (on 16 virtual cores)\nEnvironment:\n  JULIA_DEPOT_PATH = /root/projects/tensor4all-rust/tenferro-sci-benchmark/arms/_deps/julia-depot:/root/.julia/juliaup/julia-1.12.7+0.x64.linux.gnu/share/julia\n  JULIA_LOAD_PATH = @:@stdlib\n  JULIA_PKG_PRECOMPILE_AUTO = 0\n  JULIA_FLAGS_STR = --startup-file=no --history-file=no --color=no --threads=1,0 --gcthreads=1 -O2 --check-bounds=auto --compiled-modules=yes --pkgimages=yes\n  JULIA_HOME = /root/.julia/juliaup/julia-1.12.7+0.x64.linux.gnu\n",
+     "cpu_name": "znver3",
+     "cpu_target": "native",
+     "opt_level": 2,
+     "check_bounds": 0,
+     "threads": 1,
+     "interactive_threads": 0,
+     "gc_threads": 1,
+     "depot": "arms/_deps/julia-depot (gitignored) : /root/.julia/juliaup/julia-1.12.7+0.x64.linux.gnu/share/julia",
+     "load_path": "@:@stdlib",
+     "env": "OPENBLAS_NUM_THREADS=1 JULIA_PKG_OFFLINE=true JULIA_PKG_PRECOMPILE_AUTO=0",
+     "note": "default compilation (protocol \u00a76): the JIT and the package images target the host CPU (znver3), so muladd may become an FMA; the Rust and C/C++ arms are built for generic x86-64"
+    },
+    "deps": [
+     {
+      "name": "Artifacts",
+      "uuid": "56f22d72-fd6d-98f1-02f0-08ddc0907c33",
+      "version": "1.11.0",
+      "tree_hash": null,
+      "is_direct_dep": false,
+      "source": "stdlib (the Julia installation)",
+      "licence_file": null
+     },
+     {
+      "name": "BenchHarness",
+      "uuid": "6013aa77-cf00-4c7d-a6d2-c1383a784f2c",
+      "version": "0.1.0",
+      "tree_hash": null,
+      "is_direct_dep": true,
+      "source": "arms/julia-harness",
+      "licence_file": null
+     },
+     {
+      "name": "CompilerSupportLibraries_jll",
+      "uuid": "e66e0078-7015-5450-92f7-15fbd957f2ae",
+      "version": "1.3.1+2",
+      "tree_hash": null,
+      "is_direct_dep": false,
+      "source": "stdlib (the Julia installation)",
+      "licence_file": null
+     },
+     {
+      "name": "Dates",
+      "uuid": "ade2ca70-3891-5945-98fb-dc099432e06a",
+      "version": "1.11.0",
+      "tree_hash": null,
+      "is_direct_dep": false,
+      "source": "stdlib (the Julia installation)",
+      "licence_file": null
+     },
+     {
+      "name": "DocStringExtensions",
+      "uuid": "ffbed154-4ef7-542d-bbb7-c09d3a79fcae",
+      "version": "0.10.2",
+      "tree_hash": "38ef52f18cbdfa783ec6c25acc23fb1e8525ec16",
+      "is_direct_dep": false,
+      "source": "registry General",
+      "licence_file": {
+       "file": "LICENSE.md",
+       "first_line": "The DocStringExtensions.jl package is licensed under the MIT \"Expat\" License:",
+       "sha256": "82cc9268050cd569aeee6f9c1309d965ff70e624197930de568bccf058636539"
+      }
+     },
+     {
+      "name": "IrrationalConstants",
+      "uuid": "92d709cd-6900-40b7-9082-c6be49f344b6",
+      "version": "0.2.7",
+      "tree_hash": "d22e8bdb3f03c300a103ff23c0dd5a654c6701de",
+      "is_direct_dep": false,
+      "source": "registry General",
+      "licence_file": {
+       "file": "LICENSE",
+       "first_line": "MIT License",
+       "sha256": "357f48f4d10a999c84941f50bafd0e64fc52f52814f6fcc62c2076212c5bc807"
+      }
+     },
+     {
+      "name": "JLLWrappers",
+      "uuid": "692b3bcd-3c85-4b1f-b108-f13ce0eb3210",
+      "version": "1.8.0",
+      "tree_hash": "7204148362dafe5fe6a273f855b8ccbe4df8173e",
+      "is_direct_dep": false,
+      "source": "registry General",
+      "licence_file": {
+       "file": "LICENSE",
+       "first_line": "Copyright (c) 2020 Mos\u00e8 Giordano, Elliot Saba and Contributors",
+       "sha256": "635797d3a208b78972d17784e87f1349d00a3bd5c3c8e56c6db7758616a8f891"
+      }
+     },
+     {
+      "name": "Libdl",
+      "uuid": "8f399da3-3557-5675-b5ff-fb832c97cbdb",
+      "version": "1.11.0",
+      "tree_hash": null,
+      "is_direct_dep": false,
+      "source": "stdlib (the Julia installation)",
+      "licence_file": null
+     },
+     {
+      "name": "LinearAlgebra",
+      "uuid": "37e2e46d-f89d-539d-b4ee-838fcccc9c8e",
+      "version": "1.12.0",
+      "tree_hash": null,
+      "is_direct_dep": false,
+      "source": "stdlib (the Julia installation)",
+      "licence_file": {
+       "file": "LICENSE.md",
+       "first_line": "MIT License",
+       "sha256": "571e45e1593e1ff8fd2d193fd7289c4cfad65aa58c216a26e90ebf54c4c28b7e"
+      }
+     },
+     {
+      "name": "LogExpFunctions",
+      "uuid": "2ab3a3ac-af41-5b50-aa03-7779005ae688",
+      "version": "1.0.6",
+      "tree_hash": "52847246e86dd3dd88c39716748c57fd2bc43dce",
+      "is_direct_dep": false,
+      "source": "registry General",
+      "licence_file": {
+       "file": "LICENSE.md",
+       "first_line": "The LogExpFunctions.jl package is licensed under the MIT \"Expat\" License:",
+       "sha256": "82abb46c8b9d879f62cbd8da8a1b801f5f524ff8ed5d0186bd284c98acb85ccd"
+      }
+     },
+     {
+      "name": "OpenBLAS_jll",
+      "uuid": "4536629a-c528-5b80-bd46-f80d51c5b363",
+      "version": "0.3.29+0",
+      "tree_hash": null,
+      "is_direct_dep": false,
+      "source": "stdlib (the Julia installation)",
+      "licence_file": null
+     },
+     {
+      "name": "OpenLibm_jll",
+      "uuid": "05823500-19ac-5b8b-9628-191a04bc5112",
+      "version": "0.8.7+0",
+      "tree_hash": null,
+      "is_direct_dep": false,
+      "source": "stdlib (the Julia installation)",
+      "licence_file": null
+     },
+     {
+      "name": "OpenSpecFun_jll",
+      "uuid": "efe28fd5-8261-553b-a9e1-b2916fc3738e",
+      "version": "0.5.6+0",
+      "tree_hash": "1346c9208249809840c91b26703912dff463d335",
+      "is_direct_dep": false,
+      "source": "registry General",
+      "licence_file": {
+       "file": "LICENSE",
+       "first_line": "The Julia source code within this repository (all files under `src/`) are",
+       "sha256": "cd83767fb765937d1afc23a40d6c94f11cb7f02d38065e8c84c5f628a69f7f29"
+      }
+     },
+     {
+      "name": "Preferences",
+      "uuid": "21216c6a-2e73-6563-6e65-726566657250",
+      "version": "1.6.1",
+      "tree_hash": "aef1987d90dcc2e2cbd919ad10b2d25bcce4f418",
+      "is_direct_dep": false,
+      "source": "registry General",
+      "licence_file": {
+       "file": "LICENSE.md",
+       "first_line": "The Preferences.jl package is licensed under the MIT \"Expat\" License:",
+       "sha256": "7d20d9825893f292496271edd11fda1e39dacacf64d6c0fb8c8b10bdf66cf0fb"
+      }
+     },
+     {
+      "name": "Printf",
+      "uuid": "de0858da-6303-5e67-8744-51eddeeeb8d7",
+      "version": "1.11.0",
+      "tree_hash": null,
+      "is_direct_dep": false,
+      "source": "stdlib (the Julia installation)",
+      "licence_file": null
+     },
+     {
+      "name": "SHA",
+      "uuid": "ea8e919c-243c-51af-8825-aaa63cd721ce",
+      "version": "0.7.0",
+      "tree_hash": null,
+      "is_direct_dep": false,
+      "source": "stdlib (the Julia installation)",
+      "licence_file": {
+       "file": "LICENSE.md",
+       "first_line": "The SHA.jl package is licensed under the MIT \"Expat\" License:",
+       "sha256": "29d4764dc739aa94990bff4d95cae9fab7525c5c80313968a55b7efa41d0b41e"
+      }
+     },
+     {
+      "name": "SpecialFunctions",
+      "uuid": "276daf66-3868-5448-9aa4-cd146d93841b",
+      "version": "2.9.2",
+      "tree_hash": "d1a08b3cb5d1470a2b6dc98ba644f1436d5a740f",
+      "is_direct_dep": true,
+      "source": "registry General",
+      "licence_file": {
+       "file": "LICENSE",
+       "first_line": "The MIT License (MIT)",
+       "sha256": "b43f5c5145a40c8dd0af3092a0ff944688d6468f0682f12c358e422142867042"
+      }
+     },
+     {
+      "name": "TOML",
+      "uuid": "fa267f1f-6049-4f14-aa54-33bafae1ed76",
+      "version": "1.0.3",
+      "tree_hash": null,
+      "is_direct_dep": false,
+      "source": "stdlib (the Julia installation)",
+      "licence_file": {
+       "file": "LICENSE",
+       "first_line": "MIT License",
+       "sha256": "76c364e599ccecb6a7e1c45aba2304589a01014851cf07a124f3d28c6858ab05"
+      }
+     },
+     {
+      "name": "Unicode",
+      "uuid": "4ec0a83e-493e-50e2-b9ac-8f72acf5a8f5",
+      "version": "1.11.0",
+      "tree_hash": null,
+      "is_direct_dep": false,
+      "source": "stdlib (the Julia installation)",
+      "licence_file": null
+     },
+     {
+      "name": "libblastrampoline_jll",
+      "uuid": "8e850b90-86db-534c-a0d3-1478176c7d93",
+      "version": "5.15.0+0",
+      "tree_hash": null,
+      "is_direct_dep": false,
+      "source": "stdlib (the Julia installation)",
+      "licence_file": null
+     }
+    ],
+    "shared_libraries": [
+     {
+      "path": "/root/.julia/juliaup/julia-1.12.7+0.x64.linux.gnu/bin/../lib/julia/libgfortran.so.5",
+      "realpath_sha256": "9ef2443f986b752e189a3d5b5dc1f987161e0d8bb3a6f0d78ff7a9480230bd36"
+     },
+     {
+      "path": "/root/.julia/juliaup/julia-1.12.7+0.x64.linux.gnu/bin/../lib/julia/libgomp.so.1",
+      "realpath_sha256": "7626e1975f0bed37947c5538e72b043c37676497f2a0ddbe1ff90f91d8f1992a"
+     },
+     {
+      "path": "/root/.julia/juliaup/julia-1.12.7+0.x64.linux.gnu/bin/../lib/julia/libopenlibm.so",
+      "realpath_sha256": "38395d1ab83bf1ef2a42ffd97ea7c00274c3da9a75c5db9f03d6c3003fb17751"
+     },
+     {
+      "path": "/root/.julia/juliaup/julia-1.12.7+0.x64.linux.gnu/bin/../lib/julia/libquadmath.so.0",
+      "realpath_sha256": "56b78da2940e73b707b05e5e1b8d2011fc298589a2f2e96d15b3df74271bb338"
+     },
+     {
+      "path": "/root/.julia/juliaup/julia-1.12.7+0.x64.linux.gnu/bin/../lib/julia/libssp.so.0",
+      "realpath_sha256": "6cb514ffbfb163605787979f6ccf14734a1ba3544c30b671ca8ac999fb4c5888"
+     },
+     {
+      "path": "arms/_deps/julia-depot/artifacts/09b351e89a85e07e957194a647765403d4ee1bcb/lib/libopenspecfun.so",
+      "realpath_sha256": "12c3a3b62eb99ea6c67e0a1e3f0210e16e6fd0c7b55ce468a5639ecc23b0cb83"
+     }
+    ],
+    "sources_sha256": {
+     "arms/julia-specialfunctions/Project.toml": "972acfbf37c67b87e2ef0f93b65d18cf5d82b4756eb7a6465fd6486fb59a9dd6",
+     "arms/julia-specialfunctions/Manifest.toml": "a86019f0542b08dd4d88a64198833bbb9ddf7e53fd71333517605462e173d7be",
+     "arms/julia-specialfunctions/src/ArmSpecialFunctions.jl": "0473967b0b0939a01d5e98f05941c361f3f4c8b943c39d3a4ea96417017e75b0",
+     "arms/julia-harness/Project.toml": "b31b1a7cfbdb20bc083d6132ccebe7002b616b83cb13ac18b252bb16004b0bce",
+     "arms/julia-harness/src/BenchHarness.jl": "583cc4fcb0c2f50ed5f44b636ef73c83b2a6db0eb7b4904b150cf4466bdb60f7"
+    },
+    "campaign": {
+     "commit": "908a9b565406f9788a8a783f780804159e8db911",
+     "dirty": false
+    },
+    "harness": "arms/julia-harness",
+    "extra": {}
+   },
+   "binary": "arms/julia-specialfunctions/bin/julia-specialfunctions",
+   "binary_sha256": "99d9c57923c75fc7df7da35b78c41ea9daa4813a08af00852a12639675206c40",
+   "panic_probe_sha256": null,
+   "list": [
+    {
+     "function": "j0",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "j1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "y0",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "y1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "i0",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "i1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "i0e",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "i1e",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "k0",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "k1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "k0e",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "k1e",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "kn",
+     "type": "f64",
+     "derived": false,
+     "order": true,
+     "status": true
+    },
+    {
+     "function": "yn",
+     "type": "f64",
+     "derived": false,
+     "order": true,
+     "status": true
+    },
+    {
+     "function": "exp1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "expi",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "expn",
+     "type": "f64",
+     "derived": false,
+     "order": true,
+     "status": true
+    },
+    {
+     "function": "si",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "ci",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    }
+   ]
+  },
+  "julia-bessels": {
+   "build_info": {
+    "arm": "julia-bessels",
+    "library": "Bessels.jl (JuliaMath)",
+    "version": "Bessels 0.2.8",
+    "licence": "MIT (Bessels.jl LICENSE)",
+    "language": "Julia",
+    "compiler": "Julia 1.12.7 (commit 6d172b025e4), LLVM 18.1.7, JIT for znver3",
+    "flags": "/root/.julia/juliaup/julia-1.12.7+0.x64.linux.gnu/bin/julia --startup-file=no --history-file=no --color=no --threads=1,0 --gcthreads=1 -O2 --check-bounds=auto --compiled-modules=yes --pkgimages=yes --project=arms/julia-bessels -e 'using ArmBessels; exit(ArmBessels.main(ARGS))'",
+    "julia": {
+     "version": "1.12.7",
+     "commit": "6d172b025e4befc4d274d9fbc9339917a8a86b65",
+     "home": "/root/.julia/juliaup/julia-1.12.7+0.x64.linux.gnu",
+     "binaries_sha256": {
+      "bin/julia": "582718c20c563d824b88a08e2a9d0afcf5015b3053f425697cecc79ec4e9ea36",
+      "lib/libjulia.so.1.12.7": "59edaa8de00fcac7309a3589e387cde9d44d9a741c4cbc0a055be209883e3ded",
+      "lib/julia/libjulia-internal.so.1.12.7": "e36f5186f293ebc66ee8a5ebf0ee29cd6bf5e72ccf091f5a58ab44b59fdf52c5",
+      "lib/julia/libjulia-codegen.so.1.12.7": "eb3f37c97b141619fb08a4fb933c8f7d4fe64b41f0c1804717e04054913feda2",
+      "lib/julia/sys.so": "03041fa63edac21123a7d4ced06364243c5b9653f4ceb6ba618f69876eefa66f"
+     },
+     "versioninfo": "Julia Version 1.12.7\nCommit 6d172b025e4 (2026-08-15 08:05 UTC)\nBuild Info:\n  Official https://julialang.org release\nPlatform Info:\n  OS: Linux (x86_64-linux-gnu)\n  CPU: 16 \u00d7 AMD Ryzen 9 6900HX with Radeon Graphics\n  WORD_SIZE: 64\n  LLVM: libLLVM-18.1.7 (ORCJIT, znver3)\n  GC: Built with stock GC\nThreads: 1 default, 0 interactive, 1 GC (on 16 virtual cores)\nEnvironment:\n  JULIA_DEPOT_PATH = /root/projects/tensor4all-rust/tenferro-sci-benchmark/arms/_deps/julia-depot:/root/.julia/juliaup/julia-1.12.7+0.x64.linux.gnu/share/julia\n  JULIA_LOAD_PATH = @:@stdlib\n  JULIA_PKG_PRECOMPILE_AUTO = 0\n  JULIA_FLAGS_STR = --startup-file=no --history-file=no --color=no --threads=1,0 --gcthreads=1 -O2 --check-bounds=auto --compiled-modules=yes --pkgimages=yes\n  JULIA_HOME = /root/.julia/juliaup/julia-1.12.7+0.x64.linux.gnu\n",
+     "cpu_name": "znver3",
+     "cpu_target": "native",
+     "opt_level": 2,
+     "check_bounds": 0,
+     "threads": 1,
+     "interactive_threads": 0,
+     "gc_threads": 1,
+     "depot": "arms/_deps/julia-depot (gitignored) : /root/.julia/juliaup/julia-1.12.7+0.x64.linux.gnu/share/julia",
+     "load_path": "@:@stdlib",
+     "env": "OPENBLAS_NUM_THREADS=1 JULIA_PKG_OFFLINE=true JULIA_PKG_PRECOMPILE_AUTO=0",
+     "note": "default compilation (protocol \u00a76): the JIT and the package images target the host CPU (znver3), so muladd may become an FMA; the Rust and C/C++ arms are built for generic x86-64"
+    },
+    "deps": [
+     {
+      "name": "BenchHarness",
+      "uuid": "6013aa77-cf00-4c7d-a6d2-c1383a784f2c",
+      "version": "0.1.0",
+      "tree_hash": null,
+      "is_direct_dep": true,
+      "source": "arms/julia-harness",
+      "licence_file": null
+     },
+     {
+      "name": "Bessels",
+      "uuid": "0e736298-9ec6-45e8-9647-e4fc86a2fe38",
+      "version": "0.2.8",
+      "tree_hash": "4435559dc39793d53a9e3d278e185e920b4619ef",
+      "is_direct_dep": true,
+      "source": "registry General",
+      "licence_file": {
+       "file": "LICENSE",
+       "first_line": "MIT License",
+       "sha256": "123fbabb6881cd01da95b467eae722fd8cd3d2a98905aa356a2485047664aa3f"
+      }
+     },
+     {
+      "name": "SHA",
+      "uuid": "ea8e919c-243c-51af-8825-aaa63cd721ce",
+      "version": "0.7.0",
+      "tree_hash": null,
+      "is_direct_dep": false,
+      "source": "stdlib (the Julia installation)",
+      "licence_file": {
+       "file": "LICENSE.md",
+       "first_line": "The SHA.jl package is licensed under the MIT \"Expat\" License:",
+       "sha256": "29d4764dc739aa94990bff4d95cae9fab7525c5c80313968a55b7efa41d0b41e"
+      }
+     }
+    ],
+    "shared_libraries": [
+     {
+      "path": "/root/.julia/juliaup/julia-1.12.7+0.x64.linux.gnu/bin/../lib/julia/libgfortran.so.5",
+      "realpath_sha256": "9ef2443f986b752e189a3d5b5dc1f987161e0d8bb3a6f0d78ff7a9480230bd36"
+     },
+     {
+      "path": "/root/.julia/juliaup/julia-1.12.7+0.x64.linux.gnu/bin/../lib/julia/libopenlibm.so",
+      "realpath_sha256": "38395d1ab83bf1ef2a42ffd97ea7c00274c3da9a75c5db9f03d6c3003fb17751"
+     },
+     {
+      "path": "/root/.julia/juliaup/julia-1.12.7+0.x64.linux.gnu/bin/../lib/julia/libquadmath.so.0",
+      "realpath_sha256": "56b78da2940e73b707b05e5e1b8d2011fc298589a2f2e96d15b3df74271bb338"
+     }
+    ],
+    "sources_sha256": {
+     "arms/julia-bessels/Project.toml": "cc2d69955bd56ef1941de3904ddd8c4eb04704aff570302d8d11d0bb4e8e7ed6",
+     "arms/julia-bessels/Manifest.toml": "7801b9ba7ade073f2fae17ced95f01105a4dba1c50a458d581793865e0003a26",
+     "arms/julia-bessels/src/ArmBessels.jl": "7e8fa269488c784fa3016f080898a6dc0dae58705e7d1d548ff244c3af039d39",
+     "arms/julia-harness/Project.toml": "b31b1a7cfbdb20bc083d6132ccebe7002b616b83cb13ac18b252bb16004b0bce",
+     "arms/julia-harness/src/BenchHarness.jl": "583cc4fcb0c2f50ed5f44b636ef73c83b2a6db0eb7b4904b150cf4466bdb60f7"
+    },
+    "campaign": {
+     "commit": "908a9b565406f9788a8a783f780804159e8db911",
+     "dirty": false
+    },
+    "harness": "arms/julia-harness",
+    "extra": {}
+   },
+   "binary": "arms/julia-bessels/bin/julia-bessels",
+   "binary_sha256": "66cf2f13a9a8d2959928c9d91e8447b50f5ca34966ff452a3012902b105554ed",
+   "panic_probe_sha256": null,
+   "list": [
+    {
+     "function": "j0",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "j1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "y0",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "y1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "i0",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "i1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "i0e",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "i1e",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "k0",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "k1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "k0e",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "k1e",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "kn",
+     "type": "f64",
+     "derived": false,
+     "order": true,
+     "status": true
+    },
+    {
+     "function": "yn",
+     "type": "f64",
+     "derived": false,
+     "order": true,
+     "status": true
+    }
+   ]
+  },
+  "julia-lambertw": {
+   "build_info": {
+    "arm": "julia-lambertw",
+    "library": "LambertW.jl (J. Lapeyre)",
+    "version": "LambertW 1.0.0",
+    "licence": "MIT (LambertW.jl LICENSE)",
+    "language": "Julia",
+    "compiler": "Julia 1.12.7 (commit 6d172b025e4), LLVM 18.1.7, JIT for znver3",
+    "flags": "/root/.julia/juliaup/julia-1.12.7+0.x64.linux.gnu/bin/julia --startup-file=no --history-file=no --color=no --threads=1,0 --gcthreads=1 -O2 --check-bounds=auto --compiled-modules=yes --pkgimages=yes --project=arms/julia-lambertw -e 'using ArmLambertW; exit(ArmLambertW.main(ARGS))'",
+    "julia": {
+     "version": "1.12.7",
+     "commit": "6d172b025e4befc4d274d9fbc9339917a8a86b65",
+     "home": "/root/.julia/juliaup/julia-1.12.7+0.x64.linux.gnu",
+     "binaries_sha256": {
+      "bin/julia": "582718c20c563d824b88a08e2a9d0afcf5015b3053f425697cecc79ec4e9ea36",
+      "lib/libjulia.so.1.12.7": "59edaa8de00fcac7309a3589e387cde9d44d9a741c4cbc0a055be209883e3ded",
+      "lib/julia/libjulia-internal.so.1.12.7": "e36f5186f293ebc66ee8a5ebf0ee29cd6bf5e72ccf091f5a58ab44b59fdf52c5",
+      "lib/julia/libjulia-codegen.so.1.12.7": "eb3f37c97b141619fb08a4fb933c8f7d4fe64b41f0c1804717e04054913feda2",
+      "lib/julia/sys.so": "03041fa63edac21123a7d4ced06364243c5b9653f4ceb6ba618f69876eefa66f"
+     },
+     "versioninfo": "Julia Version 1.12.7\nCommit 6d172b025e4 (2026-08-15 08:05 UTC)\nBuild Info:\n  Official https://julialang.org release\nPlatform Info:\n  OS: Linux (x86_64-linux-gnu)\n  CPU: 16 \u00d7 AMD Ryzen 9 6900HX with Radeon Graphics\n  WORD_SIZE: 64\n  LLVM: libLLVM-18.1.7 (ORCJIT, znver3)\n  GC: Built with stock GC\nThreads: 1 default, 0 interactive, 1 GC (on 16 virtual cores)\nEnvironment:\n  JULIA_DEPOT_PATH = /root/projects/tensor4all-rust/tenferro-sci-benchmark/arms/_deps/julia-depot:/root/.julia/juliaup/julia-1.12.7+0.x64.linux.gnu/share/julia\n  JULIA_LOAD_PATH = @:@stdlib\n  JULIA_PKG_PRECOMPILE_AUTO = 0\n  JULIA_FLAGS_STR = --startup-file=no --history-file=no --color=no --threads=1,0 --gcthreads=1 -O2 --check-bounds=auto --compiled-modules=yes --pkgimages=yes\n  JULIA_HOME = /root/.julia/juliaup/julia-1.12.7+0.x64.linux.gnu\n",
+     "cpu_name": "znver3",
+     "cpu_target": "native",
+     "opt_level": 2,
+     "check_bounds": 0,
+     "threads": 1,
+     "interactive_threads": 0,
+     "gc_threads": 1,
+     "depot": "arms/_deps/julia-depot (gitignored) : /root/.julia/juliaup/julia-1.12.7+0.x64.linux.gnu/share/julia",
+     "load_path": "@:@stdlib",
+     "env": "OPENBLAS_NUM_THREADS=1 JULIA_PKG_OFFLINE=true JULIA_PKG_PRECOMPILE_AUTO=0",
+     "note": "default compilation (protocol \u00a76): the JIT and the package images target the host CPU (znver3), so muladd may become an FMA; the Rust and C/C++ arms are built for generic x86-64"
+    },
+    "deps": [
+     {
+      "name": "BenchHarness",
+      "uuid": "6013aa77-cf00-4c7d-a6d2-c1383a784f2c",
+      "version": "0.1.0",
+      "tree_hash": null,
+      "is_direct_dep": true,
+      "source": "arms/julia-harness",
+      "licence_file": null
+     },
+     {
+      "name": "IrrationalConstants",
+      "uuid": "92d709cd-6900-40b7-9082-c6be49f344b6",
+      "version": "0.2.7",
+      "tree_hash": "d22e8bdb3f03c300a103ff23c0dd5a654c6701de",
+      "is_direct_dep": false,
+      "source": "registry General",
+      "licence_file": {
+       "file": "LICENSE",
+       "first_line": "MIT License",
+       "sha256": "357f48f4d10a999c84941f50bafd0e64fc52f52814f6fcc62c2076212c5bc807"
+      }
+     },
+     {
+      "name": "LambertW",
+      "uuid": "984bce1d-4616-540c-a9ee-88d1112d94c9",
+      "version": "1.0.0",
+      "tree_hash": "c6cd4fe119e21ebb1ca8adfaf32c989465c8d920",
+      "is_direct_dep": true,
+      "source": "registry General",
+      "licence_file": {
+       "file": "LICENSE.md",
+       "first_line": "The LambertW.jl package is licensed under the MIT \"Expat\" License:",
+       "sha256": "031b3734b6441a9a477a2f2229aeff2bea5e40794518de31526ad6fa952ef225"
+      }
+     },
+     {
+      "name": "SHA",
+      "uuid": "ea8e919c-243c-51af-8825-aaa63cd721ce",
+      "version": "0.7.0",
+      "tree_hash": null,
+      "is_direct_dep": false,
+      "source": "stdlib (the Julia installation)",
+      "licence_file": {
+       "file": "LICENSE.md",
+       "first_line": "The SHA.jl package is licensed under the MIT \"Expat\" License:",
+       "sha256": "29d4764dc739aa94990bff4d95cae9fab7525c5c80313968a55b7efa41d0b41e"
+      }
+     }
+    ],
+    "shared_libraries": [
+     {
+      "path": "/root/.julia/juliaup/julia-1.12.7+0.x64.linux.gnu/bin/../lib/julia/libgfortran.so.5",
+      "realpath_sha256": "9ef2443f986b752e189a3d5b5dc1f987161e0d8bb3a6f0d78ff7a9480230bd36"
+     },
+     {
+      "path": "/root/.julia/juliaup/julia-1.12.7+0.x64.linux.gnu/bin/../lib/julia/libopenlibm.so",
+      "realpath_sha256": "38395d1ab83bf1ef2a42ffd97ea7c00274c3da9a75c5db9f03d6c3003fb17751"
+     },
+     {
+      "path": "/root/.julia/juliaup/julia-1.12.7+0.x64.linux.gnu/bin/../lib/julia/libquadmath.so.0",
+      "realpath_sha256": "56b78da2940e73b707b05e5e1b8d2011fc298589a2f2e96d15b3df74271bb338"
+     }
+    ],
+    "sources_sha256": {
+     "arms/julia-lambertw/Project.toml": "5c8d9bc2902b3169304ff9b9a06458ad5f2569544b24c92ec976bd983ac750ec",
+     "arms/julia-lambertw/Manifest.toml": "0dd9bbd223ee36b0b3ad345e42b446758ff101c49db7d6225f81ab83c9e46295",
+     "arms/julia-lambertw/src/ArmLambertW.jl": "2e93a8bab85f0598a49d8c069e545f11a4921df3509094d829e7dcbdf4dfe74c",
+     "arms/julia-harness/Project.toml": "b31b1a7cfbdb20bc083d6132ccebe7002b616b83cb13ac18b252bb16004b0bce",
+     "arms/julia-harness/src/BenchHarness.jl": "583cc4fcb0c2f50ed5f44b636ef73c83b2a6db0eb7b4904b150cf4466bdb60f7"
+    },
+    "campaign": {
+     "commit": "908a9b565406f9788a8a783f780804159e8db911",
+     "dirty": false
+    },
+    "harness": "arms/julia-harness",
+    "extra": {}
+   },
+   "binary": "arms/julia-lambertw/bin/julia-lambertw",
+   "binary_sha256": "e798f2371b9142d78a786360daed52fb3dff2d6c01556661737819654e59b747",
+   "panic_probe_sha256": null,
+   "list": [
+    {
+     "function": "lambertw0",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "lambertwm1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    }
+   ]
+  },
+  "scipy": {
+   "build_info": {
+    "arm": "scipy",
+    "library": "SciPy (scipy.special ufuncs)",
+    "version": "1.16.3",
+    "licence": "BSD-3-Clause (SciPy; bundled code per LICENSES_bundled.txt; the wheels bundle libgfortran and libquadmath, GPL-3.0 with the GCC runtime exception, and OpenBLAS, BSD-3-Clause)",
+    "language": "Python (ufunc over an array)",
+    "compiler": "CPython 3.12.16 (3.12.16 (main, Nov 24 2026, 16:58:06) [Clang 23.1.3 ]); SciPy wheel built with c gcc 10.2.1, cython cython 3.1.6, c++ gcc 10.2.1, fortran gcc 10.2.1, pythran  0.18.0",
+    "flags": "env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 arms/scipy/.venv/bin/python -I arms/scipy/arm.py",
+    "python": {
+     "version": "3.12.16",
+     "executable": "/root/projects/tensor4all-rust/tenferro-sci-benchmark/arms/scipy/.venv/bin/python",
+     "implementation": "3.12.16 (main, Nov 24 2026, 16:58:06) [Clang 23.1.3 ]",
+     "platform": "linux-x86_64"
+    },
+    "deps": [
+     {
+      "name": "numpy",
+      "version": "2.5.5",
+      "licence": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0",
+      "wheel_tags": [
+       "cp312-cp312-manylinux_2_27_x86_64",
+       "cp312-cp312-manylinux_2_28_x86_64"
+      ],
+      "wheel": [
+       {
+        "file": "numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+        "url": "https://files.pythonhosted.org/packages/99/61/522b973ba38987b22a4a71beaed2ea6ac9fd4f687baaa2bc9a45100625e0/numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+        "sha256": "704d819265e5d1064d932968e9ee85fff2103ccc78c05b878c06943ba27b8507"
+       }
+      ],
+      "sdist": {
+       "url": "https://files.pythonhosted.org/packages/4e/3a/8770c288c47f0b5c2a786d3c20e79f66fd245f2d42cd232d7cd5e00e83e5/numpy-2.5.5.tar.gz",
+       "sha256": "5cddc243c75114ba845f01b1f87aca1572dbf7b6c2d88636ed3e1d2bccd7f1bf"
+      },
+      "bundled_libraries": [
+       {
+        "file": "numpy.libs/libscipy_openblas64_-4b78795a.so",
+        "sha256": "ad494a874a8241624183202c0313c67605d648c3b3d6807d899bd6b350347472"
+       }
+      ]
+     },
+     {
+      "name": "scipy",
+      "version": "1.16.3",
+      "licence": "BSD-3-Clause (the wheel's LICENSE.txt; no License-Expression in its metadata)",
+      "wheel_tags": [
+       "cp312-cp312-manylinux_2_17_x86_64",
+       "cp312-cp312-manylinux2014_x86_64"
+      ],
+      "wheel": [
+       {
+        "file": "scipy-1.16.3-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+        "url": "https://files.pythonhosted.org/packages/79/2e/415119c9ab3e62249e18c2b082c07aff907a273741b3f8160414b0e9193c/scipy-1.16.3-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+        "sha256": "72d1717fd3b5e6ec747327ce9bda32d5463f472c9dce9f54499e81fbd50245a1"
+       }
+      ],
+      "sdist": {
+       "url": "https://files.pythonhosted.org/packages/0a/ca/d8ace4f98322d01abcd52d381134344bf7b431eba7ed8b42bdea5a3c2ac9/scipy-1.16.3.tar.gz",
+       "sha256": "01e87659402762f43bd2fee13370553a17ada367d42e7487800bf2916535aecb"
+      },
+      "bundled_libraries": [
+       {
+        "file": "scipy.libs/libgfortran-040039e1-0352e75f.so.5.0.0",
+        "sha256": "c6090048eccc763522c12ef016f81da6b627cb3a044f55cf0479a839c41c0980"
+       },
+       {
+        "file": "scipy.libs/libgfortran-040039e1.so.5.0.0",
+        "sha256": "14afb3129b1a8b50bc40a3b0820c7f1152ea9bc10121aab152943f7057472886"
+       },
+       {
+        "file": "scipy.libs/libquadmath-96973f99-934c22de.so.0.0.0",
+        "sha256": "6ed5137f412781ad7863439fb543613f620b43c32b63292a0029246162f5bbc6"
+       },
+       {
+        "file": "scipy.libs/libquadmath-96973f99.so.0.0.0",
+        "sha256": "934c22ded0e7d169c4d4678876c96051adf3d94545da962f60b41659b075da3b"
+       },
+       {
+        "file": "scipy.libs/libscipy_openblas-b75cc656.so",
+        "sha256": "fa75c980087c08189e30c0d8110aab96783e3664425ba5bf32a73d7345fc8d3d"
+       }
+      ]
+     }
+    ],
+    "scipy_build": {
+     "compilers": {
+      "c": {
+       "name": "gcc",
+       "linker": "ld.bfd",
+       "version": "10.2.1",
+       "commands": "cc"
+      },
+      "cython": {
+       "name": "cython",
+       "linker": "cython",
+       "version": "3.1.6",
+       "commands": "cython"
+      },
+      "c++": {
+       "name": "gcc",
+       "linker": "ld.bfd",
+       "version": "10.2.1",
+       "commands": "c++"
+      },
+      "fortran": {
+       "name": "gcc",
+       "linker": "ld.bfd",
+       "version": "10.2.1",
+       "commands": "gfortran"
+      },
+      "pythran": {
+       "version": "0.18.0",
+       "include directory": "../../tmp/build-env-99e64tom/lib/python3.12/site-packages/pythran"
+      }
+     },
+     "machine": {
+      "host": {
+       "cpu": "x86_64",
+       "family": "x86_64",
+       "endian": "little",
+       "system": "linux"
+      },
+      "build": {
+       "cpu": "x86_64",
+       "family": "x86_64",
+       "endian": "little",
+       "system": "linux"
+      },
+      "cross-compiled": false
+     },
+     "build_dependencies": {
+      "blas": {
+       "name": "scipy-openblas",
+       "found": true,
+       "version": "0.3.29.dev",
+       "detection method": "pkgconfig",
+       "include directory": "/opt/_internal/cpython-3.12.11/lib/python3.12/site-packages/scipy_openblas32/include",
+       "lib directory": "/opt/_internal/cpython-3.12.11/lib/python3.12/site-packages/scipy_openblas32/lib",
+       "openblas configuration": "OpenBLAS 0.3.29.dev DYNAMIC_ARCH NO_AFFINITY Haswell MAX_THREADS=64",
+       "pc file directory": "/project"
+      },
+      "lapack": {
+       "name": "scipy-openblas",
+       "found": true,
+       "version": "0.3.29.dev",
+       "detection method": "pkgconfig",
+       "include directory": "/opt/_internal/cpython-3.12.11/lib/python3.12/site-packages/scipy_openblas32/include",
+       "lib directory": "/opt/_internal/cpython-3.12.11/lib/python3.12/site-packages/scipy_openblas32/lib",
+       "openblas configuration": "OpenBLAS 0.3.29.dev DYNAMIC_ARCH NO_AFFINITY Haswell MAX_THREADS=64",
+       "pc file directory": "/project"
+      },
+      "pybind11": {
+       "name": "pybind11",
+       "version": "3.0.1",
+       "detection method": "config-tool",
+       "include directory": "unknown"
+      }
+     }
+    },
+    "numpy_build": {
+     "blas": {
+      "name": "scipy-openblas",
+      "found": true,
+      "version": "0.3.34.237.2",
+      "detection method": "pkgconfig",
+      "include directory": "/opt/_internal/cpython-3.12.16/lib/python3.12/site-packages/scipy_openblas64/include",
+      "lib directory": "/opt/_internal/cpython-3.12.16/lib/python3.12/site-packages/scipy_openblas64/lib",
+      "openblas configuration": "OpenBLAS 0.3.34.237.2  USE64BITINT DYNAMIC_ARCH NO_AFFINITY SkylakeX MAX_THREADS=64",
+      "pc file directory": "/project/.openblas"
+     },
+     "simd": {
+      "baseline": [
+       "X86_V2"
+      ],
+      "found": [
+       "X86_V3"
+      ],
+      "not found": [
+       "X86_V4",
+       "AVX512_ICL",
+       "AVX512_SPR"
+      ]
+     }
+    },
+    "blas": "irrelevant: scipy.special's ufuncs (cephes, AMOS, specfun, xsf) call no BLAS or LAPACK routine; OPENBLAS_NUM_THREADS=1 is set so that importing numpy/scipy starts no BLAS threads",
+    "xsf_vendored": {
+     "commit": "33768a09623689efdf7bcaf0afa167341dda0758",
+     "source": "scipy v1.16.3 submodule subprojects/xsf (GitHub tree API)",
+     "check": "all 111 files of subprojects/xsf/include in the pinned sdist equal the commit's files",
+     "xsf_arm_commit": "31177fd9a458539cf05c04d215341245d0245e53"
+    },
+    "env": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1, python -I",
+    "uv_lock_sha256": "0b579045c10195c7c11de57774aed2edd7ebc53723945f28b5e77503828d897a",
+    "pyproject_sha256": "3204cb6815e8d603ff2abf6b5ddcfccf70b8d8bbd40a38fa50281dbd340cf4e3",
+    "arm_py_sha256": "97bd38b05d02bbe9d3444b9ca9aff3789d2a377440b903e8ba222d6ad7836241",
+    "campaign": {
+     "commit": "908a9b565406f9788a8a783f780804159e8db911",
+     "dirty": false
+    },
+    "harness": "arms/scipy/arm.py (ufunc over the array; no compiled harness)"
+   },
+   "binary": "arms/scipy/bin/scipy",
+   "binary_sha256": "b171b4d4f5cb76be298e7df17fa5fe26067d1a9c841a9f626485e2304352a67f",
+   "panic_probe_sha256": null,
+   "list": [
+    {
+     "function": "j0",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "j1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "y0",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "y1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "i0",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "i0e",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "i1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "i1e",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "k0",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "k0e",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "k1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "k1e",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "exp1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "expi",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "spence",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "exprel",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "kn",
+     "type": "f64",
+     "derived": false,
+     "order": true,
+     "status": true
+    },
+    {
+     "function": "yn",
+     "type": "f64",
+     "derived": false,
+     "order": true,
+     "status": true
+    },
+    {
+     "function": "expn",
+     "type": "f64",
+     "derived": false,
+     "order": true,
+     "status": true
+    },
+    {
+     "function": "si",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "ci",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "shi",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "chi",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "lambertw0",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "lambertwm1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "status": true
+    }
+   ]
+  }
+ },
+ "files": [
+  {
+   "arm": "boost-float128",
+   "set": "B",
+   "stem": "kn.n1000.df64",
+   "function": "kn",
+   "type": "df64",
+   "order": 1000,
+   "exit": 0,
+   "output_sha256": "aa0d91fe3615cd2a04ab2124c6e89d73abcd1ebf5a106de66619c713831d07d2",
+   "status_errors": 19
+  },
+  {
+   "arm": "boost-float128",
+   "set": "B",
+   "stem": "yn.n1000.df64",
+   "function": "yn",
+   "type": "df64",
+   "order": 1000,
+   "exit": 0,
+   "output_sha256": "891e13df5b2c418b1b37f55204a3ea98468a1b9042d560436db614a68a656aac",
+   "status_errors": 44
+  },
+  {
+   "arm": "boost-cpp_double_double",
+   "set": "B",
+   "stem": "kn.n1000.df64",
+   "function": "kn",
+   "type": "df64",
+   "order": 1000,
+   "exit": 0,
+   "output_sha256": "b66d25b4fe658534f0f34420e6a58fb880f64b0abc20267c6d12f7880905ccb7",
+   "status_errors": 43
+  },
+  {
+   "arm": "boost-cpp_double_double",
+   "set": "B",
+   "stem": "yn.n1000.df64",
+   "function": "yn",
+   "type": "df64",
+   "order": 1000,
+   "exit": 0,
+   "output_sha256": "996bd672c5c27490a153e73694e990fabfee8d7e6a0756b9b8ed2fc4175e7799",
+   "status_errors": 78
+  },
+  {
+   "arm": "libquadmath",
+   "set": "B",
+   "stem": "yn.n1000.df64",
+   "function": "yn",
+   "type": "df64",
+   "order": 1000,
+   "exit": 0,
+   "output_sha256": "544bd52f1b298ccc9ed4a29c14635a4796a5d34415ce60fcf3e6ac572e2a3ee5"
+  },
+  {
+   "arm": "mpfr106",
+   "set": "B",
+   "stem": "yn.n1000.df64",
+   "function": "yn",
+   "type": "df64",
+   "order": 1000,
+   "exit": 0,
+   "output_sha256": "5519dbc428ff485c8d1c1de9e3b0b6d6b937b5406c6504c284242d63d2e5e459",
+   "status_errors": 5
+  },
+  {
+   "arm": "arb106",
+   "set": "B",
+   "stem": "kn.n1000.df64",
+   "function": "kn",
+   "type": "df64",
+   "order": 1000,
+   "exit": 0,
+   "output_sha256": "43c4b249aa5001a40649808c54db097198c3c33d8c775d2cc09b3c0266358d17",
+   "status_errors": 8
+  },
+  {
+   "arm": "arb106",
+   "set": "B",
+   "stem": "yn.n1000.df64",
+   "function": "yn",
+   "type": "df64",
+   "order": 1000,
+   "exit": 0,
+   "output_sha256": "3789794d869e036c0b000d13be4ad4fb1c53f83157a7ab084db88a965eaa20a0",
+   "status_errors": 6
+  },
+  {
+   "arm": "boost-float128",
+   "set": "B",
+   "stem": "kn.n500.df64",
+   "function": "kn",
+   "type": "df64",
+   "order": 500,
+   "exit": 0,
+   "output_sha256": "bc37b33c908279e08a5d341342ad7219868fd59db863d0d9acdca900fdc50b76",
+   "status_errors": 19
+  },
+  {
+   "arm": "boost-float128",
+   "set": "B",
+   "stem": "yn.n500.df64",
+   "function": "yn",
+   "type": "df64",
+   "order": 500,
+   "exit": 0,
+   "output_sha256": "7355bd6469c8199210aca8fbf4749fc919453a2ef34a3daba06e132deb02dc36",
+   "status_errors": 37
+  },
+  {
+   "arm": "boost-cpp_double_double",
+   "set": "B",
+   "stem": "kn.n500.df64",
+   "function": "kn",
+   "type": "df64",
+   "order": 500,
+   "exit": 0,
+   "output_sha256": "52a4cb39b948af69b885111861de6ae276180e91d3b05a3837c557d4ddc0e9b6",
+   "status_errors": 43
+  },
+  {
+   "arm": "boost-cpp_double_double",
+   "set": "B",
+   "stem": "yn.n500.df64",
+   "function": "yn",
+   "type": "df64",
+   "order": 500,
+   "exit": 0,
+   "output_sha256": "1aafca7a20c67e6373b41bef1fcf0157b89fcc6395e58b9ffc6d8d9b093801d2",
+   "status_errors": 78
+  },
+  {
+   "arm": "libquadmath",
+   "set": "B",
+   "stem": "yn.n500.df64",
+   "function": "yn",
+   "type": "df64",
+   "order": 500,
+   "exit": 0,
+   "output_sha256": "cc9333cca2c8a86987424efdde0cb971b2f7573ac230b3c4aac9de01044a0615"
+  },
+  {
+   "arm": "mpfr106",
+   "set": "B",
+   "stem": "yn.n500.df64",
+   "function": "yn",
+   "type": "df64",
+   "order": 500,
+   "exit": 0,
+   "output_sha256": "c1b50606ba5bd6d3f2a1b21e760db577d18a11976f98669f9392989586d1e0a8",
+   "status_errors": 5
+  },
+  {
+   "arm": "arb106",
+   "set": "B",
+   "stem": "kn.n500.df64",
+   "function": "kn",
+   "type": "df64",
+   "order": 500,
+   "exit": 0,
+   "output_sha256": "3276d3aa16ef7969ed357ff50afb7368436e8114ea9ba31f7d292db3aa5f1ade",
+   "status_errors": 8
+  },
+  {
+   "arm": "arb106",
+   "set": "B",
+   "stem": "yn.n500.df64",
+   "function": "yn",
+   "type": "df64",
+   "order": 500,
+   "exit": 0,
+   "output_sha256": "3789794d869e036c0b000d13be4ad4fb1c53f83157a7ab084db88a965eaa20a0",
+   "status_errors": 6
+  },
+  {
+   "arm": "boost-float128",
+   "set": "B",
+   "stem": "kn.n200.df64",
+   "function": "kn",
+   "type": "df64",
+   "order": 200,
+   "exit": 0,
+   "output_sha256": "c14fe6b1afccf83eb6c292810865c89cdba2d1d8b1c35775247150c105c50f9d",
+   "status_errors": 19
+  },
+  {
+   "arm": "boost-float128",
+   "set": "B",
+   "stem": "yn.n200.df64",
+   "function": "yn",
+   "type": "df64",
+   "order": 200,
+   "exit": 0,
+   "output_sha256": "3a78ab132bd468cfc1d05b722ce1c99319dff2a7cd07dd0733be26bc0395b6b6",
+   "status_errors": 23
+  },
+  {
+   "arm": "boost-cpp_double_double",
+   "set": "B",
+   "stem": "kn.n200.df64",
+   "function": "kn",
+   "type": "df64",
+   "order": 200,
+   "exit": 0,
+   "output_sha256": "2609588b8fbade3556568cbb59a0249afb0e26ff2e9c3eabc48cf27e4efb079d",
+   "status_errors": 38
+  },
+  {
+   "arm": "boost-cpp_double_double",
+   "set": "B",
+   "stem": "yn.n200.df64",
+   "function": "yn",
+   "type": "df64",
+   "order": 200,
+   "exit": 0,
+   "output_sha256": "c73b38efe195d9f860152a76627c1a6ffbbb9860fb84b614139481d39b0ce4d2",
+   "status_errors": 57
+  },
+  {
+   "arm": "libquadmath",
+   "set": "B",
+   "stem": "yn.n200.df64",
+   "function": "yn",
+   "type": "df64",
+   "order": 200,
+   "exit": 0,
+   "output_sha256": "7dfa783d3ae4796c5a5e0fd05537bf4d8ed0c1a9d31fe8c3881c9be53be3d7d2"
+  },
+  {
+   "arm": "mpfr106",
+   "set": "B",
+   "stem": "yn.n200.df64",
+   "function": "yn",
+   "type": "df64",
+   "order": 200,
+   "exit": 0,
+   "output_sha256": "a0898d5aa99f31eb5befb8ac5416b102992f6de392b095f55f41442e9aa339e9",
+   "status_errors": 5
+  },
+  {
+   "arm": "arb106",
+   "set": "B",
+   "stem": "kn.n200.df64",
+   "function": "kn",
+   "type": "df64",
+   "order": 200,
+   "exit": 0,
+   "output_sha256": "25abccd98b994271a1ed13d9e32073bc0af922b9587cf27983dbee5db36c536e",
+   "status_errors": 8
+  },
+  {
+   "arm": "arb106",
+   "set": "B",
+   "stem": "yn.n200.df64",
+   "function": "yn",
+   "type": "df64",
+   "order": 200,
+   "exit": 0,
+   "output_sha256": "9eea332abff10e4f7a3bcec35e413a859abda00b462dccff996042b78dd77d56",
+   "status_errors": 6
+  },
+  {
+   "arm": "boost-float128",
+   "set": "B",
+   "stem": "kn.n100.df64",
+   "function": "kn",
+   "type": "df64",
+   "order": 100,
+   "exit": 0,
+   "output_sha256": "4aefacfb2010ecda16d4283e9ca94c85ce6b3b20dbfa162ccb00eeb376463e94",
+   "status_errors": 19
+  },
+  {
+   "arm": "boost-float128",
+   "set": "B",
+   "stem": "yn.n100.df64",
+   "function": "yn",
+   "type": "df64",
+   "order": 100,
+   "exit": 0,
+   "output_sha256": "8d9b1463e560fdf71060c9c2ae0fa4259fe8f06164829daadcc507ce0914dedd",
+   "status_errors": 23
+  },
+  {
+   "arm": "boost-cpp_double_double",
+   "set": "B",
+   "stem": "kn.n100.df64",
+   "function": "kn",
+   "type": "df64",
+   "order": 100,
+   "exit": 0,
+   "output_sha256": "262ebab87f74abb16bb3adeb7eb8a4cbdc694c37c139913092d2e50b8a8c7b6a",
+   "status_errors": 26
+  },
+  {
+   "arm": "boost-cpp_double_double",
+   "set": "B",
+   "stem": "yn.n100.df64",
+   "function": "yn",
+   "type": "df64",
+   "order": 100,
+   "exit": 0,
+   "output_sha256": "56b8bb4a2f01455be595bbcd0f6bd9ff6ea8d4fe4dcacb23d79ea393a0c48729",
+   "status_errors": 50
+  },
+  {
+   "arm": "libquadmath",
+   "set": "B",
+   "stem": "yn.n100.df64",
+   "function": "yn",
+   "type": "df64",
+   "order": 100,
+   "exit": 0,
+   "output_sha256": "952356a47b856aaf84057c125e7aa5bb45a4cac7ba1de8882a8066486bdf3afd"
+  },
+  {
+   "arm": "mpfr106",
+   "set": "B",
+   "stem": "yn.n100.df64",
+   "function": "yn",
+   "type": "df64",
+   "order": 100,
+   "exit": 0,
+   "output_sha256": "c50b90400fd2189ac00bd1ea94e06af8810610337e1e4d81abd30dfd7923b456",
+   "status_errors": 5
+  },
+  {
+   "arm": "arb106",
+   "set": "B",
+   "stem": "kn.n100.df64",
+   "function": "kn",
+   "type": "df64",
+   "order": 100,
+   "exit": 0,
+   "output_sha256": "1a77075a7517123bbaf5a5cd418bd58d32c120373b6397601295d3468209d322",
+   "status_errors": 8
+  },
+  {
+   "arm": "arb106",
+   "set": "B",
+   "stem": "yn.n100.df64",
+   "function": "yn",
+   "type": "df64",
+   "order": 100,
+   "exit": 0,
+   "output_sha256": "a748f5beb1b162be40a682e5ca2a28fab9eb173108b581f5620160b615193913",
+   "status_errors": 6
+  },
+  {
+   "arm": "boost-float128",
+   "set": "B",
+   "stem": "kn.n51.df64",
+   "function": "kn",
+   "type": "df64",
+   "order": 51,
+   "exit": 0,
+   "output_sha256": "62542d31dab9086a6efa6d9bc79c06085255b3785b2875b8a4db206b088a4779",
+   "status_errors": 19
+  },
+  {
+   "arm": "boost-float128",
+   "set": "B",
+   "stem": "yn.n51.df64",
+   "function": "yn",
+   "type": "df64",
+   "order": 51,
+   "exit": 0,
+   "output_sha256": "e5147901229a83cec6551f75838a0c0412e5c7b5f68be9057bebb21b745377e8",
+   "status_errors": 23
+  },
+  {
+   "arm": "boost-cpp_double_double",
+   "set": "B",
+   "stem": "kn.n51.df64",
+   "function": "kn",
+   "type": "df64",
+   "order": 51,
+   "exit": 0,
+   "output_sha256": "4a4367f6e4b5d119cb51ba021e7d00668e2d55941f620769ec039cef323558c6",
+   "status_errors": 26
+  },
+  {
+   "arm": "boost-cpp_double_double",
+   "set": "B",
+   "stem": "yn.n51.df64",
+   "function": "yn",
+   "type": "df64",
+   "order": 51,
+   "exit": 0,
+   "output_sha256": "18f47ab7a9b405045424292d26e031447d53f832a2269640a6e3ef2116a0c8c5",
+   "status_errors": 57
+  },
+  {
+   "arm": "libquadmath",
+   "set": "B",
+   "stem": "yn.n51.df64",
+   "function": "yn",
+   "type": "df64",
+   "order": 51,
+   "exit": 0,
+   "output_sha256": "3b15b1cfc1185b4c85fa21deb01da5389146ccb06693d82bcc32078a6f33b5a2"
+  },
+  {
+   "arm": "mpfr106",
+   "set": "B",
+   "stem": "yn.n51.df64",
+   "function": "yn",
+   "type": "df64",
+   "order": 51,
+   "exit": 0,
+   "output_sha256": "d2b3ae77b96782d798845e6c255f196fbd0e71c1035cc28bcc3d7d02c1b69440",
+   "status_errors": 5
+  },
+  {
+   "arm": "arb106",
+   "set": "B",
+   "stem": "kn.n51.df64",
+   "function": "kn",
+   "type": "df64",
+   "order": 51,
+   "exit": 0,
+   "output_sha256": "7579187a20b111e785cb7c0df324840aebfead288577a061e8ca79eb59969434",
+   "status_errors": 8
+  },
+  {
+   "arm": "arb106",
+   "set": "B",
+   "stem": "yn.n51.df64",
+   "function": "yn",
+   "type": "df64",
+   "order": 51,
+   "exit": 0,
+   "output_sha256": "0677f64499922eb7e0e8e3b3b8671305f5ef403a065c030350a5d83f11c985ce",
+   "status_errors": 6
+  },
+  {
+   "arm": "boost-float128",
+   "set": "B",
+   "stem": "kn.n50.df64",
+   "function": "kn",
+   "type": "df64",
+   "order": 50,
+   "exit": 0,
+   "output_sha256": "d177e1c077a12968947296ff4805e5e9a6ab7f2bc4ffb273d0661fdc21bf18c3",
+   "status_errors": 19
+  },
+  {
+   "arm": "boost-float128",
+   "set": "B",
+   "stem": "yn.n50.df64",
+   "function": "yn",
+   "type": "df64",
+   "order": 50,
+   "exit": 0,
+   "output_sha256": "4025b8c4f51e49fc4254b1fc7854a66c256bd65eb813b8923f51df10749f3470",
+   "status_errors": 23
+  },
+  {
+   "arm": "boost-cpp_double_double",
+   "set": "B",
+   "stem": "kn.n50.df64",
+   "function": "kn",
+   "type": "df64",
+   "order": 50,
+   "exit": 0,
+   "output_sha256": "7e48308e8ef09cfe23891c44993437486ccd5f4353a4393ef9ff0ebdeed7fa63",
+   "status_errors": 26
+  },
+  {
+   "arm": "boost-cpp_double_double",
+   "set": "B",
+   "stem": "yn.n50.df64",
+   "function": "yn",
+   "type": "df64",
+   "order": 50,
+   "exit": 0,
+   "output_sha256": "a3ab96b45f490a0b074ced715307b7e897990c56f9616564f8cb8e2fc43ed0f0",
+   "status_errors": 57
+  },
+  {
+   "arm": "libquadmath",
+   "set": "B",
+   "stem": "yn.n50.df64",
+   "function": "yn",
+   "type": "df64",
+   "order": 50,
+   "exit": 0,
+   "output_sha256": "28995ae40a71e5b05409921ce097073f8a123ba78c6099d04e48f890397125ed"
+  },
+  {
+   "arm": "mpfr106",
+   "set": "B",
+   "stem": "yn.n50.df64",
+   "function": "yn",
+   "type": "df64",
+   "order": 50,
+   "exit": 0,
+   "output_sha256": "3b62f3b2fce77a22da810fec47b7aea2fc12b1944080e3ee3805e9fb61a06aab",
+   "status_errors": 5
+  },
+  {
+   "arm": "arb106",
+   "set": "B",
+   "stem": "kn.n50.df64",
+   "function": "kn",
+   "type": "df64",
+   "order": 50,
+   "exit": 0,
+   "output_sha256": "231475b9591d7e0c59a4ff001697f68ee960a1b780d5cebe846a258a2d7bc9a3",
+   "status_errors": 8
+  },
+  {
+   "arm": "arb106",
+   "set": "B",
+   "stem": "yn.n50.df64",
+   "function": "yn",
+   "type": "df64",
+   "order": 50,
+   "exit": 0,
+   "output_sha256": "3c809b34f477be3fec38f93ba749949f97bc5fb53c115d50f67a7ed9857e2fdb",
+   "status_errors": 6
+  },
+  {
+   "arm": "boost-float128",
+   "set": "B",
+   "stem": "kn.n32.df64",
+   "function": "kn",
+   "type": "df64",
+   "order": 32,
+   "exit": 0,
+   "output_sha256": "7aa1fa1855b853022497bb87ea9ec58319b9dba0baf994b7739e8168b7da1130",
+   "status_errors": 19
+  },
+  {
+   "arm": "boost-float128",
+   "set": "B",
+   "stem": "yn.n32.df64",
+   "function": "yn",
+   "type": "df64",
+   "order": 32,
+   "exit": 0,
+   "output_sha256": "c831f1a9dba61fa55b505963d463c182ad8e73a327842e35c739db5b71523941",
+   "status_errors": 23
+  },
+  {
+   "arm": "boost-cpp_double_double",
+   "set": "B",
+   "stem": "kn.n32.df64",
+   "function": "kn",
+   "type": "df64",
+   "order": 32,
+   "exit": 0,
+   "output_sha256": "67f6f814c8b030cb810c57a621f7f116558ac546b36fd6e4b970d2018a3ff475",
+   "status_errors": 33
+  },
+  {
+   "arm": "boost-cpp_double_double",
+   "set": "B",
+   "stem": "yn.n32.df64",
+   "function": "yn",
+   "type": "df64",
+   "order": 32,
+   "exit": 0,
+   "output_sha256": "4548fb91ef7058cce64a336d797798bc9e2b7965be799fb1fce7ca220d53b131",
+   "status_errors": 33
+  },
+  {
+   "arm": "libquadmath",
+   "set": "B",
+   "stem": "yn.n32.df64",
+   "function": "yn",
+   "type": "df64",
+   "order": 32,
+   "exit": 0,
+   "output_sha256": "79a3db644e5fb4a4b29d10fa8ea80fb58c2d18763f80ef9ec04b2ced6a46b98c"
+  },
+  {
+   "arm": "mpfr106",
+   "set": "B",
+   "stem": "yn.n32.df64",
+   "function": "yn",
+   "type": "df64",
+   "order": 32,
+   "exit": 0,
+   "output_sha256": "f6855bbaba0a9bb4f3fd80bb5e5ae4af6944e1d031a56d9bd18820a83a33bbea",
+   "status_errors": 5
+  },
+  {
+   "arm": "arb106",
+   "set": "B",
+   "stem": "kn.n32.df64",
+   "function": "kn",
+   "type": "df64",
+   "order": 32,
+   "exit": 0,
+   "output_sha256": "c99c0bc21b938d8eed4bee2c8fe24e37a23a405116f93fa341ea1642611c1d0f",
+   "status_errors": 8
+  },
+  {
+   "arm": "arb106",
+   "set": "B",
+   "stem": "yn.n32.df64",
+   "function": "yn",
+   "type": "df64",
+   "order": 32,
+   "exit": 0,
+   "output_sha256": "c744284d083abc7a5386dc711becdecca612fbcc52fdf15925121e9c2a3435ea",
+   "status_errors": 6
+  },
+  {
+   "arm": "boost-float128",
+   "set": "B",
+   "stem": "kn.n31.df64",
+   "function": "kn",
+   "type": "df64",
+   "order": 31,
+   "exit": 0,
+   "output_sha256": "c4c14f64f1533047f5a94e8d6051679e43a1b8b3069d44c9e8d8d08074a8b9b5",
+   "status_errors": 19
+  },
+  {
+   "arm": "boost-float128",
+   "set": "B",
+   "stem": "yn.n31.df64",
+   "function": "yn",
+   "type": "df64",
+   "order": 31,
+   "exit": 0,
+   "output_sha256": "3b0cbec5fe82691881869dfb1d5c4e988dd033bd46124b2bb1e65b0e3a1ad742",
+   "status_errors": 23
+  },
+  {
+   "arm": "boost-cpp_double_double",
+   "set": "B",
+   "stem": "kn.n31.df64",
+   "function": "kn",
+   "type": "df64",
+   "order": 31,
+   "exit": 0,
+   "output_sha256": "5ee90f700b99d90607295c8c04b9a1ac3495c0955bdf7d7c1fd071585c83a951",
+   "status_errors": 37
+  },
+  {
+   "arm": "boost-cpp_double_double",
+   "set": "B",
+   "stem": "yn.n31.df64",
+   "function": "yn",
+   "type": "df64",
+   "order": 31,
+   "exit": 0,
+   "output_sha256": "7f942e4ef428839504d028285890aeb2fe50413bf01e857070a4ee58a0770627",
+   "status_errors": 33
+  },
+  {
+   "arm": "libquadmath",
+   "set": "B",
+   "stem": "yn.n31.df64",
+   "function": "yn",
+   "type": "df64",
+   "order": 31,
+   "exit": 0,
+   "output_sha256": "5ed6e12ec8f76def7fe6385fbc3df17a079cbc7f4dcf5e3990be45725cd375b7"
+  },
+  {
+   "arm": "mpfr106",
+   "set": "B",
+   "stem": "yn.n31.df64",
+   "function": "yn",
+   "type": "df64",
+   "order": 31,
+   "exit": 0,
+   "output_sha256": "22ae6641fa180dd0df0e472c80b77b359098eb1a60532f46fd77115c997aae42",
+   "status_errors": 5
+  },
+  {
+   "arm": "arb106",
+   "set": "B",
+   "stem": "kn.n31.df64",
+   "function": "kn",
+   "type": "df64",
+   "order": 31,
+   "exit": 0,
+   "output_sha256": "15d8b66d6bd13494afa4d1772cb8024deadb838ea8a4a90cec2dba37c7e1dab4",
+   "status_errors": 8
+  },
+  {
+   "arm": "arb106",
+   "set": "B",
+   "stem": "yn.n31.df64",
+   "function": "yn",
+   "type": "df64",
+   "order": 31,
+   "exit": 0,
+   "output_sha256": "90e74f9d86bcaba0d050787b8eb099b2e6f8ec25ea238a18ed7ed2946bfadd49",
+   "status_errors": 6
+  },
+  {
+   "arm": "boost-float128",
+   "set": "B",
+   "stem": "kn.n20.df64",
+   "function": "kn",
+   "type": "df64",
+   "order": 20,
+   "exit": 0,
+   "output_sha256": "9679c303cf8757edf71970efc5ceeafc5c5048c953106bf7b65e57ed978a8070",
+   "status_errors": 19
+  },
+  {
+   "arm": "boost-float128",
+   "set": "B",
+   "stem": "yn.n20.df64",
+   "function": "yn",
+   "type": "df64",
+   "order": 20,
+   "exit": 0,
+   "output_sha256": "c4e413d610f78f6817ff1dc506cc38faca44df3874b51f4bff6aa5bc4cd4f6e6",
+   "status_errors": 23
+  },
+  {
+   "arm": "boost-cpp_double_double",
+   "set": "B",
+   "stem": "kn.n20.df64",
+   "function": "kn",
+   "type": "df64",
+   "order": 20,
+   "exit": 0,
+   "output_sha256": "2e748335b4deee01c87565917ffb9b2dd286364d3923d966279f741dbfa90d03",
+   "status_errors": 35
+  },
+  {
+   "arm": "boost-cpp_double_double",
+   "set": "B",
+   "stem": "yn.n20.df64",
+   "function": "yn",
+   "type": "df64",
+   "order": 20,
+   "exit": 0,
+   "output_sha256": "8aab6222bc157bd0af14ec1584d89bc6562c0a9770512bbc89f72f7d4ffb49d6",
+   "status_errors": 33
+  },
+  {
+   "arm": "libquadmath",
+   "set": "B",
+   "stem": "yn.n20.df64",
+   "function": "yn",
+   "type": "df64",
+   "order": 20,
+   "exit": 0,
+   "output_sha256": "cd7925e15c9c6ee4e0887b9b5bde47ff1fe7cbf130d4aa45d3926417489e5c06"
+  },
+  {
+   "arm": "mpfr106",
+   "set": "B",
+   "stem": "yn.n20.df64",
+   "function": "yn",
+   "type": "df64",
+   "order": 20,
+   "exit": 0,
+   "output_sha256": "c1cd1a80f6e14c354c7d2b0dc05cb638b228e2c8e1e5aa2019c7287bdddb1870",
+   "status_errors": 5
+  },
+  {
+   "arm": "arb106",
+   "set": "B",
+   "stem": "kn.n20.df64",
+   "function": "kn",
+   "type": "df64",
+   "order": 20,
+   "exit": 0,
+   "output_sha256": "374e4fca55501c71dc22f3af3a484a10559260f3469375d66e1c8ea42c7f6d92",
+   "status_errors": 8
+  },
+  {
+   "arm": "arb106",
+   "set": "B",
+   "stem": "yn.n20.df64",
+   "function": "yn",
+   "type": "df64",
+   "order": 20,
+   "exit": 0,
+   "output_sha256": "d2d0eadbfb3c7d8b2eedc138f8a73cb8d51be9214ca2148d872559c498cef304",
+   "status_errors": 6
+  },
+  {
+   "arm": "boost-float128",
+   "set": "B",
+   "stem": "kn.n10.df64",
+   "function": "kn",
+   "type": "df64",
+   "order": 10,
+   "exit": 0,
+   "output_sha256": "006cfa618232706117592b3ef723fb41bfacaeeaf1fc2554aa2c5068633bb9a5",
+   "status_errors": 6
+  },
+  {
+   "arm": "boost-float128",
+   "set": "B",
+   "stem": "yn.n10.df64",
+   "function": "yn",
+   "type": "df64",
+   "order": 10,
+   "exit": 0,
+   "output_sha256": "e01a3b54f9d978916ec32318e3e7f777447935f657da1f8c227bda4073a72719",
+   "status_errors": 7
+  },
+  {
+   "arm": "boost-cpp_double_double",
+   "set": "B",
+   "stem": "kn.n10.df64",
+   "function": "kn",
+   "type": "df64",
+   "order": 10,
+   "exit": 0,
+   "output_sha256": "53c1d0de9a0b2f2fc9a9f52c3c2bc6d592d025bb0e8bf649bc22e7deb655ffcc",
+   "status_errors": 30
+  },
+  {
+   "arm": "boost-cpp_double_double",
+   "set": "B",
+   "stem": "yn.n10.df64",
+   "function": "yn",
+   "type": "df64",
+   "order": 10,
+   "exit": 0,
+   "output_sha256": "2f4e876a5ce69d323d2fbfb27a10bd955c2c0da2488f1f35480b98892eb6612a",
+   "status_errors": 33
+  },
+  {
+   "arm": "libquadmath",
+   "set": "B",
+   "stem": "yn.n10.df64",
+   "function": "yn",
+   "type": "df64",
+   "order": 10,
+   "exit": 0,
+   "output_sha256": "9668eeea6d00f160ad831097d85561c2d00139cbaa8de6c80c5f8d6a41ba8c49"
+  },
+  {
+   "arm": "mpfr106",
+   "set": "B",
+   "stem": "yn.n10.df64",
+   "function": "yn",
+   "type": "df64",
+   "order": 10,
+   "exit": 0,
+   "output_sha256": "8b7c72f8fe13bfd56d05a5f255fbd0edbb8ee82c1175dbadc9b1ca0e18e7478f",
+   "status_errors": 5
+  },
+  {
+   "arm": "arb106",
+   "set": "B",
+   "stem": "kn.n10.df64",
+   "function": "kn",
+   "type": "df64",
+   "order": 10,
+   "exit": 0,
+   "output_sha256": "ed1d9f3407d9f4964ebf0dc7f93663f54e122d0bc9f8eed155c57e664ee35bb2",
+   "status_errors": 8
+  },
+  {
+   "arm": "arb106",
+   "set": "B",
+   "stem": "yn.n10.df64",
+   "function": "yn",
+   "type": "df64",
+   "order": 10,
+   "exit": 0,
+   "output_sha256": "b4af43f3d32600b56941ebbb775ef97ad4fd6f97d91a1be98834c93a8bdabfa9",
+   "status_errors": 6
+  },
+  {
+   "arm": "boost-float128",
+   "set": "B",
+   "stem": "kn.n5.df64",
+   "function": "kn",
+   "type": "df64",
+   "order": 5,
+   "exit": 0,
+   "output_sha256": "231c82cd97c69fd9ccd80352e6e7005df5757d2fd46730064642a0bceda37aad",
+   "status_errors": 6
+  },
+  {
+   "arm": "boost-float128",
+   "set": "B",
+   "stem": "yn.n5.df64",
+   "function": "yn",
+   "type": "df64",
+   "order": 5,
+   "exit": 0,
+   "output_sha256": "bf35acd66e5263def0c0e40b3c4905c88563d57e895ae86558b4f02d6f102750",
+   "status_errors": 7
+  },
+  {
+   "arm": "boost-cpp_double_double",
+   "set": "B",
+   "stem": "kn.n5.df64",
+   "function": "kn",
+   "type": "df64",
+   "order": 5,
+   "exit": 0,
+   "output_sha256": "c22e51c4558ee2130a22988e57167c68e5b270800388d2c5fa942ce40bd5f372",
+   "status_errors": 35
+  },
+  {
+   "arm": "boost-cpp_double_double",
+   "set": "B",
+   "stem": "yn.n5.df64",
+   "function": "yn",
+   "type": "df64",
+   "order": 5,
+   "exit": 0,
+   "output_sha256": "f0211a26a8af2904081f61914da82a650bb0dbc73a67e83f51b5cd9eccc63c03",
+   "status_errors": 33
+  },
+  {
+   "arm": "libquadmath",
+   "set": "B",
+   "stem": "yn.n5.df64",
+   "function": "yn",
+   "type": "df64",
+   "order": 5,
+   "exit": 0,
+   "output_sha256": "df85cdb05ef5db4ef12df204ceb2be27fa23e8dbe171078cf3c2c213757faa37"
+  },
+  {
+   "arm": "mpfr106",
+   "set": "B",
+   "stem": "yn.n5.df64",
+   "function": "yn",
+   "type": "df64",
+   "order": 5,
+   "exit": 0,
+   "output_sha256": "1aac8b252c7b0376df8744c77b98637bc9433da059dd9201ca6281b37be02289",
+   "status_errors": 5
+  },
+  {
+   "arm": "arb106",
+   "set": "B",
+   "stem": "kn.n5.df64",
+   "function": "kn",
+   "type": "df64",
+   "order": 5,
+   "exit": 0,
+   "output_sha256": "59d27f8484454f5a1bfcf8f5efcd81b2cf8933a7fb74c04dfa78d7828bb9c721",
+   "status_errors": 8
+  },
+  {
+   "arm": "arb106",
+   "set": "B",
+   "stem": "yn.n5.df64",
+   "function": "yn",
+   "type": "df64",
+   "order": 5,
+   "exit": 0,
+   "output_sha256": "74376c633208808faab7dbf5ef117ec2d0988501bb9eafc2c51db4d41b4ea9b0",
+   "status_errors": 6
+  },
+  {
+   "arm": "boost-float128",
+   "set": "B",
+   "stem": "kn.n3.df64",
+   "function": "kn",
+   "type": "df64",
+   "order": 3,
+   "exit": 0,
+   "output_sha256": "7bf0ea997e48e698aade4fdc854f924415e1bd61ea490104b2c5f31477d2865c",
+   "status_errors": 6
+  },
+  {
+   "arm": "boost-float128",
+   "set": "B",
+   "stem": "yn.n3.df64",
+   "function": "yn",
+   "type": "df64",
+   "order": 3,
+   "exit": 0,
+   "output_sha256": "9cb7693c9980b47238364b4d0b8975f5dc02e76acfb6a2d2ff9d7ef60c65c4aa",
+   "status_errors": 7
+  },
+  {
+   "arm": "boost-cpp_double_double",
+   "set": "B",
+   "stem": "kn.n3.df64",
+   "function": "kn",
+   "type": "df64",
+   "order": 3,
+   "exit": 0,
+   "output_sha256": "5f8a753bde1b48d3bdcf7fd5fae2fe8325c405b0c07ab5959d97026c23f38685",
+   "status_errors": 33
+  },
+  {
+   "arm": "boost-cpp_double_double",
+   "set": "B",
+   "stem": "yn.n3.df64",
+   "function": "yn",
+   "type": "df64",
+   "order": 3,
+   "exit": 0,
+   "output_sha256": "53baef789af17d8abaff8dbb04881f29b55d51872c171365583811e8ac0a7789",
+   "status_errors": 33
+  },
+  {
+   "arm": "libquadmath",
+   "set": "B",
+   "stem": "yn.n3.df64",
+   "function": "yn",
+   "type": "df64",
+   "order": 3,
+   "exit": 0,
+   "output_sha256": "0883e2fcfcbdfd6e685057494694f51579144a5a82a63f6653c3015d7beedbfc"
+  },
+  {
+   "arm": "mpfr106",
+   "set": "B",
+   "stem": "yn.n3.df64",
+   "function": "yn",
+   "type": "df64",
+   "order": 3,
+   "exit": 0,
+   "output_sha256": "9b538cda8992c4aca9608302591eb9e2ad3ecc2ca780d723e7446330e30752e2",
+   "status_errors": 5
+  },
+  {
+   "arm": "arb106",
+   "set": "B",
+   "stem": "kn.n3.df64",
+   "function": "kn",
+   "type": "df64",
+   "order": 3,
+   "exit": 0,
+   "output_sha256": "c3ad76f19fa77dfabcd498e2eb73977e2c9f6d27bcbc7b99547798a89fda8b46",
+   "status_errors": 8
+  },
+  {
+   "arm": "arb106",
+   "set": "B",
+   "stem": "yn.n3.df64",
+   "function": "yn",
+   "type": "df64",
+   "order": 3,
+   "exit": 0,
+   "output_sha256": "3e42479b104146c19d0369a3b7b377870b53ed65bf0e99019576616a42dc4a2d",
+   "status_errors": 6
+  },
+  {
+   "arm": "boost-float128",
+   "set": "B",
+   "stem": "kn.n2.df64",
+   "function": "kn",
+   "type": "df64",
+   "order": 2,
+   "exit": 0,
+   "output_sha256": "f39e3700e0e5b3b013daa958f0d2349e3a795a910a56b122901b5bd3e247f611",
+   "status_errors": 6
+  },
+  {
+   "arm": "boost-float128",
+   "set": "B",
+   "stem": "yn.n2.df64",
+   "function": "yn",
+   "type": "df64",
+   "order": 2,
+   "exit": 0,
+   "output_sha256": "6271b96682f24fb26becc52f69764f59f5ac7f63357c09ba6b09c009b7676cd2",
+   "status_errors": 7
+  },
+  {
+   "arm": "boost-cpp_double_double",
+   "set": "B",
+   "stem": "kn.n2.df64",
+   "function": "kn",
+   "type": "df64",
+   "order": 2,
+   "exit": 0,
+   "output_sha256": "53960910334422fabd2ff442a58287ed2f5f45c03482f6197d95a854b7fcdd7c",
+   "status_errors": 34
+  },
+  {
+   "arm": "boost-cpp_double_double",
+   "set": "B",
+   "stem": "yn.n2.df64",
+   "function": "yn",
+   "type": "df64",
+   "order": 2,
+   "exit": 0,
+   "output_sha256": "4ea9ecd5fb44cbd1e913d2ec34e9db6ee1de03a21750ecb0976afd76f65869b1",
+   "status_errors": 33
+  },
+  {
+   "arm": "libquadmath",
+   "set": "B",
+   "stem": "yn.n2.df64",
+   "function": "yn",
+   "type": "df64",
+   "order": 2,
+   "exit": 0,
+   "output_sha256": "0e759bd6f746b167a98e9d220297ea293b97f9ddbe1387c149a5a35e7e7494dc"
+  },
+  {
+   "arm": "mpfr106",
+   "set": "B",
+   "stem": "yn.n2.df64",
+   "function": "yn",
+   "type": "df64",
+   "order": 2,
+   "exit": 0,
+   "output_sha256": "740c616d94072eba9a53de7186e4b4d99ae2ac3322309a35d8fc0e9ae1285370",
+   "status_errors": 5
+  },
+  {
+   "arm": "arb106",
+   "set": "B",
+   "stem": "kn.n2.df64",
+   "function": "kn",
+   "type": "df64",
+   "order": 2,
+   "exit": 0,
+   "output_sha256": "02bf1a7cadace698ec88ea267b8ec3675c8344058c4844d56a7037dd63f9b975",
+   "status_errors": 8
+  },
+  {
+   "arm": "arb106",
+   "set": "B",
+   "stem": "yn.n2.df64",
+   "function": "yn",
+   "type": "df64",
+   "order": 2,
+   "exit": 0,
+   "output_sha256": "1065f8b25dfd89c0ec20c1ebd2be0a8ed4673123391a7a4a8c63a0648d6d350c",
+   "status_errors": 6
+  },
+  {
+   "arm": "boost-float128",
+   "set": "B",
+   "stem": "kn.n1.df64",
+   "function": "kn",
+   "type": "df64",
+   "order": 1,
+   "exit": 0,
+   "output_sha256": "733ea97bee52b9c4bf04fbb0917021d2182883a2c04dd23d8006c838746c7fcb",
+   "status_errors": 6
+  },
+  {
+   "arm": "boost-float128",
+   "set": "B",
+   "stem": "yn.n1.df64",
+   "function": "yn",
+   "type": "df64",
+   "order": 1,
+   "exit": 0,
+   "output_sha256": "0187b3cf11c86a1df80fff1bf9f4f4cd51ff7c282044eeed6412ffe6b4facf9a",
+   "status_errors": 7
+  },
+  {
+   "arm": "boost-cpp_double_double",
+   "set": "B",
+   "stem": "kn.n1.df64",
+   "function": "kn",
+   "type": "df64",
+   "order": 1,
+   "exit": 0,
+   "output_sha256": "37d277922602a284d8f6fab0edada33f50ca144b40107d680ff47faddbf69c10",
+   "status_errors": 16
+  },
+  {
+   "arm": "boost-cpp_double_double",
+   "set": "B",
+   "stem": "yn.n1.df64",
+   "function": "yn",
+   "type": "df64",
+   "order": 1,
+   "exit": 0,
+   "output_sha256": "2a99eb229a2ca1b163e26e7a6edce880c0df5709aa95a0f3d4525ba3d586e736",
+   "status_errors": 17
+  },
+  {
+   "arm": "libquadmath",
+   "set": "B",
+   "stem": "yn.n1.df64",
+   "function": "yn",
+   "type": "df64",
+   "order": 1,
+   "exit": 0,
+   "output_sha256": "f601defa4c9fb9b295766e5aea43af3c945a9d7c2803257a6900e30083cdcaaa"
+  },
+  {
+   "arm": "mpfr106",
+   "set": "B",
+   "stem": "yn.n1.df64",
+   "function": "yn",
+   "type": "df64",
+   "order": 1,
+   "exit": 0,
+   "output_sha256": "6d490d0f0305eddd521961224863c658d6babf0491fd1693454bc1efcc64e98e",
+   "status_errors": 5
+  },
+  {
+   "arm": "arb106",
+   "set": "B",
+   "stem": "kn.n1.df64",
+   "function": "kn",
+   "type": "df64",
+   "order": 1,
+   "exit": 0,
+   "output_sha256": "b472aa09d82a8f0bd7e9acc3ad1ffaddf823ec01ee62248c555c2d6bcd599088",
+   "status_errors": 8
+  },
+  {
+   "arm": "arb106",
+   "set": "B",
+   "stem": "yn.n1.df64",
+   "function": "yn",
+   "type": "df64",
+   "order": 1,
+   "exit": 0,
+   "output_sha256": "757237089d35ef707ae70702082e5c1935f0a4a2f7e82fe9936d023c44e82491",
+   "status_errors": 6
+  },
+  {
+   "arm": "boost-float128",
+   "set": "B",
+   "stem": "y0.df64",
+   "function": "y0",
+   "type": "df64",
+   "order": null,
+   "exit": 0,
+   "output_sha256": "624fe0966b61b6ba0a85d7b4036b288eb7a7afe02b682d98690f6361753933e3",
+   "status_errors": 7
+  },
+  {
+   "arm": "boost-float128",
+   "set": "B",
+   "stem": "y1.df64",
+   "function": "y1",
+   "type": "df64",
+   "order": null,
+   "exit": 0,
+   "output_sha256": "95ab69647718cb454366d43e23a660bb8c7a83e1fd9470c38b8e4e70680d4336",
+   "status_errors": 7
+  },
+  {
+   "arm": "boost-float128",
+   "set": "B",
+   "stem": "k0.df64",
+   "function": "k0",
+   "type": "df64",
+   "order": null,
+   "exit": 0,
+   "output_sha256": "c3973748ebe30c635362a2ea2c1b5b8ca74bfae9a9097f34f22e8d23219a686a",
+   "status_errors": 6
+  },
+  {
+   "arm": "boost-float128",
+   "set": "B",
+   "stem": "k1.df64",
+   "function": "k1",
+   "type": "df64",
+   "order": null,
+   "exit": 0,
+   "output_sha256": "733ea97bee52b9c4bf04fbb0917021d2182883a2c04dd23d8006c838746c7fcb",
+   "status_errors": 6
+  },
+  {
+   "arm": "boost-float128",
+   "set": "B",
+   "stem": "kn.n0.df64",
+   "function": "kn",
+   "type": "df64",
+   "order": 0,
+   "exit": 0,
+   "output_sha256": "428a4728fe22459b3ff0d18b398021a39f571bacd2cef451ce4a387b16e0b079",
+   "status_errors": 6
+  },
+  {
+   "arm": "boost-float128",
+   "set": "B",
+   "stem": "yn.n0.df64",
+   "function": "yn",
+   "type": "df64",
+   "order": 0,
+   "exit": 0,
+   "output_sha256": "24d74016cc29800ac050fadffa745086b9b4581994f78894d7dc43a4f76111f5",
+   "status_errors": 7
+  },
+  {
+   "arm": "boost-cpp_double_double",
+   "set": "B",
+   "stem": "y0.df64",
+   "function": "y0",
+   "type": "df64",
+   "order": null,
+   "exit": 0,
+   "output_sha256": "27db0b994728491739034fd7ca2eb55e3210b4f030ce38b81762e8b6bee9612e",
+   "status_errors": 9
+  },
+  {
+   "arm": "boost-cpp_double_double",
+   "set": "B",
+   "stem": "y1.df64",
+   "function": "y1",
+   "type": "df64",
+   "order": null,
+   "exit": 0,
+   "output_sha256": "48089d5e6f692a66fe6a67bbbd8eb72436f12f687dfabdce7c69d69d9f3e9ffa",
+   "status_errors": 17
+  },
+  {
+   "arm": "boost-cpp_double_double",
+   "set": "B",
+   "stem": "k0.df64",
+   "function": "k0",
+   "type": "df64",
+   "order": null,
+   "exit": 0,
+   "output_sha256": "77694b25d31f8be94e179f264ae7521538067ae746302770adccc636f00eecfc",
+   "status_errors": 13
+  },
+  {
+   "arm": "boost-cpp_double_double",
+   "set": "B",
+   "stem": "k1.df64",
+   "function": "k1",
+   "type": "df64",
+   "order": null,
+   "exit": 0,
+   "output_sha256": "37d277922602a284d8f6fab0edada33f50ca144b40107d680ff47faddbf69c10",
+   "status_errors": 16
+  },
+  {
+   "arm": "boost-cpp_double_double",
+   "set": "B",
+   "stem": "kn.n0.df64",
+   "function": "kn",
+   "type": "df64",
+   "order": 0,
+   "exit": 0,
+   "output_sha256": "b3ed9748106aa1faea69c25a8ae5f72cda32ff6a9b5c881b28f510110259dce4",
+   "status_errors": 13
+  },
+  {
+   "arm": "boost-cpp_double_double",
+   "set": "B",
+   "stem": "yn.n0.df64",
+   "function": "yn",
+   "type": "df64",
+   "order": 0,
+   "exit": 0,
+   "output_sha256": "81c868907b26392f187a09f7df445f166b8c3673adb91bb713e714d1c50cd3e6",
+   "status_errors": 12
+  },
+  {
+   "arm": "libquadmath",
+   "set": "B",
+   "stem": "y0.df64",
+   "function": "y0",
+   "type": "df64",
+   "order": null,
+   "exit": 0,
+   "output_sha256": "d54d2fed382d0b17c11074223b0dabb67bcb4bb80aa39dab7e4ad14678821f20"
+  },
+  {
+   "arm": "libquadmath",
+   "set": "B",
+   "stem": "y1.df64",
+   "function": "y1",
+   "type": "df64",
+   "order": null,
+   "exit": 0,
+   "output_sha256": "94b96bf915e9e5627a33ca00723fc242e61d0f2cdd39f8572eb0cecdabad4e92"
+  },
+  {
+   "arm": "libquadmath",
+   "set": "B",
+   "stem": "yn.n0.df64",
+   "function": "yn",
+   "type": "df64",
+   "order": 0,
+   "exit": 0,
+   "output_sha256": "53121ed46f51ded4c3fea285b56531e07672fa04a57c9154bed7bbcabf831154"
+  },
+  {
+   "arm": "mpfr106",
+   "set": "B",
+   "stem": "y0.df64",
+   "function": "y0",
+   "type": "df64",
+   "order": null,
+   "exit": 0,
+   "output_sha256": "49a3922e99d86e2aee2357e3b193659ac5f2a61e1abeb9e02b38160d98474c13",
+   "status_errors": 5
+  },
+  {
+   "arm": "mpfr106",
+   "set": "B",
+   "stem": "y1.df64",
+   "function": "y1",
+   "type": "df64",
+   "order": null,
+   "exit": 0,
+   "output_sha256": "c6b67e90311616c393e8e3ef9729c3a6f0a524c99bfa38cc9d5a65e3279aee34",
+   "status_errors": 5
+  },
+  {
+   "arm": "mpfr106",
+   "set": "B",
+   "stem": "yn.n0.df64",
+   "function": "yn",
+   "type": "df64",
+   "order": 0,
+   "exit": 0,
+   "output_sha256": "7e85e7a78b1a9074c0cbdd82e20b338c6ac197d105c88227f1e64edf8709b815",
+   "status_errors": 5
+  },
+  {
+   "arm": "arb106",
+   "set": "B",
+   "stem": "y0.df64",
+   "function": "y0",
+   "type": "df64",
+   "order": null,
+   "exit": 0,
+   "output_sha256": "0df2ad2fb04c3f1cea0ad1c621aba63b00e6e84efde5ed19f8f32da62cb917de",
+   "status_errors": 6
+  },
+  {
+   "arm": "arb106",
+   "set": "B",
+   "stem": "y1.df64",
+   "function": "y1",
+   "type": "df64",
+   "order": null,
+   "exit": 0,
+   "output_sha256": "3dd79c72a5ed8163f91a5e5a7a7ef8cf00055b55acd07060a66acade755d2d5d",
+   "status_errors": 6
+  },
+  {
+   "arm": "arb106",
+   "set": "B",
+   "stem": "k0.df64",
+   "function": "k0",
+   "type": "df64",
+   "order": null,
+   "exit": 0,
+   "output_sha256": "f28dc0f483e3b8c220b9097c8d6ff2d13b44e99b83b9ef3596fdb38e7feec4a1",
+   "status_errors": 8
+  },
+  {
+   "arm": "arb106",
+   "set": "B",
+   "stem": "k1.df64",
+   "function": "k1",
+   "type": "df64",
+   "order": null,
+   "exit": 0,
+   "output_sha256": "b472aa09d82a8f0bd7e9acc3ad1ffaddf823ec01ee62248c555c2d6bcd599088",
+   "status_errors": 8
+  },
+  {
+   "arm": "arb106",
+   "set": "B",
+   "stem": "k0e.df64",
+   "function": "k0e",
+   "type": "df64",
+   "order": null,
+   "exit": 0,
+   "output_sha256": "57f384be20380b488ba97ff2ef2067524c7a2e2638ebcca04dccf200f5e93bd2",
+   "status_errors": 8
+  },
+  {
+   "arm": "arb106",
+   "set": "B",
+   "stem": "k1e.df64",
+   "function": "k1e",
+   "type": "df64",
+   "order": null,
+   "exit": 0,
+   "output_sha256": "9adc457e926b2289eef3541c4c256405db8713b0bda075f3dcf895ecfe5c9820",
+   "status_errors": 8
+  },
+  {
+   "arm": "arb106",
+   "set": "B",
+   "stem": "kn.n0.df64",
+   "function": "kn",
+   "type": "df64",
+   "order": 0,
+   "exit": 0,
+   "output_sha256": "1691404b25b8f7ef571ce092a3b3bfbe49d3b94bc2474f5ac9a28a9ec3a1f853",
+   "status_errors": 8
+  },
+  {
+   "arm": "arb106",
+   "set": "B",
+   "stem": "yn.n0.df64",
+   "function": "yn",
+   "type": "df64",
+   "order": 0,
+   "exit": 0,
+   "output_sha256": "761deab77ef54a51a357cb789459c5ced4771e70b7f8402cbff1086a41dc75d5",
+   "status_errors": 6
+  },
+  {
+   "arm": "arb106",
+   "set": "B",
+   "stem": "shi.df64",
+   "function": "shi",
+   "type": "df64",
+   "order": null,
+   "exit": 0,
+   "output_sha256": "0aeaff3e19a47859e075fcdeec2c29b85399d04f5df300b9b57543e2d39ed5e8",
+   "status_errors": 5
+  },
+  {
+   "arm": "arb106",
+   "set": "B",
+   "stem": "chi.df64",
+   "function": "chi",
+   "type": "df64",
+   "order": null,
+   "exit": 0,
+   "output_sha256": "4951b8eed73c1ea8dc2e3d45aae57a510755cc3a61e011a95288e773f46b1927",
+   "status_errors": 98
+  },
+  {
+   "arm": "libm",
+   "set": "B",
+   "stem": "yn.n1000.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 1000,
+   "exit": 0,
+   "output_sha256": "51d5cfc80e3b0c63294bf1d4650fd3d1a54b29b113d2ee3391c63dcf492e97de"
+  },
+  {
+   "arm": "puruspe",
+   "set": "B",
+   "stem": "yn.n1000.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 1000,
+   "exit": 0,
+   "output_sha256": "7bde36a50a474df2d8852b99cf044d87475fa0d5a55df3db64f7ed0fe4c6af25"
+  },
+  {
+   "arm": "scirs2-special",
+   "set": "B",
+   "stem": "yn.n1000.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 1000,
+   "exit": 0,
+   "output_sha256": "671672dd139ada9049dd69af079c0e0055c5609287c8fc8451e68c23b2c3a6e1"
+  },
+  {
+   "arm": "russell_lab",
+   "set": "B",
+   "stem": "yn.n1000.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 1000,
+   "exit": 0,
+   "output_sha256": "51d5cfc80e3b0c63294bf1d4650fd3d1a54b29b113d2ee3391c63dcf492e97de"
+  },
+  {
+   "arm": "xsf",
+   "set": "B",
+   "stem": "yn.n1000.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 1000,
+   "exit": 0,
+   "output_sha256": "bff1eaa6389e962f8d2f743f5c9aec7e073ffd882a2a237722783a44eed3b816",
+   "status_errors": 6
+  },
+  {
+   "arm": "boost",
+   "set": "B",
+   "stem": "yn.n1000.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 1000,
+   "exit": 0,
+   "output_sha256": "af68ad6dc9a684d99b6944432e9a32f0f3f25ad9b97ea3e56eb374cc00e0fb34",
+   "status_errors": 31
+  },
+  {
+   "arm": "boost-nopromote",
+   "set": "B",
+   "stem": "yn.n1000.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 1000,
+   "exit": 0,
+   "output_sha256": "3bffd51291c9874b7aa663b5d476df5648d2994ae40f6ef988e02452e57b552f",
+   "status_errors": 24
+  },
+  {
+   "arm": "glibc",
+   "set": "B",
+   "stem": "yn.n1000.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 1000,
+   "exit": 0,
+   "output_sha256": "51d5cfc80e3b0c63294bf1d4650fd3d1a54b29b113d2ee3391c63dcf492e97de",
+   "status_errors": 45
+  },
+  {
+   "arm": "gsl",
+   "set": "B",
+   "stem": "yn.n1000.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 1000,
+   "exit": 0,
+   "output_sha256": "5a44b470a04d45d05ccbf8e998f66ab89aa9560953e7c2b2e1d01efd6c9db011",
+   "status_errors": 47
+  },
+  {
+   "arm": "julia-specialfunctions",
+   "set": "B",
+   "stem": "yn.n1000.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 1000,
+   "exit": 0,
+   "stderr": "eval: 4 input(s) threw an exception in the library, written as NaN with status 1. First: DomainError with -Inf: `x` must be nonnegative.\n",
+   "output_sha256": "51d5cfc80e3b0c63294bf1d4650fd3d1a54b29b113d2ee3391c63dcf492e97de",
+   "status_errors": 4
+  },
+  {
+   "arm": "julia-bessels",
+   "set": "B",
+   "stem": "yn.n1000.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 1000,
+   "exit": 0,
+   "stderr": "eval: 6 input(s) threw an exception in the library, written as NaN with status 1. First: DomainError with Inf: sincos(x) is only defined for finite x.\n",
+   "output_sha256": "84e1741654a85629e7eff7cac4ddd3465bb7598f26aae555a420328a82c9555c",
+   "status_errors": 6
+  },
+  {
+   "arm": "scipy",
+   "set": "B",
+   "stem": "yn.n1000.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 1000,
+   "exit": 0,
+   "stderr": "eval: 51 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/yn: (underflow) floating point underflow\n",
+   "output_sha256": "863d8323a7e2a3cdf3876ab21eae350e8c1957c3a03a06ed14e8bca536d9ab66",
+   "status_errors": 51
+  },
+  {
+   "arm": "libm",
+   "set": "B",
+   "stem": "yn.n500.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 500,
+   "exit": 0,
+   "output_sha256": "2b3891f427c1a7881f57e6dba23c0316cd70e87c2954b9c694e2374b3098f39d"
+  },
+  {
+   "arm": "puruspe",
+   "set": "B",
+   "stem": "yn.n500.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 500,
+   "exit": 0,
+   "output_sha256": "df202d0db30325d47753e835e24b1e69a648787d3b1e0533765cdbbe23f62964"
+  },
+  {
+   "arm": "scirs2-special",
+   "set": "B",
+   "stem": "yn.n500.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 500,
+   "exit": 0,
+   "output_sha256": "d07b1131ec8f1f426202764331f5de0e11f36fcbebade5b7a58938ff9732a061"
+  },
+  {
+   "arm": "russell_lab",
+   "set": "B",
+   "stem": "yn.n500.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 500,
+   "exit": 0,
+   "output_sha256": "2b3891f427c1a7881f57e6dba23c0316cd70e87c2954b9c694e2374b3098f39d"
+  },
+  {
+   "arm": "xsf",
+   "set": "B",
+   "stem": "yn.n500.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 500,
+   "exit": 0,
+   "output_sha256": "319d074d878aaa1d4ef6e5a7b0e91b07dc34c6cc655040383ea23d87ebc9ff73",
+   "status_errors": 6
+  },
+  {
+   "arm": "boost",
+   "set": "B",
+   "stem": "yn.n500.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 500,
+   "exit": 0,
+   "output_sha256": "74200bd361139845517988af43b195596531ca19d9165be3111761fea6a7a87d",
+   "status_errors": 34
+  },
+  {
+   "arm": "boost-nopromote",
+   "set": "B",
+   "stem": "yn.n500.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 500,
+   "exit": 0,
+   "output_sha256": "844440dbf55b65734b8228005e9dfe50292365f65c8a000d2a39bdc68225ad56",
+   "status_errors": 24
+  },
+  {
+   "arm": "glibc",
+   "set": "B",
+   "stem": "yn.n500.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 500,
+   "exit": 0,
+   "output_sha256": "2b3891f427c1a7881f57e6dba23c0316cd70e87c2954b9c694e2374b3098f39d",
+   "status_errors": 45
+  },
+  {
+   "arm": "gsl",
+   "set": "B",
+   "stem": "yn.n500.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 500,
+   "exit": 0,
+   "output_sha256": "ca61b634f1c32074130d8989c275a4a74762b2fa7fe1cf18bd74ac67dc9a2118",
+   "status_errors": 47
+  },
+  {
+   "arm": "julia-specialfunctions",
+   "set": "B",
+   "stem": "yn.n500.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 500,
+   "exit": 0,
+   "stderr": "eval: 4 input(s) threw an exception in the library, written as NaN with status 1. First: DomainError with -Inf: `x` must be nonnegative.\n",
+   "output_sha256": "2b3891f427c1a7881f57e6dba23c0316cd70e87c2954b9c694e2374b3098f39d",
+   "status_errors": 4
+  },
+  {
+   "arm": "julia-bessels",
+   "set": "B",
+   "stem": "yn.n500.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 500,
+   "exit": 0,
+   "stderr": "eval: 6 input(s) threw an exception in the library, written as NaN with status 1. First: DomainError with Inf: sincos(x) is only defined for finite x.\n",
+   "output_sha256": "a625cc87710cee3d34ef1c4e2a4afdac33714c7929d637a13fed8bee9b71f158",
+   "status_errors": 6
+  },
+  {
+   "arm": "scipy",
+   "set": "B",
+   "stem": "yn.n500.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 500,
+   "exit": 0,
+   "stderr": "eval: 51 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/yn: (underflow) floating point underflow\n",
+   "output_sha256": "3c7c2acc4574a33c35de86e8a5bbcae9c5985b6db7e5b9b092879ed83392ae47",
+   "status_errors": 51
+  },
+  {
+   "arm": "libm",
+   "set": "B",
+   "stem": "yn.n200.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 200,
+   "exit": 0,
+   "output_sha256": "55804c3d28a0edd972438689970e8ddde0c46f42fbced7d5a55c5761113cfa78"
+  },
+  {
+   "arm": "puruspe",
+   "set": "B",
+   "stem": "yn.n200.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 200,
+   "exit": 0,
+   "output_sha256": "fba6e711e23793d793d25bdd059fedbafebf803e0f932beb890b847906028943"
+  },
+  {
+   "arm": "scirs2-special",
+   "set": "B",
+   "stem": "yn.n200.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 200,
+   "exit": 0,
+   "output_sha256": "41fc95f9fae3ed64f3ea5950e94c89feb2145df8aa607ae2cfb0ee767f87d3af"
+  },
+  {
+   "arm": "russell_lab",
+   "set": "B",
+   "stem": "yn.n200.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 200,
+   "exit": 0,
+   "output_sha256": "55804c3d28a0edd972438689970e8ddde0c46f42fbced7d5a55c5761113cfa78"
+  },
+  {
+   "arm": "xsf",
+   "set": "B",
+   "stem": "yn.n200.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 200,
+   "exit": 0,
+   "output_sha256": "57ac299f672e391257ef50360830041eeb2250175943b277e0ef4ba2565a3804",
+   "status_errors": 6
+  },
+  {
+   "arm": "boost",
+   "set": "B",
+   "stem": "yn.n200.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 200,
+   "exit": 0,
+   "output_sha256": "dcb376199226688b349f781ca9c390edf97b3a82abc9fde8d1244544ae88f935",
+   "status_errors": 31
+  },
+  {
+   "arm": "boost-nopromote",
+   "set": "B",
+   "stem": "yn.n200.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 200,
+   "exit": 0,
+   "output_sha256": "23be45c4d9ba91c5290e311a9b0bbb2b2975604c1057e5d39690022984b4df47",
+   "status_errors": 24
+  },
+  {
+   "arm": "glibc",
+   "set": "B",
+   "stem": "yn.n200.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 200,
+   "exit": 0,
+   "output_sha256": "55804c3d28a0edd972438689970e8ddde0c46f42fbced7d5a55c5761113cfa78",
+   "status_errors": 36
+  },
+  {
+   "arm": "gsl",
+   "set": "B",
+   "stem": "yn.n200.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 200,
+   "exit": 0,
+   "output_sha256": "de86e3f0d1463660ef687f567c1de6e8f2f9df18ba20bbc036d22229da7ec85e",
+   "status_errors": 42
+  },
+  {
+   "arm": "julia-specialfunctions",
+   "set": "B",
+   "stem": "yn.n200.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 200,
+   "exit": 0,
+   "stderr": "eval: 4 input(s) threw an exception in the library, written as NaN with status 1. First: DomainError with -Inf: `x` must be nonnegative.\n",
+   "output_sha256": "55804c3d28a0edd972438689970e8ddde0c46f42fbced7d5a55c5761113cfa78",
+   "status_errors": 4
+  },
+  {
+   "arm": "julia-bessels",
+   "set": "B",
+   "stem": "yn.n200.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 200,
+   "exit": 0,
+   "stderr": "eval: 5 input(s) threw an exception in the library, written as NaN with status 1. First: DomainError with -Inf: Complex result returned for real arguments. Complex arguments are currently not supported\n",
+   "output_sha256": "f179f64d9ad0d561f3d65faa58fea89f14561ddd20a0e39c100613e5c4e880ad",
+   "status_errors": 5
+  },
+  {
+   "arm": "scipy",
+   "set": "B",
+   "stem": "yn.n200.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 200,
+   "exit": 0,
+   "stderr": "eval: 42 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/yn: (underflow) floating point underflow\n",
+   "output_sha256": "33bfd7f48f56cb08882eeedc6ae7ee53d60aa72e660fc773538fe19c8161abce",
+   "status_errors": 42
+  },
+  {
+   "arm": "libm",
+   "set": "B",
+   "stem": "yn.n100.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 100,
+   "exit": 0,
+   "output_sha256": "98f67d2c507f1a535552d71f7914f67688e9d0e81fabb71817e2611b34cd70fb"
+  },
+  {
+   "arm": "puruspe",
+   "set": "B",
+   "stem": "yn.n100.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 100,
+   "exit": 0,
+   "output_sha256": "bed8132cf05e712003255df139ba0c6dc9fb8d24e11cf9791ae833071c619be3"
+  },
+  {
+   "arm": "scirs2-special",
+   "set": "B",
+   "stem": "yn.n100.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 100,
+   "exit": 0,
+   "output_sha256": "8ef54bd2688d3d18637a26a053ec4e2ee735df0fa76851646f8534258a2ecf75"
+  },
+  {
+   "arm": "russell_lab",
+   "set": "B",
+   "stem": "yn.n100.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 100,
+   "exit": 0,
+   "output_sha256": "98f67d2c507f1a535552d71f7914f67688e9d0e81fabb71817e2611b34cd70fb"
+  },
+  {
+   "arm": "xsf",
+   "set": "B",
+   "stem": "yn.n100.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 100,
+   "exit": 0,
+   "output_sha256": "e70b00fb5d1eb9e3f0ee35d0347cd00ceeb4de2c8fb866dc8d87167cb9b85bf7",
+   "status_errors": 6
+  },
+  {
+   "arm": "boost",
+   "set": "B",
+   "stem": "yn.n100.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 100,
+   "exit": 0,
+   "output_sha256": "f4a972b174037a1466972080a5ce4740abcfb0f0682fbae7e0a71394d99f7ae3",
+   "status_errors": 28
+  },
+  {
+   "arm": "boost-nopromote",
+   "set": "B",
+   "stem": "yn.n100.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 100,
+   "exit": 0,
+   "output_sha256": "d742cd5ab7c963c6382d41fcc9d825a620b64e755b9b85ebf63fa26385c2eb1f",
+   "status_errors": 18
+  },
+  {
+   "arm": "glibc",
+   "set": "B",
+   "stem": "yn.n100.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 100,
+   "exit": 0,
+   "output_sha256": "98f67d2c507f1a535552d71f7914f67688e9d0e81fabb71817e2611b34cd70fb",
+   "status_errors": 33
+  },
+  {
+   "arm": "gsl",
+   "set": "B",
+   "stem": "yn.n100.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 100,
+   "exit": 0,
+   "output_sha256": "496a34114800a379c66e39ea34654ab086de67ac2476e2878571ae800415dc7c",
+   "status_errors": 35
+  },
+  {
+   "arm": "julia-specialfunctions",
+   "set": "B",
+   "stem": "yn.n100.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 100,
+   "exit": 0,
+   "stderr": "eval: 4 input(s) threw an exception in the library, written as NaN with status 1. First: DomainError with -Inf: `x` must be nonnegative.\n",
+   "output_sha256": "98f67d2c507f1a535552d71f7914f67688e9d0e81fabb71817e2611b34cd70fb",
+   "status_errors": 4
+  },
+  {
+   "arm": "julia-bessels",
+   "set": "B",
+   "stem": "yn.n100.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 100,
+   "exit": 0,
+   "stderr": "eval: 5 input(s) threw an exception in the library, written as NaN with status 1. First: DomainError with -Inf: Complex result returned for real arguments. Complex arguments are currently not supported\n",
+   "output_sha256": "3a781c1faf53fee890df8cc39bbf95956e5dbb77c090ba7ee423f587b718edf4",
+   "status_errors": 5
+  },
+  {
+   "arm": "scipy",
+   "set": "B",
+   "stem": "yn.n100.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 100,
+   "exit": 0,
+   "stderr": "eval: 36 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/yn: (underflow) floating point underflow\n",
+   "output_sha256": "73e0586665da80d9657304f9b0a3fce84fa5aeefa7709b14438244d61f4845d2",
+   "status_errors": 36
+  },
+  {
+   "arm": "libm",
+   "set": "B",
+   "stem": "yn.n51.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 51,
+   "exit": 0,
+   "output_sha256": "03237005e74eee076f8448223f2ffbe59b9c8f3cc745ecc5086525ef4a97d4ba"
+  },
+  {
+   "arm": "puruspe",
+   "set": "B",
+   "stem": "yn.n51.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 51,
+   "exit": 0,
+   "output_sha256": "ca10135d440dcab489f945a25fac498bae9ecc79817e855ae410c72af9e98b14"
+  },
+  {
+   "arm": "scirs2-special",
+   "set": "B",
+   "stem": "yn.n51.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 51,
+   "exit": 0,
+   "output_sha256": "3289457490799dbcd20642b401fb9a779d281d77b2369abfdf58d60d3bc60cef"
+  },
+  {
+   "arm": "russell_lab",
+   "set": "B",
+   "stem": "yn.n51.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 51,
+   "exit": 0,
+   "output_sha256": "03237005e74eee076f8448223f2ffbe59b9c8f3cc745ecc5086525ef4a97d4ba"
+  },
+  {
+   "arm": "xsf",
+   "set": "B",
+   "stem": "yn.n51.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 51,
+   "exit": 0,
+   "output_sha256": "78b0d06e8d29e72d5a8dfef9f9859c74b7fb36229e853fee6dd98762284cc125",
+   "status_errors": 6
+  },
+  {
+   "arm": "boost",
+   "set": "B",
+   "stem": "yn.n51.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 51,
+   "exit": 0,
+   "output_sha256": "69eba02f73f2d91f0b4eb15f2fb828db7b8c474b54f587828cce0374f11684bd",
+   "status_errors": 28
+  },
+  {
+   "arm": "boost-nopromote",
+   "set": "B",
+   "stem": "yn.n51.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 51,
+   "exit": 0,
+   "output_sha256": "48007b1e79babd429a3d5f3ff5e9db6c27168eb2010dd307f741c82babbb44be",
+   "status_errors": 19
+  },
+  {
+   "arm": "glibc",
+   "set": "B",
+   "stem": "yn.n51.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 51,
+   "exit": 0,
+   "output_sha256": "03237005e74eee076f8448223f2ffbe59b9c8f3cc745ecc5086525ef4a97d4ba",
+   "status_errors": 33
+  },
+  {
+   "arm": "gsl",
+   "set": "B",
+   "stem": "yn.n51.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 51,
+   "exit": 0,
+   "output_sha256": "93003ca12a1aba6479afc3f7bd1135269c5c868f697053dfd24823bb522dfe76",
+   "status_errors": 35
+  },
+  {
+   "arm": "julia-specialfunctions",
+   "set": "B",
+   "stem": "yn.n51.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 51,
+   "exit": 0,
+   "stderr": "eval: 4 input(s) threw an exception in the library, written as NaN with status 1. First: DomainError with -Inf: `x` must be nonnegative.\n",
+   "output_sha256": "03237005e74eee076f8448223f2ffbe59b9c8f3cc745ecc5086525ef4a97d4ba",
+   "status_errors": 4
+  },
+  {
+   "arm": "julia-bessels",
+   "set": "B",
+   "stem": "yn.n51.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 51,
+   "exit": 0,
+   "stderr": "eval: 5 input(s) threw an exception in the library, written as NaN with status 1. First: DomainError with -Inf: Complex result returned for real arguments. Complex arguments are currently not supported\n",
+   "output_sha256": "f07e4510b91338d3dcbc8ca1862624ef28f7ebef24321b066b95e252c88fc743",
+   "status_errors": 5
+  },
+  {
+   "arm": "scipy",
+   "set": "B",
+   "stem": "yn.n51.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 51,
+   "exit": 0,
+   "stderr": "eval: 36 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/yn: (underflow) floating point underflow\n",
+   "output_sha256": "532cb00b8f4a18d94aa214c6603970fa3f6bf95918b415145eb0e06865490a00",
+   "status_errors": 36
+  },
+  {
+   "arm": "libm",
+   "set": "B",
+   "stem": "yn.n50.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 50,
+   "exit": 0,
+   "output_sha256": "3f3817232a37de0bad43f37f478c18f69d3bc7da16415f2d2e9a9a491f64d991"
+  },
+  {
+   "arm": "puruspe",
+   "set": "B",
+   "stem": "yn.n50.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 50,
+   "exit": 0,
+   "output_sha256": "8e36f1ebb29039d84804285b0f852df4702803d59d49d566acac8095549fa787"
+  },
+  {
+   "arm": "scirs2-special",
+   "set": "B",
+   "stem": "yn.n50.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 50,
+   "exit": 0,
+   "output_sha256": "d7439a8146d52528f3f3d2dd29c762646b502c258120f5fbfd3cc9c74530ee01"
+  },
+  {
+   "arm": "russell_lab",
+   "set": "B",
+   "stem": "yn.n50.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 50,
+   "exit": 0,
+   "output_sha256": "3f3817232a37de0bad43f37f478c18f69d3bc7da16415f2d2e9a9a491f64d991"
+  },
+  {
+   "arm": "xsf",
+   "set": "B",
+   "stem": "yn.n50.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 50,
+   "exit": 0,
+   "output_sha256": "e0f2342ee7abd40fa4c343b61fe5e11292a0c1591043d7f8aeb24ed35ac55c4c",
+   "status_errors": 6
+  },
+  {
+   "arm": "boost",
+   "set": "B",
+   "stem": "yn.n50.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 50,
+   "exit": 0,
+   "output_sha256": "07962a8455a6a7a715b1071603c68173cd111393c7cdcb42648bcdf015ad20af",
+   "status_errors": 28
+  },
+  {
+   "arm": "boost-nopromote",
+   "set": "B",
+   "stem": "yn.n50.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 50,
+   "exit": 0,
+   "output_sha256": "ab0f7c1cde65623d74d50d63290d041513d43928462dc91dcb8ff1ee8af79095",
+   "status_errors": 22
+  },
+  {
+   "arm": "glibc",
+   "set": "B",
+   "stem": "yn.n50.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 50,
+   "exit": 0,
+   "output_sha256": "3f3817232a37de0bad43f37f478c18f69d3bc7da16415f2d2e9a9a491f64d991",
+   "status_errors": 33
+  },
+  {
+   "arm": "gsl",
+   "set": "B",
+   "stem": "yn.n50.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 50,
+   "exit": 0,
+   "output_sha256": "82083ec266a458df229472e118fd67987a47a638b933e2a16c78e3cfd83d3ffb",
+   "status_errors": 35
+  },
+  {
+   "arm": "julia-specialfunctions",
+   "set": "B",
+   "stem": "yn.n50.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 50,
+   "exit": 0,
+   "stderr": "eval: 4 input(s) threw an exception in the library, written as NaN with status 1. First: DomainError with -Inf: `x` must be nonnegative.\n",
+   "output_sha256": "3f3817232a37de0bad43f37f478c18f69d3bc7da16415f2d2e9a9a491f64d991",
+   "status_errors": 4
+  },
+  {
+   "arm": "julia-bessels",
+   "set": "B",
+   "stem": "yn.n50.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 50,
+   "exit": 0,
+   "stderr": "eval: 5 input(s) threw an exception in the library, written as NaN with status 1. First: DomainError with -Inf: Complex result returned for real arguments. Complex arguments are currently not supported\n",
+   "output_sha256": "56f7664ccdcdba8cc34e4221164ca872e53587e165847a55bce23dffbcdbc9bd",
+   "status_errors": 5
+  },
+  {
+   "arm": "scipy",
+   "set": "B",
+   "stem": "yn.n50.f64",
+   "function": "yn",
+   "type": "f64",
+   "order": 50,
+   "exit": 0,
+   "stderr": "eval: 36 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/yn: (underflow) floating point underflow\n",
+   "output_sha256": "f9136957bb532841e641891403bbbdcff1fd5251f9a1a199f7dedb584a4c668b",
+   "status_errors": 36
+  },
+  {
+   "arm": "scirs2-special",
+   "set": "B",
+   "stem": "shi.f64",
+   "function": "shi",
+   "type": "f64",
+   "order": null,
+   "exit": 0,
+   "output_sha256": "54a8cfdd690f83b0ff9ebe17453cf5cf7d6c10aa3cd9375c87eeb06b9d2dca5d",
+   "status_errors": 0
+  },
+  {
+   "arm": "scirs2-special",
+   "set": "B",
+   "stem": "chi.f64",
+   "function": "chi",
+   "type": "f64",
+   "order": null,
+   "exit": 0,
+   "output_sha256": "03d3ff000674f7a00b888126a71c741905afd56e5ed5f74c7ea93564b9165603",
+   "status_errors": 47
+  },
+  {
+   "arm": "scirs2-special",
+   "set": "B",
+   "stem": "exprel.f64",
+   "function": "exprel",
+   "type": "f64",
+   "order": null,
+   "exit": 0,
+   "output_sha256": "429219b07ce99386539989d39983d6bf1b10578cf69982c8d04554fdab9e8878"
+  },
+  {
+   "arm": "xsf",
+   "set": "B",
+   "stem": "shi.f64",
+   "function": "shi",
+   "type": "f64",
+   "order": null,
+   "exit": 0,
+   "output_sha256": "c58526bab03763cbf8371827931377e53cf76152a9e3b6954fb7ddefea8a56bf",
+   "status_errors": 0
+  },
+  {
+   "arm": "xsf",
+   "set": "B",
+   "stem": "chi.f64",
+   "function": "chi",
+   "type": "f64",
+   "order": null,
+   "exit": 0,
+   "output_sha256": "ddd042c477c465bbd2614e5493341a8774396d4fd3b5940a710a039791f173ed",
+   "status_errors": 0
+  },
+  {
+   "arm": "xsf",
+   "set": "B",
+   "stem": "exprel.f64",
+   "function": "exprel",
+   "type": "f64",
+   "order": null,
+   "exit": 0,
+   "output_sha256": "6682bd218bd6ee3cf3bd136755d7de631d3e66ab779408c880860584dc91e766",
+   "status_errors": 0
+  },
+  {
+   "arm": "gsl",
+   "set": "B",
+   "stem": "shi.f64",
+   "function": "shi",
+   "type": "f64",
+   "order": null,
+   "exit": 0,
+   "output_sha256": "7229aa1f65becac020fa31bd704aca7a94e183514585a123620e5ed84b5216aa",
+   "status_errors": 51
+  },
+  {
+   "arm": "gsl",
+   "set": "B",
+   "stem": "chi.f64",
+   "function": "chi",
+   "type": "f64",
+   "order": null,
+   "exit": 0,
+   "output_sha256": "ae384d3383f55f8bec3d05b2d73ebe3fd55d687619b8cd17c9ba61a9327e130d",
+   "status_errors": 53
+  },
+  {
+   "arm": "gsl",
+   "set": "B",
+   "stem": "exprel.f64",
+   "function": "exprel",
+   "type": "f64",
+   "order": null,
+   "exit": 0,
+   "output_sha256": "112d39cc8718d4e49f83e2db1888535c68fe18c9d2b0aae2d116ed3767e35db2",
+   "status_errors": 13
+  },
+  {
+   "arm": "scipy",
+   "set": "B",
+   "stem": "exprel.f64",
+   "function": "exprel",
+   "type": "f64",
+   "order": null,
+   "exit": 0,
+   "stderr": "eval: 12 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/exprel: (underflow) floating point underflow\n",
+   "output_sha256": "6682bd218bd6ee3cf3bd136755d7de631d3e66ab779408c880860584dc91e766",
+   "status_errors": 12
+  },
+  {
+   "arm": "scipy",
+   "set": "B",
+   "stem": "shi.f64",
+   "function": "shi",
+   "type": "f64",
+   "order": null,
+   "exit": 0,
+   "stderr": "eval: 47 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/shichi: (underflow) floating point underflow\n",
+   "output_sha256": "c58526bab03763cbf8371827931377e53cf76152a9e3b6954fb7ddefea8a56bf",
+   "status_errors": 47
+  },
+  {
+   "arm": "scipy",
+   "set": "B",
+   "stem": "chi.f64",
+   "function": "chi",
+   "type": "f64",
+   "order": null,
+   "exit": 0,
+   "stderr": "eval: 39 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/shichi: (underflow) floating point underflow\n",
+   "output_sha256": "ddd042c477c465bbd2614e5493341a8774396d4fd3b5940a710a039791f173ed",
+   "status_errors": 39
+  }
+ ],
+ "files_failed": 0,
+ "files_skipped": [],
+ "include": [
+  "*/B/y0.df64",
+  "*/B/y1.df64",
+  "*/B/k0.df64",
+  "*/B/k1.df64",
+  "*/B/k0e.df64",
+  "*/B/k1e.df64",
+  "*/B/kn.n0.df64",
+  "*/B/kn.n1.df64",
+  "*/B/kn.n2.df64",
+  "*/B/kn.n3.df64",
+  "*/B/kn.n5.df64",
+  "*/B/kn.n10.df64",
+  "*/B/kn.n20.df64",
+  "*/B/kn.n31.df64",
+  "*/B/kn.n32.df64",
+  "*/B/kn.n50.df64",
+  "*/B/kn.n51.df64",
+  "*/B/kn.n100.df64",
+  "*/B/kn.n200.df64",
+  "*/B/kn.n500.df64",
+  "*/B/kn.n1000.df64",
+  "*/B/yn.n0.df64",
+  "*/B/yn.n1.df64",
+  "*/B/yn.n2.df64",
+  "*/B/yn.n3.df64",
+  "*/B/yn.n5.df64",
+  "*/B/yn.n10.df64",
+  "*/B/yn.n20.df64",
+  "*/B/yn.n31.df64",
+  "*/B/yn.n32.df64",
+  "*/B/yn.n50.f64",
+  "*/B/yn.n50.df64",
+  "*/B/yn.n51.f64",
+  "*/B/yn.n51.df64",
+  "*/B/yn.n100.f64",
+  "*/B/yn.n100.df64",
+  "*/B/yn.n200.f64",
+  "*/B/yn.n200.df64",
+  "*/B/yn.n500.f64",
+  "*/B/yn.n500.df64",
+  "*/B/yn.n1000.f64",
+  "*/B/yn.n1000.df64",
+  "*/B/shi.f64",
+  "*/B/shi.df64",
+  "*/B/chi.f64",
+  "*/B/chi.df64",
+  "*/B/exprel.f64",
+  "*/B/exprel.df64"
+ ],
+ "bin_dirs": {},
+ "eval_dir": "eval",
+ "output_bytes": 1176816
+}
