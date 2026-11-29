@@ -1,0 +1,4986 @@
+{
+ "campaign": {
+  "commit": "72480ff45a5620f145ec15a28bf5615d76e5768d",
+  "dirty": true
+ },
+ "measured_pin": "d34c3173923df53d115118290fc74cd097905874",
+ "sets": [
+  "R",
+  "B",
+  "W"
+ ],
+ "eval": "runs/2026-11-29-eval-f/eval/specials",
+ "score": "runs/2026-11-29-eval-f/score/score.json",
+ "rows": [
+  {
+   "function": "j0",
+   "type": "f64",
+   "orders": [
+    {
+     "order": null,
+     "stem": "j0.f64",
+     "points": 1067398,
+     "max": 1.6960195475827862e+16,
+     "worst": {
+      "err": 1.6960195475827862e+16,
+      "set": "B",
+      "input": "0x1.908de75d3884fp+7"
+     },
+     "bounded_points": 0,
+     "max_bounded": null,
+     "ratio": null,
+     "over": 0,
+     "bound_units": null,
+     "low_group_max": null,
+     "near_branch_max": null,
+     "class": 2,
+     "contract": 0,
+     "contract_checked": 2,
+     "class_pairs": [
+      [
+       "B",
+       "0 -> nan (mismatch)",
+       2
+      ]
+     ],
+     "class_allowed": 2,
+     "class_contract": 2,
+     "class_kn": 0,
+     "class_rest": {},
+     "class_allowed_pairs": {}
+    }
+   ],
+   "status": "NO BOUND",
+   "why": "class mismatches allowed by the documentation",
+   "max": 1.6960195475827862e+16,
+   "ratio": null,
+   "over": 0,
+   "class": 2,
+   "contract": 0
+  },
+  {
+   "function": "j0",
+   "type": "df64",
+   "orders": [
+    {
+     "order": null,
+     "stem": "j0.df64",
+     "points": 1070712,
+     "max": 5.897240585059321e+34,
+     "worst": {
+      "err": 5.897240585059321e+34,
+      "set": "B",
+      "input": "(0x1.ea27591cbbed2p+4, -0x1.36bbabc1c9f31p-51)"
+     },
+     "bounded_points": 1070712,
+     "max_bounded": 5.897240585059321e+34,
+     "ratio": 0.30730621919332374,
+     "over": 0,
+     "bound_units": null,
+     "low_group_max": null,
+     "near_branch_max": null,
+     "class": 2,
+     "contract": 0,
+     "contract_checked": 2,
+     "class_pairs": [
+      [
+       "B",
+       "0 -> nan (mismatch)",
+       2
+      ]
+     ],
+     "class_allowed": 2,
+     "class_contract": 2,
+     "class_kn": 0,
+     "class_rest": {},
+     "class_allowed_pairs": {}
+    }
+   ],
+   "status": "PASS",
+   "why": "class mismatches allowed by the documentation",
+   "max": 5.897240585059321e+34,
+   "ratio": 0.30730621919332374,
+   "over": 0,
+   "class": 2,
+   "contract": 0
+  },
+  {
+   "function": "j1",
+   "type": "f64",
+   "orders": [
+    {
+     "order": null,
+     "stem": "j1.f64",
+     "points": 1071528,
+     "max": 4233850107013579.0,
+     "worst": {
+      "err": 4233850107013579.0,
+      "set": "B",
+      "input": "0x1.c0ff5f3b47250p+2"
+     },
+     "bounded_points": 0,
+     "max_bounded": null,
+     "ratio": null,
+     "over": 0,
+     "bound_units": null,
+     "low_group_max": null,
+     "near_branch_max": null,
+     "class": 3,
+     "contract": 0,
+     "contract_checked": 2,
+     "class_pairs": [
+      [
+       "B",
+       "finite -> +0 (mismatch)",
+       1
+      ],
+      [
+       "B",
+       "0 -> nan (mismatch)",
+       2
+      ]
+     ],
+     "class_allowed": 3,
+     "class_contract": 2,
+     "class_kn": 1,
+     "class_rest": {},
+     "class_allowed_pairs": {
+      "B: finite -> +0 (the same value as the xsf arm (the documented f64 kernel))": {
+       "count": 1,
+       "examples": [
+        "0x1.51eae0a757998p+10: oracle 0x1.d98fcad56a00fp-63, specials 0x0.0p+0"
+       ]
+      }
+     }
+    }
+   ],
+   "status": "NO BOUND",
+   "why": "class mismatches allowed by the documentation",
+   "max": 4233850107013579.0,
+   "ratio": null,
+   "over": 0,
+   "class": 3,
+   "contract": 0
+  },
+  {
+   "function": "j1",
+   "type": "df64",
+   "orders": [
+    {
+     "order": null,
+     "stem": "j1.df64",
+     "points": 1017283,
+     "max": 4.1292269132839145e+33,
+     "worst": {
+      "err": 4.1292269132839145e+33,
+      "set": "B",
+      "input": "(0x1.9e7570dcea106p+4, 0x1.1a2686480d882p-51)"
+     },
+     "bounded_points": 1017283,
+     "max_bounded": 4.1292269132839145e+33,
+     "ratio": 0.3578660799130606,
+     "over": 0,
+     "bound_units": null,
+     "low_group_max": 2.7043212804868892e+31,
+     "near_branch_max": null,
+     "class": 2,
+     "contract": 0,
+     "contract_checked": 2,
+     "class_pairs": [
+      [
+       "B",
+       "0 -> nan (mismatch)",
+       2
+      ]
+     ],
+     "class_allowed": 2,
+     "class_contract": 2,
+     "class_kn": 0,
+     "class_rest": {},
+     "class_allowed_pairs": {}
+    }
+   ],
+   "status": "PASS",
+   "why": "class mismatches allowed by the documentation",
+   "max": 4.1292269132839145e+33,
+   "ratio": 0.3578660799130606,
+   "over": 0,
+   "class": 2,
+   "contract": 0
+  },
+  {
+   "function": "y0",
+   "type": "f64",
+   "orders": [
+    {
+     "order": null,
+     "stem": "y0.f64",
+     "points": 1067107,
+     "max": 1.0515792897862788e+16,
+     "worst": {
+      "err": 1.0515792897862788e+16,
+      "set": "B",
+      "input": "0x1.fa9534d98569ap+1"
+     },
+     "bounded_points": 0,
+     "max_bounded": null,
+     "ratio": null,
+     "over": 0,
+     "bound_units": null,
+     "low_group_max": null,
+     "near_branch_max": null,
+     "class": 4,
+     "contract": 0,
+     "contract_checked": 1,
+     "class_pairs": [
+      [
+       "B",
+       "finite -> +0 (mismatch)",
+       3
+      ],
+      [
+       "B",
+       "0 -> nan (mismatch)",
+       1
+      ]
+     ],
+     "class_allowed": 4,
+     "class_contract": 1,
+     "class_kn": 3,
+     "class_rest": {},
+     "class_allowed_pairs": {
+      "B: finite -> +0 (the same value as the xsf arm (the documented f64 kernel))": {
+       "count": 3,
+       "examples": [
+        "0x1.fa9534d98569cp+1: oracle -0x1.8fa8956b4b481p-55, specials 0x0.0p+0",
+        "0x1.fcf4276983013p+5: oracle 0x1.2f9257b962770p-58, specials 0x0.0p+0",
+        "0x1.e26e4b67357cap+10: oracle 0x1.dc0be01a1de48p-61, specials 0x0.0p+0"
+       ]
+      }
+     }
+    }
+   ],
+   "status": "NO BOUND",
+   "why": "class mismatches allowed by the documentation",
+   "max": 1.0515792897862788e+16,
+   "ratio": null,
+   "over": 0,
+   "class": 4,
+   "contract": 0
+  },
+  {
+   "function": "y0",
+   "type": "df64",
+   "orders": [
+    {
+     "order": null,
+     "stem": "y0.df64",
+     "points": 1070836,
+     "max": 1.3072091936535321e+34,
+     "worst": {
+      "err": 1.3072091936535321e+34,
+      "set": "B",
+      "input": "(0x1.c581dc4e72103p+2, -0x1.9774a495f56cfp-54)"
+     },
+     "bounded_points": 1070836,
+     "max_bounded": 1.3072091936535321e+34,
+     "ratio": 0.5715079617563452,
+     "over": 0,
+     "bound_units": null,
+     "low_group_max": null,
+     "near_branch_max": null,
+     "class": 2,
+     "contract": 0,
+     "contract_checked": 1,
+     "class_pairs": [
+      [
+       "B",
+       "finite -> +0 (mismatch)",
+       1
+      ],
+      [
+       "B",
+       "0 -> nan (mismatch)",
+       1
+      ]
+     ],
+     "class_allowed": 2,
+     "class_contract": 1,
+     "class_kn": 1,
+     "class_rest": {},
+     "class_allowed_pairs": {
+      "B: finite -> +0 (zero within the documented absolute error)": {
+       "count": 1,
+       "examples": [
+        "(0x1.1ac588c944279p+5, -0x1.9dd1578036d11p-53): oracle 0x1.9b86c62975e0cp-110, specials 0x0.0p+0"
+       ]
+      }
+     }
+    }
+   ],
+   "status": "PASS",
+   "why": "class mismatches allowed by the documentation",
+   "max": 1.3072091936535321e+34,
+   "ratio": 0.5715079617563452,
+   "over": 0,
+   "class": 2,
+   "contract": 0
+  },
+  {
+   "function": "y1",
+   "type": "f64",
+   "orders": [
+    {
+     "order": null,
+     "stem": "y1.f64",
+     "points": 1041794,
+     "max": 2.3369050908154764e+16,
+     "worst": {
+      "err": 2.3369050908154764e+16,
+      "set": "B",
+      "input": "0x1.193bed4dff243p+1"
+     },
+     "bounded_points": 0,
+     "max_bounded": null,
+     "ratio": null,
+     "over": 0,
+     "bound_units": null,
+     "low_group_max": null,
+     "near_branch_max": null,
+     "class": 2,
+     "contract": 0,
+     "contract_checked": 1,
+     "class_pairs": [
+      [
+       "B",
+       "finite -> +0 (mismatch)",
+       1
+      ],
+      [
+       "B",
+       "0 -> nan (mismatch)",
+       1
+      ]
+     ],
+     "class_allowed": 2,
+     "class_contract": 1,
+     "class_kn": 1,
+     "class_rest": {},
+     "class_allowed_pairs": {
+      "B: finite -> +0 (the same value as the xsf arm (the documented f64 kernel))": {
+       "count": 1,
+       "examples": [
+        "0x1.e9e480605283cp+4: oracle -0x1.19366994a86bcp-56, specials 0x0.0p+0"
+       ]
+      }
+     }
+    }
+   ],
+   "status": "NO BOUND",
+   "why": "class mismatches allowed by the documentation",
+   "max": 2.3369050908154764e+16,
+   "ratio": null,
+   "over": 0,
+   "class": 2,
+   "contract": 0
+  },
+  {
+   "function": "y1",
+   "type": "df64",
+   "orders": [
+    {
+     "order": null,
+     "stem": "y1.df64",
+     "points": 1045976,
+     "max": 4.1972900785208076e+33,
+     "worst": {
+      "err": 4.1972900785208076e+33,
+      "set": "B",
+      "input": "(0x1.dcb7d88de848bp+3, -0x1.5e091a50f8e05p-51)"
+     },
+     "bounded_points": 1045976,
+     "max_bounded": 4.1972900785208076e+33,
+     "ratio": 0.43150086700268475,
+     "over": 0,
+     "bound_units": null,
+     "low_group_max": null,
+     "near_branch_max": null,
+     "class": 2,
+     "contract": 0,
+     "contract_checked": 1,
+     "class_pairs": [
+      [
+       "B",
+       "0 -> nan (mismatch)",
+       1
+      ],
+      [
+       "W",
+       "finite -> +0 (mismatch)",
+       1
+      ]
+     ],
+     "class_allowed": 2,
+     "class_contract": 1,
+     "class_kn": 1,
+     "class_rest": {},
+     "class_allowed_pairs": {
+      "W: finite -> +0 (zero within the documented absolute error)": {
+       "count": 1,
+       "examples": [
+        "(0x1.5b7fe4e87b02ep+2, 0x1.dfe7bac228e8ap-52): oracle 0x1.50d4ccb830ec5p-105, specials 0x0.0p+0"
+       ]
+      }
+     }
+    }
+   ],
+   "status": "PASS",
+   "why": "class mismatches allowed by the documentation",
+   "max": 4.1972900785208076e+33,
+   "ratio": 0.43150086700268475,
+   "over": 0,
+   "class": 2,
+   "contract": 0
+  },
+  {
+   "function": "i0",
+   "type": "f64",
+   "orders": [
+    {
+     "order": null,
+     "stem": "i0.f64",
+     "points": 576187,
+     "max": 4.158874742939684,
+     "worst": {
+      "err": 4.158874742939684,
+      "set": "W",
+      "input": "0x1.9e65b1c431467p-12"
+     },
+     "bounded_points": 0,
+     "max_bounded": null,
+     "ratio": null,
+     "over": 0,
+     "bound_units": null,
+     "low_group_max": null,
+     "near_branch_max": null,
+     "class": 2,
+     "contract": 0,
+     "contract_checked": 2,
+     "class_pairs": [
+      [
+       "B",
+       "+inf -> nan (mismatch)",
+       2
+      ]
+     ],
+     "class_allowed": 2,
+     "class_contract": 2,
+     "class_kn": 0,
+     "class_rest": {},
+     "class_allowed_pairs": {}
+    }
+   ],
+   "status": "NO BOUND",
+   "why": "class mismatches allowed by the documentation",
+   "max": 4.158874742939684,
+   "ratio": null,
+   "over": 0,
+   "class": 2,
+   "contract": 0
+  },
+  {
+   "function": "i0",
+   "type": "df64",
+   "orders": [
+    {
+     "order": null,
+     "stem": "i0.df64",
+     "points": 558239,
+     "max": 50.18173795531923,
+     "worst": {
+      "err": 50.18173795531923,
+      "set": "W",
+      "input": "(-0x1.2690af670556cp+5, -0x1.932d44ec6faa3p-49)"
+     },
+     "bounded_points": 558239,
+     "max_bounded": 50.18173795531923,
+     "ratio": 0.6185376754530739,
+     "over": 0,
+     "bound_units": null,
+     "low_group_max": null,
+     "near_branch_max": null,
+     "class": 2,
+     "contract": 0,
+     "contract_checked": 2,
+     "class_pairs": [
+      [
+       "B",
+       "+inf -> nan (mismatch)",
+       2
+      ]
+     ],
+     "class_allowed": 2,
+     "class_contract": 2,
+     "class_kn": 0,
+     "class_rest": {},
+     "class_allowed_pairs": {}
+    }
+   ],
+   "status": "PASS",
+   "why": "class mismatches allowed by the documentation",
+   "max": 50.18173795531923,
+   "ratio": 0.6185376754530739,
+   "over": 0,
+   "class": 2,
+   "contract": 0
+  },
+  {
+   "function": "i1",
+   "type": "f64",
+   "orders": [
+    {
+     "order": null,
+     "stem": "i1.f64",
+     "points": 577588,
+     "max": 14.358170475818142,
+     "worst": {
+      "err": 14.358170475818142,
+      "set": "W",
+      "input": "0x1.de82f162f8dc8p+2"
+     },
+     "bounded_points": 0,
+     "max_bounded": null,
+     "ratio": null,
+     "over": 0,
+     "bound_units": null,
+     "low_group_max": null,
+     "near_branch_max": null,
+     "class": 3,
+     "contract": 0,
+     "contract_checked": 3,
+     "class_pairs": [
+      [
+       "B",
+       "-0 -> +0 (mismatch)",
+       1
+      ],
+      [
+       "B",
+       "+inf -> nan (mismatch)",
+       1
+      ],
+      [
+       "B",
+       "-inf -> nan (mismatch)",
+       1
+      ]
+     ],
+     "class_allowed": 3,
+     "class_contract": 3,
+     "class_kn": 0,
+     "class_rest": {},
+     "class_allowed_pairs": {}
+    }
+   ],
+   "status": "NO BOUND",
+   "why": "class mismatches allowed by the documentation",
+   "max": 14.358170475818142,
+   "ratio": null,
+   "over": 0,
+   "class": 3,
+   "contract": 0
+  },
+  {
+   "function": "i1",
+   "type": "df64",
+   "orders": [
+    {
+     "order": null,
+     "stem": "i1.df64",
+     "points": 505152,
+     "max": 50.47227225797235,
+     "worst": {
+      "err": 50.47227225797235,
+      "set": "W",
+      "input": "(-0x1.0b2876f28c6cbp+5, 0x1.6f35181f06b97p-49)"
+     },
+     "bounded_points": 505152,
+     "max_bounded": 50.47227225797235,
+     "ratio": 0.6221187872185223,
+     "over": 0,
+     "bound_units": null,
+     "low_group_max": 2.7043212804868892e+31,
+     "near_branch_max": null,
+     "class": 3,
+     "contract": 0,
+     "contract_checked": 3,
+     "class_pairs": [
+      [
+       "B",
+       "-0 -> +0 (mismatch)",
+       1
+      ],
+      [
+       "B",
+       "+inf -> nan (mismatch)",
+       1
+      ],
+      [
+       "B",
+       "-inf -> nan (mismatch)",
+       1
+      ]
+     ],
+     "class_allowed": 3,
+     "class_contract": 3,
+     "class_kn": 0,
+     "class_rest": {},
+     "class_allowed_pairs": {}
+    }
+   ],
+   "status": "PASS",
+   "why": "class mismatches allowed by the documentation",
+   "max": 50.47227225797235,
+   "ratio": 0.6221187872185223,
+   "over": 0,
+   "class": 3,
+   "contract": 0
+  },
+  {
+   "function": "i0e",
+   "type": "f64",
+   "orders": [
+    {
+     "order": null,
+     "stem": "i0e.f64",
+     "points": 1072788,
+     "max": 7.6082025694913815,
+     "worst": {
+      "err": 7.6082025694913815,
+      "set": "W",
+      "input": "-0x1.679c46e58cca6p-19"
+     },
+     "bounded_points": 0,
+     "max_bounded": null,
+     "ratio": null,
+     "over": 0,
+     "bound_units": null,
+     "low_group_max": null,
+     "near_branch_max": null,
+     "class": 0,
+     "contract": 0,
+     "contract_checked": 0,
+     "class_pairs": [],
+     "class_allowed": 0,
+     "class_contract": 0,
+     "class_kn": 0,
+     "class_rest": {},
+     "class_allowed_pairs": {}
+    }
+   ],
+   "status": "NO BOUND",
+   "why": "",
+   "max": 7.6082025694913815,
+   "ratio": null,
+   "over": 0,
+   "class": 0,
+   "contract": 0
+  },
+  {
+   "function": "i0e",
+   "type": "df64",
+   "orders": [
+    {
+     "order": null,
+     "stem": "i0e.df64",
+     "points": 1052812,
+     "max": 49.298280625791385,
+     "worst": {
+      "err": 49.298280625791385,
+      "set": "W",
+      "input": "(-0x1.0aaba50589af5p+5, -0x1.9c4e0bd7d5456p-49)"
+     },
+     "bounded_points": 1052812,
+     "max_bounded": 49.298280625791385,
+     "ratio": 0.6076482231297071,
+     "over": 0,
+     "bound_units": null,
+     "low_group_max": null,
+     "near_branch_max": null,
+     "class": 0,
+     "contract": 0,
+     "contract_checked": 0,
+     "class_pairs": [],
+     "class_allowed": 0,
+     "class_contract": 0,
+     "class_kn": 0,
+     "class_rest": {},
+     "class_allowed_pairs": {}
+    }
+   ],
+   "status": "PASS",
+   "why": "",
+   "max": 49.298280625791385,
+   "ratio": 0.6076482231297071,
+   "over": 0,
+   "class": 0,
+   "contract": 0
+  },
+  {
+   "function": "i1e",
+   "type": "f64",
+   "orders": [
+    {
+     "order": null,
+     "stem": "i1e.f64",
+     "points": 1073066,
+     "max": 9.14911319089332,
+     "worst": {
+      "err": 9.14911319089332,
+      "set": "W",
+      "input": "-0x1.e818fc3c42dcap+2"
+     },
+     "bounded_points": 0,
+     "max_bounded": null,
+     "ratio": null,
+     "over": 0,
+     "bound_units": null,
+     "low_group_max": null,
+     "near_branch_max": null,
+     "class": 277,
+     "contract": 0,
+     "contract_checked": 0,
+     "class_pairs": [
+      [
+       "R",
+       "-0 -> finite (mismatch)",
+       132
+      ],
+      [
+       "R",
+       "+0 -> finite (mismatch)",
+       142
+      ],
+      [
+       "B",
+       "-0 -> +0 (mismatch)",
+       1
+      ],
+      [
+       "B",
+       "+0 -> finite (mismatch)",
+       1
+      ],
+      [
+       "B",
+       "-0 -> finite (mismatch)",
+       1
+      ]
+     ],
+     "class_allowed": 277,
+     "class_contract": 0,
+     "class_kn": 277,
+     "class_rest": {},
+     "class_allowed_pairs": {
+      "R: -0 -> finite (the same value as the xsf arm (the documented f64 kernel))": {
+       "count": 132,
+       "examples": [
+        "-0x0.0000000000001p-1022: oracle -0x0.0p+0, specials -0x0.0000000000001p-1022",
+        "-0x0.0000000000001p-1022: oracle -0x0.0p+0, specials -0x0.0000000000001p-1022",
+        "-0x0.0000000000001p-1022: oracle -0x0.0p+0, specials -0x0.0000000000001p-1022"
+       ]
+      },
+      "R: +0 -> finite (the same value as the xsf arm (the documented f64 kernel))": {
+       "count": 142,
+       "examples": [
+        "0x0.0000000000001p-1022: oracle 0x0.0p+0, specials 0x0.0000000000001p-1022",
+        "0x0.0000000000001p-1022: oracle 0x0.0p+0, specials 0x0.0000000000001p-1022",
+        "0x0.0000000000001p-1022: oracle 0x0.0p+0, specials 0x0.0000000000001p-1022"
+       ]
+      },
+      "B: -0 -> +0 (the same value as the xsf arm (the documented f64 kernel))": {
+       "count": 1,
+       "examples": [
+        "-0x0.0p+0: oracle -0x0.0p+0, specials 0x0.0p+0"
+       ]
+      },
+      "B: +0 -> finite (the same value as the xsf arm (the documented f64 kernel))": {
+       "count": 1,
+       "examples": [
+        "0x0.0000000000001p-1022: oracle 0x0.0p+0, specials 0x0.0000000000001p-1022"
+       ]
+      },
+      "B: -0 -> finite (the same value as the xsf arm (the documented f64 kernel))": {
+       "count": 1,
+       "examples": [
+        "-0x0.0000000000001p-1022: oracle -0x0.0p+0, specials -0x0.0000000000001p-1022"
+       ]
+      }
+     }
+    }
+   ],
+   "status": "NO BOUND",
+   "why": "class mismatches allowed by the documentation",
+   "max": 9.14911319089332,
+   "ratio": null,
+   "over": 0,
+   "class": 277,
+   "contract": 0
+  },
+  {
+   "function": "i1e",
+   "type": "df64",
+   "orders": [
+    {
+     "order": null,
+     "stem": "i1e.df64",
+     "points": 999920,
+     "max": 49.79078739743191,
+     "worst": {
+      "err": 49.79078739743191,
+      "set": "W",
+      "input": "(-0x1.089922860bf59p+5, -0x1.6df1f9279d98fp-49)"
+     },
+     "bounded_points": 999920,
+     "max_bounded": 49.79078739743191,
+     "ratio": 0.6137188377813294,
+     "over": 0,
+     "bound_units": null,
+     "low_group_max": 2.7043212804868892e+31,
+     "near_branch_max": null,
+     "class": 1,
+     "contract": 0,
+     "contract_checked": 0,
+     "class_pairs": [
+      [
+       "B",
+       "-0 -> +0 (mismatch)",
+       1
+      ]
+     ],
+     "class_allowed": 0,
+     "class_contract": 0,
+     "class_kn": 0,
+     "class_rest": {
+      "B: -0 -> +0": {
+       "count": 1,
+       "examples": [
+        "(-0x0.0p+0, 0x0.0p+0): oracle -0x0.0p+0, specials 0x0.0p+0"
+       ]
+      }
+     },
+     "class_allowed_pairs": {}
+    }
+   ],
+   "status": "FAIL",
+   "why": "1 class mismatches",
+   "max": 49.79078739743191,
+   "ratio": 0.6137188377813294,
+   "over": 0,
+   "class": 1,
+   "contract": 0
+  },
+  {
+   "function": "k0",
+   "type": "f64",
+   "orders": [
+    {
+     "order": null,
+     "stem": "k0.f64",
+     "points": 572215,
+     "max": 12.570411963652521,
+     "worst": {
+      "err": 12.570411963652521,
+      "set": "W",
+      "input": "0x1.6e3a66f70b7a0p+0"
+     },
+     "bounded_points": 0,
+     "max_bounded": null,
+     "ratio": null,
+     "over": 0,
+     "bound_units": null,
+     "low_group_max": null,
+     "near_branch_max": null,
+     "class": 3,
+     "contract": 0,
+     "contract_checked": 0,
+     "class_pairs": [
+      [
+       "B",
+       "+0 -> finite (mismatch)",
+       3
+      ]
+     ],
+     "class_allowed": 3,
+     "class_contract": 0,
+     "class_kn": 3,
+     "class_rest": {},
+     "class_allowed_pairs": {
+      "B: +0 -> finite (the same value as the xsf arm (the documented f64 kernel))": {
+       "count": 3,
+       "examples": [
+        "0x1.7306edc3e823ep+9: oracle 0x0.0p+0, specials 0x0.0000000000001p-1022",
+        "0x1.7306edc3e823fp+9: oracle 0x0.0p+0, specials 0x0.0000000000001p-1022",
+        "0x1.7306edc3e8240p+9: oracle 0x0.0p+0, specials 0x0.0000000000001p-1022"
+       ]
+      }
+     }
+    }
+   ],
+   "status": "NO BOUND",
+   "why": "class mismatches allowed by the documentation",
+   "max": 12.570411963652521,
+   "ratio": null,
+   "over": 0,
+   "class": 3,
+   "contract": 0
+  },
+  {
+   "function": "k0",
+   "type": "df64",
+   "orders": [
+    {
+     "order": null,
+     "stem": "k0.df64",
+     "points": 558406,
+     "max": 24.419624655795996,
+     "worst": {
+      "err": 24.419624655795996,
+      "set": "W",
+      "input": "(0x1.4b041b7195ba2p+0, 0x1.8a3216ca7822fp-54)"
+     },
+     "bounded_points": 558406,
+     "max_bounded": 24.419624655795996,
+     "ratio": 0.30099511267388385,
+     "over": 0,
+     "bound_units": null,
+     "low_group_max": 8.112963841459361e+31,
+     "near_branch_max": null,
+     "class": 0,
+     "contract": 0,
+     "contract_checked": 0,
+     "class_pairs": [],
+     "class_allowed": 0,
+     "class_contract": 0,
+     "class_kn": 0,
+     "class_rest": {},
+     "class_allowed_pairs": {}
+    }
+   ],
+   "status": "PASS",
+   "why": "",
+   "max": 24.419624655795996,
+   "ratio": 0.30099511267388385,
+   "over": 0,
+   "class": 0,
+   "contract": 0
+  },
+  {
+   "function": "k1",
+   "type": "f64",
+   "orders": [
+    {
+     "order": null,
+     "stem": "k1.f64",
+     "points": 551214,
+     "max": 6.8277120788205306,
+     "worst": {
+      "err": 6.8277120788205306,
+      "set": "W",
+      "input": "0x1.a6bbe6ea69309p+0"
+     },
+     "bounded_points": 0,
+     "max_bounded": null,
+     "ratio": null,
+     "over": 0,
+     "bound_units": null,
+     "low_group_max": null,
+     "near_branch_max": null,
+     "class": 3,
+     "contract": 0,
+     "contract_checked": 0,
+     "class_pairs": [
+      [
+       "B",
+       "+0 -> finite (mismatch)",
+       3
+      ]
+     ],
+     "class_allowed": 3,
+     "class_contract": 0,
+     "class_kn": 3,
+     "class_rest": {},
+     "class_allowed_pairs": {
+      "B: +0 -> finite (the same value as the xsf arm (the documented f64 kernel))": {
+       "count": 3,
+       "examples": [
+        "0x1.730703d0958b7p+9: oracle 0x0.0p+0, specials 0x0.0000000000001p-1022",
+        "0x1.730703d0958b8p+9: oracle 0x0.0p+0, specials 0x0.0000000000001p-1022",
+        "0x1.730703d0958b9p+9: oracle 0x0.0p+0, specials 0x0.0000000000001p-1022"
+       ]
+      }
+     }
+    }
+   ],
+   "status": "NO BOUND",
+   "why": "class mismatches allowed by the documentation",
+   "max": 6.8277120788205306,
+   "ratio": null,
+   "over": 0,
+   "class": 3,
+   "contract": 0
+  },
+  {
+   "function": "k1",
+   "type": "df64",
+   "orders": [
+    {
+     "order": null,
+     "stem": "k1.df64",
+     "points": 532699,
+     "max": 24.17079068169625,
+     "worst": {
+      "err": 24.17079068169625,
+      "set": "W",
+      "input": "(0x1.707cfc84421ccp+0, 0x1.09e88334094fbp-54)"
+     },
+     "bounded_points": 532699,
+     "max_bounded": 24.17079068169625,
+     "ratio": 0.2979279971417266,
+     "over": 0,
+     "bound_units": null,
+     "low_group_max": 8.1129638414592405e+31,
+     "near_branch_max": null,
+     "class": 0,
+     "contract": 0,
+     "contract_checked": 0,
+     "class_pairs": [],
+     "class_allowed": 0,
+     "class_contract": 0,
+     "class_kn": 0,
+     "class_rest": {},
+     "class_allowed_pairs": {}
+    }
+   ],
+   "status": "PASS",
+   "why": "",
+   "max": 24.17079068169625,
+   "ratio": 0.2979279971417266,
+   "over": 0,
+   "class": 0,
+   "contract": 0
+  },
+  {
+   "function": "k0e",
+   "type": "f64",
+   "orders": [
+    {
+     "order": null,
+     "stem": "k0e.f64",
+     "points": 1067501,
+     "max": 12.801936557029727,
+     "worst": {
+      "err": 12.801936557029727,
+      "set": "W",
+      "input": "0x1.67a762590d183p+0"
+     },
+     "bounded_points": 0,
+     "max_bounded": null,
+     "ratio": null,
+     "over": 0,
+     "bound_units": null,
+     "low_group_max": null,
+     "near_branch_max": null,
+     "class": 0,
+     "contract": 0,
+     "contract_checked": 0,
+     "class_pairs": [],
+     "class_allowed": 0,
+     "class_contract": 0,
+     "class_kn": 0,
+     "class_rest": {},
+     "class_allowed_pairs": {}
+    }
+   ],
+   "status": "NO BOUND",
+   "why": "",
+   "max": 12.801936557029727,
+   "ratio": null,
+   "over": 0,
+   "class": 0,
+   "contract": 0
+  },
+  {
+   "function": "k0e",
+   "type": "df64",
+   "orders": [
+    {
+     "order": null,
+     "stem": "k0e.df64",
+     "points": 1057004,
+     "max": 20.743395141456894,
+     "worst": {
+      "err": 20.743395141456894,
+      "set": "W",
+      "input": "(0x1.bd8c8a22b5222p+0, 0x1.c5c3da35ba058p-55)"
+     },
+     "bounded_points": 1057004,
+     "max_bounded": 20.743395141456894,
+     "ratio": 0.2556820854476066,
+     "over": 0,
+     "bound_units": null,
+     "low_group_max": null,
+     "near_branch_max": null,
+     "class": 0,
+     "contract": 0,
+     "contract_checked": 0,
+     "class_pairs": [],
+     "class_allowed": 0,
+     "class_contract": 0,
+     "class_kn": 0,
+     "class_rest": {},
+     "class_allowed_pairs": {}
+    }
+   ],
+   "status": "PASS",
+   "why": "",
+   "max": 20.743395141456894,
+   "ratio": 0.2556820854476066,
+   "over": 0,
+   "class": 0,
+   "contract": 0
+  },
+  {
+   "function": "k1e",
+   "type": "f64",
+   "orders": [
+    {
+     "order": null,
+     "stem": "k1e.f64",
+     "points": 1047944,
+     "max": 5.164590484065193,
+     "worst": {
+      "err": 5.164590484065193,
+      "set": "W",
+      "input": "0x1.a7acb0a27424cp+0"
+     },
+     "bounded_points": 0,
+     "max_bounded": null,
+     "ratio": null,
+     "over": 0,
+     "bound_units": null,
+     "low_group_max": null,
+     "near_branch_max": null,
+     "class": 0,
+     "contract": 0,
+     "contract_checked": 0,
+     "class_pairs": [],
+     "class_allowed": 0,
+     "class_contract": 0,
+     "class_kn": 0,
+     "class_rest": {},
+     "class_allowed_pairs": {}
+    }
+   ],
+   "status": "NO BOUND",
+   "why": "",
+   "max": 5.164590484065193,
+   "ratio": null,
+   "over": 0,
+   "class": 0,
+   "contract": 0
+  },
+  {
+   "function": "k1e",
+   "type": "df64",
+   "orders": [
+    {
+     "order": null,
+     "stem": "k1e.df64",
+     "points": 1031961,
+     "max": 27.205618381020255,
+     "worst": {
+      "err": 27.205618381020255,
+      "set": "W",
+      "input": "(0x1.33da2f33b938dp+0, 0x1.b5ebfc2d6f2f1p-54)"
+     },
+     "bounded_points": 1031961,
+     "max_bounded": 27.205618381020255,
+     "ratio": 0.33533513661170367,
+     "over": 0,
+     "bound_units": null,
+     "low_group_max": null,
+     "near_branch_max": null,
+     "class": 0,
+     "contract": 0,
+     "contract_checked": 0,
+     "class_pairs": [],
+     "class_allowed": 0,
+     "class_contract": 0,
+     "class_kn": 0,
+     "class_rest": {},
+     "class_allowed_pairs": {}
+    }
+   ],
+   "status": "PASS",
+   "why": "",
+   "max": 27.205618381020255,
+   "ratio": 0.33533513661170367,
+   "over": 0,
+   "class": 0,
+   "contract": 0
+  },
+  {
+   "function": "kn",
+   "type": "f64",
+   "orders": [
+    {
+     "order": 0,
+     "stem": "kn.n0.f64",
+     "points": 568945,
+     "max": 10.899401328946158,
+     "worst": {
+      "err": 10.899401328946158,
+      "set": "W",
+      "input": "0x1.ef3de7fd7df14p+0"
+     },
+     "bounded_points": 568945,
+     "max_bounded": 10.899401328946158,
+     "ratio": 0.6812125830591349,
+     "over": 0,
+     "bound_units": 16.0,
+     "low_group_max": null,
+     "near_branch_max": null,
+     "class": 0,
+     "contract": 0,
+     "contract_checked": 0,
+     "class_pairs": [],
+     "class_allowed": 0,
+     "class_contract": 0,
+     "class_kn": 0,
+     "class_rest": {},
+     "class_allowed_pairs": {}
+    },
+    {
+     "order": 1,
+     "stem": "kn.n1.f64",
+     "points": 549318,
+     "max": 9.657151949139815,
+     "worst": {
+      "err": 9.657151949139815,
+      "set": "W",
+      "input": "0x1.f73c80e9649d7p+0"
+     },
+     "bounded_points": 549318,
+     "max_bounded": 9.657151949139815,
+     "ratio": 0.559834895602308,
+     "over": 0,
+     "bound_units": 17.25,
+     "low_group_max": null,
+     "near_branch_max": null,
+     "class": 0,
+     "contract": 0,
+     "contract_checked": 0,
+     "class_pairs": [],
+     "class_allowed": 0,
+     "class_contract": 0,
+     "class_kn": 0,
+     "class_rest": {},
+     "class_allowed_pairs": {}
+    },
+    {
+     "order": 2,
+     "stem": "kn.n2.f64",
+     "points": 294935,
+     "max": 4.8396160702923785,
+     "worst": {
+      "err": 4.8396160702923785,
+      "set": "W",
+      "input": "0x1.44dcecf0138cfp+4"
+     },
+     "bounded_points": 294935,
+     "max_bounded": 4.8396160702923785,
+     "ratio": 0.26160086866445287,
+     "over": 0,
+     "bound_units": 18.5,
+     "low_group_max": null,
+     "near_branch_max": null,
+     "class": 0,
+     "contract": 0,
+     "contract_checked": 0,
+     "class_pairs": [],
+     "class_allowed": 0,
+     "class_contract": 0,
+     "class_kn": 0,
+     "class_rest": {},
+     "class_allowed_pairs": {}
+    },
+    {
+     "order": 3,
+     "stem": "kn.n3.f64",
+     "points": 208942,
+     "max": 5.124013198300049,
+     "worst": {
+      "err": 5.124013198300049,
+      "set": "W",
+      "input": "0x1.de04a316a375cp+0"
+     },
+     "bounded_points": 208942,
+     "max_bounded": 5.124013198300049,
+     "ratio": 0.2594437062430405,
+     "over": 0,
+     "bound_units": 19.75,
+     "low_group_max": null,
+     "near_branch_max": null,
+     "class": 0,
+     "contract": 0,
+     "contract_checked": 0,
+     "class_pairs": [],
+     "class_allowed": 0,
+     "class_contract": 0,
+     "class_kn": 0,
+     "class_rest": {},
+     "class_allowed_pairs": {}
+    },
+    {
+     "order": 5,
+     "stem": "kn.n5.f64",
+     "points": 137626,
+     "max": 7.993582453335427,
+     "worst": {
+      "err": 7.993582453335427,
+      "set": "W",
+      "input": "0x1.e30e3eb7a550bp-2"
+     },
+     "bounded_points": 137626,
+     "max_bounded": 7.993582453335427,
+     "ratio": 0.3592621327341765,
+     "over": 0,
+     "bound_units": 22.25,
+     "low_group_max": null,
+     "near_branch_max": null,
+     "class": 1,
+     "contract": 0,
+     "contract_checked": 0,
+     "class_pairs": [
+      [
+       "B",
+       "+inf -> finite (mismatch)",
+       1
+      ]
+     ],
+     "class_allowed": 1,
+     "class_contract": 0,
+     "class_kn": 1,
+     "class_rest": {},
+     "class_allowed_pairs": {
+      "B: +inf -> finite (kn overflow within the bound of f64::MAX)": {
+       "count": 1,
+       "examples": [
+        "0x1.e35f703325b37p-204: oracle inf, specials 0x1.ffffffffffffcp+1023"
+       ]
+      }
+     }
+    },
+    {
+     "order": 10,
+     "stem": "kn.n10.f64",
+     "points": 88064,
+     "max": 13.481701940119468,
+     "worst": {
+      "err": 13.481701940119468,
+      "set": "R",
+      "input": "0x1.eedfd26f39db9p-61"
+     },
+     "bounded_points": 88064,
+     "max_bounded": 13.481701940119468,
+     "ratio": 0.4730421733375252,
+     "over": 0,
+     "bound_units": 28.5,
+     "low_group_max": null,
+     "near_branch_max": null,
+     "class": 0,
+     "contract": 0,
+     "contract_checked": 0,
+     "class_pairs": [],
+     "class_allowed": 0,
+     "class_contract": 0,
+     "class_kn": 0,
+     "class_rest": {},
+     "class_allowed_pairs": {}
+    },
+    {
+     "order": 20,
+     "stem": "kn.n20.f64",
+     "points": 61580,
+     "max": 24.899434197515383,
+     "worst": {
+      "err": 24.899434197515383,
+      "set": "W",
+      "input": "0x1.fbcb5bde25330p-28"
+     },
+     "bounded_points": 61580,
+     "max_bounded": 24.899434197515383,
+     "ratio": 0.6073032731101313,
+     "over": 0,
+     "bound_units": 41.0,
+     "low_group_max": null,
+     "near_branch_max": null,
+     "class": 1,
+     "contract": 0,
+     "contract_checked": 0,
+     "class_pairs": [
+      [
+       "B",
+       "+inf -> finite (mismatch)",
+       1
+      ]
+     ],
+     "class_allowed": 1,
+     "class_contract": 0,
+     "class_kn": 1,
+     "class_rest": {},
+     "class_allowed_pairs": {
+      "B: +inf -> finite (kn overflow within the bound of f64::MAX)": {
+       "count": 1,
+       "examples": [
+        "0x1.80bfad6ae63d4p-48: oracle inf, specials 0x1.ffffffffffff9p+1023"
+       ]
+      }
+     }
+    },
+    {
+     "order": 31,
+     "stem": "kn.n31.f64",
+     "points": 50494,
+     "max": 36.472432186251545,
+     "worst": {
+      "err": 36.472432186251545,
+      "set": "W",
+      "input": "0x1.fcb975f40dd18p-28"
+     },
+     "bounded_points": 50494,
+     "max_bounded": 36.472432186251545,
+     "ratio": 0.6661631449543661,
+     "over": 0,
+     "bound_units": 54.75,
+     "low_group_max": null,
+     "near_branch_max": null,
+     "class": 0,
+     "contract": 0,
+     "contract_checked": 0,
+     "class_pairs": [],
+     "class_allowed": 0,
+     "class_contract": 0,
+     "class_kn": 0,
+     "class_rest": {},
+     "class_allowed_pairs": {}
+    },
+    {
+     "order": 32,
+     "stem": "kn.n32.f64",
+     "points": 46725,
+     "max": 37.87700179834815,
+     "worst": {
+      "err": 37.87700179834815,
+      "set": "W",
+      "input": "0x1.f1fe18e8c1a58p-5"
+     },
+     "bounded_points": 46725,
+     "max_bounded": 37.87700179834815,
+     "ratio": 0.6763750321133598,
+     "over": 0,
+     "bound_units": 56.0,
+     "low_group_max": null,
+     "near_branch_max": null,
+     "class": 0,
+     "contract": 0,
+     "contract_checked": 0,
+     "class_pairs": [],
+     "class_allowed": 0,
+     "class_contract": 0,
+     "class_kn": 0,
+     "class_rest": {},
+     "class_allowed_pairs": {}
+    },
+    {
+     "order": 50,
+     "stem": "kn.n50.f64",
+     "points": 40070,
+     "max": 59.20253705930002,
+     "worst": {
+      "err": 59.20253705930002,
+      "set": "W",
+      "input": "0x1.d453e71eb4585p-3"
+     },
+     "bounded_points": 40070,
+     "max_bounded": 59.20253705930002,
+     "ratio": 0.7541724466152869,
+     "over": 0,
+     "bound_units": 78.5,
+     "low_group_max": null,
+     "near_branch_max": null,
+     "class": 1,
+     "contract": 0,
+     "contract_checked": 0,
+     "class_pairs": [
+      [
+       "B",
+       "finite -> +inf (mismatch)",
+       1
+      ]
+     ],
+     "class_allowed": 1,
+     "class_contract": 0,
+     "class_kn": 1,
+     "class_rest": {},
+     "class_allowed_pairs": {
+      "B: finite -> +inf (kn overflow within the bound of f64::MAX)": {
+       "count": 1,
+       "examples": [
+        "0x1.97ad853bc19f2p-16: oracle 0x1.ffffffffffff6p+1023, specials inf"
+       ]
+      }
+     }
+    },
+    {
+     "order": 51,
+     "stem": "kn.n51.f64",
+     "points": 39453,
+     "max": 59.403233767846885,
+     "worst": {
+      "err": 59.403233767846885,
+      "set": "W",
+      "input": "0x1.fa9e2949449bcp-10"
+     },
+     "bounded_points": 39453,
+     "max_bounded": 59.403233767846885,
+     "ratio": 0.7448681350200236,
+     "over": 0,
+     "bound_units": 79.75,
+     "low_group_max": null,
+     "near_branch_max": null,
+     "class": 0,
+     "contract": 0,
+     "contract_checked": 0,
+     "class_pairs": [],
+     "class_allowed": 0,
+     "class_contract": 0,
+     "class_kn": 0,
+     "class_rest": {},
+     "class_allowed_pairs": {}
+    },
+    {
+     "order": 100,
+     "stem": "kn.n100.f64",
+     "points": 31446,
+     "max": 106.79518525856692,
+     "worst": {
+      "err": 106.79518525856692,
+      "set": "W",
+      "input": "0x1.d11a0d03fdde6p-2"
+     },
+     "bounded_points": 31446,
+     "max_bounded": 106.79518525856692,
+     "ratio": 0.757412661408276,
+     "over": 0,
+     "bound_units": 141.0,
+     "low_group_max": null,
+     "near_branch_max": null,
+     "class": 0,
+     "contract": 0,
+     "contract_checked": 0,
+     "class_pairs": [],
+     "class_allowed": 0,
+     "class_contract": 0,
+     "class_kn": 0,
+     "class_rest": {},
+     "class_allowed_pairs": {}
+    },
+    {
+     "order": 200,
+     "stem": "kn.n200.f64",
+     "points": 26417,
+     "max": 200.32525458539058,
+     "worst": {
+      "err": 200.32525458539058,
+      "set": "W",
+      "input": "0x1.ff5ab0a82fb74p+2"
+     },
+     "bounded_points": 26417,
+     "max_bounded": 200.32525458539058,
+     "ratio": 0.753102460847333,
+     "over": 0,
+     "bound_units": 266.0,
+     "low_group_max": null,
+     "near_branch_max": null,
+     "class": 0,
+     "contract": 0,
+     "contract_checked": 0,
+     "class_pairs": [],
+     "class_allowed": 0,
+     "class_contract": 0,
+     "class_kn": 0,
+     "class_rest": {},
+     "class_allowed_pairs": {}
+    },
+    {
+     "order": 500,
+     "stem": "kn.n500.f64",
+     "points": 22934,
+     "max": 356.5529985252925,
+     "worst": {
+      "err": 356.5529985252925,
+      "set": "W",
+      "input": "0x1.ddd98d27d5b75p+6"
+     },
+     "bounded_points": 22934,
+     "max_bounded": 356.5529985252925,
+     "ratio": 0.5562449274965562,
+     "over": 0,
+     "bound_units": 641.0,
+     "low_group_max": null,
+     "near_branch_max": null,
+     "class": 0,
+     "contract": 0,
+     "contract_checked": 0,
+     "class_pairs": [],
+     "class_allowed": 0,
+     "class_contract": 0,
+     "class_kn": 0,
+     "class_rest": {},
+     "class_allowed_pairs": {}
+    },
+    {
+     "order": 1000,
+     "stem": "kn.n1000.f64",
+     "points": 20485,
+     "max": 588.304973086388,
+     "worst": {
+      "err": 588.304973086388,
+      "set": "W",
+      "input": "0x1.ed8a697a3c640p+8"
+     },
+     "bounded_points": 20485,
+     "max_bounded": 588.304973086388,
+     "ratio": 0.4646958713162623,
+     "over": 0,
+     "bound_units": 1266.0,
+     "low_group_max": null,
+     "near_branch_max": null,
+     "class": 0,
+     "contract": 0,
+     "contract_checked": 0,
+     "class_pairs": [],
+     "class_allowed": 0,
+     "class_contract": 0,
+     "class_kn": 0,
+     "class_rest": {},
+     "class_allowed_pairs": {}
+    }
+   ],
+   "status": "PASS",
+   "why": "class mismatches allowed by the documentation",
+   "max": 588.304973086388,
+   "ratio": 0.757412661408276,
+   "over": 0,
+   "class": 3,
+   "contract": 0
+  },
+  {
+   "function": "kn",
+   "type": "df64",
+   "orders": [
+    {
+     "order": 0,
+     "stem": "kn.n0.df64",
+     "points": 557898,
+     "max": 21.823876407665512,
+     "worst": {
+      "err": 21.823876407665512,
+      "set": "W",
+      "input": "(0x1.2b70db27eba4ep+0, -0x1.61ea3c976f4bcp-55)"
+     },
+     "bounded_points": 557898,
+     "max_bounded": 21.823876407665512,
+     "ratio": 0.5455969101916378,
+     "over": 0,
+     "bound_units": 40.0,
+     "low_group_max": 8.112963841459361e+31,
+     "near_branch_max": null,
+     "class": 0,
+     "contract": 0,
+     "contract_checked": 0,
+     "class_pairs": [],
+     "class_allowed": 0,
+     "class_contract": 0,
+     "class_kn": 0,
+     "class_rest": {},
+     "class_allowed_pairs": {}
+    },
+    {
+     "order": 1,
+     "stem": "kn.n1.df64",
+     "points": 533273,
+     "max": 24.888180130260675,
+     "worst": {
+      "err": 24.888180130260675,
+      "set": "W",
+      "input": "(0x1.1be8dbaab45f3p+0, -0x1.ef1d4b1cba192p-55)"
+     },
+     "bounded_points": 533273,
+     "max_bounded": 24.888180130260675,
+     "ratio": 0.5721420719600155,
+     "over": 0,
+     "bound_units": 43.5,
+     "low_group_max": 8.1129638414592405e+31,
+     "near_branch_max": null,
+     "class": 0,
+     "contract": 0,
+     "contract_checked": 0,
+     "class_pairs": [],
+     "class_allowed": 0,
+     "class_contract": 0,
+     "class_kn": 0,
+     "class_rest": {},
+     "class_allowed_pairs": {}
+    },
+    {
+     "order": 2,
+     "stem": "kn.n2.df64",
+     "points": 276559,
+     "max": 21.194175461003628,
+     "worst": {
+      "err": 21.194175461003628,
+      "set": "W",
+      "input": "(0x1.7c0be5a504675p+0, -0x1.59ee065cbd2dep-54)"
+     },
+     "bounded_points": 276559,
+     "max_bounded": 21.194175461003628,
+     "ratio": 0.4509399034256091,
+     "over": 0,
+     "bound_units": 47.0,
+     "low_group_max": 8.112963841459635e+31,
+     "near_branch_max": null,
+     "class": 0,
+     "contract": 0,
+     "contract_checked": 0,
+     "class_pairs": [],
+     "class_allowed": 0,
+     "class_contract": 0,
+     "class_kn": 0,
+     "class_rest": {},
+     "class_allowed_pairs": {}
+    },
+    {
+     "order": 3,
+     "stem": "kn.n3.df64",
+     "points": 191725,
+     "max": 21.213345990935785,
+     "worst": {
+      "err": 21.213345990935785,
+      "set": "W",
+      "input": "(0x1.2c0b4a9c2c074p+0, -0x1.6706c5eea0ce9p-54)"
+     },
+     "bounded_points": 191725,
+     "max_bounded": 21.213345990935785,
+     "ratio": 0.4200662572462532,
+     "over": 0,
+     "bound_units": 50.5,
+     "low_group_max": 8.112963841459433e+31,
+     "near_branch_max": null,
+     "class": 0,
+     "contract": 0,
+     "contract_checked": 0,
+     "class_pairs": [],
+     "class_allowed": 0,
+     "class_contract": 0,
+     "class_kn": 0,
+     "class_rest": {},
+     "class_allowed_pairs": {}
+    },
+    {
+     "order": 5,
+     "stem": "kn.n5.df64",
+     "points": 122816,
+     "max": 25.026022443967264,
+     "worst": {
+      "err": 25.026022443967264,
+      "set": "W",
+      "input": "(0x1.6f17663194875p+0, -0x1.d61d0c4071416p-55)"
+     },
+     "bounded_points": 122816,
+     "max_bounded": 25.026022443967264,
+     "ratio": 0.4352351729385611,
+     "over": 0,
+     "bound_units": 57.5,
+     "low_group_max": 8.112963841460589e+31,
+     "near_branch_max": null,
+     "class": 0,
+     "contract": 0,
+     "contract_checked": 0,
+     "class_pairs": [],
+     "class_allowed": 0,
+     "class_contract": 0,
+     "class_kn": 0,
+     "class_rest": {},
+     "class_allowed_pairs": {}
+    },
+    {
+     "order": 10,
+     "stem": "kn.n10.df64",
+     "points": 71171,
+     "max": 29.704565516117075,
+     "worst": {
+      "err": 29.704565516117075,
+      "set": "R",
+      "input": "(0x1.0468faa2cbeffp-25, 0x1.fbdb2a3e0f64fp-79)"
+     },
+     "bounded_points": 71171,
+     "max_bounded": 29.704565516117075,
+     "ratio": 0.39606087354822767,
+     "over": 0,
+     "bound_units": 75.0,
+     "low_group_max": 8.112963841460239e+31,
+     "near_branch_max": null,
+     "class": 0,
+     "contract": 0,
+     "contract_checked": 0,
+     "class_pairs": [],
+     "class_allowed": 0,
+     "class_contract": 0,
+     "class_kn": 0,
+     "class_rest": {},
+     "class_allowed_pairs": {}
+    },
+    {
+     "order": 20,
+     "stem": "kn.n20.df64",
+     "points": 45096,
+     "max": 57.62772228916139,
+     "worst": {
+      "err": 57.62772228916139,
+      "set": "W",
+      "input": "(0x1.0fa02edd5f562p-9, -0x1.f84b5bea1a6d1p-63)"
+     },
+     "bounded_points": 45096,
+     "max_bounded": 57.62772228916139,
+     "ratio": 0.5238883844469218,
+     "over": 0,
+     "bound_units": 110.0,
+     "low_group_max": 8.112963841460177e+31,
+     "near_branch_max": null,
+     "class": 0,
+     "contract": 0,
+     "contract_checked": 0,
+     "class_pairs": [],
+     "class_allowed": 0,
+     "class_contract": 0,
+     "class_kn": 0,
+     "class_rest": {},
+     "class_allowed_pairs": {}
+    },
+    {
+     "order": 31,
+     "stem": "kn.n31.df64",
+     "points": 35643,
+     "max": 94.50738718090129,
+     "worst": {
+      "err": 94.50738718090129,
+      "set": "W",
+      "input": "(0x1.e2f02da6be487p-24, 0x1.f60c69f363396p-78)"
+     },
+     "bounded_points": 35643,
+     "max_bounded": 94.50738718090129,
+     "ratio": 0.636413381689571,
+     "over": 0,
+     "bound_units": 148.5,
+     "low_group_max": 8.112963841460428e+31,
+     "near_branch_max": null,
+     "class": 0,
+     "contract": 0,
+     "contract_checked": 0,
+     "class_pairs": [],
+     "class_allowed": 0,
+     "class_contract": 0,
+     "class_kn": 0,
+     "class_rest": {},
+     "class_allowed_pairs": {}
+    },
+    {
+     "order": 32,
+     "stem": "kn.n32.df64",
+     "points": 35204,
+     "max": 94.0289356703546,
+     "worst": {
+      "err": 94.0289356703546,
+      "set": "W",
+      "input": "(0x1.00f39ef9c9caep-22, 0x1.fda49afdeec0bp-76)"
+     },
+     "bounded_points": 35204,
+     "max_bounded": 94.0289356703546,
+     "ratio": 0.6186114188839118,
+     "over": 0,
+     "bound_units": 152.0,
+     "low_group_max": 8.112963841458873e+31,
+     "near_branch_max": null,
+     "class": 0,
+     "contract": 0,
+     "contract_checked": 0,
+     "class_pairs": [],
+     "class_allowed": 0,
+     "class_contract": 0,
+     "class_kn": 0,
+     "class_rest": {},
+     "class_allowed_pairs": {}
+    },
+    {
+     "order": 50,
+     "stem": "kn.n50.df64",
+     "points": 29095,
+     "max": 146.14673766249803,
+     "worst": {
+      "err": 146.14673766249803,
+      "set": "W",
+      "input": "(0x1.1671b0dc1b149p-1, 0x1.f68d301758c5cp-55)"
+     },
+     "bounded_points": 29095,
+     "max_bounded": 146.14673766249803,
+     "ratio": 0.6797522681976652,
+     "over": 0,
+     "bound_units": 215.0,
+     "low_group_max": 8.1129638414598575e+31,
+     "near_branch_max": null,
+     "class": 0,
+     "contract": 0,
+     "contract_checked": 0,
+     "class_pairs": [],
+     "class_allowed": 0,
+     "class_contract": 0,
+     "class_kn": 0,
+     "class_rest": {},
+     "class_allowed_pairs": {}
+    },
+    {
+     "order": 51,
+     "stem": "kn.n51.df64",
+     "points": 28771,
+     "max": 142.55697870873897,
+     "worst": {
+      "err": 142.55697870873897,
+      "set": "W",
+      "input": "(0x1.db6ad2217b858p-11, 0x1.e50e4de2bd7e1p-65)"
+     },
+     "bounded_points": 28771,
+     "max_bounded": 142.55697870873897,
+     "ratio": 0.6524346851658533,
+     "over": 0,
+     "bound_units": 218.5,
+     "low_group_max": 8.112963841460582e+31,
+     "near_branch_max": null,
+     "class": 0,
+     "contract": 0,
+     "contract_checked": 0,
+     "class_pairs": [],
+     "class_allowed": 0,
+     "class_contract": 0,
+     "class_kn": 0,
+     "class_rest": {},
+     "class_allowed_pairs": {}
+    },
+    {
+     "order": 100,
+     "stem": "kn.n100.df64",
+     "points": 23364,
+     "max": 275.32240208094424,
+     "worst": {
+      "err": 275.32240208094424,
+      "set": "W",
+      "input": "(0x1.fa4210e9d9936p-4, -0x1.fe5de98cd1e70p-58)"
+     },
+     "bounded_points": 23364,
+     "max_bounded": 275.32240208094424,
+     "ratio": 0.7059548771306262,
+     "over": 0,
+     "bound_units": 390.0,
+     "low_group_max": 8.112963841460035e+31,
+     "near_branch_max": null,
+     "class": 0,
+     "contract": 0,
+     "contract_checked": 0,
+     "class_pairs": [],
+     "class_allowed": 0,
+     "class_contract": 0,
+     "class_kn": 0,
+     "class_rest": {},
+     "class_allowed_pairs": {}
+    },
+    {
+     "order": 200,
+     "stem": "kn.n200.df64",
+     "points": 19822,
+     "max": 526.9252727752008,
+     "worst": {
+      "err": 526.9252727752008,
+      "set": "W",
+      "input": "(0x1.e8b8959f66723p+2, -0x1.e964d0089835cp-52)"
+     },
+     "bounded_points": 19822,
+     "max_bounded": 526.9252727752008,
+     "ratio": 0.712061179425947,
+     "over": 0,
+     "bound_units": 740.0,
+     "low_group_max": 8.112963841459212e+31,
+     "near_branch_max": null,
+     "class": 0,
+     "contract": 0,
+     "contract_checked": 0,
+     "class_pairs": [],
+     "class_allowed": 0,
+     "class_contract": 0,
+     "class_kn": 0,
+     "class_rest": {},
+     "class_allowed_pairs": {}
+    },
+    {
+     "order": 500,
+     "stem": "kn.n500.df64",
+     "points": 16697,
+     "max": 1111.3677715374336,
+     "worst": {
+      "err": 1111.3677715374336,
+      "set": "W",
+      "input": "(0x1.fa64935a3fc2cp+6, 0x1.d5ab1bb44675ap-48)"
+     },
+     "bounded_points": 16697,
+     "max_bounded": 1111.3677715374336,
+     "ratio": 0.6208758500209126,
+     "over": 0,
+     "bound_units": 1790.0,
+     "low_group_max": 8.11296384145921e+31,
+     "near_branch_max": null,
+     "class": 0,
+     "contract": 0,
+     "contract_checked": 0,
+     "class_pairs": [],
+     "class_allowed": 0,
+     "class_contract": 0,
+     "class_kn": 0,
+     "class_rest": {},
+     "class_allowed_pairs": {}
+    },
+    {
+     "order": 1000,
+     "stem": "kn.n1000.df64",
+     "points": 15025,
+     "max": 1677.9956981692355,
+     "worst": {
+      "err": 1677.9956981692355,
+      "set": "W",
+      "input": "(0x1.c8539825aa07fp+8, 0x1.eb23148e95fa2p-46)"
+     },
+     "bounded_points": 15025,
+     "max_bounded": 1677.9956981692355,
+     "ratio": 0.4740100842285976,
+     "over": 0,
+     "bound_units": 3540.0,
+     "low_group_max": 8.112963841459296e+31,
+     "near_branch_max": null,
+     "class": 0,
+     "contract": 0,
+     "contract_checked": 0,
+     "class_pairs": [],
+     "class_allowed": 0,
+     "class_contract": 0,
+     "class_kn": 0,
+     "class_rest": {},
+     "class_allowed_pairs": {}
+    }
+   ],
+   "status": "PASS",
+   "why": "",
+   "max": 1677.9956981692355,
+   "ratio": 0.712061179425947,
+   "over": 0,
+   "class": 0,
+   "contract": 0
+  },
+  {
+   "function": "yn",
+   "type": "f64",
+   "orders": [
+    {
+     "order": 0,
+     "stem": "yn.n0.f64",
+     "points": 1067225,
+     "max": 68265.9163329561,
+     "worst": {
+      "err": 68265.9163329561,
+      "set": "W",
+      "input": "0x1.85150f6c5c68dp+23"
+     },
+     "bounded_points": 0,
+     "max_bounded": null,
+     "ratio": null,
+     "over": 0,
+     "bound_units": null,
+     "low_group_max": null,
+     "near_branch_max": null,
+     "class": 1,
+     "contract": 0,
+     "contract_checked": 1,
+     "class_pairs": [
+      [
+       "B",
+       "0 -> nan (mismatch)",
+       1
+      ]
+     ],
+     "class_allowed": 1,
+     "class_contract": 1,
+     "class_kn": 0,
+     "class_rest": {},
+     "class_allowed_pairs": {}
+    },
+    {
+     "order": 1,
+     "stem": "yn.n1.f64",
+     "points": 1044451,
+     "max": 435984.33205367427,
+     "worst": {
+      "err": 435984.33205367427,
+      "set": "R",
+      "input": "0x1.9cccf0ed181e5p+184"
+     },
+     "bounded_points": 0,
+     "max_bounded": null,
+     "ratio": null,
+     "over": 0,
+     "bound_units": null,
+     "low_group_max": null,
+     "near_branch_max": null,
+     "class": 1,
+     "contract": 0,
+     "contract_checked": 1,
+     "class_pairs": [
+      [
+       "B",
+       "0 -> nan (mismatch)",
+       1
+      ]
+     ],
+     "class_allowed": 1,
+     "class_contract": 1,
+     "class_kn": 0,
+     "class_rest": {},
+     "class_allowed_pairs": {}
+    },
+    {
+     "order": 2,
+     "stem": "yn.n2.f64",
+     "points": 784117,
+     "max": 445256.2334810601,
+     "worst": {
+      "err": 445256.2334810601,
+      "set": "W",
+      "input": "0x1.ce8711d5b69eap+26"
+     },
+     "bounded_points": 0,
+     "max_bounded": null,
+     "ratio": null,
+     "over": 0,
+     "bound_units": null,
+     "low_group_max": null,
+     "near_branch_max": null,
+     "class": 1,
+     "contract": 0,
+     "contract_checked": 1,
+     "class_pairs": [
+      [
+       "B",
+       "0 -> nan (mismatch)",
+       1
+      ]
+     ],
+     "class_allowed": 1,
+     "class_contract": 1,
+     "class_kn": 0,
+     "class_rest": {},
+     "class_allowed_pairs": {}
+    },
+    {
+     "order": 3,
+     "stem": "yn.n3.f64",
+     "points": 701264,
+     "max": 24389.382064977995,
+     "worst": {
+      "err": 24389.382064977995,
+      "set": "R",
+      "input": "0x1.84a4f9cbca58dp+544"
+     },
+     "bounded_points": 0,
+     "max_bounded": null,
+     "ratio": null,
+     "over": 0,
+     "bound_units": null,
+     "low_group_max": null,
+     "near_branch_max": null,
+     "class": 1,
+     "contract": 0,
+     "contract_checked": 1,
+     "class_pairs": [
+      [
+       "B",
+       "0 -> nan (mismatch)",
+       1
+      ]
+     ],
+     "class_allowed": 1,
+     "class_contract": 1,
+     "class_kn": 0,
+     "class_rest": {},
+     "class_allowed_pairs": {}
+    },
+    {
+     "order": 5,
+     "stem": "yn.n5.f64",
+     "points": 631282,
+     "max": 328019.88898211264,
+     "worst": {
+      "err": 328019.88898211264,
+      "set": "R",
+      "input": "0x1.b11a4cafca5e3p+506"
+     },
+     "bounded_points": 0,
+     "max_bounded": null,
+     "ratio": null,
+     "over": 0,
+     "bound_units": null,
+     "low_group_max": null,
+     "near_branch_max": null,
+     "class": 1,
+     "contract": 0,
+     "contract_checked": 1,
+     "class_pairs": [
+      [
+       "B",
+       "0 -> nan (mismatch)",
+       1
+      ]
+     ],
+     "class_allowed": 1,
+     "class_contract": 1,
+     "class_kn": 0,
+     "class_rest": {},
+     "class_allowed_pairs": {}
+    },
+    {
+     "order": 10,
+     "stem": "yn.n10.f64",
+     "points": 577995,
+     "max": 106908.99656731663,
+     "worst": {
+      "err": 106908.99656731663,
+      "set": "W",
+      "input": "0x1.dead1224a34e8p+7"
+     },
+     "bounded_points": 0,
+     "max_bounded": null,
+     "ratio": null,
+     "over": 0,
+     "bound_units": null,
+     "low_group_max": null,
+     "near_branch_max": null,
+     "class": 1,
+     "contract": 0,
+     "contract_checked": 1,
+     "class_pairs": [
+      [
+       "B",
+       "0 -> nan (mismatch)",
+       1
+      ]
+     ],
+     "class_allowed": 1,
+     "class_contract": 1,
+     "class_kn": 0,
+     "class_rest": {},
+     "class_allowed_pairs": {}
+    },
+    {
+     "order": 20,
+     "stem": "yn.n20.f64",
+     "points": 552184,
+     "max": 86966.00151687453,
+     "worst": {
+      "err": 86966.00151687453,
+      "set": "W",
+      "input": "0x1.e6f5a2e07c082p+19"
+     },
+     "bounded_points": 0,
+     "max_bounded": null,
+     "ratio": null,
+     "over": 0,
+     "bound_units": null,
+     "low_group_max": null,
+     "near_branch_max": null,
+     "class": 1,
+     "contract": 0,
+     "contract_checked": 1,
+     "class_pairs": [
+      [
+       "B",
+       "0 -> nan (mismatch)",
+       1
+      ]
+     ],
+     "class_allowed": 1,
+     "class_contract": 1,
+     "class_kn": 0,
+     "class_rest": {},
+     "class_allowed_pairs": {}
+    },
+    {
+     "order": 31,
+     "stem": "yn.n31.f64",
+     "points": 544083,
+     "max": 350192.5108537854,
+     "worst": {
+      "err": 350192.5108537854,
+      "set": "W",
+      "input": "0x1.f6761171f4bf9p+28"
+     },
+     "bounded_points": 0,
+     "max_bounded": null,
+     "ratio": null,
+     "over": 0,
+     "bound_units": null,
+     "low_group_max": null,
+     "near_branch_max": null,
+     "class": 1,
+     "contract": 0,
+     "contract_checked": 1,
+     "class_pairs": [
+      [
+       "B",
+       "0 -> nan (mismatch)",
+       1
+      ]
+     ],
+     "class_allowed": 1,
+     "class_contract": 1,
+     "class_kn": 0,
+     "class_rest": {},
+     "class_allowed_pairs": {}
+    },
+    {
+     "order": 32,
+     "stem": "yn.n32.f64",
+     "points": 542100,
+     "max": 574367.7569363603,
+     "worst": {
+      "err": 574367.7569363603,
+      "set": "R",
+      "input": "0x1.ea5bdc4a303d9p+90"
+     },
+     "bounded_points": 0,
+     "max_bounded": null,
+     "ratio": null,
+     "over": 0,
+     "bound_units": null,
+     "low_group_max": null,
+     "near_branch_max": null,
+     "class": 1,
+     "contract": 0,
+     "contract_checked": 1,
+     "class_pairs": [
+      [
+       "B",
+       "0 -> nan (mismatch)",
+       1
+      ]
+     ],
+     "class_allowed": 1,
+     "class_contract": 1,
+     "class_kn": 0,
+     "class_rest": {},
+     "class_allowed_pairs": {}
+    },
+    {
+     "order": 50,
+     "stem": "yn.n50.f64",
+     "points": 533646,
+     "max": 869586.7508504117,
+     "worst": {
+      "err": 869586.7508504117,
+      "set": "R",
+      "input": "0x1.17ea6084e4919p+684"
+     },
+     "bounded_points": 0,
+     "max_bounded": null,
+     "ratio": null,
+     "over": 0,
+     "bound_units": null,
+     "low_group_max": null,
+     "near_branch_max": null,
+     "class": 1,
+     "contract": 0,
+     "contract_checked": 1,
+     "class_pairs": [
+      [
+       "B",
+       "0 -> nan (mismatch)",
+       1
+      ]
+     ],
+     "class_allowed": 1,
+     "class_contract": 1,
+     "class_kn": 0,
+     "class_rest": {},
+     "class_allowed_pairs": {}
+    },
+    {
+     "order": 51,
+     "stem": "yn.n51.f64",
+     "points": 537332,
+     "max": 993058.1144781909,
+     "worst": {
+      "err": 993058.1144781909,
+      "set": "R",
+      "input": "0x1.f4732e3da36a8p+190"
+     },
+     "bounded_points": 0,
+     "max_bounded": null,
+     "ratio": null,
+     "over": 0,
+     "bound_units": null,
+     "low_group_max": null,
+     "near_branch_max": null,
+     "class": 1,
+     "contract": 0,
+     "contract_checked": 1,
+     "class_pairs": [
+      [
+       "B",
+       "0 -> nan (mismatch)",
+       1
+      ]
+     ],
+     "class_allowed": 1,
+     "class_contract": 1,
+     "class_kn": 0,
+     "class_rest": {},
+     "class_allowed_pairs": {}
+    },
+    {
+     "order": 100,
+     "stem": "yn.n100.f64",
+     "points": 530152,
+     "max": 51969.41199897651,
+     "worst": {
+      "err": 51969.41199897651,
+      "set": "W",
+      "input": "0x1.4c4f1d88d6ce5p+25"
+     },
+     "bounded_points": 0,
+     "max_bounded": null,
+     "ratio": null,
+     "over": 0,
+     "bound_units": null,
+     "low_group_max": null,
+     "near_branch_max": null,
+     "class": 1,
+     "contract": 0,
+     "contract_checked": 1,
+     "class_pairs": [
+      [
+       "B",
+       "0 -> nan (mismatch)",
+       1
+      ]
+     ],
+     "class_allowed": 1,
+     "class_contract": 1,
+     "class_kn": 0,
+     "class_rest": {},
+     "class_allowed_pairs": {}
+    },
+    {
+     "order": 200,
+     "stem": "yn.n200.f64",
+     "points": 526290,
+     "max": 750335.0807452964,
+     "worst": {
+      "err": 750335.0807452964,
+      "set": "R",
+      "input": "0x1.6e6552198a5e3p+505"
+     },
+     "bounded_points": 0,
+     "max_bounded": null,
+     "ratio": null,
+     "over": 0,
+     "bound_units": null,
+     "low_group_max": null,
+     "near_branch_max": null,
+     "class": 1,
+     "contract": 0,
+     "contract_checked": 1,
+     "class_pairs": [
+      [
+       "B",
+       "0 -> nan (mismatch)",
+       1
+      ]
+     ],
+     "class_allowed": 1,
+     "class_contract": 1,
+     "class_kn": 0,
+     "class_rest": {},
+     "class_allowed_pairs": {}
+    },
+    {
+     "order": 500,
+     "stem": "yn.n500.f64",
+     "points": 522334,
+     "max": 73739.4142382829,
+     "worst": {
+      "err": 73739.4142382829,
+      "set": "W",
+      "input": "0x1.d49e0aacc2e12p+32"
+     },
+     "bounded_points": 0,
+     "max_bounded": null,
+     "ratio": null,
+     "over": 0,
+     "bound_units": null,
+     "low_group_max": null,
+     "near_branch_max": null,
+     "class": 1,
+     "contract": 0,
+     "contract_checked": 1,
+     "class_pairs": [
+      [
+       "B",
+       "0 -> nan (mismatch)",
+       1
+      ]
+     ],
+     "class_allowed": 1,
+     "class_contract": 1,
+     "class_kn": 0,
+     "class_rest": {},
+     "class_allowed_pairs": {}
+    },
+    {
+     "order": 1000,
+     "stem": "yn.n1000.f64",
+     "points": 522331,
+     "max": 295789.46225145325,
+     "worst": {
+      "err": 295789.46225145325,
+      "set": "R",
+      "input": "0x1.60c98a2a731aep+773"
+     },
+     "bounded_points": 0,
+     "max_bounded": null,
+     "ratio": null,
+     "over": 0,
+     "bound_units": null,
+     "low_group_max": null,
+     "near_branch_max": null,
+     "class": 1,
+     "contract": 0,
+     "contract_checked": 1,
+     "class_pairs": [
+      [
+       "B",
+       "0 -> nan (mismatch)",
+       1
+      ]
+     ],
+     "class_allowed": 1,
+     "class_contract": 1,
+     "class_kn": 0,
+     "class_rest": {},
+     "class_allowed_pairs": {}
+    }
+   ],
+   "status": "NO BOUND",
+   "why": "class mismatches allowed by the documentation",
+   "max": 993058.1144781909,
+   "ratio": null,
+   "over": 0,
+   "class": 15,
+   "contract": 0
+  },
+  {
+   "function": "yn",
+   "type": "df64",
+   "orders": [
+    {
+     "order": 0,
+     "stem": "yn.n0.df64",
+     "points": 1067836,
+     "max": 586021.7964006845,
+     "worst": {
+      "err": 586021.7964006845,
+      "set": "R",
+      "input": "(0x1.f45416bea7443p+99, 0x1.c8102d3df580ep+45)"
+     },
+     "bounded_points": 1067836,
+     "max_bounded": 586021.7964006845,
+     "ratio": 361.1638162405371,
+     "over": 610,
+     "bound_units": null,
+     "low_group_max": null,
+     "near_branch_max": null,
+     "class": 1,
+     "contract": 0,
+     "contract_checked": 1,
+     "class_pairs": [
+      [
+       "B",
+       "0 -> nan (mismatch)",
+       1
+      ]
+     ],
+     "class_allowed": 1,
+     "class_contract": 1,
+     "class_kn": 0,
+     "class_rest": {},
+     "class_allowed_pairs": {}
+    },
+    {
+     "order": 1,
+     "stem": "yn.n1.df64",
+     "points": 1043100,
+     "max": 798052.3718571755,
+     "worst": {
+      "err": 798052.3718571755,
+      "set": "R",
+      "input": "(0x1.3a746b02bffb2p+903, -0x1.373e6087e1838p+849)"
+     },
+     "bounded_points": 1043100,
+     "max_bounded": 798052.3718571755,
+     "ratio": 491.8377472476774,
+     "over": 656,
+     "bound_units": null,
+     "low_group_max": null,
+     "near_branch_max": null,
+     "class": 1,
+     "contract": 0,
+     "contract_checked": 1,
+     "class_pairs": [
+      [
+       "B",
+       "0 -> nan (mismatch)",
+       1
+      ]
+     ],
+     "class_allowed": 1,
+     "class_contract": 1,
+     "class_kn": 0,
+     "class_rest": {},
+     "class_allowed_pairs": {}
+    },
+    {
+     "order": 2,
+     "stem": "yn.n2.df64",
+     "points": 783835,
+     "max": 229163.68762598553,
+     "worst": {
+      "err": 229163.68762598553,
+      "set": "R",
+      "input": "(0x1.c7d5817195957p+303, 0x1.986405814a60cp+247)"
+     },
+     "bounded_points": 783835,
+     "max_bounded": 229163.68762598553,
+     "ratio": 141.23302661282824,
+     "over": 794,
+     "bound_units": null,
+     "low_group_max": null,
+     "near_branch_max": null,
+     "class": 1,
+     "contract": 0,
+     "contract_checked": 1,
+     "class_pairs": [
+      [
+       "B",
+       "0 -> nan (mismatch)",
+       1
+      ]
+     ],
+     "class_allowed": 1,
+     "class_contract": 1,
+     "class_kn": 0,
+     "class_rest": {},
+     "class_allowed_pairs": {}
+    },
+    {
+     "order": 3,
+     "stem": "yn.n3.df64",
+     "points": 698924,
+     "max": 2376142.2431965703,
+     "worst": {
+      "err": 2376142.2431965703,
+      "set": "W",
+      "input": "(0x1.5f6cab36c8069p+821, -0x1.838cf9b3503bfp+767)"
+     },
+     "bounded_points": 698924,
+     "max_bounded": 2376142.2431965703,
+     "ratio": 1464.4107194546345,
+     "over": 658,
+     "bound_units": null,
+     "low_group_max": null,
+     "near_branch_max": null,
+     "class": 1,
+     "contract": 0,
+     "contract_checked": 1,
+     "class_pairs": [
+      [
+       "B",
+       "0 -> nan (mismatch)",
+       1
+      ]
+     ],
+     "class_allowed": 1,
+     "class_contract": 1,
+     "class_kn": 0,
+     "class_rest": {},
+     "class_allowed_pairs": {}
+    },
+    {
+     "order": 5,
+     "stem": "yn.n5.df64",
+     "points": 629572,
+     "max": 3241914.256339795,
+     "worst": {
+      "err": 3241914.256339795,
+      "set": "R",
+      "input": "(0x1.480c08ad7c7cfp+297, 0x1.973bcf7d92f00p+238)"
+     },
+     "bounded_points": 629572,
+     "max_bounded": 3241914.256339795,
+     "ratio": 1997.9839178946204,
+     "over": 489,
+     "bound_units": null,
+     "low_group_max": null,
+     "near_branch_max": null,
+     "class": 1,
+     "contract": 0,
+     "contract_checked": 1,
+     "class_pairs": [
+      [
+       "B",
+       "0 -> nan (mismatch)",
+       1
+      ]
+     ],
+     "class_allowed": 1,
+     "class_contract": 1,
+     "class_kn": 0,
+     "class_rest": {},
+     "class_allowed_pairs": {}
+    },
+    {
+     "order": 10,
+     "stem": "yn.n10.df64",
+     "points": 577545,
+     "max": 237619.92104549758,
+     "worst": {
+      "err": 237619.92104549758,
+      "set": "W",
+      "input": "(0x1.222a9b3cf2a06p+76, -0x1.38cdb63340d56p+21)"
+     },
+     "bounded_points": 577545,
+     "max_bounded": 237619.92104549758,
+     "ratio": 146.44458282382547,
+     "over": 572,
+     "bound_units": null,
+     "low_group_max": null,
+     "near_branch_max": null,
+     "class": 1,
+     "contract": 0,
+     "contract_checked": 1,
+     "class_pairs": [
+      [
+       "B",
+       "0 -> nan (mismatch)",
+       1
+      ]
+     ],
+     "class_allowed": 1,
+     "class_contract": 1,
+     "class_kn": 0,
+     "class_rest": {},
+     "class_allowed_pairs": {}
+    },
+    {
+     "order": 20,
+     "stem": "yn.n20.df64",
+     "points": 551062,
+     "max": 617600.2557195507,
+     "worst": {
+      "err": 617600.2557195507,
+      "set": "W",
+      "input": "(0x1.e736a1da154b1p+72, -0x1.d4f21d6b09a44p+16)"
+     },
+     "bounded_points": 551062,
+     "max_bounded": 617600.2557195507,
+     "ratio": 380.625544368479,
+     "over": 708,
+     "bound_units": null,
+     "low_group_max": null,
+     "near_branch_max": null,
+     "class": 1,
+     "contract": 0,
+     "contract_checked": 1,
+     "class_pairs": [
+      [
+       "B",
+       "0 -> nan (mismatch)",
+       1
+      ]
+     ],
+     "class_allowed": 1,
+     "class_contract": 1,
+     "class_kn": 0,
+     "class_rest": {},
+     "class_allowed_pairs": {}
+    },
+    {
+     "order": 31,
+     "stem": "yn.n31.df64",
+     "points": 541701,
+     "max": 11706453.600324716,
+     "worst": {
+      "err": 11706453.600324716,
+      "set": "W",
+      "input": "(0x1.4ace4184b099bp+79, 0x1.08adf87cfb907p+25)"
+     },
+     "bounded_points": 541701,
+     "max_bounded": 11706453.600324716,
+     "ratio": 7214.659050062444,
+     "over": 650,
+     "bound_units": null,
+     "low_group_max": null,
+     "near_branch_max": null,
+     "class": 1,
+     "contract": 0,
+     "contract_checked": 1,
+     "class_pairs": [
+      [
+       "B",
+       "0 -> nan (mismatch)",
+       1
+      ]
+     ],
+     "class_allowed": 1,
+     "class_contract": 1,
+     "class_kn": 0,
+     "class_rest": {},
+     "class_allowed_pairs": {}
+    },
+    {
+     "order": 32,
+     "stem": "yn.n32.df64",
+     "points": 542154,
+     "max": 5301489.462839938,
+     "worst": {
+      "err": 5301489.462839938,
+      "set": "R",
+      "input": "(0x1.d8a57fe73bd4ep+192, -0x1.48d8384b70a10p+138)"
+     },
+     "bounded_points": 542154,
+     "max_bounded": 5301489.462839938,
+     "ratio": 3267.295138027788,
+     "over": 521,
+     "bound_units": null,
+     "low_group_max": null,
+     "near_branch_max": null,
+     "class": 1,
+     "contract": 0,
+     "contract_checked": 1,
+     "class_pairs": [
+      [
+       "B",
+       "0 -> nan (mismatch)",
+       1
+      ]
+     ],
+     "class_allowed": 1,
+     "class_contract": 1,
+     "class_kn": 0,
+     "class_rest": {},
+     "class_allowed_pairs": {}
+    },
+    {
+     "order": 50,
+     "stem": "yn.n50.df64",
+     "points": 535443,
+     "max": 143129.11351295243,
+     "worst": {
+      "err": 143129.11351295243,
+      "set": "W",
+      "input": "(0x1.cdc33abbbab6cp+72, 0x1.891f658f5a256p+17)"
+     },
+     "bounded_points": 535443,
+     "max_bounded": 143129.11351295243,
+     "ratio": 88.21012660102235,
+     "over": 710,
+     "bound_units": null,
+     "low_group_max": null,
+     "near_branch_max": null,
+     "class": 1,
+     "contract": 0,
+     "contract_checked": 1,
+     "class_pairs": [
+      [
+       "B",
+       "0 -> nan (mismatch)",
+       1
+      ]
+     ],
+     "class_allowed": 1,
+     "class_contract": 1,
+     "class_kn": 0,
+     "class_rest": {},
+     "class_allowed_pairs": {}
+    },
+    {
+     "order": 51,
+     "stem": "yn.n51.df64",
+     "points": 535474,
+     "max": 2189046.09231452,
+     "worst": {
+      "err": 2189046.09231452,
+      "set": "R",
+      "input": "(0x1.504ac51dc151ep+301, -0x1.121434ac2d8abp+247)"
+     },
+     "bounded_points": 535474,
+     "max_bounded": 2189046.09231452,
+     "ratio": 1349.103814026368,
+     "over": 543,
+     "bound_units": null,
+     "low_group_max": null,
+     "near_branch_max": null,
+     "class": 1,
+     "contract": 0,
+     "contract_checked": 1,
+     "class_pairs": [
+      [
+       "B",
+       "0 -> nan (mismatch)",
+       1
+      ]
+     ],
+     "class_allowed": 1,
+     "class_contract": 1,
+     "class_kn": 0,
+     "class_rest": {},
+     "class_allowed_pairs": {}
+    },
+    {
+     "order": 100,
+     "stem": "yn.n100.df64",
+     "points": 530460,
+     "max": 1180358.088597681,
+     "worst": {
+      "err": 1180358.088597681,
+      "set": "R",
+      "input": "(0x1.abb053e3502e4p+282, -0x1.7773354a93ea2p+228)"
+     },
+     "bounded_points": 530460,
+     "max_bounded": 1180358.088597681,
+     "ratio": 727.4518361375858,
+     "over": 724,
+     "bound_units": null,
+     "low_group_max": null,
+     "near_branch_max": null,
+     "class": 1,
+     "contract": 0,
+     "contract_checked": 1,
+     "class_pairs": [
+      [
+       "B",
+       "0 -> nan (mismatch)",
+       1
+      ]
+     ],
+     "class_allowed": 1,
+     "class_contract": 1,
+     "class_kn": 0,
+     "class_rest": {},
+     "class_allowed_pairs": {}
+    },
+    {
+     "order": 200,
+     "stem": "yn.n200.df64",
+     "points": 527574,
+     "max": 474666.9066949498,
+     "worst": {
+      "err": 474666.9066949498,
+      "set": "R",
+      "input": "(0x1.32205d18fa717p+278, -0x1.5207626bf4567p+224)"
+     },
+     "bounded_points": 527574,
+     "max_bounded": 474666.9066949498,
+     "ratio": 292.5360669483091,
+     "over": 983,
+     "bound_units": null,
+     "low_group_max": null,
+     "near_branch_max": null,
+     "class": 1,
+     "contract": 0,
+     "contract_checked": 1,
+     "class_pairs": [
+      [
+       "B",
+       "0 -> nan (mismatch)",
+       1
+      ]
+     ],
+     "class_allowed": 1,
+     "class_contract": 1,
+     "class_kn": 0,
+     "class_rest": {},
+     "class_allowed_pairs": {}
+    },
+    {
+     "order": 500,
+     "stem": "yn.n500.df64",
+     "points": 522762,
+     "max": 9833437.95751494,
+     "worst": {
+      "err": 9833437.95751494,
+      "set": "W",
+      "input": "(0x1.6961b0b063d31p+819, 0x1.2261479966940p+761)"
+     },
+     "bounded_points": 522762,
+     "max_bounded": 9833437.95751494,
+     "ratio": 6060.324037968667,
+     "over": 1164,
+     "bound_units": null,
+     "low_group_max": null,
+     "near_branch_max": null,
+     "class": 1,
+     "contract": 0,
+     "contract_checked": 1,
+     "class_pairs": [
+      [
+       "B",
+       "0 -> nan (mismatch)",
+       1
+      ]
+     ],
+     "class_allowed": 1,
+     "class_contract": 1,
+     "class_kn": 0,
+     "class_rest": {},
+     "class_allowed_pairs": {}
+    },
+    {
+     "order": 1000,
+     "stem": "yn.n1000.df64",
+     "points": 522759,
+     "max": 645341.9485655351,
+     "worst": {
+      "err": 645341.9485655351,
+      "set": "R",
+      "input": "(0x1.60bbc1233d932p+230, 0x1.852b5d7db5535p+176)"
+     },
+     "bounded_points": 522759,
+     "max_bounded": 645341.9485655351,
+     "ratio": 397.7226825957029,
+     "over": 1749,
+     "bound_units": null,
+     "low_group_max": null,
+     "near_branch_max": null,
+     "class": 1,
+     "contract": 0,
+     "contract_checked": 1,
+     "class_pairs": [
+      [
+       "B",
+       "0 -> nan (mismatch)",
+       1
+      ]
+     ],
+     "class_allowed": 1,
+     "class_contract": 1,
+     "class_kn": 0,
+     "class_rest": {},
+     "class_allowed_pairs": {}
+    }
+   ],
+   "status": "FAIL",
+   "why": "11531 points over the bound",
+   "max": 11706453.600324716,
+   "ratio": 7214.659050062444,
+   "over": 11531,
+   "class": 15,
+   "contract": 0
+  },
+  {
+   "function": "exp1",
+   "type": "f64",
+   "orders": [
+    {
+     "order": null,
+     "stem": "exp1.f64",
+     "points": 566396,
+     "max": 14.216212018326189,
+     "worst": {
+      "err": 14.216212018326189,
+      "set": "W",
+      "input": "0x1.fa55c3eb4fbbep-1"
+     },
+     "bounded_points": 0,
+     "max_bounded": null,
+     "ratio": null,
+     "over": 0,
+     "bound_units": null,
+     "low_group_max": null,
+     "near_branch_max": null,
+     "class": 3,
+     "contract": 0,
+     "contract_checked": 0,
+     "class_pairs": [
+      [
+       "B",
+       "+0 -> finite (mismatch)",
+       3
+      ]
+     ],
+     "class_allowed": 3,
+     "class_contract": 0,
+     "class_kn": 3,
+     "class_rest": {},
+     "class_allowed_pairs": {
+      "B: +0 -> finite (the same value as the xsf arm (the documented f64 kernel))": {
+       "count": 3,
+       "examples": [
+        "0x1.71437b9cc206ap+9: oracle 0x0.0p+0, specials 0x0.0000000000001p-1022",
+        "0x1.71437b9cc206bp+9: oracle 0x0.0p+0, specials 0x0.0000000000001p-1022",
+        "0x1.71437b9cc206cp+9: oracle 0x0.0p+0, specials 0x0.0000000000001p-1022"
+       ]
+      }
+     }
+    }
+   ],
+   "status": "NO BOUND",
+   "why": "class mismatches allowed by the documentation",
+   "max": 14.216212018326189,
+   "ratio": null,
+   "over": 0,
+   "class": 3,
+   "contract": 0
+  },
+  {
+   "function": "exp1",
+   "type": "df64",
+   "orders": [
+    {
+     "order": null,
+     "stem": "exp1.df64",
+     "points": 562504,
+     "max": 358.5756464086224,
+     "worst": {
+      "err": 358.5756464086224,
+      "set": "W",
+      "input": "(0x1.0d2e7f2c671bfp+0, 0x1.15d7a91d95678p-54)"
+     },
+     "bounded_points": 562504,
+     "max_bounded": 358.5756464086224,
+     "ratio": 0.44197860783768017,
+     "over": 0,
+     "bound_units": null,
+     "low_group_max": 8.112963841459012e+31,
+     "near_branch_max": null,
+     "class": 0,
+     "contract": 0,
+     "contract_checked": 0,
+     "class_pairs": [],
+     "class_allowed": 0,
+     "class_contract": 0,
+     "class_kn": 0,
+     "class_rest": {},
+     "class_allowed_pairs": {}
+    }
+   ],
+   "status": "PASS",
+   "why": "",
+   "max": 358.5756464086224,
+   "ratio": 0.44197860783768017,
+   "over": 0,
+   "class": 0,
+   "contract": 0
+  },
+  {
+   "function": "expi",
+   "type": "f64",
+   "orders": [
+    {
+     "order": null,
+     "stem": "expi.f64",
+     "points": 556697,
+     "max": 1189.5359731363262,
+     "worst": {
+      "err": 1189.5359731363262,
+      "set": "W",
+      "input": "0x1.7db156aa6833ap-2"
+     },
+     "bounded_points": 0,
+     "max_bounded": null,
+     "ratio": null,
+     "over": 0,
+     "bound_units": null,
+     "low_group_max": null,
+     "near_branch_max": null,
+     "class": 3,
+     "contract": 0,
+     "contract_checked": 0,
+     "class_pairs": [
+      [
+       "B",
+       "-0 -> finite (mismatch)",
+       3
+      ]
+     ],
+     "class_allowed": 3,
+     "class_contract": 0,
+     "class_kn": 3,
+     "class_rest": {},
+     "class_allowed_pairs": {
+      "B: -0 -> finite (the same value as the xsf arm (the documented f64 kernel))": {
+       "count": 3,
+       "examples": [
+        "-0x1.71437b9cc206cp+9: oracle -0x0.0p+0, specials -0x0.0000000000001p-1022",
+        "-0x1.71437b9cc206bp+9: oracle -0x0.0p+0, specials -0x0.0000000000001p-1022",
+        "-0x1.71437b9cc206ap+9: oracle -0x0.0p+0, specials -0x0.0000000000001p-1022"
+       ]
+      }
+     }
+    }
+   ],
+   "status": "NO BOUND",
+   "why": "class mismatches allowed by the documentation",
+   "max": 1189.5359731363262,
+   "ratio": null,
+   "over": 0,
+   "class": 3,
+   "contract": 0
+  },
+  {
+   "function": "expi",
+   "type": "df64",
+   "orders": [
+    {
+     "order": null,
+     "stem": "expi.df64",
+     "points": 558182,
+     "max": 1695.4205748402344,
+     "worst": {
+      "err": 1695.4205748402344,
+      "set": "W",
+      "input": "(0x1.7db156aa6813ap-2, 0x1.dd001f74133a8p-57)"
+     },
+     "bounded_points": 558182,
+     "max_bounded": 1695.4205748402344,
+     "ratio": 0.39390470099610475,
+     "over": 0,
+     "bound_units": null,
+     "low_group_max": 8.112963841459012e+31,
+     "near_branch_max": null,
+     "class": 0,
+     "contract": 0,
+     "contract_checked": 0,
+     "class_pairs": [],
+     "class_allowed": 0,
+     "class_contract": 0,
+     "class_kn": 0,
+     "class_rest": {},
+     "class_allowed_pairs": {}
+    }
+   ],
+   "status": "PASS",
+   "why": "",
+   "max": 1695.4205748402344,
+   "ratio": 0.39390470099610475,
+   "over": 0,
+   "class": 0,
+   "contract": 0
+  },
+  {
+   "function": "scaled_exp1",
+   "type": "f64",
+   "orders": [
+    {
+     "order": null,
+     "stem": "scaled_exp1.f64",
+     "points": 1052792,
+     "max": 10.929032809927575,
+     "worst": {
+      "err": 10.929032809927575,
+      "set": "W",
+      "input": "0x1.e0d0b0ffd8c27p-1"
+     },
+     "bounded_points": 0,
+     "max_bounded": null,
+     "ratio": null,
+     "over": 0,
+     "bound_units": null,
+     "low_group_max": null,
+     "near_branch_max": null,
+     "class": 0,
+     "contract": 0,
+     "contract_checked": 0,
+     "class_pairs": [],
+     "class_allowed": 0,
+     "class_contract": 0,
+     "class_kn": 0,
+     "class_rest": {},
+     "class_allowed_pairs": {}
+    }
+   ],
+   "status": "NO BOUND",
+   "why": "",
+   "max": 10.929032809927575,
+   "ratio": null,
+   "over": 0,
+   "class": 0,
+   "contract": 0
+  },
+  {
+   "function": "scaled_exp1",
+   "type": "df64",
+   "orders": [
+    {
+     "order": null,
+     "stem": "scaled_exp1.df64",
+     "points": 1005028,
+     "max": 391.9210842829427,
+     "worst": {
+      "err": 391.9210842829427,
+      "set": "W",
+      "input": "(0x1.0f92c04f1fa7dp+0, 0x1.090cd784531a4p-55)"
+     },
+     "bounded_points": 1005028,
+     "max_bounded": 391.9210842829427,
+     "ratio": 0.48308003331662913,
+     "over": 0,
+     "bound_units": null,
+     "low_group_max": 1.8526637720702074e+28,
+     "near_branch_max": null,
+     "class": 0,
+     "contract": 0,
+     "contract_checked": 0,
+     "class_pairs": [],
+     "class_allowed": 0,
+     "class_contract": 0,
+     "class_kn": 0,
+     "class_rest": {},
+     "class_allowed_pairs": {}
+    }
+   ],
+   "status": "PASS",
+   "why": "",
+   "max": 391.9210842829427,
+   "ratio": 0.48308003331662913,
+   "over": 0,
+   "class": 0,
+   "contract": 0
+  },
+  {
+   "function": "expn",
+   "type": "f64",
+   "orders": [
+    {
+     "order": 0,
+     "stem": "expn.n0.f64",
+     "points": 525344,
+     "max": 1.415375901318374,
+     "worst": {
+      "err": 1.415375901318374,
+      "set": "W",
+      "input": "0x1.09c51b7e67c52p+2"
+     },
+     "bounded_points": 0,
+     "max_bounded": null,
+     "ratio": null,
+     "over": 0,
+     "bound_units": null,
+     "low_group_max": null,
+     "near_branch_max": null,
+     "class": 5,
+     "contract": 0,
+     "contract_checked": 5,
+     "class_pairs": [
+      [
+       "B",
+       "-inf -> nan (mismatch)",
+       4
+      ],
+      [
+       "B",
+       "finite -> nan (mismatch)",
+       1
+      ]
+     ],
+     "class_allowed": 5,
+     "class_contract": 5,
+     "class_kn": 0,
+     "class_rest": {},
+     "class_allowed_pairs": {}
+    },
+    {
+     "order": 1,
+     "stem": "expn.n1.f64",
+     "points": 564346,
+     "max": 20.627144210989275,
+     "worst": {
+      "err": 20.627144210989275,
+      "set": "W",
+      "input": "0x1.5c18a004984f5p+0"
+     },
+     "bounded_points": 0,
+     "max_bounded": null,
+     "ratio": null,
+     "over": 0,
+     "bound_units": null,
+     "low_group_max": null,
+     "near_branch_max": null,
+     "class": 0,
+     "contract": 0,
+     "contract_checked": 0,
+     "class_pairs": [],
+     "class_allowed": 0,
+     "class_contract": 0,
+     "class_kn": 0,
+     "class_rest": {},
+     "class_allowed_pairs": {}
+    },
+    {
+     "order": 2,
+     "stem": "expn.n2.f64",
+     "points": 565529,
+     "max": 20.039578390688188,
+     "worst": {
+      "err": 20.039578390688188,
+      "set": "W",
+      "input": "0x1.2037a46a10f40p+0"
+     },
+     "bounded_points": 0,
+     "max_bounded": null,
+     "ratio": null,
+     "over": 0,
+     "bound_units": null,
+     "low_group_max": null,
+     "near_branch_max": null,
+     "class": 0,
+     "contract": 0,
+     "contract_checked": 0,
+     "class_pairs": [],
+     "class_allowed": 0,
+     "class_contract": 0,
+     "class_kn": 0,
+     "class_rest": {},
+     "class_allowed_pairs": {}
+    },
+    {
+     "order": 3,
+     "stem": "expn.n3.f64",
+     "points": 565924,
+     "max": 17.57194799062983,
+     "worst": {
+      "err": 17.57194799062983,
+      "set": "W",
+      "input": "0x1.009884c8c56c1p+0"
+     },
+     "bounded_points": 0,
+     "max_bounded": null,
+     "ratio": null,
+     "over": 0,
+     "bound_units": null,
+     "low_group_max": null,
+     "near_branch_max": null,
+     "class": 0,
+     "contract": 0,
+     "contract_checked": 0,
+     "class_pairs": [],
+     "class_allowed": 0,
+     "class_contract": 0,
+     "class_kn": 0,
+     "class_rest": {},
+     "class_allowed_pairs": {}
+    },
+    {
+     "order": 5,
+     "stem": "expn.n5.f64",
+     "points": 565360,
+     "max": 20.024962322533685,
+     "worst": {
+      "err": 20.024962322533685,
+      "set": "W",
+      "input": "0x1.38abd0ae38370p+0"
+     },
+     "bounded_points": 0,
+     "max_bounded": null,
+     "ratio": null,
+     "over": 0,
+     "bound_units": null,
+     "low_group_max": null,
+     "near_branch_max": null,
+     "class": 0,
+     "contract": 0,
+     "contract_checked": 0,
+     "class_pairs": [],
+     "class_allowed": 0,
+     "class_contract": 0,
+     "class_kn": 0,
+     "class_rest": {},
+     "class_allowed_pairs": {}
+    },
+    {
+     "order": 10,
+     "stem": "expn.n10.f64",
+     "points": 566584,
+     "max": 19.090916606811383,
+     "worst": {
+      "err": 19.090916606811383,
+      "set": "W",
+      "input": "0x1.c89807b40d03ep+0"
+     },
+     "bounded_points": 0,
+     "max_bounded": null,
+     "ratio": null,
+     "over": 0,
+     "bound_units": null,
+     "low_group_max": null,
+     "near_branch_max": null,
+     "class": 0,
+     "contract": 0,
+     "contract_checked": 0,
+     "class_pairs": [],
+     "class_allowed": 0,
+     "class_contract": 0,
+     "class_kn": 0,
+     "class_rest": {},
+     "class_allowed_pairs": {}
+    },
+    {
+     "order": 20,
+     "stem": "expn.n20.f64",
+     "points": 565924,
+     "max": 15.879911680118607,
+     "worst": {
+      "err": 15.879911680118607,
+      "set": "W",
+      "input": "0x1.d42d254b24587p+0"
+     },
+     "bounded_points": 0,
+     "max_bounded": null,
+     "ratio": null,
+     "over": 0,
+     "bound_units": null,
+     "low_group_max": null,
+     "near_branch_max": null,
+     "class": 0,
+     "contract": 0,
+     "contract_checked": 0,
+     "class_pairs": [],
+     "class_allowed": 0,
+     "class_contract": 0,
+     "class_kn": 0,
+     "class_rest": {},
+     "class_allowed_pairs": {}
+    },
+    {
+     "order": 31,
+     "stem": "expn.n31.f64",
+     "points": 566081,
+     "max": 14.48758906817699,
+     "worst": {
+      "err": 14.48758906817699,
+      "set": "W",
+      "input": "0x1.8088489afa202p+0"
+     },
+     "bounded_points": 0,
+     "max_bounded": null,
+     "ratio": null,
+     "over": 0,
+     "bound_units": null,
+     "low_group_max": null,
+     "near_branch_max": null,
+     "class": 0,
+     "contract": 0,
+     "contract_checked": 0,
+     "class_pairs": [],
+     "class_allowed": 0,
+     "class_contract": 0,
+     "class_kn": 0,
+     "class_rest": {},
+     "class_allowed_pairs": {}
+    },
+    {
+     "order": 32,
+     "stem": "expn.n32.f64",
+     "points": 566189,
+     "max": 13.46578704539499,
+     "worst": {
+      "err": 13.46578704539499,
+      "set": "W",
+      "input": "0x1.6a2707960ee13p+0"
+     },
+     "bounded_points": 0,
+     "max_bounded": null,
+     "ratio": null,
+     "over": 0,
+     "bound_units": null,
+     "low_group_max": null,
+     "near_branch_max": null,
+     "class": 0,
+     "contract": 0,
+     "contract_checked": 0,
+     "class_pairs": [],
+     "class_allowed": 0,
+     "class_contract": 0,
+     "class_kn": 0,
+     "class_rest": {},
+     "class_allowed_pairs": {}
+    },
+    {
+     "order": 50,
+     "stem": "expn.n50.f64",
+     "points": 566117,
+     "max": 12.815468205681757,
+     "worst": {
+      "err": 12.815468205681757,
+      "set": "W",
+      "input": "0x1.d670c07cab41ap+1"
+     },
+     "bounded_points": 0,
+     "max_bounded": null,
+     "ratio": null,
+     "over": 0,
+     "bound_units": null,
+     "low_group_max": null,
+     "near_branch_max": null,
+     "class": 0,
+     "contract": 0,
+     "contract_checked": 0,
+     "class_pairs": [],
+     "class_allowed": 0,
+     "class_contract": 0,
+     "class_kn": 0,
+     "class_rest": {},
+     "class_allowed_pairs": {}
+    },
+    {
+     "order": 51,
+     "stem": "expn.n51.f64",
+     "points": 566145,
+     "max": 510.5719589801997,
+     "worst": {
+      "err": 510.5719589801997,
+      "set": "W",
+      "input": "0x1.d8b6d9cc7205ep+8"
+     },
+     "bounded_points": 0,
+     "max_bounded": null,
+     "ratio": null,
+     "over": 0,
+     "bound_units": null,
+     "low_group_max": null,
+     "near_branch_max": null,
+     "class": 0,
+     "contract": 0,
+     "contract_checked": 0,
+     "class_pairs": [],
+     "class_allowed": 0,
+     "class_contract": 0,
+     "class_kn": 0,
+     "class_rest": {},
+     "class_allowed_pairs": {}
+    },
+    {
+     "order": 100,
+     "stem": "expn.n100.f64",
+     "points": 565873,
+     "max": 490.9821268518795,
+     "worst": {
+      "err": 490.9821268518795,
+      "set": "W",
+      "input": "0x1.cad2b7d66aa07p+8"
+     },
+     "bounded_points": 0,
+     "max_bounded": null,
+     "ratio": null,
+     "over": 0,
+     "bound_units": null,
+     "low_group_max": null,
+     "near_branch_max": null,
+     "class": 0,
+     "contract": 0,
+     "contract_checked": 0,
+     "class_pairs": [],
+     "class_allowed": 0,
+     "class_contract": 0,
+     "class_kn": 0,
+     "class_rest": {},
+     "class_allowed_pairs": {}
+    },
+    {
+     "order": 200,
+     "stem": "expn.n200.f64",
+     "points": 565746,
+     "max": 513.1959507275805,
+     "worst": {
+      "err": 513.1959507275805,
+      "set": "W",
+      "input": "0x1.b5d9dbc709b60p+8"
+     },
+     "bounded_points": 0,
+     "max_bounded": null,
+     "ratio": null,
+     "over": 0,
+     "bound_units": null,
+     "low_group_max": null,
+     "near_branch_max": null,
+     "class": 0,
+     "contract": 0,
+     "contract_checked": 0,
+     "class_pairs": [],
+     "class_allowed": 0,
+     "class_contract": 0,
+     "class_kn": 0,
+     "class_rest": {},
+     "class_allowed_pairs": {}
+    },
+    {
+     "order": 500,
+     "stem": "expn.n500.f64",
+     "points": 566423,
+     "max": 496.28002839368116,
+     "worst": {
+      "err": 496.28002839368116,
+      "set": "W",
+      "input": "0x1.fee651f41fb62p+8"
+     },
+     "bounded_points": 0,
+     "max_bounded": null,
+     "ratio": null,
+     "over": 0,
+     "bound_units": null,
+     "low_group_max": null,
+     "near_branch_max": null,
+     "class": 0,
+     "contract": 0,
+     "contract_checked": 0,
+     "class_pairs": [],
+     "class_allowed": 0,
+     "class_contract": 0,
+     "class_kn": 0,
+     "class_rest": {},
+     "class_allowed_pairs": {}
+    },
+    {
+     "order": 1000,
+     "stem": "expn.n1000.f64",
+     "points": 567167,
+     "max": 492.6222252545486,
+     "worst": {
+      "err": 492.6222252545486,
+      "set": "W",
+      "input": "0x1.f8f675803e6aap+8"
+     },
+     "bounded_points": 0,
+     "max_bounded": null,
+     "ratio": null,
+     "over": 0,
+     "bound_units": null,
+     "low_group_max": null,
+     "near_branch_max": null,
+     "class": 0,
+     "contract": 0,
+     "contract_checked": 0,
+     "class_pairs": [],
+     "class_allowed": 0,
+     "class_contract": 0,
+     "class_kn": 0,
+     "class_rest": {},
+     "class_allowed_pairs": {}
+    }
+   ],
+   "status": "NO BOUND",
+   "why": "class mismatches allowed by the documentation",
+   "max": 513.1959507275805,
+   "ratio": null,
+   "over": 0,
+   "class": 5,
+   "contract": 0
+  },
+  {
+   "function": "expn",
+   "type": "df64",
+   "orders": [
+    {
+     "order": 0,
+     "stem": "expn.n0.df64",
+     "points": 533174,
+     "max": 4.34881247364972,
+     "worst": {
+      "err": 4.34881247364972,
+      "set": "W",
+      "input": "(0x1.b94342455190ap-6, 0x1.452ea710e8540p-61)"
+     },
+     "bounded_points": 533174,
+     "max_bounded": 4.34881247364972,
+     "ratio": 0.005360325225937103,
+     "over": 0,
+     "bound_units": null,
+     "low_group_max": 8.11296384145979e+31,
+     "near_branch_max": null,
+     "class": 5,
+     "contract": 0,
+     "contract_checked": 5,
+     "class_pairs": [
+      [
+       "B",
+       "-inf -> nan (mismatch)",
+       4
+      ],
+      [
+       "B",
+       "finite -> nan (mismatch)",
+       1
+      ]
+     ],
+     "class_allowed": 5,
+     "class_contract": 5,
+     "class_kn": 0,
+     "class_rest": {},
+     "class_allowed_pairs": {}
+    },
+    {
+     "order": 1,
+     "stem": "expn.n1.df64",
+     "points": 559022,
+     "max": 368.1959999067886,
+     "worst": {
+      "err": 368.1959999067886,
+      "set": "W",
+      "input": "(0x1.15b6b4bb4d0e0p+0, -0x1.a105ff6284b70p-56)"
+     },
+     "bounded_points": 559022,
+     "max_bounded": 368.1959999067886,
+     "ratio": 0.4538366090394138,
+     "over": 0,
+     "bound_units": null,
+     "low_group_max": 8.112963841459012e+31,
+     "near_branch_max": null,
+     "class": 0,
+     "contract": 0,
+     "contract_checked": 0,
+     "class_pairs": [],
+     "class_allowed": 0,
+     "class_contract": 0,
+     "class_kn": 0,
+     "class_rest": {},
+     "class_allowed_pairs": {}
+    },
+    {
+     "order": 2,
+     "stem": "expn.n2.df64",
+     "points": 554523,
+     "max": 363.20845055194974,
+     "worst": {
+      "err": 363.20845055194974,
+      "set": "W",
+      "input": "(0x1.185a53191f9bdp+0, 0x1.e7833e0c71fa0p-55)"
+     },
+     "bounded_points": 554523,
+     "max_bounded": 363.20845055194974,
+     "ratio": 0.44768897982239403,
+     "over": 0,
+     "bound_units": null,
+     "low_group_max": 8.112963841458939e+31,
+     "near_branch_max": null,
+     "class": 0,
+     "contract": 0,
+     "contract_checked": 0,
+     "class_pairs": [],
+     "class_allowed": 0,
+     "class_contract": 0,
+     "class_kn": 0,
+     "class_rest": {},
+     "class_allowed_pairs": {}
+    },
+    {
+     "order": 3,
+     "stem": "expn.n3.df64",
+     "points": 554111,
+     "max": 334.5681936731207,
+     "worst": {
+      "err": 334.5681936731207,
+      "set": "W",
+      "input": "(0x1.480cb7a61c472p+0, 0x1.2385a8989c5b0p-58)"
+     },
+     "bounded_points": 554111,
+     "max_bounded": 334.5681936731207,
+     "ratio": 0.4123871376861512,
+     "over": 0,
+     "bound_units": null,
+     "low_group_max": 8.112963841460272e+31,
+     "near_branch_max": null,
+     "class": 0,
+     "contract": 0,
+     "contract_checked": 0,
+     "class_pairs": [],
+     "class_allowed": 0,
+     "class_contract": 0,
+     "class_kn": 0,
+     "class_rest": {},
+     "class_allowed_pairs": {}
+    },
+    {
+     "order": 5,
+     "stem": "expn.n5.df64",
+     "points": 553041,
+     "max": 303.6186133384937,
+     "worst": {
+      "err": 303.6186133384937,
+      "set": "W",
+      "input": "(0x1.1382f4161ed8dp+0, 0x1.ccea93454d453p-54)"
+     },
+     "bounded_points": 553041,
+     "max_bounded": 303.6186133384937,
+     "ratio": 0.37423883462523827,
+     "over": 0,
+     "bound_units": null,
+     "low_group_max": 8.112963841460095e+31,
+     "near_branch_max": null,
+     "class": 0,
+     "contract": 0,
+     "contract_checked": 0,
+     "class_pairs": [],
+     "class_allowed": 0,
+     "class_contract": 0,
+     "class_kn": 0,
+     "class_rest": {},
+     "class_allowed_pairs": {}
+    },
+    {
+     "order": 10,
+     "stem": "expn.n10.df64",
+     "points": 554223,
+     "max": 288.8728951994488,
+     "worst": {
+      "err": 288.8728951994488,
+      "set": "W",
+      "input": "(0x1.07787f9e9d0a1p+0, 0x1.7e82c1a2e845cp-56)"
+     },
+     "bounded_points": 554223,
+     "max_bounded": 288.8728951994488,
+     "ratio": 0.35606333375133076,
+     "over": 0,
+     "bound_units": null,
+     "low_group_max": 8.1129638414594405e+31,
+     "near_branch_max": null,
+     "class": 0,
+     "contract": 0,
+     "contract_checked": 0,
+     "class_pairs": [],
+     "class_allowed": 0,
+     "class_contract": 0,
+     "class_kn": 0,
+     "class_rest": {},
+     "class_allowed_pairs": {}
+    },
+    {
+     "order": 20,
+     "stem": "expn.n20.df64",
+     "points": 553787,
+     "max": 152.5236295369375,
+     "worst": {
+      "err": 152.5236295369375,
+      "set": "W",
+      "input": "(0x1.24f631b8fd539p+0, -0x1.42733c7d06214p-56)"
+     },
+     "bounded_points": 553787,
+     "max_bounded": 152.5236295369375,
+     "ratio": 0.1879998882251606,
+     "over": 0,
+     "bound_units": null,
+     "low_group_max": 8.112963841458859e+31,
+     "near_branch_max": null,
+     "class": 0,
+     "contract": 0,
+     "contract_checked": 0,
+     "class_pairs": [],
+     "class_allowed": 0,
+     "class_contract": 0,
+     "class_kn": 0,
+     "class_rest": {},
+     "class_allowed_pairs": {}
+    },
+    {
+     "order": 31,
+     "stem": "expn.n31.df64",
+     "points": 554276,
+     "max": 78.96319200463279,
+     "worst": {
+      "err": 78.96319200463279,
+      "set": "W",
+      "input": "(0x1.10801ffe1679fp+0, 0x1.92551b6c55f52p-55)"
+     },
+     "bounded_points": 554276,
+     "max_bounded": 78.96319200463279,
+     "ratio": 0.09732964863111748,
+     "over": 0,
+     "bound_units": null,
+     "low_group_max": 8.112963841458982e+31,
+     "near_branch_max": null,
+     "class": 0,
+     "contract": 0,
+     "contract_checked": 0,
+     "class_pairs": [],
+     "class_allowed": 0,
+     "class_contract": 0,
+     "class_kn": 0,
+     "class_rest": {},
+     "class_allowed_pairs": {}
+    },
+    {
+     "order": 32,
+     "stem": "expn.n32.df64",
+     "points": 554096,
+     "max": 77.94542852432303,
+     "worst": {
+      "err": 77.94542852432303,
+      "set": "W",
+      "input": "(0x1.0ec1c8643fe8cp+0, 0x1.8a7f7f6e74f93p-54)"
+     },
+     "bounded_points": 554096,
+     "max_bounded": 77.94542852432303,
+     "ratio": 0.09607515828677679,
+     "over": 0,
+     "bound_units": null,
+     "low_group_max": 8.112963841460092e+31,
+     "near_branch_max": null,
+     "class": 0,
+     "contract": 0,
+     "contract_checked": 0,
+     "class_pairs": [],
+     "class_allowed": 0,
+     "class_contract": 0,
+     "class_kn": 0,
+     "class_rest": {},
+     "class_allowed_pairs": {}
+    },
+    {
+     "order": 50,
+     "stem": "expn.n50.df64",
+     "points": 554225,
+     "max": 46.580551668625745,
+     "worst": {
+      "err": 46.580551668625745,
+      "set": "W",
+      "input": "(0x1.7297cfff135c5p+0, -0x1.fc5e717746a9ep-55)"
+     },
+     "bounded_points": 554225,
+     "max_bounded": 46.580551668625745,
+     "ratio": 0.05741496274219722,
+     "over": 0,
+     "bound_units": null,
+     "low_group_max": 8.112963841459615e+31,
+     "near_branch_max": null,
+     "class": 0,
+     "contract": 0,
+     "contract_checked": 0,
+     "class_pairs": [],
+     "class_allowed": 0,
+     "class_contract": 0,
+     "class_kn": 0,
+     "class_rest": {},
+     "class_allowed_pairs": {}
+    },
+    {
+     "order": 51,
+     "stem": "expn.n51.df64",
+     "points": 553576,
+     "max": 55.80085571408565,
+     "worst": {
+      "err": 55.80085571408565,
+      "set": "W",
+      "input": "(0x1.4e475902b6b58p+0, -0x1.c4c26a0648e26p-54)"
+     },
+     "bounded_points": 553576,
+     "max_bounded": 55.80085571408565,
+     "ratio": 0.06877986492300106,
+     "over": 0,
+     "bound_units": null,
+     "low_group_max": 8.112963841459912e+31,
+     "near_branch_max": null,
+     "class": 0,
+     "contract": 0,
+     "contract_checked": 0,
+     "class_pairs": [],
+     "class_allowed": 0,
+     "class_contract": 0,
+     "class_kn": 0,
+     "class_rest": {},
+     "class_allowed_pairs": {}
+    },
+    {
+     "order": 100,
+     "stem": "expn.n100.df64",
+     "points": 553805,
+     "max": 35.741141280365625,
+     "worst": {
+      "err": 35.741141280365625,
+      "set": "W",
+      "input": "(0x1.3acff92301bfdp+2, 0x1.ff30130d19fabp-52)"
+     },
+     "bounded_points": 553805,
+     "max_bounded": 35.741141280365625,
+     "ratio": 0.044054357912595786,
+     "over": 0,
+     "bound_units": null,
+     "low_group_max": 8.11296384145905e+31,
+     "near_branch_max": null,
+     "class": 0,
+     "contract": 0,
+     "contract_checked": 0,
+     "class_pairs": [],
+     "class_allowed": 0,
+     "class_contract": 0,
+     "class_kn": 0,
+     "class_rest": {},
+     "class_allowed_pairs": {}
+    },
+    {
+     "order": 200,
+     "stem": "expn.n200.df64",
+     "points": 553478,
+     "max": 25.636488625713806,
+     "worst": {
+      "err": 25.636488625713806,
+      "set": "W",
+      "input": "(0x1.2bea05810f6dap+0, -0x1.08392be339379p-54)"
+     },
+     "bounded_points": 553478,
+     "max_bounded": 25.636488625713806,
+     "ratio": 0.0315994119124512,
+     "over": 0,
+     "bound_units": null,
+     "low_group_max": 8.1129638414604385e+31,
+     "near_branch_max": null,
+     "class": 0,
+     "contract": 0,
+     "contract_checked": 0,
+     "class_pairs": [],
+     "class_allowed": 0,
+     "class_contract": 0,
+     "class_kn": 0,
+     "class_rest": {},
+     "class_allowed_pairs": {}
+    },
+    {
+     "order": 500,
+     "stem": "expn.n500.df64",
+     "points": 554397,
+     "max": 24.19970083568797,
+     "worst": {
+      "err": 24.19970083568797,
+      "set": "W",
+      "input": "(0x1.ffbebbf3332a8p+3, -0x1.3ac89f03d707cp-52)"
+     },
+     "bounded_points": 554397,
+     "max_bounded": 24.19970083568797,
+     "ratio": 0.02982843423018514,
+     "over": 0,
+     "bound_units": null,
+     "low_group_max": 8.112963841460059e+31,
+     "near_branch_max": null,
+     "class": 0,
+     "contract": 0,
+     "contract_checked": 0,
+     "class_pairs": [],
+     "class_allowed": 0,
+     "class_contract": 0,
+     "class_kn": 0,
+     "class_rest": {},
+     "class_allowed_pairs": {}
+    },
+    {
+     "order": 1000,
+     "stem": "expn.n1000.df64",
+     "points": 555571,
+     "max": 24.90155130967906,
+     "worst": {
+      "err": 24.90155130967906,
+      "set": "W",
+      "input": "(0x1.5de38e3f41e27p+6, 0x1.b953091d2e2f7p-48)"
+     },
+     "bounded_points": 555571,
+     "max_bounded": 24.90155130967906,
+     "ratio": 0.0306935317305639,
+     "over": 0,
+     "bound_units": null,
+     "low_group_max": 8.112963841460365e+31,
+     "near_branch_max": null,
+     "class": 0,
+     "contract": 0,
+     "contract_checked": 0,
+     "class_pairs": [],
+     "class_allowed": 0,
+     "class_contract": 0,
+     "class_kn": 0,
+     "class_rest": {},
+     "class_allowed_pairs": {}
+    }
+   ],
+   "status": "PASS",
+   "why": "class mismatches allowed by the documentation",
+   "max": 368.1959999067886,
+   "ratio": 0.4538366090394138,
+   "over": 0,
+   "class": 5,
+   "contract": 0
+  },
+  {
+   "function": "si",
+   "type": "f64",
+   "orders": [
+    {
+     "order": null,
+     "stem": "si.f64",
+     "points": 1065374,
+     "max": 3.2765722488400635,
+     "worst": {
+      "err": 3.2765722488400635,
+      "set": "W",
+      "input": "-0x1.c7a107e8b194ep+1"
+     },
+     "bounded_points": 0,
+     "max_bounded": null,
+     "ratio": null,
+     "over": 0,
+     "bound_units": null,
+     "low_group_max": null,
+     "near_branch_max": null,
+     "class": 1,
+     "contract": 0,
+     "contract_checked": 0,
+     "class_pairs": [
+      [
+       "B",
+       "-0 -> +0 (mismatch)",
+       1
+      ]
+     ],
+     "class_allowed": 1,
+     "class_contract": 0,
+     "class_kn": 1,
+     "class_rest": {},
+     "class_allowed_pairs": {
+      "B: -0 -> +0 (the same value as the xsf arm (the documented f64 kernel))": {
+       "count": 1,
+       "examples": [
+        "-0x0.0p+0: oracle -0x0.0p+0, specials 0x0.0p+0"
+       ]
+      }
+     }
+    }
+   ],
+   "status": "NO BOUND",
+   "why": "class mismatches allowed by the documentation",
+   "max": 3.2765722488400635,
+   "ratio": null,
+   "over": 0,
+   "class": 1,
+   "contract": 0
+  },
+  {
+   "function": "si",
+   "type": "df64",
+   "orders": [
+    {
+     "order": null,
+     "stem": "si.df64",
+     "points": 1004509,
+     "max": 14.946402707609618,
+     "worst": {
+      "err": 14.946402707609618,
+      "set": "W",
+      "input": "(0x1.7401c38b6118ep+2, -0x1.704ab362d0350p-52)"
+     },
+     "bounded_points": 1004509,
+     "max_bounded": 14.946402707609618,
+     "ratio": 0.18422863702691725,
+     "over": 0,
+     "bound_units": null,
+     "low_group_max": 0.0,
+     "near_branch_max": null,
+     "class": 1,
+     "contract": 0,
+     "contract_checked": 0,
+     "class_pairs": [
+      [
+       "B",
+       "-0 -> +0 (mismatch)",
+       1
+      ]
+     ],
+     "class_allowed": 0,
+     "class_contract": 0,
+     "class_kn": 0,
+     "class_rest": {
+      "B: -0 -> +0": {
+       "count": 1,
+       "examples": [
+        "(-0x0.0p+0, 0x0.0p+0): oracle -0x0.0p+0, specials 0x0.0p+0"
+       ]
+      }
+     },
+     "class_allowed_pairs": {}
+    }
+   ],
+   "status": "FAIL",
+   "why": "1 class mismatches",
+   "max": 14.946402707609618,
+   "ratio": 0.18422863702691725,
+   "over": 0,
+   "class": 1,
+   "contract": 0
+  },
+  {
+   "function": "ci",
+   "type": "f64",
+   "orders": [
+    {
+     "order": null,
+     "stem": "ci.f64",
+     "points": 1061238,
+     "max": 17083.00916728224,
+     "worst": {
+      "err": 17083.00916728224,
+      "set": "W",
+      "input": "-0x1.b118a332c4175p+1"
+     },
+     "bounded_points": 0,
+     "max_bounded": null,
+     "ratio": null,
+     "over": 0,
+     "bound_units": null,
+     "low_group_max": null,
+     "near_branch_max": null,
+     "class": 1,
+     "contract": 0,
+     "contract_checked": 1,
+     "class_pairs": [
+      [
+       "B",
+       "0 -> nan (mismatch)",
+       1
+      ]
+     ],
+     "class_allowed": 1,
+     "class_contract": 1,
+     "class_kn": 0,
+     "class_rest": {},
+     "class_allowed_pairs": {}
+    }
+   ],
+   "status": "NO BOUND",
+   "why": "class mismatches allowed by the documentation",
+   "max": 17083.00916728224,
+   "ratio": null,
+   "over": 0,
+   "class": 1,
+   "contract": 0
+  },
+  {
+   "function": "ci",
+   "type": "df64",
+   "orders": [
+    {
+     "order": null,
+     "stem": "ci.df64",
+     "points": 1029349,
+     "max": 243683.90256696875,
+     "worst": {
+      "err": 243683.90256696875,
+      "set": "R",
+      "input": "(-0x1.c8f96c958204cp+466, -0x1.afb8a4b3e95e6p+412)"
+     },
+     "bounded_points": 1029349,
+     "max_bounded": 243683.90256696875,
+     "ratio": 1.7297215739571195,
+     "over": 5,
+     "bound_units": null,
+     "low_group_max": 1.2177357655612563e+19,
+     "near_branch_max": null,
+     "class": 1,
+     "contract": 0,
+     "contract_checked": 1,
+     "class_pairs": [
+      [
+       "B",
+       "0 -> nan (mismatch)",
+       1
+      ]
+     ],
+     "class_allowed": 1,
+     "class_contract": 1,
+     "class_kn": 0,
+     "class_rest": {},
+     "class_allowed_pairs": {}
+    }
+   ],
+   "status": "FAIL",
+   "why": "5 points over the bound",
+   "max": 243683.90256696875,
+   "ratio": 1.7297215739571195,
+   "over": 5,
+   "class": 1,
+   "contract": 0
+  },
+  {
+   "function": "shi",
+   "type": "f64",
+   "orders": [
+    {
+     "order": null,
+     "stem": "shi.f64",
+     "points": 554330,
+     "max": 17.4865223718467,
+     "worst": {
+      "err": 17.4865223718467,
+      "set": "W",
+      "input": "-0x1.698e3a079a013p+6"
+     },
+     "bounded_points": 0,
+     "max_bounded": null,
+     "ratio": null,
+     "over": 0,
+     "bound_units": null,
+     "low_group_max": null,
+     "near_branch_max": null,
+     "class": 1,
+     "contract": 0,
+     "contract_checked": 0,
+     "class_pairs": [
+      [
+       "B",
+       "-0 -> +0 (mismatch)",
+       1
+      ]
+     ],
+     "class_allowed": 1,
+     "class_contract": 0,
+     "class_kn": 1,
+     "class_rest": {},
+     "class_allowed_pairs": {
+      "B: -0 -> +0 (the same value as the xsf arm (the documented f64 kernel))": {
+       "count": 1,
+       "examples": [
+        "-0x0.0p+0: oracle -0x0.0p+0, specials 0x0.0p+0"
+       ]
+      }
+     }
+    }
+   ],
+   "status": "NO BOUND",
+   "why": "class mismatches allowed by the documentation",
+   "max": 17.4865223718467,
+   "ratio": null,
+   "over": 0,
+   "class": 1,
+   "contract": 0
+  },
+  {
+   "function": "shi",
+   "type": "df64",
+   "orders": [
+    {
+     "order": null,
+     "stem": "shi.df64",
+     "points": 497649,
+     "max": 46.79555473094112,
+     "worst": {
+      "err": 46.79555473094112,
+      "set": "W",
+      "input": "(-0x1.1438eb48f5c89p+5, -0x1.89466a4443742p-49)"
+     },
+     "bounded_points": 497649,
+     "max_bounded": 46.79555473094112,
+     "ratio": 0.5767997447714002,
+     "over": 0,
+     "bound_units": null,
+     "low_group_max": 0.0,
+     "near_branch_max": null,
+     "class": 1,
+     "contract": 0,
+     "contract_checked": 0,
+     "class_pairs": [
+      [
+       "B",
+       "-0 -> +0 (mismatch)",
+       1
+      ]
+     ],
+     "class_allowed": 0,
+     "class_contract": 0,
+     "class_kn": 0,
+     "class_rest": {
+      "B: -0 -> +0": {
+       "count": 1,
+       "examples": [
+        "(-0x0.0p+0, 0x0.0p+0): oracle -0x0.0p+0, specials 0x0.0p+0"
+       ]
+      }
+     },
+     "class_allowed_pairs": {}
+    }
+   ],
+   "status": "FAIL",
+   "why": "1 class mismatches",
+   "max": 46.79555473094112,
+   "ratio": 0.5767997447714002,
+   "over": 0,
+   "class": 1,
+   "contract": 0
+  },
+  {
+   "function": "chi",
+   "type": "f64",
+   "orders": [
+    {
+     "order": null,
+     "stem": "chi.f64",
+     "points": 550498,
+     "max": 1166.0090577993576,
+     "worst": {
+      "err": 1166.0090577993576,
+      "set": "W",
+      "input": "-0x1.0c21629980fc3p-1"
+     },
+     "bounded_points": 0,
+     "max_bounded": null,
+     "ratio": null,
+     "over": 0,
+     "bound_units": null,
+     "low_group_max": null,
+     "near_branch_max": null,
+     "class": 0,
+     "contract": 0,
+     "contract_checked": 0,
+     "class_pairs": [],
+     "class_allowed": 0,
+     "class_contract": 0,
+     "class_kn": 0,
+     "class_rest": {},
+     "class_allowed_pairs": {}
+    }
+   ],
+   "status": "NO BOUND",
+   "why": "",
+   "max": 1166.0090577993576,
+   "ratio": null,
+   "over": 0,
+   "class": 0,
+   "contract": 0
+  },
+  {
+   "function": "chi",
+   "type": "df64",
+   "orders": [
+    {
+     "order": null,
+     "stem": "chi.df64",
+     "points": 549664,
+     "max": 1634.322348769028,
+     "worst": {
+      "err": 1634.322348769028,
+      "set": "W",
+      "input": "(-0x1.0c21629970fc3p-1, 0x1.f9cf49cb5d777p-55)"
+     },
+     "bounded_points": 549664,
+     "max_bounded": 1634.322348769028,
+     "ratio": 0.5919050879320178,
+     "over": 0,
+     "bound_units": null,
+     "low_group_max": null,
+     "near_branch_max": null,
+     "class": 0,
+     "contract": 0,
+     "contract_checked": 0,
+     "class_pairs": [],
+     "class_allowed": 0,
+     "class_contract": 0,
+     "class_kn": 0,
+     "class_rest": {},
+     "class_allowed_pairs": {}
+    }
+   ],
+   "status": "PASS",
+   "why": "",
+   "max": 1634.322348769028,
+   "ratio": 0.5919050879320178,
+   "over": 0,
+   "class": 0,
+   "contract": 0
+  },
+  {
+   "function": "spence",
+   "type": "f64",
+   "orders": [
+    {
+     "order": null,
+     "stem": "spence.f64",
+     "points": 1061190,
+     "max": 21.810111513583617,
+     "worst": {
+      "err": 21.810111513583617,
+      "set": "W",
+      "input": "0x1.246900d867773p-1"
+     },
+     "bounded_points": 0,
+     "max_bounded": null,
+     "ratio": null,
+     "over": 0,
+     "bound_units": null,
+     "low_group_max": null,
+     "near_branch_max": null,
+     "class": 1,
+     "contract": 0,
+     "contract_checked": 1,
+     "class_pairs": [
+      [
+       "B",
+       "-inf -> nan (mismatch)",
+       1
+      ]
+     ],
+     "class_allowed": 1,
+     "class_contract": 1,
+     "class_kn": 0,
+     "class_rest": {},
+     "class_allowed_pairs": {}
+    }
+   ],
+   "status": "NO BOUND",
+   "why": "class mismatches allowed by the documentation",
+   "max": 21.810111513583617,
+   "ratio": null,
+   "over": 0,
+   "class": 1,
+   "contract": 0
+  },
+  {
+   "function": "spence",
+   "type": "df64",
+   "orders": [
+    {
+     "order": null,
+     "stem": "spence.df64",
+     "points": 1061206,
+     "max": 8.686692529616,
+     "worst": {
+      "err": 8.686692529616,
+      "set": "W",
+      "input": "(0x1.fa3dd2e27c175p-2, 0x1.531f7014e3e18p-56)"
+     },
+     "bounded_points": 1061206,
+     "max_bounded": 8.686692529616,
+     "ratio": 0.10707175206702309,
+     "over": 0,
+     "bound_units": null,
+     "low_group_max": 0.0,
+     "near_branch_max": null,
+     "class": 0,
+     "contract": 0,
+     "contract_checked": 0,
+     "class_pairs": [],
+     "class_allowed": 0,
+     "class_contract": 0,
+     "class_kn": 0,
+     "class_rest": {},
+     "class_allowed_pairs": {}
+    }
+   ],
+   "status": "PASS",
+   "why": "",
+   "max": 8.686692529616,
+   "ratio": 0.10707175206702309,
+   "over": 0,
+   "class": 0,
+   "contract": 0
+  },
+  {
+   "function": "exprel",
+   "type": "f64",
+   "orders": [
+    {
+     "order": null,
+     "stem": "exprel.f64",
+     "points": 805792,
+     "max": 2.290371789365911,
+     "worst": {
+      "err": 2.290371789365911,
+      "set": "W",
+      "input": "0x1.62e42fefa41f0p+9"
+     },
+     "bounded_points": 0,
+     "max_bounded": null,
+     "ratio": null,
+     "over": 0,
+     "bound_units": null,
+     "low_group_max": null,
+     "near_branch_max": null,
+     "class": 0,
+     "contract": 0,
+     "contract_checked": 0,
+     "class_pairs": [],
+     "class_allowed": 0,
+     "class_contract": 0,
+     "class_kn": 0,
+     "class_rest": {},
+     "class_allowed_pairs": {}
+    }
+   ],
+   "status": "NO BOUND",
+   "why": "",
+   "max": 2.290371789365911,
+   "ratio": null,
+   "over": 0,
+   "class": 0,
+   "contract": 0
+  },
+  {
+   "function": "exprel",
+   "type": "df64",
+   "orders": [
+    {
+     "order": null,
+     "stem": "exprel.df64",
+     "points": 785387,
+     "max": 4.943214251381597,
+     "worst": {
+      "err": 4.943214251381597,
+      "set": "W",
+      "input": "(0x1.1d6cfad9a4c56p-14, -0x1.b17e10904f969p-68)"
+     },
+     "bounded_points": 785387,
+     "max_bounded": 4.943214251381597,
+     "ratio": 0.06092981982884831,
+     "over": 0,
+     "bound_units": null,
+     "low_group_max": 4.08711211373479e+16,
+     "near_branch_max": null,
+     "class": 0,
+     "contract": 0,
+     "contract_checked": 0,
+     "class_pairs": [],
+     "class_allowed": 0,
+     "class_contract": 0,
+     "class_kn": 0,
+     "class_rest": {},
+     "class_allowed_pairs": {}
+    }
+   ],
+   "status": "PASS",
+   "why": "",
+   "max": 4.943214251381597,
+   "ratio": 0.06092981982884831,
+   "over": 0,
+   "class": 0,
+   "contract": 0
+  },
+  {
+   "function": "lambertw0",
+   "type": "f64",
+   "orders": [
+    {
+     "order": null,
+     "stem": "lambertw0.f64",
+     "points": 1069673,
+     "max": 23.326238543164006,
+     "worst": {
+      "err": 23.326238543164006,
+      "set": "W",
+      "input": "0x1.dd0f6decf32cdp-5"
+     },
+     "bounded_points": 459517,
+     "max_bounded": 3.4467676939505076,
+     "ratio": 0.8616919234876269,
+     "over": 0,
+     "bound_units": null,
+     "low_group_max": null,
+     "near_branch_max": null,
+     "class": 2,
+     "contract": 0,
+     "contract_checked": 2,
+     "class_pairs": [
+      [
+       "B",
+       "nan -> finite (mismatch)",
+       1
+      ],
+      [
+       "B",
+       "-0 -> +0 (mismatch)",
+       1
+      ]
+     ],
+     "class_allowed": 2,
+     "class_contract": 2,
+     "class_kn": 0,
+     "class_rest": {},
+     "class_allowed_pairs": {}
+    }
+   ],
+   "status": "PASS",
+   "why": "class mismatches allowed by the documentation",
+   "max": 23.326238543164006,
+   "ratio": 0.8616919234876269,
+   "over": 0,
+   "class": 2,
+   "contract": 0
+  },
+  {
+   "function": "lambertw0",
+   "type": "df64",
+   "orders": [
+    {
+     "order": null,
+     "stem": "lambertw0.df64",
+     "points": 1038839,
+     "max": 7.441340517315446,
+     "worst": {
+      "err": 7.441340517315446,
+      "set": "W",
+      "input": "(-0x1.47aa1cbe9e961p-2, 0x1.2e42aa337ab4ap-56)"
+     },
+     "bounded_points": 1038839,
+     "max_bounded": 7.441340517315446,
+     "ratio": 0.09172160338355086,
+     "over": 0,
+     "bound_units": null,
+     "low_group_max": 0.0,
+     "near_branch_max": null,
+     "class": 1,
+     "contract": 0,
+     "contract_checked": 1,
+     "class_pairs": [
+      [
+       "B",
+       "-0 -> +0 (mismatch)",
+       1
+      ]
+     ],
+     "class_allowed": 1,
+     "class_contract": 1,
+     "class_kn": 0,
+     "class_rest": {},
+     "class_allowed_pairs": {}
+    }
+   ],
+   "status": "PASS",
+   "why": "class mismatches allowed by the documentation",
+   "max": 7.441340517315446,
+   "ratio": 0.09172160338355086,
+   "over": 0,
+   "class": 1,
+   "contract": 0
+  },
+  {
+   "function": "lambertwm1",
+   "type": "f64",
+   "orders": [
+    {
+     "order": null,
+     "stem": "lambertwm1.f64",
+     "points": 1058360,
+     "max": 6.659268850234477,
+     "worst": {
+      "err": 6.659268850234477,
+      "set": "R",
+      "input": "-0x1.15b5c9835c912p-2"
+     },
+     "bounded_points": 903069,
+     "max_bounded": 2.0661334952375725,
+     "ratio": 0.5165333738093931,
+     "over": 0,
+     "bound_units": null,
+     "low_group_max": null,
+     "near_branch_max": null,
+     "class": 1,
+     "contract": 0,
+     "contract_checked": 1,
+     "class_pairs": [
+      [
+       "B",
+       "nan -> finite (mismatch)",
+       1
+      ]
+     ],
+     "class_allowed": 1,
+     "class_contract": 1,
+     "class_kn": 0,
+     "class_rest": {},
+     "class_allowed_pairs": {}
+    }
+   ],
+   "status": "PASS",
+   "why": "class mismatches allowed by the documentation",
+   "max": 6.659268850234477,
+   "ratio": 0.5165333738093931,
+   "over": 0,
+   "class": 1,
+   "contract": 0
+  },
+  {
+   "function": "lambertwm1",
+   "type": "df64",
+   "orders": [
+    {
+     "order": null,
+     "stem": "lambertwm1.df64",
+     "points": 1064972,
+     "max": 4.7300131773457545,
+     "worst": {
+      "err": 4.7300131773457545,
+      "set": "W",
+      "input": "(-0x1.442680837429ep-2, 0x1.b790a24795bf3p-56)"
+     },
+     "bounded_points": 1064972,
+     "max_bounded": 4.7300131773457545,
+     "ratio": 0.058301913699816965,
+     "over": 0,
+     "bound_units": null,
+     "low_group_max": null,
+     "near_branch_max": null,
+     "class": 0,
+     "contract": 0,
+     "contract_checked": 0,
+     "class_pairs": [],
+     "class_allowed": 0,
+     "class_contract": 0,
+     "class_kn": 0,
+     "class_rest": {},
+     "class_allowed_pairs": {}
+    }
+   ],
+   "status": "PASS",
+   "why": "",
+   "max": 4.7300131773457545,
+   "ratio": 0.058301913699816965,
+   "over": 0,
+   "class": 0,
+   "contract": 0
+  }
+ ]
+}
