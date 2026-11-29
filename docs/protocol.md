@@ -156,6 +156,15 @@ raw little-endian `f64` files with a SHA-256 in the run manifest.
   the outputs of the timed loop are compared against the accuracy run's
   outputs bit for bit. A timed cell whose outputs differ is discarded and
   reported.
+- **Cell list of the first formal timing run (pre-run note, 2026-11-29).**
+  Decided by the user before any formal timing, from the dry-run cost
+  (`docs/worklog.md`, workstream H: 13.8 h per suite for every cell):
+  `kn`, `yn` and `expn` are timed at the orders
+  `{0, 1, 2, 5, 10, 31, 32, 100, 1000}`; throughput on every regime and the
+  `mixed` array, latency on the `mixed` array only; MPFR and Arb at 106 bits
+  are accuracy references only and are not timed. Bands with few R points
+  are timed on repeated inputs, with the band population reported. The
+  reported value is suite A's median; suite B is the A/A replicate.
 - **SciPy** is timed as one ufunc call over the array and reported in its own
   table, "Python ufunc, includes dispatch". Its rows are never placed next to
   per-call scalar timings.

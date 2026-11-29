@@ -1646,3 +1646,12 @@ Decisions and open points (for the user):
 5. *Reported value*: suite A's medians, with B as the replicate; pooling the two would be the
    alternative.
 6. *`--mem 2G`* per chunk: the dry run's peak with 6 workers was 0.8 GB, Julia's resident size 0.3 GB.
+
+## 2026-11-29: cell list of the first formal timing run (decided before any formal timing)
+
+The user chose, from workstream H's cost table: the nine orders {0, 1, 2, 5, 10, 31, 32, 100, 1000}
+for `kn`, `yn` and `expn`; latency on the `mixed` array only (throughput on every regime); `mpfr106`
+and `arb106` not timed (accuracy references only). Small bands are kept (no `--min-band-points`).
+Suite A's medians are reported, suite B is the A/A replicate. Recorded in `docs/protocol.md` §6 as a
+pre-run note before the plan was made. The §7 "same accuracy class" for follow-up candidates is still
+open and is defined before the timing tables are read as issue candidates.
