@@ -15,7 +15,9 @@ files whose `<arm>/<set>/<stem>` matches (for example one whose evaluation is in
 are listed in the manifest with the reason, and the scorer reports them as not provided.
 `--include PATTERN` (repeatable) runs only the files whose `<arm>/<set>/<stem>` matches one of the
 patterns (the others are neither run nor listed); `--manifest NAME` names the manifest file in the
-run directory (default `manifest.json`), so that a run directory can hold several invocations.
+run directory (default `manifest.json`), so that a run directory can hold several invocations;
+`--eval-dir NAME` the output directory (default `eval`); `--bin-dir ARM=DIR` runs an archived
+build of ARM (`DIR/ARM` and `DIR/build-info.json`), for example the previous pin's `specials`.
 
 `<run>/manifest.json` records the campaign commit, the measured pin, each arm's build-info,
 binary SHA-256 and `list`, the SHA-256 of `inputs/manifest.json` and `oracle/manifest.json`,
@@ -73,9 +75,9 @@ def jobs_for(arm: str, exe: Path, sets: list[str], inputs: Path) -> tuple[list[d
     return listed, jobs
 
 
-def run_job(j: dict, exe: Path, inputs: Path, run: Path, sample: int | None, timeout: float) -> dict:
+def run_job(j: dict, exe: Path, inputs: Path, run: Path, sample: int | None, timeout: float, eval_dir: str = "eval") -> dict:
     src = inputs / j["set"] / f"{j['stem']}.bin"
-    out = run / "eval" / j["arm"] / j["set"] / f"{j['stem']}.out"
+    out = run / eval_dir / j["arm"] / j["set"] / f"{j['stem']}.out"
     out.parent.mkdir(parents=True, exist_ok=True)
     if sample is not None and j["set"] == "R":
         words = 1 if j["type"] == "f64" else 2
@@ -127,6 +129,9 @@ def main() -> int:
     ap.add_argument("--include", action="append", default=[], metavar="PATTERN",
                     help="run only the files whose '<arm>/<set>/<stem>' matches one of these fnmatch patterns")
     ap.add_argument("--manifest", default="manifest.json", help="manifest file name in the run directory")
+    ap.add_argument("--bin-dir", action="append", default=[], metavar="ARM=DIR",
+                    help="take ARM's executable and build-info.json from DIR (an archived build) instead of arms/ARM/bin")
+    ap.add_argument("--eval-dir", default="eval", help="output directory name in the run directory")
     args = ap.parse_args()
 
     state = meta.git_state()
@@ -137,14 +142,19 @@ def main() -> int:
     run, inputs = Path(args.run), Path(args.inputs)
     sets = args.sets.split(",")
     arms, all_jobs = {}, []
+    bin_dirs = dict(x.split("=", 1) for x in args.bin_dir)
     for arm in args.arms.split(","):
         exe = ROOT / "arms" / arm / "bin" / arm
-        info = json.loads((ROOT / "arms" / arm / "build-info.json").read_text())
+        info_path = ROOT / "arms" / arm / "build-info.json"
+        if arm in bin_dirs:
+            exe = (ROOT / bin_dirs[arm] / arm).resolve()
+            info_path = exe.parent / "build-info.json"
+        info = json.loads(info_path.read_text())
         if info["campaign"]["dirty"] and not args.allow_dirty:
             sys.exit(f"{arm}: built from a dirty checkout; rebuild from the committed tree")
         listed, jobs = jobs_for(arm, exe, sets, inputs)
         probe = exe.with_name(exe.name + "-panic-probe")
-        arms[arm] = {"build_info": info, "binary": str(exe.relative_to(ROOT)), "binary_sha256": meta.sha256_file(exe),
+        arms[arm] = {"build_info": info, "binary": str(exe.relative_to(ROOT.resolve())), "binary_sha256": meta.sha256_file(exe),
                      "panic_probe_sha256": meta.sha256_file(probe) if probe.exists() else None, "list": listed}
         all_jobs += [(j, exe) for j in jobs]
     if args.include:
@@ -165,14 +175,14 @@ def main() -> int:
     all_jobs.sort(key=lambda je: (je[0]["set"] != "R", je[0]["type"] != "df64", -(je[0]["order"] or 0)))
     t0 = time.monotonic()
     with ThreadPoolExecutor(max_workers=args.jobs) as ex:
-        results = list(ex.map(lambda je: run_job(je[0], je[1], inputs, run, args.sample_points, args.timeout), all_jobs))
+        results = list(ex.map(lambda je: run_job(je[0], je[1], inputs, run, args.sample_points, args.timeout, args.eval_dir), all_jobs))
     wall = time.monotonic() - t0
     cpu = resource.getrusage(resource.RUSAGE_CHILDREN)
     cpu_s = cpu.ru_utime + cpu.ru_stime
     for r in results:
         r.pop("_cpu_s", None)
     failed = [r for r in results if r["exit"] != 0]
-    out_bytes = sum((run / "eval" / r["arm"] / r["set"] / f"{r['stem']}.out").stat().st_size for r in results if r["exit"] == 0)
+    out_bytes = sum((run / args.eval_dir / r["arm"] / r["set"] / f"{r['stem']}.out").stat().st_size for r in results if r["exit"] == 0)
     doc = {
         "protocol_version": meta.PROTOCOL_VERSION,
         "kind": "eval (accuracy only, no timing)" if args.sample_points is None else f"cost estimate, first {args.sample_points} points of each R file",
@@ -188,6 +198,8 @@ def main() -> int:
         "files_failed": len(failed),
         "files_skipped": skipped,
         "include": args.include,
+        "bin_dirs": bin_dirs,
+        "eval_dir": args.eval_dir,
         "output_bytes": out_bytes,
     }
     if args.sample_points is not None:

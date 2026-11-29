@@ -889,3 +889,32 @@ Decisions and open points (for the user):
    per-file cost does not matter at this run's size.
 10. *The General registry* in the depot is whatever Pkg fetched on 2026-11-28; it only resolves
     package locations, since every package is fixed by its Manifest tree hash.
+
+## 2026-11-29: workstream E, the fixed `specials` (pin c4f6c2e), switch points v2, and set W
+
+### Pre-run note: the definition of set W (written before the first W generation whose data is kept)
+
+Protocol §4 says only "for each arm, the 100 worst points of R ∪ B seed a deterministic local
+search over ±2^k ulp, k = 0..20; the search is part of the run and its budget is recorded". The
+reading used, implemented in `inputs/gen_w.py` (tested in `tests/test_gen_w.py`):
+
+- *Cells and seeds.* One cell per (arm, function, order, type) with an `eval` output on R or B.
+  Its seeds are the 100 points of R ∪ B with the largest error of §5's main column (f64: ulps;
+  Df64: units of 2^-106 over `|y| >= 2^-969`), among the points the scorer counts (oracle resolved
+  and finite, arm finite). Class mismatches are not seeds. Ties: R before B, then the lower index.
+- *Neighbourhood.* For each seed, 42 candidates, `s · 2^k` steps with `s = ±1`, `k = 0..20`. f64:
+  steps of the IEEE ordinal (as `nextafter`, across binades and zero; non-finite results dropped).
+  Df64: `x + s · 2^k · u` with `x = hi + lo` exact and `u = ulp(hi) · 2^-53`, the unit of the
+  106-bit significand, rounded to the nearest normalized double-double; so the Df64 search moves
+  the input by at most 2^-85 relative, in the low word.
+- *One round.* Every seed's neighbourhood is evaluated once; there is no re-centring on a worse
+  neighbour (a second round would need the oracle and every arm inside the loop).
+- *Budget.* At most 100 · 42 = 4,200 candidates per cell. W is one file per (function, order,
+  type): the union over the arms' cells in a fixed order (arms by name, seeds by rank, `k`, `s`),
+  without duplicates and without points already in R or B. Every arm that provides the function
+  is evaluated on the whole file. Same oracle rules as R and B (Ziv to 8192 bits, MPFR check).
+- *Cost rule.* Estimated first (from a generation whose data was deleted: 2,441,106 points over 136
+  files; at the R/B per-point oracle cost of each stem, about 550 CPU-s). If oracle plus eval
+  were to exceed about 2 h wall, the budget would shrink in this order: seeds per cell 100 → 50 →
+  25, then `k = 0..10`; an arm/file whose eval alone is infeasible is skipped with the reason, as
+  in R (mpfr106 `yn` n = 500, 1000).
