@@ -338,6 +338,7 @@ def main() -> int:
         r.update({"status": stt, "why": why, "max": mx, "ratio": ratio, "over": over, "class": cls, "contract": con})
         doc["rows"].append(r)
         unc = cls - sum(p["class_allowed"] for p in po)
+        text = text.replace("|", "\\|")
         L.append(f"| {name} | {typ} | {text} ({src}) | {fmt(mx)} | {fmt(ratio)} | {over} | {cls} ({unc}) | {con} of {chk} | {side} | "
                  f"**{stt}**{': ' + why if why else ''} |")
         if stt == "FAIL":
