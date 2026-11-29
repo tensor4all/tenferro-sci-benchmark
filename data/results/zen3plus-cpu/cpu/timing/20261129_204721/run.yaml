@@ -1,0 +1,44 @@
+schema_version: 1
+target_profile: zen3plus-cpu
+suite_id: cpu/timing
+timestamp: '2026-11-29T20:47:21Z'
+suite_file: benchmarks/cpu/timing.yaml
+protocol_version: 1
+kind: 'timing: formal run (protocol §6): the plan, the attempts, the analysis'
+status: result
+tenferro_sci_rs:
+  path: extern/tenferro-sci-rs
+  commit: b26ba7468d08fc84fbd57dc21106cfa7c1a983c6
+  dirty: false
+harness:
+  commit: 5c90a59a3aee7685030877d6f1b126c5a9411dd8
+  dirty: false
+host:
+  cpu: AMD Ryzen 9 6900HX with Radeon Graphics
+  platform: Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.35
+  logical_cpus: 16
+  smt_siblings:
+  - 0-1
+  - 2-3
+  - 4-5
+  - 6-7
+  - 8-9
+  - 10-11
+  - 12-13
+  - 14-15
+  l3_domains:
+  - 0-15
+  l3_size: 16384K
+eval_run: data/results/zen3plus-cpu/cpu/accuracy/20261129_142308
+plan: plan.json
+plan_sha256: 54d6b2a3d5555c82d2f29110cda389fd2c0f340b464cbbeadef1a4ec742c3afd
+estimate:
+  cells: 4460
+  chunks: 18
+  suite_h: 4.48
+  both_suites_h: 8.96
+isolation:
+  policy: docs/timing-policy.md
+  record: 'per attempt: suite-<S>/chunk-<KKK>/attempt-<N>/chunk.json `isolation` (the CPU, its SMT siblings,
+    the gate and its report if one was used, the self-check); a gate''s report in suite-<S>/reports/chunk-<KKK>.attempt-<N>.json'
+attempts: suite-A/, suite-B/ (committed; never overwritten)
