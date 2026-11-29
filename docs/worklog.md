@@ -1540,8 +1540,9 @@ Decisions and open points (for the user):
   (consecutive cells are different arms on the same array). Chunks of about 15 min estimated wall time,
   each one `ai-run measure --cpus 8` job (`commands` prints them, with `--mem 2G`, a label and the
   report path `<run>/suite-<S>/reports/chunk-<KKK>.attempt-<N>.json`). `run` refuses a formal run
-  outside `ai-run measure` on CPU 8 (`AI_RUN_MODE`, `AI_RUN_CPUS`), on a checkout other than the plan's
-  clean commit, or with a binary or array whose SHA-256 changed since the plan; it writes one JSON per
+  outside `ai-run measure` on CPU 8 (`AI_RUN_MODE`, `AI_RUN_CPUS`), on a dirty checkout or one whose
+  measured code (`CODE_PATHS`) differs from the plan's clean commit (3f5d257; later worklog or result
+  commits are fine), or with a binary or array whose SHA-256 changed since the plan; it writes one JSON per
   cell (the arm's JSON, wall time, check) and `chunk.json` (settings, report path, affinity, host,
   campaign state). An attempt directory is never overwritten: a rerun is attempt N + 1.
 - **Exceptions** (in the plan, each with its reason):
@@ -1580,7 +1581,7 @@ Decisions and open points (for the user):
   not applied, see below); discarded, failed and untimed cells; rejected attempts; warnings (Julia
   `compile_ns_timed` or `gc_ns_timed` non-zero, a repetition under 0.9 x `--min-rep-ms`).
 - **Tests** (`tests/test_timing_arrays.py`, `test_time_suite.py`, `test_analyze_timing.py`; root suite
-  **769 passed**, 728 before): the band rule (|x| bands, mirrored cuts, the expi sign cut, orders and
+  **770 passed**, 728 before): the band rule (|x| bands, mirrored cuts, the expi sign cut, orders and
   type, Df64 by `hi`), the draws (without replacement, equal use of a small band, one point, keyed
   determinism), band membership and R-subset on synthetic data and on six generated stems (array words
   = R at the indices, every point in its band, R population and distinct counts), regeneration of two
