@@ -1,11 +1,11 @@
 {
  "protocol_version": 1,
  "campaign": {
-  "commit": "9b3293da32b1ddb77907789eaae47963b1faf574",
+  "commit": "b974f344844a185d914c3017fcbd71392ef4f048",
   "dirty": false
  },
  "measured_pin": "b26ba7468d08fc84fbd57dc21106cfa7c1a983c6",
- "inputs_manifest_sha256": "22719f1b9a5da01b8cefb31dc4afd9d2b5ea7a4a980f85b83c3201d396ecf5f4",
+ "inputs_manifest_sha256": "5206f5df07ddf6adea19f594c622a863813aca8fe19ff60b6955f62253c5da70",
  "versions": {
   "python": "3.12.16",
   "python_flint": "0.9.0",
@@ -18,28 +18,28 @@
   "pyyaml": "6.0.4",
   "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.35"
  },
- "cpu_arb_s": 14452.5,
+ "cpu_arb_s": 14452.6,
  "cpu_mpfr_s": 5118.4,
- "points": 145102280,
+ "points": 145106354,
  "unresolved": 0,
  "mpfr_compared": 48524450,
  "mpfr_disagree": 0,
  "last_run": {
   "campaign": {
-   "commit": "9b3293da32b1ddb77907789eaae47963b1faf574",
+   "commit": "b974f344844a185d914c3017fcbd71392ef4f048",
    "dirty": false
   },
   "workers": 6,
-  "wall_s": 0.0,
-  "cpu_arb_s": 0,
-  "cpu_mpfr_s": 0,
-  "children_maxrss_mb": 50.3,
-  "points": 0,
+  "wall_s": 0.4,
+  "cpu_arb_s": 0.8,
+  "cpu_mpfr_s": 0.1,
+  "children_maxrss_mb": 50.6,
+  "points": 20874,
   "unresolved": 0,
   "mpfr_compared": 0,
   "mpfr_disagree": 0,
-  "files_computed": 0,
-  "files_reused": 408
+  "files_computed": 2,
+  "files_reused": 406
  },
  "previous_runs": [
   {
@@ -266,6 +266,50 @@
      "check_mismatch": 0,
      "note": "points = computed + checked (the check recomputes reused points); this run's cpu_arb_s, cpu_mpfr_s and mpfr_compared cover both; the per-file t_*_s and mpfr_compared are over the whole file (the reused records keep their old costs), t_*_s_run and mpfr_compared_run this run's"
     }
+   }
+  },
+  {
+   "protocol_version": 1,
+   "campaign": {
+    "commit": "9b3293da32b1ddb77907789eaae47963b1faf574",
+    "dirty": false
+   },
+   "measured_pin": "b26ba7468d08fc84fbd57dc21106cfa7c1a983c6",
+   "inputs_manifest_sha256": "22719f1b9a5da01b8cefb31dc4afd9d2b5ea7a4a980f85b83c3201d396ecf5f4",
+   "versions": {
+    "python": "3.12.16",
+    "python_flint": "0.9.0",
+    "flint": "3.6.0",
+    "gmpy2": "2.3.2",
+    "mpfr": "MPFR 4.2.2",
+    "gmp": "GMP 6.3.0",
+    "numpy": "2.5.5",
+    "mpmath": "1.4.1",
+    "pyyaml": "6.0.4",
+    "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.35"
+   },
+   "cpu_arb_s": 14452.5,
+   "cpu_mpfr_s": 5118.4,
+   "points": 145102280,
+   "unresolved": 0,
+   "mpfr_compared": 48524450,
+   "mpfr_disagree": 0,
+   "last_run": {
+    "campaign": {
+     "commit": "9b3293da32b1ddb77907789eaae47963b1faf574",
+     "dirty": false
+    },
+    "workers": 6,
+    "wall_s": 0.0,
+    "cpu_arb_s": 0,
+    "cpu_mpfr_s": 0,
+    "children_maxrss_mb": 50.3,
+    "points": 0,
+    "unresolved": 0,
+    "mpfr_compared": 0,
+    "mpfr_disagree": 0,
+    "files_computed": 0,
+    "files_reused": 408
    }
   }
  ],
@@ -14931,34 +14975,34 @@
    "reused": true
   },
   {
-   "count": 8400,
-   "finite": 8400,
+   "count": 12432,
+   "finite": 12432,
    "special_or_outside_domain": 0,
    "unresolved": 0,
    "unresolved_f64": 0,
    "unresolved_dd": 0,
    "precision_histogram": {
-    "256": 8400
+    "256": 12432
    },
    "kappa": 0,
    "mpfr_compared": 0,
    "mpfr_agree": 0,
    "mpfr_disagree": 0,
    "mpfr_by_method": {},
-   "t_arb_s": 0.305,
-   "t_mpfr_s": 0.06,
-   "t_arb_max_ms": 0.17,
-   "t_mpfr_max_ms": 0.04,
+   "t_arb_s": 0.453,
+   "t_mpfr_s": 0.086,
+   "t_arb_max_ms": 0.59,
+   "t_mpfr_max_ms": 0.06,
    "set": "W",
    "function": "si",
    "order": null,
    "type": "df64",
    "input": "inputs/data/W/si.df64.bin",
-   "input_count": 8400,
+   "input_count": 12432,
    "output": "oracle/data/W/si.df64.npy",
-   "sha256": "1877a4c2cec91325bfc1ae7e3955bd4a242e7ad813d9b3bfaca284228cf72f7f",
-   "input_sha256": "e410d3150dab4ab147cb90c2d2ce016839f37dd6753f10efd7a21e28935c0080",
-   "reused": true
+   "sha256": "7b70180e705d3bd16551d6d611cb86b74f34debe157c7cbc5597478451b7f164",
+   "input_sha256": "91cdcaf530340565d72015f1a651a4b60691542a82dee023cc6cbcbf9491d60c",
+   "reused": false
   },
   {
    "count": 12622,
@@ -14991,34 +15035,34 @@
    "reused": true
   },
   {
-   "count": 8400,
-   "finite": 8400,
+   "count": 8442,
+   "finite": 8442,
    "special_or_outside_domain": 0,
    "unresolved": 0,
    "unresolved_f64": 0,
    "unresolved_dd": 0,
    "precision_histogram": {
-    "256": 8400
+    "256": 8442
    },
-   "kappa": 8400,
+   "kappa": 8442,
    "mpfr_compared": 0,
    "mpfr_agree": 0,
    "mpfr_disagree": 0,
    "mpfr_by_method": {},
-   "t_arb_s": 0.374,
-   "t_mpfr_s": 0.069,
-   "t_arb_max_ms": 0.21,
-   "t_mpfr_max_ms": 0.09,
+   "t_arb_s": 0.32,
+   "t_mpfr_s": 0.059,
+   "t_arb_max_ms": 0.2,
+   "t_mpfr_max_ms": 0.07,
    "set": "W",
    "function": "ci",
    "order": null,
    "type": "df64",
    "input": "inputs/data/W/ci.df64.bin",
-   "input_count": 8400,
+   "input_count": 8442,
    "output": "oracle/data/W/ci.df64.npy",
-   "sha256": "680d2fc11b3e19e3052d9e3a3d6e8d1f9a6b7603f49b79a405c93192e97ea349",
-   "input_sha256": "5853329a1ab120aff64847c811b2cd54a4cda029918f9d70dd5a79221ac853b1",
-   "reused": true
+   "sha256": "10657d43c6bf93e03710d04747e492e6261ae7da0810e7f6e5460731f5f0bd76",
+   "input_sha256": "d89f7fbba9ea682f94d634f70f105e93caf6dfad549e8728c97fb5088d8f037f",
+   "reused": false
   },
   {
    "count": 12341,
