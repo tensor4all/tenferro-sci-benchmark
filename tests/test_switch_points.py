@@ -3,6 +3,7 @@ comparison the entry names, and every value is the f64 of its literal. The sourc
 `git show <pin>:<file>` from the checkout in $SPECIALS_CHECKOUT (default: the integration
 worktree), so the working tree's state does not matter."""
 
+import math
 import os
 import subprocess
 from pathlib import Path
@@ -59,6 +60,8 @@ def test_entry_is_at_its_source_line(entry):
 LITERAL_NAMES = {
     "f64::EPSILON = 2^-52": 2.0**-52,
     "TWO_POW_50 = 2^50": 2.0**50,
+    "2^-1021": 2.0**-1021,
+    "2^-1000": 2.0**-1000,
 }
 
 
@@ -81,3 +84,29 @@ def test_counts_per_function():
 
     names = {e["function"] for e in DOC["entries"]}
     assert names == set(FUNCS)
+
+
+def test_derived_f64_values_recompute():
+    """The binary64 derived points of version 2 (inputs/derive_switch_points.py) equal the YAML.
+    The Arb ones (kn rescaling) are not recomputed here (bisection with Arb at K_1000)."""
+    import sys
+
+    sys.path.insert(0, str(ROOT / "inputs"))
+    import derive_switch_points as d
+
+    def values(fn, file_suffix, line, orders=None):
+        return [
+            float.fromhex(e["value"])
+            for e in DOC["entries"]
+            if e["function"] == fn and e["file"].endswith(file_suffix) and e["line"] == line
+            and (orders is None or e.get("orders") == orders)
+        ]
+
+    assert values("y1", "xsf/j1.rs", 143) == [d.y1_inv_overflow()]
+    fix = d.lambertw_branch_fix()
+    assert values("lambertw0", "xsf/lambertw.rs", 56) == [fix["lambertw0"]]
+    assert values("lambertwm1", "xsf/lambertw.rs", 56) == [fix["lambertwm1"]]
+    for n, line in ((2, 96), (3, 96), (5, 103), (10, 103), (20, 103), (31, 103)):
+        assert values("kn", "xsf/kn.rs", line, [n]) == [d.kn_series_guard(n)], n
+        x = d.kn_series_guard(n)
+        assert d.kn_series_guard_fires(n, x) and not d.kn_series_guard_fires(n, math.nextafter(x, 3.0))
