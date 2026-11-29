@@ -173,8 +173,8 @@ def df64_points(a, rec, x, name, order):
         y = np.abs(rec["rn"][main])
         c = yn_df64_units(order)
         with np.errstate(over="ignore", divide="ignore"):
-            low = np.sqrt(2.0 / (np.pi * xh[main]))
-        allow = c * np.maximum(1.0, low / y)
+            lower = np.sqrt(2.0 / np.pi) / np.sqrt(xh[main])  # pi x overflows above f64::MAX / pi
+        allow = c * np.maximum(1.0, lower / y)
         for i in np.nonzero(e > allow)[0]:
             m = yn_modulus_arb(order, float(xh[main][i]), float(xl[main][i]), float(rec["rn"][main][i]))
             allow[i] = c * max(1.0, m / float(y[i]))
@@ -479,7 +479,7 @@ def class_points(a, rec, x, typ: str, name: str, n, rules, xsf_out=None) -> tupl
             if abs(n) <= 1:
                 lim = 2e-29 * np.abs(rec["rn"]) + j_abs(xh)
             else:
-                lim = yn_df64_units(n) / U106 * np.maximum(np.abs(rec["rn"]), np.sqrt(2.0 / (np.pi * xh)))
+                lim = yn_df64_units(n) / U106 * np.maximum(np.abs(rec["rn"]), np.sqrt(2.0 / np.pi) / np.sqrt(xh))
             m = (oc == CLS_FINITE) & ((ac == scoring.CLS_POS_ZERO) | (ac == scoring.CLS_NEG_ZERO)) & (np.abs(rec["rn"]) <= lim)
         allowed |= m
         why[m] = "zero within the documented absolute error"
