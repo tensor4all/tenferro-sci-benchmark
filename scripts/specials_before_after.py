@@ -63,7 +63,7 @@ def _kn_switches() -> tuple[dict, dict]:
     doc = yaml.safe_load((ROOT / "inputs" / "switch_points.yaml").read_text())
     guard, rescale = {}, {}
     for e in doc["entries"]:
-        if e["function"] == "kn" and e["type"] == "f64" and e["kind"] == "derived":
+        if e["function"] == "kn" and e["type"] == "f64" and e["kind"] == "derived" and e["file"].endswith("xsf/kn.rs"):
             (rescale if e["line"] == 168 else guard)[e["orders"][0]] = float.fromhex(e["value"])
     return guard, rescale
 
