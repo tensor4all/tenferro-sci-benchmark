@@ -1,5 +1,10 @@
 # Algorithm switch points of `specials` (tenferro-sci-rs) at the pinned commit, for set B
-# (version 3: re-located at d34c317 by scripts/relocate_switch_points.py, with the switch points of
+# (version 3, its lines re-located from d34c317 to b26ba74 by scripts/relocate_switch_points.py:
+# 72 entries moved in generic/bessel.rs and generic/expint.rs, none in a changed block; the fixes
+# d34c317..b26ba74 add no switch point (signed zeros at x == 0, and the Df64 sici continued
+# fraction evaluated backward with 2N + 10 terms, N counted by Lentz's test), so the values and
+# set B are unchanged.
+# Version 3 was re-located at d34c317 by scripts/relocate_switch_points.py, with the switch points of
 # the fixes c4f6c2e..d34c317 added at the end and the eight Df64 `ln_half` entries rewritten for
 # the new exactness test; version 2, at c4f6c2e, is this file at campaign commit c6a6284, and
 # version 1 at d072559).
@@ -38,7 +43,7 @@
 # exact f64 (hex) and `decimal` its shortest repr; `mirror: true` puts the point at -value too
 # (the comparison is on |x|). `orders` restricts a two-argument function's orders. `via` names
 # the callee whose comparison it is. Every B file uses the points of both code paths.
-pinned_commit: d34c3173923df53d115118290fc74cd097905874
+pinned_commit: b26ba7468d08fc84fbd57dc21106cfa7c1a983c6
 source: crates/specials/src
 entries:
   - function: j0
@@ -1128,7 +1133,7 @@ entries:
     compare: hi
     kind: branch
     file: crates/specials/src/generic/bessel.rs
-    line: 420
+    line: 422
   - function: j0
     type: df64
     expr: "af <= ASYMPTOTIC"
@@ -1139,7 +1144,7 @@ entries:
     compare: hi
     kind: branch
     file: crates/specials/src/generic/bessel.rs
-    line: 422
+    line: 424
   - function: j1
     type: df64
     expr: "af <= SERIES_JY (af = |x| hi word)"
@@ -1150,7 +1155,7 @@ entries:
     compare: hi
     kind: branch
     file: crates/specials/src/generic/bessel.rs
-    line: 436
+    line: 438
   - function: j1
     type: df64
     expr: "af <= ASYMPTOTIC"
@@ -1161,29 +1166,29 @@ entries:
     compare: hi
     kind: branch
     file: crates/specials/src/generic/bessel.rs
-    line: 438
+    line: 440
   - function: y0
     type: df64
     expr: "xf <= SERIES_JY"
     threshold: "SERIES_JY = 2.0"
     value: "0x1.0000000000000p+1"
     decimal: "2.0"
-    mirror: false
-    compare: hi
-    kind: branch
-    file: crates/specials/src/generic/bessel.rs
-    line: 459
-  - function: y0
-    type: df64
-    expr: "xf <= ASYMPTOTIC"
-    threshold: "ASYMPTOTIC = 40.0"
-    value: "0x1.4000000000000p+5"
-    decimal: "40.0"
     mirror: false
     compare: hi
     kind: branch
     file: crates/specials/src/generic/bessel.rs
     line: 461
+  - function: y0
+    type: df64
+    expr: "xf <= ASYMPTOTIC"
+    threshold: "ASYMPTOTIC = 40.0"
+    value: "0x1.4000000000000p+5"
+    decimal: "40.0"
+    mirror: false
+    compare: hi
+    kind: branch
+    file: crates/specials/src/generic/bessel.rs
+    line: 463
   - function: y1
     type: df64
     expr: "xf <= SERIES_JY"
@@ -1194,7 +1199,7 @@ entries:
     compare: hi
     kind: branch
     file: crates/specials/src/generic/bessel.rs
-    line: 477
+    line: 479
   - function: y1
     type: df64
     expr: "xf <= ASYMPTOTIC"
@@ -1205,7 +1210,7 @@ entries:
     compare: hi
     kind: branch
     file: crates/specials/src/generic/bessel.rs
-    line: 479
+    line: 481
   - function: i0
     type: df64
     expr: "xf <= ASYMPTOTIC in i_plain (x = |x|)"
@@ -1217,7 +1222,7 @@ entries:
     kind: branch
     via: "i_plain"
     file: crates/specials/src/generic/bessel.rs
-    line: 324
+    line: 326
   - function: i0
     type: df64
     expr: "xf > I_OVERFLOW in i_plain (result inf)"
@@ -1229,7 +1234,7 @@ entries:
     kind: special-return
     via: "i_plain"
     file: crates/specials/src/generic/bessel.rs
-    line: 331
+    line: 333
   - function: i1
     type: df64
     expr: "xf <= ASYMPTOTIC in i_plain (x = |x|)"
@@ -1241,7 +1246,7 @@ entries:
     kind: branch
     via: "i_plain"
     file: crates/specials/src/generic/bessel.rs
-    line: 324
+    line: 326
   - function: i1
     type: df64
     expr: "xf > I_OVERFLOW in i_plain (result inf)"
@@ -1253,7 +1258,7 @@ entries:
     kind: special-return
     via: "i_plain"
     file: crates/specials/src/generic/bessel.rs
-    line: 331
+    line: 333
   - function: i0e
     type: df64
     expr: "x.approx_f64() <= ASYMPTOTIC in i_scaled (x = |x|)"
@@ -1265,7 +1270,7 @@ entries:
     kind: branch
     via: "i_scaled"
     file: crates/specials/src/generic/bessel.rs
-    line: 306
+    line: 308
   - function: i1e
     type: df64
     expr: "x.approx_f64() <= ASYMPTOTIC in i_scaled (x = |x|)"
@@ -1277,7 +1282,7 @@ entries:
     kind: branch
     via: "i_scaled"
     file: crates/specials/src/generic/bessel.rs
-    line: 306
+    line: 308
   - function: k0
     type: df64
     expr: "xf <= SERIES_K in k_scaled"
@@ -1289,7 +1294,7 @@ entries:
     kind: branch
     via: "k_scaled"
     file: crates/specials/src/generic/bessel.rs
-    line: 341
+    line: 343
   - function: k0
     type: df64
     expr: "xf <= ASYMPTOTIC in k_scaled"
@@ -1301,7 +1306,7 @@ entries:
     kind: branch
     via: "k_scaled"
     file: crates/specials/src/generic/bessel.rs
-    line: 358
+    line: 360
   - function: k1
     type: df64
     expr: "xf <= SERIES_K in k_scaled"
@@ -1313,7 +1318,7 @@ entries:
     kind: branch
     via: "k_scaled"
     file: crates/specials/src/generic/bessel.rs
-    line: 341
+    line: 343
   - function: k1
     type: df64
     expr: "xf <= ASYMPTOTIC in k_scaled"
@@ -1325,7 +1330,7 @@ entries:
     kind: branch
     via: "k_scaled"
     file: crates/specials/src/generic/bessel.rs
-    line: 358
+    line: 360
   - function: k0e
     type: df64
     expr: "xf <= SERIES_K in k_scaled"
@@ -1337,7 +1342,7 @@ entries:
     kind: branch
     via: "k_scaled"
     file: crates/specials/src/generic/bessel.rs
-    line: 341
+    line: 343
   - function: k0e
     type: df64
     expr: "xf <= ASYMPTOTIC in k_scaled"
@@ -1349,7 +1354,7 @@ entries:
     kind: branch
     via: "k_scaled"
     file: crates/specials/src/generic/bessel.rs
-    line: 358
+    line: 360
   - function: k1e
     type: df64
     expr: "xf <= SERIES_K in k_scaled"
@@ -1361,7 +1366,7 @@ entries:
     kind: branch
     via: "k_scaled"
     file: crates/specials/src/generic/bessel.rs
-    line: 341
+    line: 343
   - function: k1e
     type: df64
     expr: "xf <= ASYMPTOTIC in k_scaled"
@@ -1373,7 +1378,7 @@ entries:
     kind: branch
     via: "k_scaled"
     file: crates/specials/src/generic/bessel.rs
-    line: 358
+    line: 360
   - function: kn
     type: df64
     expr: "xf <= SERIES_K in k_scaled"
@@ -1385,7 +1390,7 @@ entries:
     kind: branch
     via: "k_scaled"
     file: crates/specials/src/generic/bessel.rs
-    line: 341
+    line: 343
   - function: kn
     type: df64
     expr: "xf <= ASYMPTOTIC in k_scaled"
@@ -1397,7 +1402,7 @@ entries:
     kind: branch
     via: "k_scaled"
     file: crates/specials/src/generic/bessel.rs
-    line: 358
+    line: 360
   - function: k0
     type: df64
     expr: "x.approx_f64() > K_UNDERFLOW in k_unscale (result 0)"
@@ -1409,7 +1414,7 @@ entries:
     kind: special-return
     via: "k_unscale"
     file: crates/specials/src/generic/bessel.rs
-    line: 405
+    line: 407
   - function: k1
     type: df64
     expr: "x.approx_f64() > K_UNDERFLOW in k_unscale (result 0)"
@@ -1421,7 +1426,7 @@ entries:
     kind: special-return
     via: "k_unscale"
     file: crates/specials/src/generic/bessel.rs
-    line: 405
+    line: 407
   - function: kn
     type: df64
     expr: "x.approx_f64() > K_UNDERFLOW in k_unscale (result 0)"
@@ -1433,7 +1438,7 @@ entries:
     kind: special-return
     via: "k_unscale"
     file: crates/specials/src/generic/bessel.rs
-    line: 405
+    line: 407
   - function: yn
     type: df64
     expr: "xf <= SERIES_JY in y0 and y1 (recurrence seeds)"
@@ -1445,7 +1450,7 @@ entries:
     kind: branch
     via: "y0, y1 (also line 546)"
     file: crates/specials/src/generic/bessel.rs
-    line: 459
+    line: 461
   - function: yn
     type: df64
     expr: "xf <= ASYMPTOTIC in y0 and y1"
@@ -1457,7 +1462,7 @@ entries:
     kind: branch
     via: "y0, y1 (also line 548)"
     file: crates/specials/src/generic/bessel.rs
-    line: 461
+    line: 463
   - function: exp1
     type: df64
     expr: "x <= T::one() (series below, continued fraction above)"
@@ -1679,7 +1684,7 @@ entries:
     compare: hi
     kind: branch
     file: crates/specials/src/generic/expint.rs
-    line: 376
+    line: 391
   - function: si
     type: df64
     expr: "x.approx_f64() >= 80.0 in aux_fg (asymptotic above, continued fraction below)"
@@ -1714,7 +1719,7 @@ entries:
     compare: hi
     kind: branch
     file: crates/specials/src/generic/expint.rs
-    line: 376
+    line: 391
   - function: ci
     type: df64
     expr: "x.approx_f64() >= 80.0 in aux_fg (asymptotic above, continued fraction below)"
@@ -1749,7 +1754,7 @@ entries:
     compare: hi
     kind: branch
     file: crates/specials/src/generic/expint.rs
-    line: 414
+    line: 430
   - function: shi
     type: df64
     expr: "xf <= 80.0 in expi"
@@ -1798,7 +1803,7 @@ entries:
     compare: hi
     kind: branch
     file: crates/specials/src/generic/expint.rs
-    line: 414
+    line: 430
   - function: chi
     type: df64
     expr: "xf <= 80.0 in expi"
@@ -2429,7 +2434,7 @@ entries:
     via: "ln_half"
     lo_words: ["0x0.0000000000001p-1022", "-0x0.0000000000001p-1022"]
     file: crates/specials/src/generic/bessel.rs
-    line: 97
+    line: 99
     note: "version 3: d34c317 tests the halving itself instead of x < 2^-1021 (the version-2 entry,\
   \ bessel.rs:89 at c4f6c2e); the hi-word points are the same, and lo_words adds the normalized\
   \ pair (2^-1021, 2^-1074), whose odd low word alone makes the half inexact"
@@ -2445,7 +2450,7 @@ entries:
     via: "ln_half"
     lo_words: ["0x0.0000000000001p-1022", "-0x0.0000000000001p-1022"]
     file: crates/specials/src/generic/bessel.rs
-    line: 97
+    line: 99
     note: "version 3: d34c317 tests the halving itself instead of x < 2^-1021 (the version-2 entry,\
   \ bessel.rs:89 at c4f6c2e); the hi-word points are the same, and lo_words adds the normalized\
   \ pair (2^-1021, 2^-1074), whose odd low word alone makes the half inexact"
@@ -2461,7 +2466,7 @@ entries:
     via: "ln_half"
     lo_words: ["0x0.0000000000001p-1022", "-0x0.0000000000001p-1022"]
     file: crates/specials/src/generic/bessel.rs
-    line: 97
+    line: 99
     note: "version 3: d34c317 tests the halving itself instead of x < 2^-1021 (the version-2 entry,\
   \ bessel.rs:89 at c4f6c2e); the hi-word points are the same, and lo_words adds the normalized\
   \ pair (2^-1021, 2^-1074), whose odd low word alone makes the half inexact"
@@ -2477,7 +2482,7 @@ entries:
     via: "ln_half"
     lo_words: ["0x0.0000000000001p-1022", "-0x0.0000000000001p-1022"]
     file: crates/specials/src/generic/bessel.rs
-    line: 97
+    line: 99
     note: "version 3: d34c317 tests the halving itself instead of x < 2^-1021 (the version-2 entry,\
   \ bessel.rs:89 at c4f6c2e); the hi-word points are the same, and lo_words adds the normalized\
   \ pair (2^-1021, 2^-1074), whose odd low word alone makes the half inexact"
@@ -2493,7 +2498,7 @@ entries:
     via: "ln_half"
     lo_words: ["0x0.0000000000001p-1022", "-0x0.0000000000001p-1022"]
     file: crates/specials/src/generic/bessel.rs
-    line: 97
+    line: 99
     note: "version 3: d34c317 tests the halving itself instead of x < 2^-1021 (the version-2 entry,\
   \ bessel.rs:89 at c4f6c2e); the hi-word points are the same, and lo_words adds the normalized\
   \ pair (2^-1021, 2^-1074), whose odd low word alone makes the half inexact"
@@ -2509,7 +2514,7 @@ entries:
     via: "ln_half"
     lo_words: ["0x0.0000000000001p-1022", "-0x0.0000000000001p-1022"]
     file: crates/specials/src/generic/bessel.rs
-    line: 97
+    line: 99
     note: "version 3: d34c317 tests the halving itself instead of x < 2^-1021 (the version-2 entry,\
   \ bessel.rs:89 at c4f6c2e); the hi-word points are the same, and lo_words adds the normalized\
   \ pair (2^-1021, 2^-1074), whose odd low word alone makes the half inexact"
@@ -2525,7 +2530,7 @@ entries:
     via: "ln_half"
     lo_words: ["0x0.0000000000001p-1022", "-0x0.0000000000001p-1022"]
     file: crates/specials/src/generic/bessel.rs
-    line: 97
+    line: 99
     note: "version 3: d34c317 tests the halving itself instead of x < 2^-1021 (the version-2 entry,\
   \ bessel.rs:89 at c4f6c2e); the hi-word points are the same, and lo_words adds the normalized\
   \ pair (2^-1021, 2^-1074), whose odd low word alone makes the half inexact"
@@ -2541,7 +2546,7 @@ entries:
     via: "ln_half"
     lo_words: ["0x0.0000000000001p-1022", "-0x0.0000000000001p-1022"]
     file: crates/specials/src/generic/bessel.rs
-    line: 97
+    line: 99
     note: "version 3: d34c317 tests the halving itself instead of x < 2^-1021 (the version-2 entry,\
   \ bessel.rs:89 at c4f6c2e); the hi-word points are the same, and lo_words adds the normalized\
   \ pair (2^-1021, 2^-1074), whose odd low word alone makes the half inexact"
@@ -2641,7 +2646,7 @@ entries:
     kind: branch
     orders: [1, 2, 3, 5, 10, 20, 31, 32, 50, 51, 100, 200, 500, 1000]
     file: crates/specials/src/generic/bessel.rs
-    line: 601
+    line: 603
   - function: kn
     type: df64
     expr: "!next.is_finite() in kn (rescale by 2^-512 below)"
@@ -2653,7 +2658,7 @@ entries:
     kind: derived
     orders: [2]
     file: crates/specials/src/generic/bessel.rs
-    line: 585
+    line: 587
     note: "where exp(x) K_n(x) crosses 2^1024 - 2^970 (Arb bisection, inputs/derive_switch_points.py):\
   \ the scaled recurrence rescales by 2^-512 below; exact-arithmetic location"
   - function: kn
@@ -2667,7 +2672,7 @@ entries:
     kind: derived
     orders: [3]
     file: crates/specials/src/generic/bessel.rs
-    line: 585
+    line: 587
     note: "where exp(x) K_n(x) crosses 2^1024 - 2^970 (Arb bisection, inputs/derive_switch_points.py):\
   \ the scaled recurrence rescales by 2^-512 below; exact-arithmetic location"
   - function: kn
@@ -2681,7 +2686,7 @@ entries:
     kind: derived
     orders: [5]
     file: crates/specials/src/generic/bessel.rs
-    line: 585
+    line: 587
     note: "where exp(x) K_n(x) crosses 2^1024 - 2^970 (Arb bisection, inputs/derive_switch_points.py):\
   \ the scaled recurrence rescales by 2^-512 below; exact-arithmetic location"
   - function: kn
@@ -2695,7 +2700,7 @@ entries:
     kind: derived
     orders: [10]
     file: crates/specials/src/generic/bessel.rs
-    line: 585
+    line: 587
     note: "where exp(x) K_n(x) crosses 2^1024 - 2^970 (Arb bisection, inputs/derive_switch_points.py):\
   \ the scaled recurrence rescales by 2^-512 below; exact-arithmetic location"
   - function: kn
@@ -2709,7 +2714,7 @@ entries:
     kind: derived
     orders: [20]
     file: crates/specials/src/generic/bessel.rs
-    line: 585
+    line: 587
     note: "where exp(x) K_n(x) crosses 2^1024 - 2^970 (Arb bisection, inputs/derive_switch_points.py):\
   \ the scaled recurrence rescales by 2^-512 below; exact-arithmetic location"
   - function: kn
@@ -2723,7 +2728,7 @@ entries:
     kind: derived
     orders: [31]
     file: crates/specials/src/generic/bessel.rs
-    line: 585
+    line: 587
     note: "where exp(x) K_n(x) crosses 2^1024 - 2^970 (Arb bisection, inputs/derive_switch_points.py):\
   \ the scaled recurrence rescales by 2^-512 below; exact-arithmetic location"
   - function: kn
@@ -2737,7 +2742,7 @@ entries:
     kind: derived
     orders: [32]
     file: crates/specials/src/generic/bessel.rs
-    line: 585
+    line: 587
     note: "where exp(x) K_n(x) crosses 2^1024 - 2^970 (Arb bisection, inputs/derive_switch_points.py):\
   \ the scaled recurrence rescales by 2^-512 below; exact-arithmetic location"
   - function: kn
@@ -2751,7 +2756,7 @@ entries:
     kind: derived
     orders: [50]
     file: crates/specials/src/generic/bessel.rs
-    line: 585
+    line: 587
     note: "where exp(x) K_n(x) crosses 2^1024 - 2^970 (Arb bisection, inputs/derive_switch_points.py):\
   \ the scaled recurrence rescales by 2^-512 below; exact-arithmetic location"
   - function: kn
@@ -2765,7 +2770,7 @@ entries:
     kind: derived
     orders: [51]
     file: crates/specials/src/generic/bessel.rs
-    line: 585
+    line: 587
     note: "where exp(x) K_n(x) crosses 2^1024 - 2^970 (Arb bisection, inputs/derive_switch_points.py):\
   \ the scaled recurrence rescales by 2^-512 below; exact-arithmetic location"
   - function: kn
@@ -2779,7 +2784,7 @@ entries:
     kind: derived
     orders: [100]
     file: crates/specials/src/generic/bessel.rs
-    line: 585
+    line: 587
     note: "where exp(x) K_n(x) crosses 2^1024 - 2^970 (Arb bisection, inputs/derive_switch_points.py):\
   \ the scaled recurrence rescales by 2^-512 below; exact-arithmetic location"
   - function: kn
@@ -2793,7 +2798,7 @@ entries:
     kind: derived
     orders: [200]
     file: crates/specials/src/generic/bessel.rs
-    line: 585
+    line: 587
     note: "where exp(x) K_n(x) crosses 2^1024 - 2^970 (Arb bisection, inputs/derive_switch_points.py):\
   \ the scaled recurrence rescales by 2^-512 below; exact-arithmetic location"
   - function: kn
@@ -2807,7 +2812,7 @@ entries:
     kind: derived
     orders: [500]
     file: crates/specials/src/generic/bessel.rs
-    line: 585
+    line: 587
     note: "where exp(x) K_n(x) crosses 2^1024 - 2^970 (Arb bisection, inputs/derive_switch_points.py):\
   \ the scaled recurrence rescales by 2^-512 below; exact-arithmetic location"
   - function: kn
@@ -2821,7 +2826,7 @@ entries:
     kind: derived
     orders: [1000]
     file: crates/specials/src/generic/bessel.rs
-    line: 585
+    line: 587
     note: "where exp(x) K_n(x) crosses 2^1024 - 2^970 (Arb bisection, inputs/derive_switch_points.py):\
   \ the scaled recurrence rescales by 2^-512 below; exact-arithmetic location"
   - function: exprel
@@ -2870,7 +2875,7 @@ entries:
     compare: hi
     kind: branch
     file: crates/specials/src/generic/expint.rs
-    line: 436
+    line: 452
   - function: shi
     type: df64
     expr: "ax.approx_f64() > 718.0 (result inf)"
@@ -2881,7 +2886,7 @@ entries:
     compare: hi
     kind: special-return
     file: crates/specials/src/generic/expint.rs
-    line: 444
+    line: 460
   - function: chi
     type: df64
     expr: "ax.approx_f64() <= 716.0 (Ei(x)/2 below, ei_asymptotic(x, 1/2) above)"
@@ -2892,7 +2897,7 @@ entries:
     compare: hi
     kind: branch
     file: crates/specials/src/generic/expint.rs
-    line: 436
+    line: 452
   - function: chi
     type: df64
     expr: "ax.approx_f64() > 718.0 (result inf)"
@@ -2903,7 +2908,7 @@ entries:
     compare: hi
     kind: special-return
     file: crates/specials/src/generic/expint.rs
-    line: 444
+    line: 460
   - function: yn
     type: f64
     expr: "an.is_infinite() (the step r * anm1 / x - anm2 overflows: repeated on the values scaled by 2^-64)"
@@ -3084,7 +3089,7 @@ entries:
     kind: derived
     orders: [2]
     file: crates/specials/src/generic/bessel.rs
-    line: 678
+    line: 680
     note: "the largest x at which the last step's product overflows, in exact arithmetic (Arb bisection, inputs/derive_switch_points.py); the rescaled step runs at and below it, -inf where Y_n itself overflows (and where 2/x overflows, x < 2^-1023)"
   - function: yn
     type: df64
@@ -3097,7 +3102,7 @@ entries:
     kind: derived
     orders: [3]
     file: crates/specials/src/generic/bessel.rs
-    line: 678
+    line: 680
     note: "the largest x at which the last step's product overflows, in exact arithmetic (Arb bisection, inputs/derive_switch_points.py); the rescaled step runs at and below it, -inf where Y_n itself overflows (and where 2/x overflows, x < 2^-1023)"
   - function: yn
     type: df64
@@ -3110,7 +3115,7 @@ entries:
     kind: derived
     orders: [5]
     file: crates/specials/src/generic/bessel.rs
-    line: 678
+    line: 680
     note: "the largest x at which the last step's product overflows, in exact arithmetic (Arb bisection, inputs/derive_switch_points.py); the rescaled step runs at and below it, -inf where Y_n itself overflows (and where 2/x overflows, x < 2^-1023)"
   - function: yn
     type: df64
@@ -3123,7 +3128,7 @@ entries:
     kind: derived
     orders: [10]
     file: crates/specials/src/generic/bessel.rs
-    line: 678
+    line: 680
     note: "the largest x at which the last step's product overflows, in exact arithmetic (Arb bisection, inputs/derive_switch_points.py); the rescaled step runs at and below it, -inf where Y_n itself overflows (and where 2/x overflows, x < 2^-1023)"
   - function: yn
     type: df64
@@ -3136,7 +3141,7 @@ entries:
     kind: derived
     orders: [20]
     file: crates/specials/src/generic/bessel.rs
-    line: 678
+    line: 680
     note: "the largest x at which the last step's product overflows, in exact arithmetic (Arb bisection, inputs/derive_switch_points.py); the rescaled step runs at and below it, -inf where Y_n itself overflows (and where 2/x overflows, x < 2^-1023)"
   - function: yn
     type: df64
@@ -3149,7 +3154,7 @@ entries:
     kind: derived
     orders: [31]
     file: crates/specials/src/generic/bessel.rs
-    line: 678
+    line: 680
     note: "the largest x at which the last step's product overflows, in exact arithmetic (Arb bisection, inputs/derive_switch_points.py); the rescaled step runs at and below it, -inf where Y_n itself overflows (and where 2/x overflows, x < 2^-1023)"
   - function: yn
     type: df64
@@ -3162,7 +3167,7 @@ entries:
     kind: derived
     orders: [32]
     file: crates/specials/src/generic/bessel.rs
-    line: 678
+    line: 680
     note: "the largest x at which the last step's product overflows, in exact arithmetic (Arb bisection, inputs/derive_switch_points.py); the rescaled step runs at and below it, -inf where Y_n itself overflows (and where 2/x overflows, x < 2^-1023)"
   - function: yn
     type: df64
@@ -3175,7 +3180,7 @@ entries:
     kind: derived
     orders: [50]
     file: crates/specials/src/generic/bessel.rs
-    line: 678
+    line: 680
     note: "the largest x at which the last step's product overflows, in exact arithmetic (Arb bisection, inputs/derive_switch_points.py); the rescaled step runs at and below it, -inf where Y_n itself overflows (and where 2/x overflows, x < 2^-1023)"
   - function: yn
     type: df64
@@ -3188,7 +3193,7 @@ entries:
     kind: derived
     orders: [51]
     file: crates/specials/src/generic/bessel.rs
-    line: 678
+    line: 680
     note: "the largest x at which the last step's product overflows, in exact arithmetic (Arb bisection, inputs/derive_switch_points.py); the rescaled step runs at and below it, -inf where Y_n itself overflows (and where 2/x overflows, x < 2^-1023)"
   - function: yn
     type: df64
@@ -3201,7 +3206,7 @@ entries:
     kind: derived
     orders: [100]
     file: crates/specials/src/generic/bessel.rs
-    line: 678
+    line: 680
     note: "the largest x at which the last step's product overflows, in exact arithmetic (Arb bisection, inputs/derive_switch_points.py); the rescaled step runs at and below it, -inf where Y_n itself overflows (and where 2/x overflows, x < 2^-1023)"
   - function: yn
     type: df64
@@ -3214,7 +3219,7 @@ entries:
     kind: derived
     orders: [200]
     file: crates/specials/src/generic/bessel.rs
-    line: 678
+    line: 680
     note: "the largest x at which the last step's product overflows, in exact arithmetic (Arb bisection, inputs/derive_switch_points.py); the rescaled step runs at and below it, -inf where Y_n itself overflows (and where 2/x overflows, x < 2^-1023)"
   - function: yn
     type: df64
@@ -3227,7 +3232,7 @@ entries:
     kind: derived
     orders: [500]
     file: crates/specials/src/generic/bessel.rs
-    line: 678
+    line: 680
     note: "the largest x at which the last step's product overflows, in exact arithmetic (Arb bisection, inputs/derive_switch_points.py); the rescaled step runs at and below it, -inf where Y_n itself overflows (and where 2/x overflows, x < 2^-1023)"
   - function: yn
     type: df64
@@ -3240,5 +3245,5 @@ entries:
     kind: derived
     orders: [1000]
     file: crates/specials/src/generic/bessel.rs
-    line: 678
+    line: 680
     note: "the largest x at which the last step's product overflows, in exact arithmetic (Arb bisection, inputs/derive_switch_points.py); the rescaled step runs at and below it, -inf where Y_n itself overflows (and where 2/x overflows, x < 2^-1023)"
