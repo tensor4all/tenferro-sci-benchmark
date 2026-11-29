@@ -5,7 +5,7 @@ whose f64 is resolved is compared with MPFR's correctly rounded f64 where MPFR p
 function (docs/protocol.md §3). `mpfr-y0y1-recurrence` rows are not MPFR's `yn` (too slow
 there, see `benchlib/mpfrref.py`) and are listed apart.
 
-Campaign commit `10b88e49cd229d0720e40c01478f6ee804f696ca`; python-flint 0.9.0 (FLINT 3.6.0), gmpy2 2.3.2 (MPFR 4.2.2).
+Campaign commit `9b3293da32b1ddb77907789eaae47963b1faf574`; python-flint 0.9.0 (FLINT 3.6.0), gmpy2 2.3.2 (MPFR 4.2.2).
 
 **48524450 points compared, 48524450 agree, 0 disagree.**
 
