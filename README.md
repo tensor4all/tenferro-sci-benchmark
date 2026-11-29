@@ -5,9 +5,9 @@ Accuracy and speed of the `specials` crate of
 with independent implementations of the same functions (Boost.Math, glibc,
 GSL, xsf, Julia, Rust crates, and others).
 
-**Status: being set up. There are no timing results yet. The accuracy runs (`eval` only) at the first pin (8560122) are `runs/2026-11-28-eval-b` (Rust arms), `runs/2026-11-28-eval-c` (C/C++/Fortran, GSL and the Df64 multiprecision arms) and `runs/2026-11-28-eval-d` (Julia and SciPy arms); at the second pin (c4f6c2e, the fixed `specials`) `runs/2026-11-29-eval-e` holds every arm on R, B and W (outputs that did not change are linked from the earlier runs, `reused.json`).** The protocol was written
+**Status: being set up. There are no timing results yet. The accuracy runs (`eval` only) at the first pin (8560122) are `runs/2026-11-28-eval-b` (Rust arms), `runs/2026-11-28-eval-c` (C/C++/Fortran, GSL and the Df64 multiprecision arms) and `runs/2026-11-28-eval-d` (Julia and SciPy arms); at the second pin (c4f6c2e, the fixed `specials`) `runs/2026-11-29-eval-e` holds every arm on R, B and W (outputs that did not change are linked from the earlier runs, `reused.json`); at the third pin (d34c317) `runs/2026-11-29-eval-f` holds every arm on the corrected R (Df64 low words below 2^-968, workstream F), B at switch points version 3 and W after its second round, with the changed points of the other arms evaluated alone and spliced (`scripts/eval_delta.py`), and the three pins' `specials` on identical inputs.** The protocol was written
 before any measurement. The oracle, the input sets R, B and W and the scorer
-exist, and so do all the arms of protocol §2 (see the worklog). `docs/specials-before-after.md` compares the two pins. The shape follows
+exist, and so do all the arms of protocol §2 (see the worklog). `docs/specials-before-after.md` compares the three pins, and `docs/specials-gate.md` checks `specials` against its documented accuracy (protocol §7). The shape follows
 [tlinalg-benchmark](https://github.com/tensor4all/tlinalg-benchmark); moving
 the recording onto
 [campaign-toolkit](https://github.com/tensor4all/campaign-toolkit) is an open
@@ -33,6 +33,9 @@ item (see the worklog).
 | `scripts/check_mapping.py` | The mapping check of protocol §2 (report in `docs/mapping-check.md`, negative controls in `docs/mapping-controls.md`) |
 | `scripts/run_eval.py` | Runs every arm's `eval` on R, B or W and writes the run manifest |
 | `scripts/link_reused.py` | Links earlier runs' outputs into a run where binary, input and output SHA-256 still match (`reused.json`) |
+| `scripts/eval_delta.py` | Evaluates only the points of a changed input and splices them with an earlier run's outputs (checked against whole-file evaluations with `--verify`) |
+| `scripts/specials_gate.py` | The §7 gate: `specials` against the bounds of its lib.rs (`docs/specials-gate.md`) |
+| `scripts/relocate_switch_points.py` | Re-locates the switch points' file:line from one tenferro-sci-rs commit to another |
 | `runs/` | Run directories (manifest, raw samples, ai-run reports) |
 | `result/` | Pages generated from runs |
 
