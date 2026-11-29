@@ -3,7 +3,7 @@
 Usage (from the repository root, after the arms are built from a committed checkout):
 
     uv run --python 3.12 python -I scripts/run_eval.py \\
-        --run runs/<run> --jobs 6
+        --run data/results/<profile>/cpu/accuracy/<timestamp> --jobs 6
     uv run --python 3.12 python -I scripts/run_eval.py \\
         --run <scratch> --sample-points 65536 --allow-dirty      # cost estimate only
 

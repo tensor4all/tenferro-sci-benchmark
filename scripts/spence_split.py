@@ -3,8 +3,8 @@ z = RN(1 - x) in double (`derived` entries: voigt-li2, gsl) by whether that subt
 so the library's own accuracy (exact z) is not mixed with the adapter's rounding (inexact z).
 Other arms are shown on the same split for comparison.
 
-    uv run --python 3.12 python -I scripts/spence_split.py runs/<run>/eval [more eval roots] \\
-        --out runs/<run>/score/spence-split.md
+    uv run --python 3.12 python -I scripts/spence_split.py data/results/<profile>/cpu/accuracy/<timestamp>/eval [more eval roots] \\
+        --out data/results/<profile>/cpu/accuracy/<timestamp>/score/spence-split.md
 
 1 - x is exact in binary64 exactly when RN(1 - x) - (1 - x) = 0, checked here with the exact
 dyadic arithmetic of benchlib.fp (for x in [0.5, 2^53] it always is).

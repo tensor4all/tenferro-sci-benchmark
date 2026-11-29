@@ -2,8 +2,8 @@
 the outputs: every other point keeps the earlier run's output for the bit-identical input.
 
     uv run --python 3.12 python -I scripts/eval_delta.py \\
-        --run runs/<run> --sets R --arms arb106,boost-float128 \\
-        --from runs/2026-11-28-eval-c --old-inputs data/instances/v2-c6a6284 \\
+        --run data/results/<profile>/cpu/accuracy/<timestamp> --sets R --arms arb106,boost-float128 \\
+        --from data/results/zen3plus-cpu/cpu/accuracy/20261128_092902 --old-inputs data/instances/v2-c6a6284 \\
         --old-inputs-manifest data/instances/v1-d072559/manifest.json --manifest manifest-R-delta.json
 
 A file `<arm>/<set>/<stem>` of what the arm lists is spliced when:

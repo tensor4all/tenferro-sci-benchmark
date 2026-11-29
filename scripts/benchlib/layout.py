@@ -90,6 +90,19 @@ def rel(p: Path | str) -> str:
         return str(p)
 
 
+# The run directories of the layout before 2026-11-29 (`runs/<id>`), each with `legacy_run_id` in
+# its run.yaml.
+LEGACY_RUNS = {
+    "2026-11-28-eval-b": "data/results/zen3plus-cpu/cpu/accuracy/20261128_082324",
+    "2026-11-28-eval-c": "data/results/zen3plus-cpu/cpu/accuracy/20261128_092902",
+    "2026-11-28-eval-d": "data/results/zen3plus-cpu/cpu/accuracy/20261128_220204",
+    "2026-11-29-eval-e": "data/results/zen3plus-cpu/cpu/accuracy/20261129_051234",
+    "2026-11-29-eval-f": "data/results/zen3plus-cpu/cpu/accuracy/20261129_100922",
+    "2026-11-29-eval-g": "data/results/zen3plus-cpu/cpu/accuracy/20261129_142308",
+    "2026-11-29-time-h-dry": "data/results/zen3plus-cpu/cpu/timing/20261129_152435",
+    "2026-11-29-time-h": "data/results/zen3plus-cpu/cpu/timing/20261129_195047",
+}
+
 # Recorded path prefixes of the layout before 2026-11-29 (docs/worklogs/2026-11-29-layout-restructure.md)
 # and where they are now. Longest prefix first.
 _LEGACY_PREFIXES = (
@@ -114,6 +127,10 @@ def recorded_key(path: str | Path) -> str:
     s = str(path)
     if Path(s).is_absolute():
         return s
+    if s.startswith("runs/"):
+        run, _, rest = s[len("runs/"):].partition("/")
+        if run in LEGACY_RUNS:
+            return LEGACY_RUNS[run] + ("/" + rest if rest else "")
     for old, new in _LEGACY_PREFIXES:
         if s.startswith(old):
             return new + s[len(old):]

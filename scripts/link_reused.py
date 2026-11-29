@@ -1,8 +1,8 @@
 """Reuse earlier runs' `eval` outputs in a new run directory, as symbolic links, where they still
 describe the current inputs and binaries, and record every reuse with its evidence.
 
-    uv run --python 3.12 python -I scripts/link_reused.py --run runs/<new> \\
-        --from runs/2026-11-28-eval-b --from runs/2026-11-28-eval-c --from runs/2026-11-28-eval-d \\
+    uv run --python 3.12 python -I scripts/link_reused.py --run data/results/<profile>/cpu/accuracy/<new timestamp> \\
+        --from data/results/zen3plus-cpu/cpu/accuracy/20261128_082324 --from data/results/zen3plus-cpu/cpu/accuracy/20261128_092902 --from data/results/zen3plus-cpu/cpu/accuracy/20261128_220204 \\
         --old-inputs-manifest data/instances/v1-d072559/manifest.json
 
 An output `<from>/eval/<arm>/<set>/<stem>.out` of a source run is linked into

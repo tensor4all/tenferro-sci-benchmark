@@ -3,7 +3,7 @@ documentation states (crates/specials/src/lib.rs at the pin), over R ∪ B ∪ W
 contract mismatches of the run.
 
     uv run --python 3.12 python -I scripts/specials_gate.py \\
-        --eval runs/<run>/eval/specials --score runs/<run>/score/score.json --out docs/specials-gate.md
+        --eval data/results/<profile>/cpu/accuracy/<timestamp>/eval/specials --score data/results/<profile>/cpu/accuracy/<timestamp>/score/score.json --out docs/specials-gate.md
 
 The documented bounds are transcribed below (`BOUNDS`, with their lib.rs lines at the pin) and
 applied per point, in the units of protocol §5:

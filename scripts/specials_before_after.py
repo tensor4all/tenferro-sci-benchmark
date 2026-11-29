@@ -5,11 +5,11 @@ f64 outputs with the `xsf` arm.
 Usage (from the repository root):
 
     uv run --python 3.12 python -I scripts/specials_before_after.py \\
-        --pin 8560122=runs/<run>/score-8560122/score.json:runs/<run>/eval-8560122/specials \\
-        --pin c4f6c2e=runs/<run>/score-c4f6c2e/score.json:runs/<run>/eval-c4f6c2e/specials \\
-        --pin d34c317=runs/<run>/score/score.json:runs/<run>/eval/specials \\
-        --pin b26ba74=runs/<new run>/score/score.json:runs/<new run>/eval/specials \\
-        --xsf runs/<run>/eval/xsf --xsf-real runs/<run>/eval/xsf-real --out docs/specials-before-after.md
+        --pin 8560122=data/results/<profile>/cpu/accuracy/<timestamp>/score-8560122/score.json:data/results/<profile>/cpu/accuracy/<timestamp>/eval-8560122/specials \\
+        --pin c4f6c2e=data/results/<profile>/cpu/accuracy/<timestamp>/score-c4f6c2e/score.json:data/results/<profile>/cpu/accuracy/<timestamp>/eval-c4f6c2e/specials \\
+        --pin d34c317=data/results/<profile>/cpu/accuracy/<timestamp>/score/score.json:data/results/<profile>/cpu/accuracy/<timestamp>/eval/specials \\
+        --pin b26ba74=data/results/<profile>/cpu/accuracy/<new timestamp>/score/score.json:data/results/<profile>/cpu/accuracy/<new timestamp>/eval/specials \\
+        --xsf data/results/<profile>/cpu/accuracy/<timestamp>/eval/xsf --xsf-real data/results/<profile>/cpu/accuracy/<timestamp>/eval/xsf-real --out docs/specials-before-after.md
 
 Every pin is evaluated on the current inputs (R with workstream F's Df64 correction, B at switch
 points version 3, W after its third round), the earlier ones by their archived binaries

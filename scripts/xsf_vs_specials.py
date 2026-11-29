@@ -5,8 +5,8 @@ xsf's bit for bit, where they disagree most, and, for the defects workstream B f
 Usage (from the repository root, after both eval runs exist):
 
     uv run --python 3.12 python -I scripts/xsf_vs_specials.py \\
-        --specials runs/2026-11-28-eval-b/eval/specials --xsf runs/2026-11-28-eval-c/eval/xsf \\
-        --xsf-real runs/2026-11-28-eval-c/eval/xsf-real --out docs/xsf-vs-specials.md
+        --specials data/results/zen3plus-cpu/cpu/accuracy/20261128_082324/eval/specials --xsf data/results/zen3plus-cpu/cpu/accuracy/20261128_092902/eval/xsf \\
+        --xsf-real data/results/zen3plus-cpu/cpu/accuracy/20261128_092902/eval/xsf-real --out docs/xsf-vs-specials.md
 
 Inputs: the `eval` outputs (`<root>/<set>/<stem>.out`) of the arms `specials` (f64), `xsf`
 (SciPy's entry points) and `xsf-real` (cephes `kn` and the real `lambertw`, the entry points the
@@ -243,7 +243,7 @@ def findings(roots: dict, score_b: dict) -> list[dict]:
         set_, order, xh, mx = worst_input(score_b, name, S)
         f_pts += points_table(name, order, [float.fromhex(xh)], [S, X])
         f_pts[-1]["where"] = f"set {set_}" + (f", n = {order}" if order is not None else "")
-    out.append({"id": "f", "title": "the spence and expn maxima of specials f64 (runs/2026-11-28-eval-b)", "points": f_pts})
+    out.append({"id": "f", "title": "the spence and expn maxima of specials f64 (data/results/zen3plus-cpu/cpu/accuracy/20261128_082324)", "points": f_pts})
     return out
 
 
@@ -347,7 +347,7 @@ def main() -> int:
     ap.add_argument("--specials", required=True)
     ap.add_argument("--xsf", required=True)
     ap.add_argument("--xsf-real", required=True)
-    ap.add_argument("--score-b", default=str(ROOT / "runs" / "2026-11-28-eval-b" / "score" / "score.json"))
+    ap.add_argument("--score-b", default=str(layout.resolve_recorded("runs/2026-11-28-eval-b/score/score.json")))
     ap.add_argument("--out", required=True)
     args = ap.parse_args()
     roots = {"specials": Path(args.specials), "xsf": Path(args.xsf), "xsf-real": Path(args.xsf_real)}

@@ -5,13 +5,13 @@ Subcommands (from the repository root; every Python call is `uv run --python 3.1
 
     # 1. plan (reads the eval outputs; heavy I/O, so through ai-run build)
     uv run --python 3.12 python -I scripts/time_suite.py plan \\
-        --run runs/<run> --eval-run runs/2026-11-29-eval-g [--orders ...] [--cost-from DIR]
+        --run data/results/<profile>/cpu/timing/<timestamp> --eval-run data/results/zen3plus-cpu/cpu/accuracy/20261129_142308 [--orders ...] [--cost-from DIR]
     # 2. the measurement commands of a suite (A or B), one per chunk still without a CLEAN attempt
-    uv run --python 3.12 python -I scripts/time_suite.py commands --run runs/<run> --suite A
+    uv run --python 3.12 python -I scripts/time_suite.py commands --run data/results/<profile>/cpu/timing/<timestamp> --suite A
     # 3. what each printed command runs, inside `ai-run measure --cpus 8`
-    scripts/time_suite.py run --run runs/<run> --suite A --chunk 7 --attempt 1 --report <file>
+    scripts/time_suite.py run --run data/results/<profile>/cpu/timing/<timestamp> --suite A --chunk 7 --attempt 1 --report <file>
     # 4. progress
-    uv run --python 3.12 python -I scripts/time_suite.py status --run runs/<run>
+    uv run --python 3.12 python -I scripts/time_suite.py status --run data/results/<profile>/cpu/timing/<timestamp>
     # dry run (no measurement; tiny settings, several workers; numbers are a cost estimate only)
     uv run --python 3.12 python -I scripts/time_suite.py run \\
         --run <scratch-run> --suite DRY --chunk all --dry --workers 6 \\

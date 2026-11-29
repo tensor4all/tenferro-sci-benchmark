@@ -1,7 +1,7 @@
 """A compact summary of a `score.json` (scripts/score.py): per function and arm, the maximum error
 over all orders and both sets, and the classification mismatches.
 
-Usage: uv run --python 3.12 python -I scripts/summarize_score.py runs/<run>/score
+Usage: uv run --python 3.12 python -I scripts/summarize_score.py data/results/<profile>/cpu/accuracy/<timestamp>/score
 
 Writes `<score>/summary.md` (generated; do not edit). f64: max ulp (Zimmermann) over R and B and
 every order, with the cell where it occurs; "max R" is the same over R alone. Df64: max relative

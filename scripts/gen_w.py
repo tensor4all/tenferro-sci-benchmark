@@ -3,7 +3,7 @@
 Usage (from the repository root, on a committed checkout, after the arms' R and B outputs exist):
 
     uv run --python 3.12 python -I scripts/gen_w.py \\
-        --eval-root runs/<run>/eval
+        --eval-root data/results/<profile>/cpu/accuracy/<timestamp>/eval
 
 Definition (fixed before the first W generation whose data is kept; docs/worklog.md, workstream E):
 

@@ -1,0 +1,35 @@
+schema_version: 1
+target_profile: zen3plus-cpu
+suite_id: cpu/timing
+timestamp: '2026-11-29T15:24:35Z'
+suite_file: benchmarks/cpu/timing.yaml
+legacy_run_id: 2026-11-29-time-h-dry
+timestamp_source: the earliest modification time of the run's raw outputs (its start), UTC; the directory
+  was runs/2026-11-29-time-h-dry until the 2026-11-29 restructure
+protocol_version: 1
+kind: 'timing: dry run (not a measurement)'
+status: dry-run
+tenferro_sci_rs:
+  path: extern/tenferro-sci-rs
+  commit: b26ba7468d08fc84fbd57dc21106cfa7c1a983c6
+  dirty: false
+harness:
+  commit: cfa95b12fc778aadc41bb453fd03db3ccdbe293a
+  dirty: false
+host:
+  platform: Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.35
+  cpu: AMD Ryzen 9 6900HX with Radeon Graphics
+  nproc: 16
+  l3: 16 MiB shared (protocol §6)
+summary: 'Workstream H dry run: every cell of the full timing plan (11,544 cells) with --prime-ms 20 --reps
+  3 --min-rep-ms 10 and 6 workers, to check every timed output against eval bit for bit and to estimate
+  the cost of a formal run. Its numbers are costs, never results.'
+worklog: docs/worklogs/2026-11-29-workstream-h-timing-infrastructure.md
+records: []
+raw:
+  committed: false
+  dirs:
+  - raw
+  note: raw/plan.json (the dry plan), raw/suite-DRY and raw/suite-DRY2-boost-lambertw (cell records);
+    the formal plans take per-cell pass times from raw/suite-DRY (--cost-from)
+isolation: 'none: a dry run is not a measurement (several workers, no isolated CPU)'

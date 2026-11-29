@@ -30,9 +30,10 @@ extern/
 data/instances/*/
 data/oracle/*/
 
-# Raw outputs of runs (eval outputs, delta evaluations, timing samples); manifests, run.yaml,
-# scores and plans are committed.
-runs/*/raw/
-runs/*/eval/
-runs/*/eval-*/
-runs/*/delta/
+# Runs: data/results/<target_profile>/<suite_id>/<timestamp>/. Committed: run.yaml, the
+# manifests, scores, plans, the timing attempts' cell records. Not committed: the raw eval outputs
+# (eval/, eval-<pin>/, delta/: tens of GB, every file's SHA-256 is in a manifest) and dry-run records.
+data/results/**/eval/
+data/results/**/eval-*/
+data/results/**/delta/
+data/results/**/raw/

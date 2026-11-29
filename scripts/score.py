@@ -3,7 +3,7 @@
 Usage (from the repository root):
 
     uv run --python 3.12 python -I scripts/score.py \\
-        --eval-root runs/<run>/eval --out runs/<run>/score
+        --eval-root data/results/<profile>/cpu/accuracy/<timestamp>/eval --out data/results/<profile>/cpu/accuracy/<timestamp>/score
 
 Layout read:
 

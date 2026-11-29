@@ -2,7 +2,7 @@
 (the measured pins, every manifest with its SHA-256, kind, sets, arms and file counts, and the
 reuse record), so one file names the whole run.
 
-    uv run --python 3.12 python -I scripts/run_index.py runs/<run>
+    uv run --python 3.12 python -I scripts/run_index.py data/results/<profile>/cpu/accuracy/<timestamp>
 """
 from __future__ import annotations
 

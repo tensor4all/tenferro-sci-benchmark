@@ -1,7 +1,7 @@
 """Analyse a timing run (scripts/time_suite.py): per-cell medians with bootstrap intervals, the A/A
 gate of docs/protocol.md §6, and the generated tables.
 
-    uv run --python 3.12 python -I scripts/analyze_timing.py --run runs/<run>
+    uv run --python 3.12 python -I scripts/analyze_timing.py --run data/results/<profile>/cpu/timing/<timestamp>
 
 Reads `<run>/plan.json` and, per suite (A, B) and chunk, the latest attempt that counts: its
 `ai-run measure` report exists, is for that very command (`--suite S --chunk K --attempt N` in the

@@ -1,0 +1,137 @@
+schema_version: 1
+target_profile: zen3plus-cpu
+suite_id: cpu/accuracy
+timestamp: '2026-11-29T05:12:34Z'
+suite_file: benchmarks/cpu/accuracy.yaml
+legacy_run_id: 2026-11-29-eval-e
+timestamp_source: the earliest modification time of the run's raw outputs (its start), UTC; the directory
+  was runs/2026-11-29-eval-e until the 2026-11-29 restructure
+protocol_version: 1
+kind: 'accuracy: eval (no timing)'
+status: result
+tenferro_sci_rs:
+  path: extern/tenferro-sci-rs
+  commit: c4f6c2eaebe7a7994abdea4503d0037671b475e5
+  dirty: false
+  note: the pin of the run; the archived earlier pins' binaries (bin_dirs) are named in their manifests
+harness:
+  commit: 76439f45519f29e7ad50d4e27e9f5bb5fbd9873f
+  dirty: false
+host:
+  platform: Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.35
+  cpu: AMD Ryzen 9 6900HX with Radeon Graphics
+  nproc: 16
+summary: 'Workstream E: specials at pin c4f6c2e on R and B, every other arm on the 78 changed B files,
+  every arm on set W (first round); unchanged outputs linked from the earlier runs (reused.json); the
+  archived 8560122 binary on the current B (manifest-8560122-B.json).'
+worklog: docs/worklogs/2026-11-29-workstream-e-pin-c4f6c2e-set-w.md
+manifests:
+- file: manifest-8560122-B.json
+  sha256: 50f7dbf3271363fe008211e0404dbe17675dc714b5f3140eb79f90eb39b4e353
+  campaign:
+    commit: 83fe614d7e00cc81103202514977b465a01ba80f
+    dirty: false
+  measured_pin: c4f6c2eaebe7a7994abdea4503d0037671b475e5
+  kind: eval (accuracy only, no timing)
+  eval_dir: eval-8560122
+  sets:
+  - B
+  arms:
+  - specials
+  files: 136
+- file: manifest-W.json
+  sha256: 575e05ef374372bae27717115b9d43183501d2ecb0aeb30fe6ec00b5050e2e72
+  campaign:
+    commit: e15d8f06e2a46b9f76e9129bacc2dd8cafe83083
+    dirty: false
+  measured_pin: c4f6c2eaebe7a7994abdea4503d0037671b475e5
+  kind: eval (accuracy only, no timing)
+  eval_dir: eval
+  sets:
+  - W
+  arms:
+  - arb106
+  - boost
+  - boost-cpp_double_double
+  - boost-float128
+  - boost-nopromote
+  - glibc
+  - gsl
+  - julia-bessels
+  - julia-lambertw
+  - julia-specialfunctions
+  - lambert_w
+  - libm
+  - libquadmath
+  - mpfr106
+  - puruspe
+  - russell_lab
+  - scipy
+  - scirs2-special
+  - specfun
+  - specials
+  - veberic-lambertw
+  - voigt-li2
+  - xsf
+  - xsf-real
+  files: 974
+- file: manifest.json
+  sha256: e2b84ccab2339647ce7ad37f8429a2d7e1a17136a1dfeb15ae496f72eefaf708
+  campaign:
+    commit: 76439f45519f29e7ad50d4e27e9f5bb5fbd9873f
+    dirty: false
+  measured_pin: c4f6c2eaebe7a7994abdea4503d0037671b475e5
+  kind: eval (accuracy only, no timing)
+  eval_dir: eval
+  sets:
+  - R
+  - B
+  arms:
+  - arb106
+  - boost
+  - boost-cpp_double_double
+  - boost-float128
+  - boost-nopromote
+  - glibc
+  - gsl
+  - julia-bessels
+  - julia-lambertw
+  - julia-specialfunctions
+  - lambert_w
+  - libm
+  - libquadmath
+  - mpfr106
+  - puruspe
+  - russell_lab
+  - scipy
+  - scirs2-special
+  - specfun
+  - specials
+  - veberic-lambertw
+  - voigt-li2
+  - xsf
+  - xsf-real
+  files: 836
+records:
+- file: index.json
+  sha256: 3857f23a6f17fe56695154b9c96e674605684bef3b5dc35bc2e78243d5badf44
+- file: reused.json
+  sha256: c5d34f53d30cbe24522fb02f7adf238c962cf61b9fa9f86072dc7b7880888c7f
+- file: score-8560122-B/score.json
+  sha256: 9272f75572feee434be80f8756709791aba57e1f6f3d77015e8aecc3021cbfe8
+- file: score-8560122-B/tables.md
+  sha256: a9f6ba9b3aaedfe3970c739355ead8476c950a79491ccb0ee2788dd85ca7d2c5
+- file: score/score.json
+  sha256: 37a2156e6f84cf999b7e95524a4fb1e79e7ae72409c70c91f92188332c718966
+- file: score/summary.md
+  sha256: d9a832d694716495c1047194405bb3858da34bed31380d9053c86a7fe8395532
+- file: score/tables.md
+  sha256: 84efe8e44833be5731fc4e9d07873329083068f3c1b3819c21b88ffc0dcc27fe
+raw:
+  committed: false
+  dirs:
+  - eval
+  - eval-8560122
+  note: the eval outputs (gitignored; links into earlier runs where reused). Every output's SHA-256 is
+    in the manifests.
+isolation: 'not applicable: accuracy runs are not timed'

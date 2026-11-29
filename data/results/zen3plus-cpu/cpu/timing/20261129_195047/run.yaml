@@ -1,0 +1,49 @@
+schema_version: 1
+target_profile: zen3plus-cpu
+suite_id: cpu/timing
+timestamp: '2026-11-29T19:50:47Z'
+suite_file: benchmarks/cpu/timing.yaml
+legacy_run_id: 2026-11-29-time-h
+timestamp_source: the earliest modification time of the run's raw outputs (its start), UTC; the directory
+  was runs/2026-11-29-time-h until the 2026-11-29 restructure
+protocol_version: 1
+kind: 'timing: formal plan (protocol §6)'
+status: superseded
+tenferro_sci_rs:
+  path: extern/tenferro-sci-rs
+  commit: b26ba7468d08fc84fbd57dc21106cfa7c1a983c6
+  dirty: false
+harness:
+  commit: 78704f1d948d67b51d40d300077fee14a9ce40ea
+  dirty: false
+host:
+  platform: Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.35
+  cpu: AMD Ryzen 9 6900HX with Radeon Graphics
+  nproc: 16
+  l3: 16 MiB shared (protocol §6)
+summary: 'The first formal timing plan for the user''s cell list (4460 cells, 18 chunks per suite), made
+  before the 2026-11-29 layout restructure. Superseded: its binaries, arrays and paths are those of the
+  old layout, so it was regenerated in the new one (the timing run after this one). No attempt of it counts:
+  suite A chunk 0 attempt 1 was started under the host''s isolation gate and interrupted (exit 143 after
+  197.7 s, the gate''s verdict CLEAN); an attempt with a non-zero exit is not valid (docs/timing-policy.md).
+  Kept as a record.'
+worklog: docs/worklogs/2026-11-29-layout-restructure.md
+records:
+- file: plan.json
+  sha256: baf5c6135cd0ad6ff65095bb96b2cd16817cdd68a64f88bc253ec31acf979d6c
+attempts:
+- suite: A
+  chunk: 0
+  attempt: 1
+  dir: suite-A/chunk-000/attempt-1
+  isolation_report: suite-A/reports/chunk-000.attempt-1.json
+  exit: 143
+  valid: false
+  reason: interrupted (exit 143); not a complete attempt
+raw:
+  committed: true
+  dirs:
+  - arrays
+  - suite-A
+  - suite-B
+  note: 'small: the per-arm arrays of the plan and the interrupted attempt''s cell records'

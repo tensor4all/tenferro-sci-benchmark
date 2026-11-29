@@ -2,7 +2,7 @@
 one or more score.json files (scripts/score.py), so arms scored in different runs share a table.
 f64 in ulps with the condition-aware maximum in parentheses; df64 in units of 2^-106.
 
-    python scripts/max_table.py f64|df64 runs/<run-a>/score/score.json runs/<run-b>/score/score.json
+    python scripts/max_table.py f64|df64 data/results/<profile>/cpu/accuracy/<timestamp-a>/score/score.json data/results/<profile>/cpu/accuracy/<timestamp-b>/score/score.json
     python scripts/max_table.py f64 <score.json>... --arms specials,xsf,scipy,julia-bessels \\
         --best "best C/C++=boost,boost-nopromote,glibc,gsl,specfun,veberic-lambertw,voigt-li2,xsf,xsf-real"
 

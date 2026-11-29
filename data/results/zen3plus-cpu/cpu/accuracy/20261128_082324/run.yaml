@@ -1,0 +1,60 @@
+schema_version: 1
+target_profile: zen3plus-cpu
+suite_id: cpu/accuracy
+timestamp: '2026-11-28T08:23:24Z'
+suite_file: benchmarks/cpu/accuracy.yaml
+legacy_run_id: 2026-11-28-eval-b
+timestamp_source: the earliest modification time of the run's raw outputs (its start), UTC; the directory
+  was runs/2026-11-28-eval-b until the 2026-11-29 restructure
+protocol_version: 1
+kind: 'accuracy: eval (no timing)'
+status: result
+tenferro_sci_rs:
+  path: extern/tenferro-sci-rs
+  commit: 8560122a75c740b15483b51b3209537a52db8d8b
+  dirty: false
+  note: the pin of the run; the archived earlier pins' binaries (bin_dirs) are named in their manifests
+harness:
+  commit: 4e984a630cd81b766e47bf6df912877ee34c952b
+  dirty: false
+host:
+  platform: Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.35
+  cpu: AMD Ryzen 9 6900HX with Radeon Graphics
+  nproc: 16
+summary: 'Workstream B: the six Rust arms (specials at pin 8560122, libm, puruspe, lambert_w, scirs2-special,
+  russell_lab) evaluated on every file of R and B.'
+worklog: docs/worklogs/2026-11-28-workstream-b-rust-arms.md
+manifests:
+- file: manifest.json
+  sha256: d099581b10ea7f399599da088af78139d403032b996c3d1d3264c0fc2327a103
+  campaign:
+    commit: 4e984a630cd81b766e47bf6df912877ee34c952b
+    dirty: false
+  measured_pin: 8560122a75c740b15483b51b3209537a52db8d8b
+  kind: eval (accuracy only, no timing)
+  eval_dir: eval
+  sets:
+  - R
+  - B
+  arms:
+  - lambert_w
+  - libm
+  - puruspe
+  - russell_lab
+  - scirs2-special
+  - specials
+  files: 566
+records:
+- file: score/score.json
+  sha256: 8c604bf9583c560e8ed6d80e7a243476d81a2d05b6c97877070cea0d79616e87
+- file: score/summary.md
+  sha256: 4f15bced05270194b8584e5366bc0e90786c4e8485622f084912563f9b31f32b
+- file: score/tables.md
+  sha256: 3f98f3d5afed4691c5c3c9924b4fbc15586a0700a2a4114ba30b83ac725a28d7
+raw:
+  committed: false
+  dirs:
+  - eval
+  note: the eval outputs (gitignored; links into earlier runs where reused). Every output's SHA-256 is
+    in the manifests.
+isolation: 'not applicable: accuracy runs are not timed'

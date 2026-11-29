@@ -7,7 +7,7 @@ also lists, per function, the xsf headers on its path that changed between the t
 Usage (from the repository root, after both eval runs exist and the xsf checkout is fetched):
 
     uv run --python 3.12 python -I scripts/scipy_vs_xsf.py \\
-        --scipy runs/2026-11-28-eval-d/eval/scipy --xsf runs/2026-11-28-eval-c/eval/xsf \\
+        --scipy data/results/zen3plus-cpu/cpu/accuracy/20261128_220204/eval/scipy --xsf data/results/zen3plus-cpu/cpu/accuracy/20261128_092902/eval/xsf \\
         --out docs/scipy-vs-xsf.md
 
 "Bit-identical" compares the 64-bit patterns; "same value" also counts any two NaNs as equal.

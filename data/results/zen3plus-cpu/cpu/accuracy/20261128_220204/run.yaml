@@ -1,0 +1,57 @@
+schema_version: 1
+target_profile: zen3plus-cpu
+suite_id: cpu/accuracy
+timestamp: '2026-11-28T22:02:04Z'
+suite_file: benchmarks/cpu/accuracy.yaml
+legacy_run_id: 2026-11-28-eval-d
+timestamp_source: the earliest modification time of the run's raw outputs (its start), UTC; the directory
+  was runs/2026-11-28-eval-d until the 2026-11-29 restructure
+protocol_version: 1
+kind: 'accuracy: eval (no timing)'
+status: result
+tenferro_sci_rs:
+  path: extern/tenferro-sci-rs
+  commit: 8560122a75c740b15483b51b3209537a52db8d8b
+  dirty: false
+  note: the pin of the run; the archived earlier pins' binaries (bin_dirs) are named in their manifests
+harness:
+  commit: 908a9b565406f9788a8a783f780804159e8db911
+  dirty: false
+host:
+  platform: Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.35
+  cpu: AMD Ryzen 9 6900HX with Radeon Graphics
+  nproc: 16
+summary: 'Workstream D: the three Julia arms and the SciPy arm on R and B.'
+worklog: docs/worklogs/2026-11-28-workstream-d-julia-scipy-arms.md
+manifests:
+- file: manifest.json
+  sha256: c00a8cca1560702fda846f83655154e8b53f995406dc0b2dab6e30d75f14a4ce
+  campaign:
+    commit: 908a9b565406f9788a8a783f780804159e8db911
+    dirty: false
+  measured_pin: 8560122a75c740b15483b51b3209537a52db8d8b
+  kind: eval (accuracy only, no timing)
+  eval_dir: eval
+  sets:
+  - R
+  - B
+  arms:
+  - julia-bessels
+  - julia-lambertw
+  - julia-specialfunctions
+  - scipy
+  files: 344
+records:
+- file: score/score.json
+  sha256: cf8e53fc820a61cbe32884a7f8c43c4eb4c3e13dda24babee8ee7fe0414d3126
+- file: score/summary.md
+  sha256: f7601f6f99a021b6c6943c909813f514600f282e051892d4ba35653a082eca4e
+- file: score/tables.md
+  sha256: 4ea90cd5496c38f32ef8d9a1554e79531c3e63b922ff87d22e3d6ee1157e7add
+raw:
+  committed: false
+  dirs:
+  - eval
+  note: the eval outputs (gitignored; links into earlier runs where reused). Every output's SHA-256 is
+    in the manifests.
+isolation: 'not applicable: accuracy runs are not timed'
