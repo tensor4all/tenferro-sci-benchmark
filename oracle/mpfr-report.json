@@ -1,6 +1,6 @@
 {
  "campaign": {
-  "commit": "e1fd9d4459e6f9fea39bd41572f6a6f048f1414e",
+  "commit": "88289aa8efa00eacd61d9ad806a3df55fe264834",
   "dirty": false
  },
  "versions": {
@@ -9,1018 +9,10 @@
   "gmpy2": "2.3.2",
   "mpfr": "MPFR 4.2.2"
  },
- "compared": 47763726,
- "agree": 47763726,
+ "compared": 47764084,
+ "agree": 47764084,
  "disagree": 0,
  "files": [
-  {
-   "set": "R",
-   "function": "yn",
-   "order": 0,
-   "type": "f64",
-   "mpfr_compared": 1048576,
-   "mpfr_agree": 1048576,
-   "mpfr_disagree": 0,
-   "mpfr_by_method": {
-    "mpfr": {
-     "count": 1048576,
-     "agree": 1048576
-    }
-   }
-  },
-  {
-   "set": "R",
-   "function": "yn",
-   "order": 0,
-   "type": "df64",
-   "mpfr_compared": 1048576,
-   "mpfr_agree": 1048576,
-   "mpfr_disagree": 0,
-   "mpfr_by_method": {
-    "mpfr": {
-     "count": 1048576,
-     "agree": 1048576
-    }
-   }
-  },
-  {
-   "set": "R",
-   "function": "yn",
-   "order": 1,
-   "type": "f64",
-   "mpfr_compared": 1048576,
-   "mpfr_agree": 1048576,
-   "mpfr_disagree": 0,
-   "mpfr_by_method": {
-    "mpfr": {
-     "count": 1048576,
-     "agree": 1048576
-    }
-   }
-  },
-  {
-   "set": "R",
-   "function": "yn",
-   "order": 1,
-   "type": "df64",
-   "mpfr_compared": 1048576,
-   "mpfr_agree": 1048576,
-   "mpfr_disagree": 0,
-   "mpfr_by_method": {
-    "mpfr": {
-     "count": 1048576,
-     "agree": 1048576
-    }
-   }
-  },
-  {
-   "set": "R",
-   "function": "yn",
-   "order": 2,
-   "type": "f64",
-   "mpfr_compared": 1048576,
-   "mpfr_agree": 1048576,
-   "mpfr_disagree": 0,
-   "mpfr_by_method": {
-    "mpfr": {
-     "count": 1048576,
-     "agree": 1048576
-    }
-   }
-  },
-  {
-   "set": "R",
-   "function": "yn",
-   "order": 2,
-   "type": "df64",
-   "mpfr_compared": 1048576,
-   "mpfr_agree": 1048576,
-   "mpfr_disagree": 0,
-   "mpfr_by_method": {
-    "mpfr": {
-     "count": 1048576,
-     "agree": 1048576
-    }
-   }
-  },
-  {
-   "set": "R",
-   "function": "yn",
-   "order": 3,
-   "type": "f64",
-   "mpfr_compared": 1048576,
-   "mpfr_agree": 1048576,
-   "mpfr_disagree": 0,
-   "mpfr_by_method": {
-    "mpfr": {
-     "count": 1048576,
-     "agree": 1048576
-    }
-   }
-  },
-  {
-   "set": "R",
-   "function": "yn",
-   "order": 3,
-   "type": "df64",
-   "mpfr_compared": 1048576,
-   "mpfr_agree": 1048576,
-   "mpfr_disagree": 0,
-   "mpfr_by_method": {
-    "mpfr": {
-     "count": 1048576,
-     "agree": 1048576
-    }
-   }
-  },
-  {
-   "set": "R",
-   "function": "yn",
-   "order": 5,
-   "type": "f64",
-   "mpfr_compared": 1048576,
-   "mpfr_agree": 1048576,
-   "mpfr_disagree": 0,
-   "mpfr_by_method": {
-    "mpfr": {
-     "count": 1048576,
-     "agree": 1048576
-    }
-   }
-  },
-  {
-   "set": "R",
-   "function": "yn",
-   "order": 5,
-   "type": "df64",
-   "mpfr_compared": 1048576,
-   "mpfr_agree": 1048576,
-   "mpfr_disagree": 0,
-   "mpfr_by_method": {
-    "mpfr": {
-     "count": 1048576,
-     "agree": 1048576
-    }
-   }
-  },
-  {
-   "set": "R",
-   "function": "yn",
-   "order": 10,
-   "type": "f64",
-   "mpfr_compared": 1048576,
-   "mpfr_agree": 1048576,
-   "mpfr_disagree": 0,
-   "mpfr_by_method": {
-    "mpfr": {
-     "count": 1048576,
-     "agree": 1048576
-    }
-   }
-  },
-  {
-   "set": "R",
-   "function": "yn",
-   "order": 10,
-   "type": "df64",
-   "mpfr_compared": 1048576,
-   "mpfr_agree": 1048576,
-   "mpfr_disagree": 0,
-   "mpfr_by_method": {
-    "mpfr": {
-     "count": 1048576,
-     "agree": 1048576
-    }
-   }
-  },
-  {
-   "set": "R",
-   "function": "yn",
-   "order": 20,
-   "type": "f64",
-   "mpfr_compared": 1048576,
-   "mpfr_agree": 1048576,
-   "mpfr_disagree": 0,
-   "mpfr_by_method": {
-    "mpfr": {
-     "count": 1048576,
-     "agree": 1048576
-    }
-   }
-  },
-  {
-   "set": "R",
-   "function": "yn",
-   "order": 20,
-   "type": "df64",
-   "mpfr_compared": 1048576,
-   "mpfr_agree": 1048576,
-   "mpfr_disagree": 0,
-   "mpfr_by_method": {
-    "mpfr": {
-     "count": 1048576,
-     "agree": 1048576
-    }
-   }
-  },
-  {
-   "set": "R",
-   "function": "yn",
-   "order": 31,
-   "type": "f64",
-   "mpfr_compared": 1048576,
-   "mpfr_agree": 1048576,
-   "mpfr_disagree": 0,
-   "mpfr_by_method": {
-    "mpfr": {
-     "count": 1048576,
-     "agree": 1048576
-    }
-   }
-  },
-  {
-   "set": "R",
-   "function": "yn",
-   "order": 31,
-   "type": "df64",
-   "mpfr_compared": 1048576,
-   "mpfr_agree": 1048576,
-   "mpfr_disagree": 0,
-   "mpfr_by_method": {
-    "mpfr": {
-     "count": 1048576,
-     "agree": 1048576
-    }
-   }
-  },
-  {
-   "set": "R",
-   "function": "yn",
-   "order": 32,
-   "type": "f64",
-   "mpfr_compared": 1048576,
-   "mpfr_agree": 1048576,
-   "mpfr_disagree": 0,
-   "mpfr_by_method": {
-    "mpfr": {
-     "count": 1048576,
-     "agree": 1048576
-    }
-   }
-  },
-  {
-   "set": "R",
-   "function": "yn",
-   "order": 32,
-   "type": "df64",
-   "mpfr_compared": 1048576,
-   "mpfr_agree": 1048576,
-   "mpfr_disagree": 0,
-   "mpfr_by_method": {
-    "mpfr": {
-     "count": 1048576,
-     "agree": 1048576
-    }
-   }
-  },
-  {
-   "set": "R",
-   "function": "yn",
-   "order": 50,
-   "type": "f64",
-   "mpfr_compared": 1048576,
-   "mpfr_agree": 1048576,
-   "mpfr_disagree": 0,
-   "mpfr_by_method": {
-    "mpfr": {
-     "count": 1048576,
-     "agree": 1048576
-    }
-   }
-  },
-  {
-   "set": "R",
-   "function": "yn",
-   "order": 50,
-   "type": "df64",
-   "mpfr_compared": 1048576,
-   "mpfr_agree": 1048576,
-   "mpfr_disagree": 0,
-   "mpfr_by_method": {
-    "mpfr": {
-     "count": 1048576,
-     "agree": 1048576
-    }
-   }
-  },
-  {
-   "set": "R",
-   "function": "yn",
-   "order": 51,
-   "type": "f64",
-   "mpfr_compared": 1048576,
-   "mpfr_agree": 1048576,
-   "mpfr_disagree": 0,
-   "mpfr_by_method": {
-    "mpfr": {
-     "count": 1048576,
-     "agree": 1048576
-    }
-   }
-  },
-  {
-   "set": "R",
-   "function": "yn",
-   "order": 51,
-   "type": "df64",
-   "mpfr_compared": 1048576,
-   "mpfr_agree": 1048576,
-   "mpfr_disagree": 0,
-   "mpfr_by_method": {
-    "mpfr": {
-     "count": 1048576,
-     "agree": 1048576
-    }
-   }
-  },
-  {
-   "set": "R",
-   "function": "yn",
-   "order": 100,
-   "type": "f64",
-   "mpfr_compared": 1048576,
-   "mpfr_agree": 1048576,
-   "mpfr_disagree": 0,
-   "mpfr_by_method": {
-    "mpfr": {
-     "count": 1048576,
-     "agree": 1048576
-    }
-   }
-  },
-  {
-   "set": "R",
-   "function": "yn",
-   "order": 100,
-   "type": "df64",
-   "mpfr_compared": 1048576,
-   "mpfr_agree": 1048576,
-   "mpfr_disagree": 0,
-   "mpfr_by_method": {
-    "mpfr": {
-     "count": 1048576,
-     "agree": 1048576
-    }
-   }
-  },
-  {
-   "set": "R",
-   "function": "yn",
-   "order": 200,
-   "type": "f64",
-   "mpfr_compared": 1048576,
-   "mpfr_agree": 1048576,
-   "mpfr_disagree": 0,
-   "mpfr_by_method": {
-    "mpfr": {
-     "count": 503812,
-     "agree": 503812
-    },
-    "mpfr-y0y1-recurrence": {
-     "count": 544764,
-     "agree": 544764
-    }
-   }
-  },
-  {
-   "set": "R",
-   "function": "yn",
-   "order": 200,
-   "type": "df64",
-   "mpfr_compared": 1048576,
-   "mpfr_agree": 1048576,
-   "mpfr_disagree": 0,
-   "mpfr_by_method": {
-    "mpfr": {
-     "count": 503812,
-     "agree": 503812
-    },
-    "mpfr-y0y1-recurrence": {
-     "count": 544764,
-     "agree": 544764
-    }
-   }
-  },
-  {
-   "set": "R",
-   "function": "yn",
-   "order": 500,
-   "type": "f64",
-   "mpfr_compared": 1048576,
-   "mpfr_agree": 1048576,
-   "mpfr_disagree": 0,
-   "mpfr_by_method": {
-    "mpfr": {
-     "count": 502083,
-     "agree": 502083
-    },
-    "mpfr-y0y1-recurrence": {
-     "count": 546493,
-     "agree": 546493
-    }
-   }
-  },
-  {
-   "set": "R",
-   "function": "yn",
-   "order": 500,
-   "type": "df64",
-   "mpfr_compared": 1048576,
-   "mpfr_agree": 1048576,
-   "mpfr_disagree": 0,
-   "mpfr_by_method": {
-    "mpfr": {
-     "count": 502083,
-     "agree": 502083
-    },
-    "mpfr-y0y1-recurrence": {
-     "count": 546493,
-     "agree": 546493
-    }
-   }
-  },
-  {
-   "set": "R",
-   "function": "yn",
-   "order": 1000,
-   "type": "f64",
-   "mpfr_compared": 1048576,
-   "mpfr_agree": 1048576,
-   "mpfr_disagree": 0,
-   "mpfr_by_method": {
-    "mpfr": {
-     "count": 502234,
-     "agree": 502234
-    },
-    "mpfr-y0y1-recurrence": {
-     "count": 546342,
-     "agree": 546342
-    }
-   }
-  },
-  {
-   "set": "B",
-   "function": "yn",
-   "order": 0,
-   "type": "f64",
-   "mpfr_compared": 24,
-   "mpfr_agree": 24,
-   "mpfr_disagree": 0,
-   "mpfr_by_method": {
-    "mpfr": {
-     "count": 24,
-     "agree": 24
-    }
-   }
-  },
-  {
-   "set": "B",
-   "function": "yn",
-   "order": 0,
-   "type": "df64",
-   "mpfr_compared": 52,
-   "mpfr_agree": 52,
-   "mpfr_disagree": 0,
-   "mpfr_by_method": {
-    "mpfr": {
-     "count": 52,
-     "agree": 52
-    }
-   }
-  },
-  {
-   "set": "B",
-   "function": "yn",
-   "order": 1,
-   "type": "f64",
-   "mpfr_compared": 29,
-   "mpfr_agree": 29,
-   "mpfr_disagree": 0,
-   "mpfr_by_method": {
-    "mpfr": {
-     "count": 29,
-     "agree": 29
-    }
-   }
-  },
-  {
-   "set": "B",
-   "function": "yn",
-   "order": 1,
-   "type": "df64",
-   "mpfr_compared": 57,
-   "mpfr_agree": 57,
-   "mpfr_disagree": 0,
-   "mpfr_by_method": {
-    "mpfr": {
-     "count": 57,
-     "agree": 57
-    }
-   }
-  },
-  {
-   "set": "B",
-   "function": "yn",
-   "order": 2,
-   "type": "f64",
-   "mpfr_compared": 29,
-   "mpfr_agree": 29,
-   "mpfr_disagree": 0,
-   "mpfr_by_method": {
-    "mpfr": {
-     "count": 29,
-     "agree": 29
-    }
-   }
-  },
-  {
-   "set": "B",
-   "function": "yn",
-   "order": 2,
-   "type": "df64",
-   "mpfr_compared": 57,
-   "mpfr_agree": 57,
-   "mpfr_disagree": 0,
-   "mpfr_by_method": {
-    "mpfr": {
-     "count": 57,
-     "agree": 57
-    }
-   }
-  },
-  {
-   "set": "B",
-   "function": "yn",
-   "order": 3,
-   "type": "f64",
-   "mpfr_compared": 29,
-   "mpfr_agree": 29,
-   "mpfr_disagree": 0,
-   "mpfr_by_method": {
-    "mpfr": {
-     "count": 29,
-     "agree": 29
-    }
-   }
-  },
-  {
-   "set": "B",
-   "function": "yn",
-   "order": 3,
-   "type": "df64",
-   "mpfr_compared": 57,
-   "mpfr_agree": 57,
-   "mpfr_disagree": 0,
-   "mpfr_by_method": {
-    "mpfr": {
-     "count": 57,
-     "agree": 57
-    }
-   }
-  },
-  {
-   "set": "B",
-   "function": "yn",
-   "order": 5,
-   "type": "f64",
-   "mpfr_compared": 29,
-   "mpfr_agree": 29,
-   "mpfr_disagree": 0,
-   "mpfr_by_method": {
-    "mpfr": {
-     "count": 29,
-     "agree": 29
-    }
-   }
-  },
-  {
-   "set": "B",
-   "function": "yn",
-   "order": 5,
-   "type": "df64",
-   "mpfr_compared": 57,
-   "mpfr_agree": 57,
-   "mpfr_disagree": 0,
-   "mpfr_by_method": {
-    "mpfr": {
-     "count": 57,
-     "agree": 57
-    }
-   }
-  },
-  {
-   "set": "B",
-   "function": "yn",
-   "order": 10,
-   "type": "f64",
-   "mpfr_compared": 29,
-   "mpfr_agree": 29,
-   "mpfr_disagree": 0,
-   "mpfr_by_method": {
-    "mpfr": {
-     "count": 29,
-     "agree": 29
-    }
-   }
-  },
-  {
-   "set": "B",
-   "function": "yn",
-   "order": 10,
-   "type": "df64",
-   "mpfr_compared": 57,
-   "mpfr_agree": 57,
-   "mpfr_disagree": 0,
-   "mpfr_by_method": {
-    "mpfr": {
-     "count": 57,
-     "agree": 57
-    }
-   }
-  },
-  {
-   "set": "B",
-   "function": "yn",
-   "order": 20,
-   "type": "f64",
-   "mpfr_compared": 29,
-   "mpfr_agree": 29,
-   "mpfr_disagree": 0,
-   "mpfr_by_method": {
-    "mpfr": {
-     "count": 29,
-     "agree": 29
-    }
-   }
-  },
-  {
-   "set": "B",
-   "function": "yn",
-   "order": 20,
-   "type": "df64",
-   "mpfr_compared": 57,
-   "mpfr_agree": 57,
-   "mpfr_disagree": 0,
-   "mpfr_by_method": {
-    "mpfr": {
-     "count": 57,
-     "agree": 57
-    }
-   }
-  },
-  {
-   "set": "B",
-   "function": "yn",
-   "order": 31,
-   "type": "f64",
-   "mpfr_compared": 29,
-   "mpfr_agree": 29,
-   "mpfr_disagree": 0,
-   "mpfr_by_method": {
-    "mpfr": {
-     "count": 29,
-     "agree": 29
-    }
-   }
-  },
-  {
-   "set": "B",
-   "function": "yn",
-   "order": 32,
-   "type": "f64",
-   "mpfr_compared": 29,
-   "mpfr_agree": 29,
-   "mpfr_disagree": 0,
-   "mpfr_by_method": {
-    "mpfr": {
-     "count": 29,
-     "agree": 29
-    }
-   }
-  },
-  {
-   "set": "B",
-   "function": "yn",
-   "order": 31,
-   "type": "df64",
-   "mpfr_compared": 57,
-   "mpfr_agree": 57,
-   "mpfr_disagree": 0,
-   "mpfr_by_method": {
-    "mpfr": {
-     "count": 57,
-     "agree": 57
-    }
-   }
-  },
-  {
-   "set": "B",
-   "function": "yn",
-   "order": 50,
-   "type": "f64",
-   "mpfr_compared": 29,
-   "mpfr_agree": 29,
-   "mpfr_disagree": 0,
-   "mpfr_by_method": {
-    "mpfr": {
-     "count": 29,
-     "agree": 29
-    }
-   }
-  },
-  {
-   "set": "B",
-   "function": "yn",
-   "order": 32,
-   "type": "df64",
-   "mpfr_compared": 57,
-   "mpfr_agree": 57,
-   "mpfr_disagree": 0,
-   "mpfr_by_method": {
-    "mpfr": {
-     "count": 57,
-     "agree": 57
-    }
-   }
-  },
-  {
-   "set": "B",
-   "function": "yn",
-   "order": 51,
-   "type": "f64",
-   "mpfr_compared": 29,
-   "mpfr_agree": 29,
-   "mpfr_disagree": 0,
-   "mpfr_by_method": {
-    "mpfr": {
-     "count": 29,
-     "agree": 29
-    }
-   }
-  },
-  {
-   "set": "B",
-   "function": "yn",
-   "order": 50,
-   "type": "df64",
-   "mpfr_compared": 57,
-   "mpfr_agree": 57,
-   "mpfr_disagree": 0,
-   "mpfr_by_method": {
-    "mpfr": {
-     "count": 57,
-     "agree": 57
-    }
-   }
-  },
-  {
-   "set": "B",
-   "function": "yn",
-   "order": 100,
-   "type": "f64",
-   "mpfr_compared": 29,
-   "mpfr_agree": 29,
-   "mpfr_disagree": 0,
-   "mpfr_by_method": {
-    "mpfr": {
-     "count": 29,
-     "agree": 29
-    }
-   }
-  },
-  {
-   "set": "B",
-   "function": "yn",
-   "order": 51,
-   "type": "df64",
-   "mpfr_compared": 57,
-   "mpfr_agree": 57,
-   "mpfr_disagree": 0,
-   "mpfr_by_method": {
-    "mpfr": {
-     "count": 57,
-     "agree": 57
-    }
-   }
-  },
-  {
-   "set": "B",
-   "function": "yn",
-   "order": 200,
-   "type": "f64",
-   "mpfr_compared": 29,
-   "mpfr_agree": 29,
-   "mpfr_disagree": 0,
-   "mpfr_by_method": {
-    "mpfr": {
-     "count": 1,
-     "agree": 1
-    },
-    "mpfr-y0y1-recurrence": {
-     "count": 28,
-     "agree": 28
-    }
-   }
-  },
-  {
-   "set": "B",
-   "function": "yn",
-   "order": 100,
-   "type": "df64",
-   "mpfr_compared": 57,
-   "mpfr_agree": 57,
-   "mpfr_disagree": 0,
-   "mpfr_by_method": {
-    "mpfr": {
-     "count": 57,
-     "agree": 57
-    }
-   }
-  },
-  {
-   "set": "B",
-   "function": "yn",
-   "order": 500,
-   "type": "f64",
-   "mpfr_compared": 29,
-   "mpfr_agree": 29,
-   "mpfr_disagree": 0,
-   "mpfr_by_method": {
-    "mpfr": {
-     "count": 1,
-     "agree": 1
-    },
-    "mpfr-y0y1-recurrence": {
-     "count": 28,
-     "agree": 28
-    }
-   }
-  },
-  {
-   "set": "B",
-   "function": "yn",
-   "order": 200,
-   "type": "df64",
-   "mpfr_compared": 57,
-   "mpfr_agree": 57,
-   "mpfr_disagree": 0,
-   "mpfr_by_method": {
-    "mpfr": {
-     "count": 1,
-     "agree": 1
-    },
-    "mpfr-y0y1-recurrence": {
-     "count": 56,
-     "agree": 56
-    }
-   }
-  },
-  {
-   "set": "B",
-   "function": "yn",
-   "order": 500,
-   "type": "df64",
-   "mpfr_compared": 57,
-   "mpfr_agree": 57,
-   "mpfr_disagree": 0,
-   "mpfr_by_method": {
-    "mpfr": {
-     "count": 1,
-     "agree": 1
-    },
-    "mpfr-y0y1-recurrence": {
-     "count": 56,
-     "agree": 56
-    }
-   }
-  },
-  {
-   "set": "B",
-   "function": "yn",
-   "order": 1000,
-   "type": "f64",
-   "mpfr_compared": 29,
-   "mpfr_agree": 29,
-   "mpfr_disagree": 0,
-   "mpfr_by_method": {
-    "mpfr": {
-     "count": 1,
-     "agree": 1
-    },
-    "mpfr-y0y1-recurrence": {
-     "count": 28,
-     "agree": 28
-    }
-   }
-  },
-  {
-   "set": "B",
-   "function": "yn",
-   "order": 1000,
-   "type": "df64",
-   "mpfr_compared": 57,
-   "mpfr_agree": 57,
-   "mpfr_disagree": 0,
-   "mpfr_by_method": {
-    "mpfr": {
-     "count": 1,
-     "agree": 1
-    },
-    "mpfr-y0y1-recurrence": {
-     "count": 56,
-     "agree": 56
-    }
-   }
-  },
-  {
-   "set": "R",
-   "function": "yn",
-   "order": 1000,
-   "type": "df64",
-   "mpfr_compared": 1048576,
-   "mpfr_agree": 1048576,
-   "mpfr_disagree": 0,
-   "mpfr_by_method": {
-    "mpfr": {
-     "count": 502234,
-     "agree": 502234
-    },
-    "mpfr-y0y1-recurrence": {
-     "count": 546342,
-     "agree": 546342
-    }
-   }
-  },
-  {
-   "set": "R",
-   "function": "expn",
-   "order": 1,
-   "type": "f64",
-   "mpfr_compared": 1048576,
-   "mpfr_agree": 1048576,
-   "mpfr_disagree": 0,
-   "mpfr_by_method": {
-    "mpfr": {
-     "count": 1048576,
-     "agree": 1048576
-    }
-   }
-  },
-  {
-   "set": "R",
-   "function": "expn",
-   "order": 1,
-   "type": "df64",
-   "mpfr_compared": 1048576,
-   "mpfr_agree": 1048576,
-   "mpfr_disagree": 0,
-   "mpfr_by_method": {
-    "mpfr": {
-     "count": 1048576,
-     "agree": 1048576
-    }
-   }
-  },
-  {
-   "set": "B",
-   "function": "expn",
-   "order": 1,
-   "type": "f64",
-   "mpfr_compared": 33,
-   "mpfr_agree": 33,
-   "mpfr_disagree": 0,
-   "mpfr_by_method": {
-    "mpfr": {
-     "count": 33,
-     "agree": 33
-    }
-   }
-  },
-  {
-   "set": "B",
-   "function": "expn",
-   "order": 1,
-   "type": "df64",
-   "mpfr_compared": 58,
-   "mpfr_agree": 58,
-   "mpfr_disagree": 0,
-   "mpfr_by_method": {
-    "mpfr": {
-     "count": 58,
-     "agree": 58
-    }
-   }
-  },
   {
    "set": "R",
    "function": "j0",
@@ -1143,6 +135,480 @@
   },
   {
    "set": "R",
+   "function": "yn",
+   "order": 0,
+   "type": "f64",
+   "mpfr_compared": 1048576,
+   "mpfr_agree": 1048576,
+   "mpfr_disagree": 0,
+   "mpfr_by_method": {
+    "mpfr": {
+     "count": 1048576,
+     "agree": 1048576
+    }
+   }
+  },
+  {
+   "set": "R",
+   "function": "yn",
+   "order": 0,
+   "type": "df64",
+   "mpfr_compared": 1048576,
+   "mpfr_agree": 1048576,
+   "mpfr_disagree": 0,
+   "mpfr_by_method": {
+    "mpfr": {
+     "count": 1048576,
+     "agree": 1048576
+    }
+   }
+  },
+  {
+   "set": "R",
+   "function": "yn",
+   "order": 1,
+   "type": "f64",
+   "mpfr_compared": 1048576,
+   "mpfr_agree": 1048576,
+   "mpfr_disagree": 0,
+   "mpfr_by_method": {
+    "mpfr": {
+     "count": 1048576,
+     "agree": 1048576
+    }
+   }
+  },
+  {
+   "set": "R",
+   "function": "yn",
+   "order": 1,
+   "type": "df64",
+   "mpfr_compared": 1048576,
+   "mpfr_agree": 1048576,
+   "mpfr_disagree": 0,
+   "mpfr_by_method": {
+    "mpfr": {
+     "count": 1048576,
+     "agree": 1048576
+    }
+   }
+  },
+  {
+   "set": "R",
+   "function": "yn",
+   "order": 2,
+   "type": "f64",
+   "mpfr_compared": 1048576,
+   "mpfr_agree": 1048576,
+   "mpfr_disagree": 0,
+   "mpfr_by_method": {
+    "mpfr": {
+     "count": 1048576,
+     "agree": 1048576
+    }
+   }
+  },
+  {
+   "set": "R",
+   "function": "yn",
+   "order": 2,
+   "type": "df64",
+   "mpfr_compared": 1048576,
+   "mpfr_agree": 1048576,
+   "mpfr_disagree": 0,
+   "mpfr_by_method": {
+    "mpfr": {
+     "count": 1048576,
+     "agree": 1048576
+    }
+   }
+  },
+  {
+   "set": "R",
+   "function": "yn",
+   "order": 3,
+   "type": "f64",
+   "mpfr_compared": 1048576,
+   "mpfr_agree": 1048576,
+   "mpfr_disagree": 0,
+   "mpfr_by_method": {
+    "mpfr": {
+     "count": 1048576,
+     "agree": 1048576
+    }
+   }
+  },
+  {
+   "set": "R",
+   "function": "yn",
+   "order": 3,
+   "type": "df64",
+   "mpfr_compared": 1048576,
+   "mpfr_agree": 1048576,
+   "mpfr_disagree": 0,
+   "mpfr_by_method": {
+    "mpfr": {
+     "count": 1048576,
+     "agree": 1048576
+    }
+   }
+  },
+  {
+   "set": "R",
+   "function": "yn",
+   "order": 5,
+   "type": "f64",
+   "mpfr_compared": 1048576,
+   "mpfr_agree": 1048576,
+   "mpfr_disagree": 0,
+   "mpfr_by_method": {
+    "mpfr": {
+     "count": 1048576,
+     "agree": 1048576
+    }
+   }
+  },
+  {
+   "set": "R",
+   "function": "yn",
+   "order": 5,
+   "type": "df64",
+   "mpfr_compared": 1048576,
+   "mpfr_agree": 1048576,
+   "mpfr_disagree": 0,
+   "mpfr_by_method": {
+    "mpfr": {
+     "count": 1048576,
+     "agree": 1048576
+    }
+   }
+  },
+  {
+   "set": "R",
+   "function": "yn",
+   "order": 10,
+   "type": "f64",
+   "mpfr_compared": 1048576,
+   "mpfr_agree": 1048576,
+   "mpfr_disagree": 0,
+   "mpfr_by_method": {
+    "mpfr": {
+     "count": 1048576,
+     "agree": 1048576
+    }
+   }
+  },
+  {
+   "set": "R",
+   "function": "yn",
+   "order": 10,
+   "type": "df64",
+   "mpfr_compared": 1048576,
+   "mpfr_agree": 1048576,
+   "mpfr_disagree": 0,
+   "mpfr_by_method": {
+    "mpfr": {
+     "count": 1048576,
+     "agree": 1048576
+    }
+   }
+  },
+  {
+   "set": "R",
+   "function": "yn",
+   "order": 20,
+   "type": "f64",
+   "mpfr_compared": 1048576,
+   "mpfr_agree": 1048576,
+   "mpfr_disagree": 0,
+   "mpfr_by_method": {
+    "mpfr": {
+     "count": 1048576,
+     "agree": 1048576
+    }
+   }
+  },
+  {
+   "set": "R",
+   "function": "yn",
+   "order": 20,
+   "type": "df64",
+   "mpfr_compared": 1048576,
+   "mpfr_agree": 1048576,
+   "mpfr_disagree": 0,
+   "mpfr_by_method": {
+    "mpfr": {
+     "count": 1048576,
+     "agree": 1048576
+    }
+   }
+  },
+  {
+   "set": "R",
+   "function": "yn",
+   "order": 31,
+   "type": "f64",
+   "mpfr_compared": 1048576,
+   "mpfr_agree": 1048576,
+   "mpfr_disagree": 0,
+   "mpfr_by_method": {
+    "mpfr": {
+     "count": 1048576,
+     "agree": 1048576
+    }
+   }
+  },
+  {
+   "set": "R",
+   "function": "yn",
+   "order": 31,
+   "type": "df64",
+   "mpfr_compared": 1048576,
+   "mpfr_agree": 1048576,
+   "mpfr_disagree": 0,
+   "mpfr_by_method": {
+    "mpfr": {
+     "count": 1048576,
+     "agree": 1048576
+    }
+   }
+  },
+  {
+   "set": "R",
+   "function": "yn",
+   "order": 32,
+   "type": "f64",
+   "mpfr_compared": 1048576,
+   "mpfr_agree": 1048576,
+   "mpfr_disagree": 0,
+   "mpfr_by_method": {
+    "mpfr": {
+     "count": 1048576,
+     "agree": 1048576
+    }
+   }
+  },
+  {
+   "set": "R",
+   "function": "yn",
+   "order": 32,
+   "type": "df64",
+   "mpfr_compared": 1048576,
+   "mpfr_agree": 1048576,
+   "mpfr_disagree": 0,
+   "mpfr_by_method": {
+    "mpfr": {
+     "count": 1048576,
+     "agree": 1048576
+    }
+   }
+  },
+  {
+   "set": "R",
+   "function": "yn",
+   "order": 50,
+   "type": "f64",
+   "mpfr_compared": 1048576,
+   "mpfr_agree": 1048576,
+   "mpfr_disagree": 0,
+   "mpfr_by_method": {
+    "mpfr": {
+     "count": 1048576,
+     "agree": 1048576
+    }
+   }
+  },
+  {
+   "set": "R",
+   "function": "yn",
+   "order": 50,
+   "type": "df64",
+   "mpfr_compared": 1048576,
+   "mpfr_agree": 1048576,
+   "mpfr_disagree": 0,
+   "mpfr_by_method": {
+    "mpfr": {
+     "count": 1048576,
+     "agree": 1048576
+    }
+   }
+  },
+  {
+   "set": "R",
+   "function": "yn",
+   "order": 51,
+   "type": "f64",
+   "mpfr_compared": 1048576,
+   "mpfr_agree": 1048576,
+   "mpfr_disagree": 0,
+   "mpfr_by_method": {
+    "mpfr": {
+     "count": 1048576,
+     "agree": 1048576
+    }
+   }
+  },
+  {
+   "set": "R",
+   "function": "yn",
+   "order": 51,
+   "type": "df64",
+   "mpfr_compared": 1048576,
+   "mpfr_agree": 1048576,
+   "mpfr_disagree": 0,
+   "mpfr_by_method": {
+    "mpfr": {
+     "count": 1048576,
+     "agree": 1048576
+    }
+   }
+  },
+  {
+   "set": "R",
+   "function": "yn",
+   "order": 100,
+   "type": "f64",
+   "mpfr_compared": 1048576,
+   "mpfr_agree": 1048576,
+   "mpfr_disagree": 0,
+   "mpfr_by_method": {
+    "mpfr": {
+     "count": 1048576,
+     "agree": 1048576
+    }
+   }
+  },
+  {
+   "set": "R",
+   "function": "yn",
+   "order": 100,
+   "type": "df64",
+   "mpfr_compared": 1048576,
+   "mpfr_agree": 1048576,
+   "mpfr_disagree": 0,
+   "mpfr_by_method": {
+    "mpfr": {
+     "count": 1048576,
+     "agree": 1048576
+    }
+   }
+  },
+  {
+   "set": "R",
+   "function": "yn",
+   "order": 200,
+   "type": "f64",
+   "mpfr_compared": 1048576,
+   "mpfr_agree": 1048576,
+   "mpfr_disagree": 0,
+   "mpfr_by_method": {
+    "mpfr": {
+     "count": 503812,
+     "agree": 503812
+    },
+    "mpfr-y0y1-recurrence": {
+     "count": 544764,
+     "agree": 544764
+    }
+   }
+  },
+  {
+   "set": "R",
+   "function": "yn",
+   "order": 200,
+   "type": "df64",
+   "mpfr_compared": 1048576,
+   "mpfr_agree": 1048576,
+   "mpfr_disagree": 0,
+   "mpfr_by_method": {
+    "mpfr": {
+     "count": 503812,
+     "agree": 503812
+    },
+    "mpfr-y0y1-recurrence": {
+     "count": 544764,
+     "agree": 544764
+    }
+   }
+  },
+  {
+   "set": "R",
+   "function": "yn",
+   "order": 500,
+   "type": "f64",
+   "mpfr_compared": 1048576,
+   "mpfr_agree": 1048576,
+   "mpfr_disagree": 0,
+   "mpfr_by_method": {
+    "mpfr": {
+     "count": 502083,
+     "agree": 502083
+    },
+    "mpfr-y0y1-recurrence": {
+     "count": 546493,
+     "agree": 546493
+    }
+   }
+  },
+  {
+   "set": "R",
+   "function": "yn",
+   "order": 500,
+   "type": "df64",
+   "mpfr_compared": 1048576,
+   "mpfr_agree": 1048576,
+   "mpfr_disagree": 0,
+   "mpfr_by_method": {
+    "mpfr": {
+     "count": 502083,
+     "agree": 502083
+    },
+    "mpfr-y0y1-recurrence": {
+     "count": 546493,
+     "agree": 546493
+    }
+   }
+  },
+  {
+   "set": "R",
+   "function": "yn",
+   "order": 1000,
+   "type": "f64",
+   "mpfr_compared": 1048576,
+   "mpfr_agree": 1048576,
+   "mpfr_disagree": 0,
+   "mpfr_by_method": {
+    "mpfr": {
+     "count": 502234,
+     "agree": 502234
+    },
+    "mpfr-y0y1-recurrence": {
+     "count": 546342,
+     "agree": 546342
+    }
+   }
+  },
+  {
+   "set": "R",
+   "function": "yn",
+   "order": 1000,
+   "type": "df64",
+   "mpfr_compared": 1048576,
+   "mpfr_agree": 1048576,
+   "mpfr_disagree": 0,
+   "mpfr_by_method": {
+    "mpfr": {
+     "count": 502234,
+     "agree": 502234
+    },
+    "mpfr-y0y1-recurrence": {
+     "count": 546342,
+     "agree": 546342
+    }
+   }
+  },
+  {
+   "set": "R",
    "function": "exp1",
    "order": null,
    "type": "f64",
@@ -1190,6 +656,36 @@
    "set": "R",
    "function": "expi",
    "order": null,
+   "type": "df64",
+   "mpfr_compared": 1048576,
+   "mpfr_agree": 1048576,
+   "mpfr_disagree": 0,
+   "mpfr_by_method": {
+    "mpfr": {
+     "count": 1048576,
+     "agree": 1048576
+    }
+   }
+  },
+  {
+   "set": "R",
+   "function": "expn",
+   "order": 1,
+   "type": "f64",
+   "mpfr_compared": 1048576,
+   "mpfr_agree": 1048576,
+   "mpfr_disagree": 0,
+   "mpfr_by_method": {
+    "mpfr": {
+     "count": 1048576,
+     "agree": 1048576
+    }
+   }
+  },
+  {
+   "set": "R",
+   "function": "expn",
+   "order": 1,
    "type": "df64",
    "mpfr_compared": 1048576,
    "mpfr_agree": 1048576,
@@ -1248,21 +744,6 @@
   },
   {
    "set": "B",
-   "function": "j1",
-   "order": null,
-   "type": "f64",
-   "mpfr_compared": 5046,
-   "mpfr_agree": 5046,
-   "mpfr_disagree": 0,
-   "mpfr_by_method": {
-    "mpfr": {
-     "count": 5046,
-     "agree": 5046
-    }
-   }
-  },
-  {
-   "set": "B",
    "function": "j0",
    "order": null,
    "type": "df64",
@@ -1278,16 +759,16 @@
   },
   {
    "set": "B",
-   "function": "y0",
+   "function": "j1",
    "order": null,
    "type": "f64",
-   "mpfr_compared": 5021,
-   "mpfr_agree": 5021,
+   "mpfr_compared": 5046,
+   "mpfr_agree": 5046,
    "mpfr_disagree": 0,
    "mpfr_by_method": {
     "mpfr": {
-     "count": 5021,
-     "agree": 5021
+     "count": 5046,
+     "agree": 5046
     }
    }
   },
@@ -1308,16 +789,535 @@
   },
   {
    "set": "B",
-   "function": "y1",
+   "function": "y0",
    "order": null,
    "type": "f64",
-   "mpfr_compared": 5023,
-   "mpfr_agree": 5023,
+   "mpfr_compared": 5024,
+   "mpfr_agree": 5024,
    "mpfr_disagree": 0,
    "mpfr_by_method": {
     "mpfr": {
-     "count": 5023,
-     "agree": 5023
+     "count": 5024,
+     "agree": 5024
+    }
+   }
+  },
+  {
+   "set": "B",
+   "function": "y0",
+   "order": null,
+   "type": "df64",
+   "mpfr_compared": 6048,
+   "mpfr_agree": 6048,
+   "mpfr_disagree": 0,
+   "mpfr_by_method": {
+    "mpfr": {
+     "count": 6048,
+     "agree": 6048
+    }
+   }
+  },
+  {
+   "set": "B",
+   "function": "y1",
+   "order": null,
+   "type": "f64",
+   "mpfr_compared": 5032,
+   "mpfr_agree": 5032,
+   "mpfr_disagree": 0,
+   "mpfr_by_method": {
+    "mpfr": {
+     "count": 5032,
+     "agree": 5032
+    }
+   }
+  },
+  {
+   "set": "B",
+   "function": "y1",
+   "order": null,
+   "type": "df64",
+   "mpfr_compared": 6056,
+   "mpfr_agree": 6056,
+   "mpfr_disagree": 0,
+   "mpfr_by_method": {
+    "mpfr": {
+     "count": 6056,
+     "agree": 6056
+    }
+   }
+  },
+  {
+   "set": "B",
+   "function": "yn",
+   "order": 0,
+   "type": "f64",
+   "mpfr_compared": 33,
+   "mpfr_agree": 33,
+   "mpfr_disagree": 0,
+   "mpfr_by_method": {
+    "mpfr": {
+     "count": 33,
+     "agree": 33
+    }
+   }
+  },
+  {
+   "set": "B",
+   "function": "yn",
+   "order": 0,
+   "type": "df64",
+   "mpfr_compared": 65,
+   "mpfr_agree": 65,
+   "mpfr_disagree": 0,
+   "mpfr_by_method": {
+    "mpfr": {
+     "count": 65,
+     "agree": 65
+    }
+   }
+  },
+  {
+   "set": "B",
+   "function": "yn",
+   "order": 1,
+   "type": "f64",
+   "mpfr_compared": 38,
+   "mpfr_agree": 38,
+   "mpfr_disagree": 0,
+   "mpfr_by_method": {
+    "mpfr": {
+     "count": 38,
+     "agree": 38
+    }
+   }
+  },
+  {
+   "set": "B",
+   "function": "yn",
+   "order": 1,
+   "type": "df64",
+   "mpfr_compared": 70,
+   "mpfr_agree": 70,
+   "mpfr_disagree": 0,
+   "mpfr_by_method": {
+    "mpfr": {
+     "count": 70,
+     "agree": 70
+    }
+   }
+  },
+  {
+   "set": "B",
+   "function": "yn",
+   "order": 2,
+   "type": "f64",
+   "mpfr_compared": 38,
+   "mpfr_agree": 38,
+   "mpfr_disagree": 0,
+   "mpfr_by_method": {
+    "mpfr": {
+     "count": 38,
+     "agree": 38
+    }
+   }
+  },
+  {
+   "set": "B",
+   "function": "yn",
+   "order": 2,
+   "type": "df64",
+   "mpfr_compared": 70,
+   "mpfr_agree": 70,
+   "mpfr_disagree": 0,
+   "mpfr_by_method": {
+    "mpfr": {
+     "count": 70,
+     "agree": 70
+    }
+   }
+  },
+  {
+   "set": "B",
+   "function": "yn",
+   "order": 3,
+   "type": "f64",
+   "mpfr_compared": 38,
+   "mpfr_agree": 38,
+   "mpfr_disagree": 0,
+   "mpfr_by_method": {
+    "mpfr": {
+     "count": 38,
+     "agree": 38
+    }
+   }
+  },
+  {
+   "set": "B",
+   "function": "yn",
+   "order": 3,
+   "type": "df64",
+   "mpfr_compared": 70,
+   "mpfr_agree": 70,
+   "mpfr_disagree": 0,
+   "mpfr_by_method": {
+    "mpfr": {
+     "count": 70,
+     "agree": 70
+    }
+   }
+  },
+  {
+   "set": "B",
+   "function": "yn",
+   "order": 5,
+   "type": "f64",
+   "mpfr_compared": 38,
+   "mpfr_agree": 38,
+   "mpfr_disagree": 0,
+   "mpfr_by_method": {
+    "mpfr": {
+     "count": 38,
+     "agree": 38
+    }
+   }
+  },
+  {
+   "set": "B",
+   "function": "yn",
+   "order": 5,
+   "type": "df64",
+   "mpfr_compared": 70,
+   "mpfr_agree": 70,
+   "mpfr_disagree": 0,
+   "mpfr_by_method": {
+    "mpfr": {
+     "count": 70,
+     "agree": 70
+    }
+   }
+  },
+  {
+   "set": "B",
+   "function": "yn",
+   "order": 10,
+   "type": "f64",
+   "mpfr_compared": 38,
+   "mpfr_agree": 38,
+   "mpfr_disagree": 0,
+   "mpfr_by_method": {
+    "mpfr": {
+     "count": 38,
+     "agree": 38
+    }
+   }
+  },
+  {
+   "set": "B",
+   "function": "yn",
+   "order": 10,
+   "type": "df64",
+   "mpfr_compared": 70,
+   "mpfr_agree": 70,
+   "mpfr_disagree": 0,
+   "mpfr_by_method": {
+    "mpfr": {
+     "count": 70,
+     "agree": 70
+    }
+   }
+  },
+  {
+   "set": "B",
+   "function": "yn",
+   "order": 20,
+   "type": "f64",
+   "mpfr_compared": 38,
+   "mpfr_agree": 38,
+   "mpfr_disagree": 0,
+   "mpfr_by_method": {
+    "mpfr": {
+     "count": 38,
+     "agree": 38
+    }
+   }
+  },
+  {
+   "set": "B",
+   "function": "yn",
+   "order": 20,
+   "type": "df64",
+   "mpfr_compared": 70,
+   "mpfr_agree": 70,
+   "mpfr_disagree": 0,
+   "mpfr_by_method": {
+    "mpfr": {
+     "count": 70,
+     "agree": 70
+    }
+   }
+  },
+  {
+   "set": "B",
+   "function": "yn",
+   "order": 31,
+   "type": "f64",
+   "mpfr_compared": 38,
+   "mpfr_agree": 38,
+   "mpfr_disagree": 0,
+   "mpfr_by_method": {
+    "mpfr": {
+     "count": 38,
+     "agree": 38
+    }
+   }
+  },
+  {
+   "set": "B",
+   "function": "yn",
+   "order": 31,
+   "type": "df64",
+   "mpfr_compared": 70,
+   "mpfr_agree": 70,
+   "mpfr_disagree": 0,
+   "mpfr_by_method": {
+    "mpfr": {
+     "count": 70,
+     "agree": 70
+    }
+   }
+  },
+  {
+   "set": "B",
+   "function": "yn",
+   "order": 32,
+   "type": "f64",
+   "mpfr_compared": 38,
+   "mpfr_agree": 38,
+   "mpfr_disagree": 0,
+   "mpfr_by_method": {
+    "mpfr": {
+     "count": 38,
+     "agree": 38
+    }
+   }
+  },
+  {
+   "set": "B",
+   "function": "yn",
+   "order": 32,
+   "type": "df64",
+   "mpfr_compared": 70,
+   "mpfr_agree": 70,
+   "mpfr_disagree": 0,
+   "mpfr_by_method": {
+    "mpfr": {
+     "count": 70,
+     "agree": 70
+    }
+   }
+  },
+  {
+   "set": "B",
+   "function": "yn",
+   "order": 50,
+   "type": "f64",
+   "mpfr_compared": 38,
+   "mpfr_agree": 38,
+   "mpfr_disagree": 0,
+   "mpfr_by_method": {
+    "mpfr": {
+     "count": 38,
+     "agree": 38
+    }
+   }
+  },
+  {
+   "set": "B",
+   "function": "yn",
+   "order": 50,
+   "type": "df64",
+   "mpfr_compared": 70,
+   "mpfr_agree": 70,
+   "mpfr_disagree": 0,
+   "mpfr_by_method": {
+    "mpfr": {
+     "count": 70,
+     "agree": 70
+    }
+   }
+  },
+  {
+   "set": "B",
+   "function": "yn",
+   "order": 51,
+   "type": "f64",
+   "mpfr_compared": 38,
+   "mpfr_agree": 38,
+   "mpfr_disagree": 0,
+   "mpfr_by_method": {
+    "mpfr": {
+     "count": 38,
+     "agree": 38
+    }
+   }
+  },
+  {
+   "set": "B",
+   "function": "yn",
+   "order": 51,
+   "type": "df64",
+   "mpfr_compared": 70,
+   "mpfr_agree": 70,
+   "mpfr_disagree": 0,
+   "mpfr_by_method": {
+    "mpfr": {
+     "count": 70,
+     "agree": 70
+    }
+   }
+  },
+  {
+   "set": "B",
+   "function": "yn",
+   "order": 100,
+   "type": "f64",
+   "mpfr_compared": 38,
+   "mpfr_agree": 38,
+   "mpfr_disagree": 0,
+   "mpfr_by_method": {
+    "mpfr": {
+     "count": 38,
+     "agree": 38
+    }
+   }
+  },
+  {
+   "set": "B",
+   "function": "yn",
+   "order": 100,
+   "type": "df64",
+   "mpfr_compared": 70,
+   "mpfr_agree": 70,
+   "mpfr_disagree": 0,
+   "mpfr_by_method": {
+    "mpfr": {
+     "count": 70,
+     "agree": 70
+    }
+   }
+  },
+  {
+   "set": "B",
+   "function": "yn",
+   "order": 200,
+   "type": "f64",
+   "mpfr_compared": 38,
+   "mpfr_agree": 38,
+   "mpfr_disagree": 0,
+   "mpfr_by_method": {
+    "mpfr": {
+     "count": 1,
+     "agree": 1
+    },
+    "mpfr-y0y1-recurrence": {
+     "count": 37,
+     "agree": 37
+    }
+   }
+  },
+  {
+   "set": "B",
+   "function": "yn",
+   "order": 200,
+   "type": "df64",
+   "mpfr_compared": 70,
+   "mpfr_agree": 70,
+   "mpfr_disagree": 0,
+   "mpfr_by_method": {
+    "mpfr": {
+     "count": 1,
+     "agree": 1
+    },
+    "mpfr-y0y1-recurrence": {
+     "count": 69,
+     "agree": 69
+    }
+   }
+  },
+  {
+   "set": "B",
+   "function": "yn",
+   "order": 500,
+   "type": "f64",
+   "mpfr_compared": 38,
+   "mpfr_agree": 38,
+   "mpfr_disagree": 0,
+   "mpfr_by_method": {
+    "mpfr": {
+     "count": 1,
+     "agree": 1
+    },
+    "mpfr-y0y1-recurrence": {
+     "count": 37,
+     "agree": 37
+    }
+   }
+  },
+  {
+   "set": "B",
+   "function": "yn",
+   "order": 500,
+   "type": "df64",
+   "mpfr_compared": 70,
+   "mpfr_agree": 70,
+   "mpfr_disagree": 0,
+   "mpfr_by_method": {
+    "mpfr": {
+     "count": 1,
+     "agree": 1
+    },
+    "mpfr-y0y1-recurrence": {
+     "count": 69,
+     "agree": 69
+    }
+   }
+  },
+  {
+   "set": "B",
+   "function": "yn",
+   "order": 1000,
+   "type": "f64",
+   "mpfr_compared": 38,
+   "mpfr_agree": 38,
+   "mpfr_disagree": 0,
+   "mpfr_by_method": {
+    "mpfr": {
+     "count": 1,
+     "agree": 1
+    },
+    "mpfr-y0y1-recurrence": {
+     "count": 37,
+     "agree": 37
+    }
+   }
+  },
+  {
+   "set": "B",
+   "function": "yn",
+   "order": 1000,
+   "type": "df64",
+   "mpfr_compared": 70,
+   "mpfr_agree": 70,
+   "mpfr_disagree": 0,
+   "mpfr_by_method": {
+    "mpfr": {
+     "count": 1,
+     "agree": 1
+    },
+    "mpfr-y0y1-recurrence": {
+     "count": 69,
+     "agree": 69
     }
    }
   },
@@ -1383,6 +1383,36 @@
   },
   {
    "set": "B",
+   "function": "expn",
+   "order": 1,
+   "type": "f64",
+   "mpfr_compared": 33,
+   "mpfr_agree": 33,
+   "mpfr_disagree": 0,
+   "mpfr_by_method": {
+    "mpfr": {
+     "count": 33,
+     "agree": 33
+    }
+   }
+  },
+  {
+   "set": "B",
+   "function": "expn",
+   "order": 1,
+   "type": "df64",
+   "mpfr_compared": 58,
+   "mpfr_agree": 58,
+   "mpfr_disagree": 0,
+   "mpfr_by_method": {
+    "mpfr": {
+     "count": 58,
+     "agree": 58
+    }
+   }
+  },
+  {
+   "set": "B",
    "function": "spence",
    "order": null,
    "type": "f64",
@@ -1408,36 +1438,6 @@
     "mpfr": {
      "count": 30,
      "agree": 30
-    }
-   }
-  },
-  {
-   "set": "B",
-   "function": "y0",
-   "order": null,
-   "type": "df64",
-   "mpfr_compared": 6045,
-   "mpfr_agree": 6045,
-   "mpfr_disagree": 0,
-   "mpfr_by_method": {
-    "mpfr": {
-     "count": 6045,
-     "agree": 6045
-    }
-   }
-  },
-  {
-   "set": "B",
-   "function": "y1",
-   "order": null,
-   "type": "df64",
-   "mpfr_compared": 6043,
-   "mpfr_agree": 6043,
-   "mpfr_disagree": 0,
-   "mpfr_by_method": {
-    "mpfr": {
-     "count": 6043,
-     "agree": 6043
     }
    }
   }
