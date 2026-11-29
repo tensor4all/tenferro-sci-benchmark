@@ -11,11 +11,14 @@ An output `<from>/eval/<arm>/<set>/<stem>.out` of a source run is linked into
 * the new run did not evaluate that file itself (its `manifest*.json` files list what it ran);
 * the source run's manifest lists the file with exit 0 and an `output_sha256`, and the file on
   disk still has that SHA-256 (its `.status` sidecar is linked with it);
-* the arm's binary (`arms/<arm>/bin/<arm>`) has the SHA-256 the source run recorded;
+* the source ran the arm's own binary (`arms/<arm>/bin/<arm>`, not an archived build), and that
+  binary still has the SHA-256 the source run recorded;
 * the input file has the same SHA-256 now (`inputs/manifest.json`) as in the inputs manifest the
   source run used (`--old-inputs-manifest`, checked against the run's `inputs_manifest_sha256`,
   or the current inputs manifest when the run recorded that one).
 
+Every `manifest*.json` of a source run whose `eval_dir` is `eval` is read (run_eval.py's and
+eval_delta.py's invocations); a file found in several sources is linked from the first.
 Files the source run skipped or failed are listed as unavailable with the source's reason.
 Writes `<run>/reused.json` (every link: arm, set, stem, source run, output and input SHA-256,
 status count) and prints a summary per arm.
@@ -60,18 +63,25 @@ def main() -> int:
         known[meta.sha256_file(Path(p))] = {f["path"]: f["sha256"] for f in json.loads(Path(p).read_text())["files"]}
 
     links, unavailable, refused = [], [], Counter()
+    done: set = set()
+    manifests = []
     for src in map(Path, args.sources):
-        m = json.loads((src / "manifest.json").read_text())
+        for mp in sorted(src.glob("manifest*.json")):
+            m = json.loads(mp.read_text())
+            if m.get("eval_dir", "eval") == "eval" and not str(m.get("kind", "")).startswith("cost"):
+                manifests.append((src, mp, m))
+    for src, mp, m in manifests:
         old_sha = known.get(m["inputs_manifest_sha256"])
         if old_sha is None:
-            sys.exit(f"{src}: its inputs manifest {m['inputs_manifest_sha256']} was not given")
+            sys.exit(f"{mp}: its inputs manifest {m['inputs_manifest_sha256']} was not given")
         bin_ok = {}
         for arm, a in m["arms"].items():
             exe = ROOT / a["binary"]
-            bin_ok[arm] = exe.exists() and meta.sha256_file(exe) == a["binary_sha256"]
+            bin_ok[arm] = (a["binary"] == f"arms/{arm}/bin/{arm}" and exe.exists()
+                           and meta.sha256_file(exe) == a["binary_sha256"])
         for f in m["files"]:
             key = (f["arm"], f["set"], f["stem"])
-            if key in own:
+            if key in own or key in done:
                 continue
             inp = f"inputs/data/{f['set']}/{f['stem']}.bin"
             if not bin_ok[f["arm"]]:
@@ -93,14 +103,18 @@ def main() -> int:
                     if b.is_symlink() or b.exists():
                         b.unlink()
                     b.symlink_to(os.path.relpath(a.resolve(), b.parent.resolve()))
+            done.add(key)
             links.append({**{k: f[k] for k in ("arm", "set", "stem", "function", "type", "order")},
-                          "source": str(src), "output_sha256": f["output_sha256"], "input_sha256": cur_sha[inp],
-                          "status_errors": f.get("status_errors")})
+                          "source": str(src), "manifest": mp.name, "output_sha256": f["output_sha256"],
+                          "input_sha256": cur_sha[inp], "status_errors": f.get("status_errors")})
         for f in m.get("files_skipped", []):
             key = (f["arm"], f["set"], f["stem"])
             inp = f"inputs/data/{f['set']}/{f['stem']}.bin"
-            if key not in own and old_sha.get(inp) == cur_sha.get(inp):
+            if key not in own and key not in done and old_sha.get(inp) == cur_sha.get(inp):
                 unavailable.append({**{k: f[k] for k in ("arm", "set", "stem")}, "source": str(src), "reason": f"skipped: {f['reason']}"})
+    seen: set = set()
+    unavailable = [u for u in unavailable if (u["arm"], u["set"], u["stem"]) not in done | own
+                   and not ((u["arm"], u["set"], u["stem"]) in seen or seen.add((u["arm"], u["set"], u["stem"])))]
     doc = {
         "campaign": meta.git_state(),
         "sources": args.sources,
