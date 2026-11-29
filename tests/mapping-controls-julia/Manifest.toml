@@ -10,7 +10,7 @@ version = "1.11.0"
 
 [[deps.BenchHarness]]
 deps = ["SHA"]
-path = "../../arms/julia-harness"
+path = "../../scripts/julia/julia-harness"
 uuid = "6013aa77-cf00-4c7d-a6d2-c1383a784f2c"
 version = "0.1.0"
 

@@ -39,7 +39,7 @@ sys.path.insert(0, str(ROOT))
 import numpy as np  # noqa: E402
 import yaml  # noqa: E402
 
-from benchlib import meta, scoring  # noqa: E402
+from benchlib import meta, scoring, layout  # noqa: E402
 from benchlib.functions import CLS_FINITE, FUNCS, ORDERS, stem  # noqa: E402
 
 POINTS = 8
@@ -211,7 +211,7 @@ def main() -> int:
     ap.add_argument("--arms", default="specials,libm,puruspe,lambert_w,scirs2-special,russell_lab")
     ap.add_argument("--arm-bin", default=None, help="check one executable instead of arms/<arm>/bin/<arm>")
     ap.add_argument("--arm-name", default=None)
-    ap.add_argument("--notes", default=str(ROOT / "arms" / "mapping-notes.yaml"))
+    ap.add_argument("--notes", default=str(layout.MAPPING_NOTES))
     ap.add_argument("--no-notes", action="store_true", help="ignore the explanations (negative controls)")
     ap.add_argument("--oracle", default=str(ROOT / "oracle" / "data"))
     ap.add_argument("--inputs", default=str(ROOT / "inputs" / "data"))
@@ -220,7 +220,7 @@ def main() -> int:
     if args.arm_bin:
         arms = {args.arm_name or Path(args.arm_bin).name: Path(args.arm_bin)}
     else:
-        arms = {a: ROOT / "arms" / a / "bin" / a for a in args.arms.split(",")}
+        arms = {a: layout.arm_exe(a) for a in args.arms.split(",")}
     notes = [] if args.no_notes else load_notes(Path(args.notes))
     rows = []
     with tempfile.TemporaryDirectory() as td:

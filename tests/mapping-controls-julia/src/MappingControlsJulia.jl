@@ -1,5 +1,5 @@
 # Negative controls for the mapping check (docs/protocol.md §2) through the Julia harness
-# (arms/julia-harness): adapters that are deliberately wrong in the ways a real Julia adapter could
+# (scripts/julia/julia-harness): adapters that are deliberately wrong in the ways a real Julia adapter could
 # be, over the three Julia arms' libraries. Every entry must be reported as `MAPPING` by
 # `scripts/check_mapping.py --no-notes`. Not a campaign arm; never scored.
 #

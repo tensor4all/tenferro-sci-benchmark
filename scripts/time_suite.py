@@ -91,7 +91,7 @@ sys.path.insert(0, str(ROOT))
 
 import numpy as np  # noqa: E402
 
-from benchlib import meta, regimes  # noqa: E402
+from benchlib import meta, regimes, layout  # noqa: E402
 from benchlib.functions import FUNCS, ORDERS  # noqa: E402
 
 FORMAL = {"prime_ms": 500.0, "reps": 15, "min_rep_ms": 200.0}
@@ -248,13 +248,7 @@ def drop_mask(arm: str, function: str, n: int | None, ty: str, st: str, ix: np.n
 
 
 def harness_of(arm: str) -> str:
-    if (ROOT / "arms" / arm / "Cargo.toml").exists():
-        return "rust"
-    if arm.startswith("julia-"):
-        return "julia"
-    if arm == "scipy":
-        return "python"
-    return "cxx"
+    return layout.harness_of(arm)
 
 
 def load_costs(cost_dir: Path | None, settings: dict) -> tuple[dict, dict]:
@@ -335,12 +329,12 @@ def cmd_plan(args) -> int:
     stems = {s["stem"]: s for s in am["stems"]}
     raw_cache: list = [None, None]
     for arm in arms_sel:
-        exe = ROOT / "arms" / arm / "bin" / arm
+        exe = layout.arm_exe(arm)
         listed = arm_list(exe)
         h = harness_of(arm)
         modes = ["throughput"] if arm in THROUGHPUT_ONLY else ["throughput", "latency"]
         arms[arm] = {"binary": rel(exe), "binary_sha256": meta.sha256_file(exe), "harness": h, "modes": modes,
-                     "build_info_sha256": meta.sha256_file(ROOT / "arms" / arm / "build-info.json")}
+                     "build_info_sha256": meta.sha256_file(layout.arm_build_info(arm))}
         for e in listed:
             f, ty = e["function"], e["type"]
             for n in (ORDERS if FUNCS[f].has_order else (None,)):

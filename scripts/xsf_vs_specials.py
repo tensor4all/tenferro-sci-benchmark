@@ -37,7 +37,7 @@ sys.path.insert(0, str(ROOT))
 
 import numpy as np  # noqa: E402
 
-from benchlib import arbref, fp, meta, scoring  # noqa: E402
+from benchlib import arbref, fp, meta, scoring, layout  # noqa: E402
 from benchlib.functions import CLS_FINITE, CLS_NAMES, FUNCS, ORDERS, stem  # noqa: E402
 
 TOP = 5
@@ -119,7 +119,7 @@ def compare(name: str, order: int | None, set_: str, roots: dict[str, Path]) -> 
 
 
 def run_arm(arm: str, name: str, order: int | None, xs: list[float]) -> list[float]:
-    exe = ROOT / "arms" / arm / "bin" / arm
+    exe = layout.arm_exe(arm)
     with tempfile.TemporaryDirectory() as td:
         inp, out = Path(td) / "in.bin", Path(td) / "out.bin"
         inp.write_bytes(struct.pack(f"<{len(xs)}d", *xs))
@@ -359,7 +359,7 @@ def main() -> int:
                 if c is not None and c["vs"]:
                     cells.append(c)
     score_b = json.loads(Path(args.score_b).read_text())
-    info = json.loads((ROOT / "arms" / "xsf" / "build-info.json").read_text())
+    info = json.loads(layout.arm_build_info("xsf").read_text())
     doc = {
         "campaign": meta.git_state(),
         "xsf_commit": info["version"],

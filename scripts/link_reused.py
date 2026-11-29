@@ -36,7 +36,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from benchlib import meta  # noqa: E402
+from benchlib import layout, meta  # noqa: E402
 
 
 def own_files(run: Path) -> set[tuple[str, str, str]]:
@@ -78,7 +78,7 @@ def main() -> int:
             sys.exit(f"{mp}: its inputs manifest {m['inputs_manifest_sha256']} was not given")
         bin_ok = {}
         for arm, a in m["arms"].items():
-            exe = ROOT / a["binary"]
+            exe = layout.resolve_recorded(a["binary"])
             bin_ok[arm] = (a["binary"] == f"arms/{arm}/bin/{arm}" and exe.exists()
                            and meta.sha256_file(exe) == a["binary_sha256"])
         for f in m["files"]:

@@ -1,0 +1,28 @@
+[package]
+name = "arm-russell_lab"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "Campaign arm: the russell_lab crate"
+
+[[bin]]
+name = "russell_lab"
+path = "src/main.rs"
+
+[dependencies]
+rust-harness = { path = "../../harness" }
+russell_lab = "=5.6.0"
+
+# docs/protocol.md §6.
+[profile.release]
+opt-level = 3
+codegen-units = 1
+lto = "fat"
+panic = "abort"
+debug = 0
+
+# The panic probe of `eval` (src/harness/src/lib.rs, "Panics in `eval`"): the same source
+# with panic = "unwind", used only to list the inputs that panic; never timed, never scored.
+[profile.eval-probe]
+inherits = "release"
+panic = "unwind"

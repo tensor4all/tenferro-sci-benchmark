@@ -1,5 +1,5 @@
 // Negative controls for the mapping check (docs/protocol.md §2) through the C++ harness
-// (arms/cxx-harness): adapters that are deliberately wrong in the ways a real adapter could be,
+// (cpp/harness): adapters that are deliberately wrong in the ways a real adapter could be,
 // over xsf (f64) and libquadmath (df64). Every entry must be reported as `MAPPING` by
 // `scripts/check_mapping.py --no-notes`. Not a campaign arm; never scored.
 //

@@ -9,7 +9,7 @@ LambertW = "984bce1d-4616-540c-a9ee-88d1112d94c9"
 SpecialFunctions = "276daf66-3868-5448-9aa4-cd146d93841b"
 
 [sources]
-BenchHarness = {path = "../../arms/julia-harness"}
+BenchHarness = {path = "../../scripts/julia/julia-harness"}
 
 [compat]
 Bessels = "=0.2.8"

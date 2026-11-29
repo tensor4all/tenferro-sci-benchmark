@@ -44,7 +44,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from benchlib import meta  # noqa: E402
+from benchlib import meta, layout  # noqa: E402
 from benchlib.functions import FUNCS, ORDERS, stem  # noqa: E402
 
 ARMS = "specials,libm,puruspe,lambert_w,scirs2-special,russell_lab"
@@ -133,7 +133,7 @@ def main() -> int:
                     help="run only the files whose '<arm>/<set>/<stem>' matches one of these fnmatch patterns")
     ap.add_argument("--manifest", default="manifest.json", help="manifest file name in the run directory")
     ap.add_argument("--bin-dir", action="append", default=[], metavar="ARM=DIR",
-                    help="take ARM's executable and build-info.json from DIR (an archived build) instead of arms/ARM/bin")
+                    help="take ARM's executable and build-info.json from DIR (an archived build) instead of the arm's own bin/")
     ap.add_argument("--eval-dir", default="eval", help="output directory name in the run directory")
     args = ap.parse_args()
 
@@ -147,10 +147,10 @@ def main() -> int:
     arms, all_jobs = {}, []
     bin_dirs = dict(x.split("=", 1) for x in args.bin_dir)
     for arm in args.arms.split(","):
-        exe = ROOT / "arms" / arm / "bin" / arm
-        info_path = ROOT / "arms" / arm / "build-info.json"
+        exe = layout.arm_exe(arm)
+        info_path = layout.arm_build_info(arm)
         if arm in bin_dirs:
-            exe = (ROOT / bin_dirs[arm] / arm).resolve()
+            exe = (layout.resolve_recorded(bin_dirs[arm]) / arm).resolve()
             info_path = exe.parent / "build-info.json"
         info = json.loads(info_path.read_text())
         if info["campaign"]["dirty"] and not args.allow_dirty:

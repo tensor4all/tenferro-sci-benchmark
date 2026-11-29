@@ -1,0 +1,8 @@
+# scirs2-special 0.6.5: values it documents at special inputs that differ from the mathematical
+# class. An `Err` result is written as NaN with status 1 (src/arms/scirs2-special/src/main.rs), so
+# a documented error is the class nan here. Only explicit statements are rules; domain prose such
+# as "Input value (must be positive)" is not read as a value.
+
+- {function: chi, input: "+0", expected: nan, source: "src/logint.rs:636 doc example `assert!(chi(0.0).is_err())` (Chi(0) = -inf)"}
+- {function: chi, input: "-0", expected: nan, source: "src/logint.rs:636"}
+- {function: spence, input: "-0x1p+0", expected: "-0x1.a51a6625307d3p-1", source: "src/logint.rs:920 `spence(-1) = -π²/12` (Li2(2) is complex: the class is nan)"}

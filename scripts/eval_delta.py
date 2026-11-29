@@ -50,7 +50,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 import numpy as np  # noqa: E402
 
-from benchlib import meta  # noqa: E402
+from benchlib import meta, layout  # noqa: E402
 from run_eval import host, jobs_for  # noqa: E402
 
 
@@ -217,8 +217,8 @@ def main() -> int:
     arms_doc, jobs, unavailable, unchanged, skipped = {}, [], [], [], []
     skips = [tuple(x.split("=", 1)) if "=" in x else (x, "") for x in args.skip]
     for arm in args.arms.split(","):
-        exe = ROOT / "arms" / arm / "bin" / arm
-        info = json.loads((ROOT / "arms" / arm / "build-info.json").read_text())
+        exe = layout.arm_exe(arm)
+        info = json.loads(layout.arm_build_info(arm).read_text())
         bsha = meta.sha256_file(exe)
         listed, js = jobs_for(arm, exe, sets, ROOT / "inputs" / "data")
         arms_doc[arm] = {"build_info": info, "binary": str(exe.relative_to(ROOT)), "binary_sha256": bsha, "list": listed}

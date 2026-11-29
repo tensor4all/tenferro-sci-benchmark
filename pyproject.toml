@@ -18,3 +18,6 @@ package = false
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+# tests/harness needs the harnesses' selftest arms and the SciPy arm built first; it runs as
+# `uv run --python 3.12 python -I -m pytest tests/harness` (README, "Tests").
+norecursedirs = ["harness", "mapping-controls", "mapping-controls-cxx", "mapping-controls-julia"]

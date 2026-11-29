@@ -235,8 +235,8 @@ def test_score_cli_end_to_end(tmp_path):
     np.save(oracle / "R" / "j0.f64.npy", out)
     np.array([1.0, 2.0, 0.0]).astype("<f8").tofile(inputs / "R" / "j0.f64.bin")
     np.array([1.0 + 2.0**-52, 3 * SUB, math.inf]).astype("<f8").tofile(ev / "armA" / "R" / "j0.f64.out")
-    (tmp_path / "arms" / "armA").mkdir(parents=True)
-    (tmp_path / "arms" / "armA" / "contract.yaml").write_text(
+    (tmp_path / "contracts").mkdir(parents=True)
+    (tmp_path / "contracts" / "armA.yaml").write_text(
         '- {function: j0, input: "+0", expected: "0x1p+0", source: test}\n'
         '- {function: j0, input: "+0", expected: "+inf", type: df64, source: test}\n'
     )
@@ -249,7 +249,7 @@ def test_score_cli_end_to_end(tmp_path):
             "--out", str(tmp_path / "score"),
             "--oracle", str(oracle),
             "--inputs", str(inputs),
-            "--arms-dir", str(tmp_path / "arms"),
+            "--contracts-dir", str(tmp_path / "contracts"),
             "--sets", "R",
             "--only", "j0",
         ],

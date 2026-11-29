@@ -51,7 +51,7 @@ sys.path.insert(0, str(ROOT))
 
 import numpy as np  # noqa: E402
 
-from benchlib import meta, scoring  # noqa: E402
+from benchlib import meta, scoring, layout  # noqa: E402
 from benchlib.functions import CLS_FINITE, FUNCS, ORDERS, stem  # noqa: E402
 
 U106 = 2.0**106
@@ -255,7 +255,7 @@ def main() -> int:
     score = json.loads(Path(args.score).read_text())
     import yaml
 
-    all_rules = yaml.safe_load((ROOT / "arms" / "specials" / "contract.yaml").read_text()) or []
+    all_rules = yaml.safe_load(layout.contract_path("specials").read_text()) or []
     sets = args.sets.split(",")
     rows = []
     for name in FUNCS:

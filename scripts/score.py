@@ -10,7 +10,7 @@ Layout read:
 * `<eval-root>/<arm>/<set>/<stem>.out`: the arm's `eval` output for `inputs/data/<set>/<stem>.bin`
   (docs/arm-contract.md layout), and the optional `<stem>.out.status` sidecar;
 * `oracle/data/<set>/<stem>.npy` (oracle/oracle.py) and `inputs/data/<set>/<stem>.bin`;
-* optional `arms/<arm>/contract.yaml`: the arm's documented values at special inputs, a list of
+* optional `benchmarks/contracts/<arm>.yaml`: the arm's documented values at special inputs, a list of
   `{function, input, expected, source}` rules, optionally limited by `type: f64|df64` and
   `orders: [n, ...]`. `input` is `nan|+inf|-inf|+0|-0|negative` or one exact input as a hex float;
   `expected` is a class (`finite +0 -0 0 +inf -inf nan`) or an exact hex-float value. A file
@@ -34,13 +34,13 @@ sys.path.insert(0, str(ROOT))
 import numpy as np  # noqa: E402
 import yaml  # noqa: E402
 
-from benchlib import fp, meta, scoring  # noqa: E402
+from benchlib import fp, meta, scoring, layout  # noqa: E402
 from benchlib.functions import FUNCS, file_keys, stem  # noqa: E402
 
 
-def load_contract(arm_dir: Path, arm: str) -> dict[str, list[dict]] | None:
+def load_contract(contracts_dir: Path, arm: str) -> dict[str, list[dict]] | None:
     """The arm's rules by function, or None when the arm has no contract file."""
-    p = arm_dir / arm / "contract.yaml"
+    p = contracts_dir / f"{arm}.yaml"
     if not p.exists():
         return None
     rules: dict[str, list[dict]] = {}
@@ -92,7 +92,7 @@ def main() -> None:
     ap.add_argument("--out", required=True)
     ap.add_argument("--oracle", default=str(ROOT / "oracle" / "data"))
     ap.add_argument("--inputs", default=str(ROOT / "inputs" / "data"))
-    ap.add_argument("--arms-dir", default=str(ROOT / "arms"))
+    ap.add_argument("--contracts-dir", default=str(layout.CONTRACTS))
     ap.add_argument("--sets", default="R,B")
     ap.add_argument("--only", default=None, help="comma-separated function names")
     args = ap.parse_args()
@@ -100,7 +100,7 @@ def main() -> None:
     eval_root, oracle, inputs = Path(args.eval_root), Path(args.oracle), Path(args.inputs)
     arms = sorted(p.name for p in eval_root.iterdir() if p.is_dir())
     only = set(args.only.split(",")) if args.only else None
-    contracts = {a: load_contract(Path(args.arms_dir), a) for a in arms}
+    contracts = {a: load_contract(Path(args.contracts_dir), a) for a in arms}
     results: dict = {}
     for set_ in args.sets.split(","):
         for name, order in file_keys():

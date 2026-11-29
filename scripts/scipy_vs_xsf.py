@@ -31,10 +31,10 @@ sys.path.insert(0, str(ROOT))
 
 import numpy as np  # noqa: E402
 
-from benchlib import meta, scoring  # noqa: E402
+from benchlib import meta, scoring, layout  # noqa: E402
 from benchlib.functions import CLS_FINITE, CLS_NAMES, FUNCS, ORDERS, stem  # noqa: E402
 
-XSF_REPO = ROOT / "arms" / "_deps" / "xsf-31177fd" / "src"
+XSF_REPO = layout.DEPS / "xsf-31177fd" / "src"
 SCIPY_XSF = "33768a09623689efdf7bcaf0afa167341dda0758"
 ARM_XSF = "31177fd9a458539cf05c04d215341245d0245e53"
 TOP = 3
