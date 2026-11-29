@@ -1,0 +1,233 @@
+{
+ "run": "runs/2026-11-29-eval-e",
+ "campaign": {
+  "commit": "390200da692bd74909ce9e8874dcdf0b533226f3",
+  "dirty": true
+ },
+ "measured_pin": "c4f6c2eaebe7a7994abdea4503d0037671b475e5",
+ "manifests": [
+  {
+   "file": "manifest-8560122-B.json",
+   "sha256": "50f7dbf3271363fe008211e0404dbe17675dc714b5f3140eb79f90eb39b4e353",
+   "campaign": {
+    "commit": "83fe614d7e00cc81103202514977b465a01ba80f",
+    "dirty": false
+   },
+   "sets": [
+    "B"
+   ],
+   "arms": [
+    "specials"
+   ],
+   "specials_pin": {
+    "specials": "8560122a75c740b15483b51b3209537a52db8d8b"
+   },
+   "eval_dir": "eval-8560122",
+   "files": 136,
+   "failed": 0,
+   "skipped": 0,
+   "include": [],
+   "inputs_manifest_sha256": "d240a20ec29723688b423e5c428fef96d3bcd68d50aa8ae96b6c51b073cc77b2",
+   "oracle_manifest_sha256": "59b271e3e524abb6704b94c46c1b873a4f6587f45416ad2d132f93a11d574bf5"
+  },
+  {
+   "file": "manifest-W.json",
+   "sha256": "575e05ef374372bae27717115b9d43183501d2ecb0aeb30fe6ec00b5050e2e72",
+   "campaign": {
+    "commit": "e15d8f06e2a46b9f76e9129bacc2dd8cafe83083",
+    "dirty": false
+   },
+   "sets": [
+    "W"
+   ],
+   "arms": [
+    "arb106",
+    "boost",
+    "boost-cpp_double_double",
+    "boost-float128",
+    "boost-nopromote",
+    "glibc",
+    "gsl",
+    "julia-bessels",
+    "julia-lambertw",
+    "julia-specialfunctions",
+    "lambert_w",
+    "libm",
+    "libquadmath",
+    "mpfr106",
+    "puruspe",
+    "russell_lab",
+    "scipy",
+    "scirs2-special",
+    "specfun",
+    "specials",
+    "veberic-lambertw",
+    "voigt-li2",
+    "xsf",
+    "xsf-real"
+   ],
+   "specials_pin": {
+    "specials": "c4f6c2eaebe7a7994abdea4503d0037671b475e5"
+   },
+   "eval_dir": "eval",
+   "files": 974,
+   "failed": 0,
+   "skipped": 2,
+   "include": [],
+   "inputs_manifest_sha256": "985659ccf6ab1ad2ca44fdbfc88082d7fd2979c99cad5eb01e8a5df0c1abf50d",
+   "oracle_manifest_sha256": "9869b82e2309796ab17e84b586408ca05060e380d5da7a38b9ac1164d0baa6fb"
+  },
+  {
+   "file": "manifest.json",
+   "sha256": "e2b84ccab2339647ce7ad37f8429a2d7e1a17136a1dfeb15ae496f72eefaf708",
+   "campaign": {
+    "commit": "76439f45519f29e7ad50d4e27e9f5bb5fbd9873f",
+    "dirty": false
+   },
+   "sets": [
+    "R",
+    "B"
+   ],
+   "arms": [
+    "arb106",
+    "boost",
+    "boost-cpp_double_double",
+    "boost-float128",
+    "boost-nopromote",
+    "glibc",
+    "gsl",
+    "julia-bessels",
+    "julia-lambertw",
+    "julia-specialfunctions",
+    "lambert_w",
+    "libm",
+    "libquadmath",
+    "mpfr106",
+    "puruspe",
+    "russell_lab",
+    "scipy",
+    "scirs2-special",
+    "specfun",
+    "specials",
+    "veberic-lambertw",
+    "voigt-li2",
+    "xsf",
+    "xsf-real"
+   ],
+   "specials_pin": {
+    "specials": "c4f6c2eaebe7a7994abdea4503d0037671b475e5"
+   },
+   "eval_dir": "eval",
+   "files": 836,
+   "failed": 0,
+   "skipped": 1,
+   "include": [
+    "specials/*",
+    "*/B/y0.f64",
+    "*/B/y0.df64",
+    "*/B/y1.f64",
+    "*/B/y1.df64",
+    "*/B/k0.f64",
+    "*/B/k0.df64",
+    "*/B/k1.f64",
+    "*/B/k1.df64",
+    "*/B/k0e.f64",
+    "*/B/k0e.df64",
+    "*/B/k1e.f64",
+    "*/B/k1e.df64",
+    "*/B/kn.n0.f64",
+    "*/B/kn.n0.df64",
+    "*/B/kn.n1.f64",
+    "*/B/kn.n1.df64",
+    "*/B/kn.n2.f64",
+    "*/B/kn.n2.df64",
+    "*/B/kn.n3.f64",
+    "*/B/kn.n3.df64",
+    "*/B/kn.n5.f64",
+    "*/B/kn.n5.df64",
+    "*/B/kn.n10.f64",
+    "*/B/kn.n10.df64",
+    "*/B/kn.n20.f64",
+    "*/B/kn.n20.df64",
+    "*/B/kn.n31.f64",
+    "*/B/kn.n31.df64",
+    "*/B/kn.n32.f64",
+    "*/B/kn.n32.df64",
+    "*/B/kn.n50.f64",
+    "*/B/kn.n50.df64",
+    "*/B/kn.n51.f64",
+    "*/B/kn.n51.df64",
+    "*/B/kn.n100.f64",
+    "*/B/kn.n100.df64",
+    "*/B/kn.n200.f64",
+    "*/B/kn.n200.df64",
+    "*/B/kn.n500.f64",
+    "*/B/kn.n500.df64",
+    "*/B/kn.n1000.f64",
+    "*/B/kn.n1000.df64",
+    "*/B/yn.n0.f64",
+    "*/B/yn.n0.df64",
+    "*/B/yn.n1.f64",
+    "*/B/yn.n1.df64",
+    "*/B/yn.n2.f64",
+    "*/B/yn.n2.df64",
+    "*/B/yn.n3.f64",
+    "*/B/yn.n3.df64",
+    "*/B/yn.n5.f64",
+    "*/B/yn.n5.df64",
+    "*/B/yn.n10.f64",
+    "*/B/yn.n10.df64",
+    "*/B/yn.n20.f64",
+    "*/B/yn.n20.df64",
+    "*/B/yn.n31.f64",
+    "*/B/yn.n31.df64",
+    "*/B/yn.n32.f64",
+    "*/B/yn.n32.df64",
+    "*/B/yn.n50.f64",
+    "*/B/yn.n50.df64",
+    "*/B/yn.n51.f64",
+    "*/B/yn.n51.df64",
+    "*/B/yn.n100.f64",
+    "*/B/yn.n100.df64",
+    "*/B/yn.n200.f64",
+    "*/B/yn.n200.df64",
+    "*/B/yn.n500.f64",
+    "*/B/yn.n500.df64",
+    "*/B/yn.n1000.f64",
+    "*/B/yn.n1000.df64",
+    "*/B/expn.n0.f64",
+    "*/B/expn.n0.df64",
+    "*/B/lambertw0.f64",
+    "*/B/lambertw0.df64",
+    "*/B/lambertwm1.f64",
+    "*/B/lambertwm1.df64"
+   ],
+   "inputs_manifest_sha256": "d240a20ec29723688b423e5c428fef96d3bcd68d50aa8ae96b6c51b073cc77b2",
+   "oracle_manifest_sha256": "59b271e3e524abb6704b94c46c1b873a4f6587f45416ad2d132f93a11d574bf5"
+  }
+ ],
+ "reused": {
+  "file": "reused.json",
+  "sha256": "c5d34f53d30cbe24522fb02f7adf238c962cf61b9fa9f86072dc7b7880888c7f",
+  "linked": 1100,
+  "unavailable": 15,
+  "sources": {
+   "runs/2026-11-28-eval-b": {
+    "measured_pin": "8560122a75c740b15483b51b3209537a52db8d8b",
+    "manifest_sha256": "d099581b10ea7f399599da088af78139d403032b996c3d1d3264c0fc2327a103"
+   },
+   "runs/2026-11-28-eval-c": {
+    "measured_pin": "8560122a75c740b15483b51b3209537a52db8d8b",
+    "manifest_sha256": "045b7b47d8be743e6abfea850f02dbc4744fb140b0f54106b477d4c37f11cc0c"
+   },
+   "runs/2026-11-28-eval-d": {
+    "measured_pin": "8560122a75c740b15483b51b3209537a52db8d8b",
+    "manifest_sha256": "c00a8cca1560702fda846f83655154e8b53f995406dc0b2dab6e30d75f14a4ce"
+   }
+  }
+ },
+ "pins_involved": [
+  "8560122a75c740b15483b51b3209537a52db8d8b",
+  "c4f6c2eaebe7a7994abdea4503d0037671b475e5"
+ ]
+}
