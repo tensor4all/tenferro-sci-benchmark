@@ -27,6 +27,17 @@ SHA-256 must be the old manifest's `inputs_manifest_sha256`) equals the current 
     ai-run build --mem 4G -- ~/.local/bin/uv run --python 3.12 python -I oracle/oracle.py \
         --merge --legacy-inputs-manifest inputs/data/v1-d072559/manifest.json
 
+`--point-archive INPUTS_DIR --point-archive-oracle ORACLE_DIR` (with `--merge`) also reuses
+records point by point in the files that still have to be computed: where the archive holds the
+file's previous input (`INPUTS_DIR/<set>/<name>.bin`) and record (`ORACLE_DIR/<set>/<stem>.npy`),
+each with the SHA-256 that `ORACLE_DIR/manifest.json` recorded for it, a point whose input words
+are bit-identical to a point of the previous input takes that point's record, and only the other
+points are computed. As a check, reused points are recomputed and compared field by field
+(all but the timing fields `t_arb`, `t_mpfr`): every reused point of a file with at most
+`--check-all-below` points, else `--check-reused` of them evenly spaced; a difference is reported
+per file (`check_mismatch`) and makes the run exit 1. The manifest lists per file
+`points_reused`, `points_computed` and `points_checked`.
+
 The target of each file is its type: f64 files stop when the f64 is resolved, df64 files when
 the double-double criterion holds (`benchlib.arbref`). The MPFR check compares the rounded f64
 in both, at every point whose oracle class is finite and whose f64 is resolved.
@@ -178,6 +189,10 @@ def main() -> None:
     ap.add_argument("--merge", action="store_true", help="reuse the records of unchanged inputs")
     ap.add_argument("--legacy-inputs-manifest", default=None,
                     help="the inputs manifest an old oracle manifest (without input_sha256) was made from")
+    ap.add_argument("--point-archive", default=None, help="archived previous inputs (<dir>/<set>/<name>.bin)")
+    ap.add_argument("--point-archive-oracle", default=None, help="archived previous records and their manifest.json")
+    ap.add_argument("--check-reused", type=int, default=256, help="reused points recomputed per large file")
+    ap.add_argument("--check-all-below", type=int, default=10000, help="files up to this size recheck every reused point")
     args = ap.parse_args()
     if args.workers > 6:
         raise SystemExit("at most 6 worker processes on the shared machine")
@@ -203,8 +218,14 @@ def main() -> None:
         entries = [f for f in entries if f["path"] not in reused]
         print(f"merge: {len(reused)} files reused, {len(entries)} to compute", flush=True)
 
+    archive = None
+    if args.point_archive:
+        if not args.merge or not args.point_archive_oracle:
+            raise SystemExit("--point-archive needs --merge and --point-archive-oracle")
+        archive = point_archive(Path(args.point_archive), Path(args.point_archive_oracle))
     tasks = []
     inputs = {}
+    plans = {}
     for f in entries:
         p = ROOT / f["path"]
         if meta.sha256_file(p) != f["sha256"]:
@@ -213,6 +234,11 @@ def main() -> None:
         if args.sample and f["set"] == "R":
             idx = np.unique(np.linspace(0, f["count"] - 1, args.sample).astype(np.int64))
         key = (f["set"], f["function"], f["order"], f["type"])
+        if archive is not None:
+            plan = point_plan(f, p, archive, args.check_reused, args.check_all_below)
+            if plan is not None:
+                plans[key] = plan
+                idx = np.concatenate([plan["compute"], plan["check"]])
         inputs[key] = (f, idx)
         do_mpfr = not args.no_mpfr and mpfrref.provides(f["function"], f["order"])
         for s in range(0, len(idx), CHUNK):
@@ -227,6 +253,9 @@ def main() -> None:
     t0 = time.time()
     parts: dict = {}
     remaining = {k: math.ceil(len(v[1]) / CHUNK) for k, v in inputs.items()}
+    empty = [k for k, r in remaining.items() if r == 0]
+    if empty:
+        raise SystemExit(f"nothing to compute or check in {empty}: lower --check-reused")
     per_file = []
     all_dis = []
     done_points = 0
@@ -238,12 +267,19 @@ def main() -> None:
             if remaining[key] != 0:
                 continue
             chunks = parts.pop(key)
-            rec = np.concatenate([chunks[c] for c in sorted(chunks)])
+            rec = np.concatenate([chunks[c] for c in sorted(chunks)]) if chunks else np.zeros(0, OUT_DTYPE)
             f, idx = inputs[key]
+            plan = plans.get(key)
+            if plan is not None:
+                rec, idx = merge_points(rec, plan, f)
             st = file_stats(rec, f["type"])
             st.update({k: f[k] for k in ("set", "function", "order", "type")})
             st["input"] = f["path"]
             st["input_count"] = f["count"]
+            if plan is not None:
+                st.update({"points_reused": int(len(plan["reuse_new"])), "points_computed": int(len(plan["compute"])),
+                           "points_checked": int(len(plan["check"])), "check_mismatch": plan["mismatch"],
+                           "reused_from": plan["source"]})
             if not args.sample:
                 p = DATA / f["set"] / f"{Path(f['path']).name[: -len('.bin')]}.npy"
                 p.parent.mkdir(parents=True, exist_ok=True)
@@ -263,6 +299,7 @@ def main() -> None:
             )
     wall = time.time() - t0
     rusage = resource.getrusage(resource.RUSAGE_CHILDREN)
+    bad_checks = [st["input"] for st in per_file if st.get("check_mismatch")]
 
     cpu_arb = sum(s["t_arb_s"] for s in per_file)
     cpu_mpfr = sum(s["t_mpfr_s"] for s in per_file)
@@ -326,6 +363,17 @@ def main() -> None:
                                             "children_maxrss_mb", "points", "unresolved", "mpfr_compared", "mpfr_disagree")}
         last_run["files_computed"] = len(per_file)
         last_run["files_reused"] = len(keep)
+        if plans:
+            pf = [st for st in per_file if "points_reused" in st]
+            last_run["point_reuse"] = {
+                "archive_inputs": args.point_archive, "archive_oracle": args.point_archive_oracle,
+                "files": len(pf), "points_reused": sum(st["points_reused"] for st in pf),
+                "points_computed": sum(st["points_computed"] for st in pf),
+                "points_checked": sum(st["points_checked"] for st in pf),
+                "check_mismatch": sum(st["check_mismatch"] for st in pf),
+                "note": "points = computed + checked (the check recomputes reused points); cpu_arb_s and "
+                        "cpu_mpfr_s of this run cover both, the per-file t_*_s sums include the reused records' old costs",
+            }
         order = {f["path"]: i for i, f in enumerate(in_manifest["files"])}
         per_file = sorted(keep + per_file, key=lambda st: order[st["input"]])
         summary["last_run"] = last_run
@@ -344,6 +392,84 @@ def main() -> None:
     (ROOT / "oracle" / "manifest.json").write_text(json.dumps(summary, indent=1) + "\n")
     write_mpfr_report(per_file, all_dis, summary)
     print(json.dumps({k: v for k, v in summary.items() if k != "files"}, indent=1))
+    if bad_checks:
+        print(f"CHECK FAILED: reused records differ from recomputed ones in {bad_checks}")
+        raise SystemExit(1)
+
+
+CHECK_FIELDS = [n for n in OUT_DTYPE.names if n not in ("t_arb", "t_mpfr")]
+
+
+def point_archive(inputs_dir: Path, oracle_dir: Path) -> dict:
+    """The archived previous oracle manifest's entries by input path, with the archive dirs."""
+    man = json.loads((oracle_dir / "manifest.json").read_text())
+    return {"inputs": inputs_dir, "oracle": oracle_dir, "entries": {st["input"]: st for st in man["files"]},
+            "manifest_sha256": meta.sha256_file(oracle_dir / "manifest.json")}
+
+
+def _keys(path: Path, typ: str) -> list:
+    a = np.fromfile(path, dtype="<u8")
+    if typ == "f64":
+        return a.tolist()
+    return list(zip(a[0::2].tolist(), a[1::2].tolist()))
+
+
+def point_plan(f: dict, path: Path, archive: dict, n_check: int, check_all_below: int) -> dict | None:
+    """Which points of the input file at `path` reuse an archived record (bit-identical input
+    words), which are computed, and which reused ones are recomputed as a check."""
+    st = archive["entries"].get(f["path"])
+    if st is None or "output" not in st or "input_sha256" not in st:
+        return None
+    name = Path(f["path"]).name
+    old_in = archive["inputs"] / f["set"] / name
+    old_rec = archive["oracle"] / f["set"] / f"{name[: -len('.bin')]}.npy"
+    if not old_in.exists() or not old_rec.exists():
+        return None
+    if meta.sha256_file(old_in) != st["input_sha256"]:
+        raise SystemExit(f"{old_in}: not the input the archived record was made from")
+    if meta.sha256_file(old_rec) != st["sha256"]:
+        raise SystemExit(f"{old_rec}: SHA-256 differs from the archived oracle manifest")
+    old_pos = {k: i for i, k in enumerate(_keys(old_in, f["type"]))}
+    new_keys = _keys(path, f["type"])
+    reuse_new, reuse_old, compute = [], [], []
+    for i, k in enumerate(new_keys):
+        j = old_pos.get(k)
+        if j is None:
+            compute.append(i)
+        else:
+            reuse_new.append(i)
+            reuse_old.append(j)
+    reuse_new = np.array(reuse_new, dtype=np.int32)
+    if len(reuse_new) <= check_all_below or f["count"] <= check_all_below:
+        check = reuse_new
+    else:
+        check = reuse_new[np.unique(np.linspace(0, len(reuse_new) - 1, n_check).astype(np.int64))]
+    return {"compute": np.array(compute, dtype=np.int64), "check": check, "reuse_new": reuse_new,
+            "reuse_old": np.array(reuse_old, dtype=np.int32), "old_rec": old_rec, "mismatch": 0,
+            "source": {"input": str(old_in.relative_to(ROOT)), "record": str(old_rec.relative_to(ROOT)),
+                       "record_sha256": st["sha256"], "archive_manifest_sha256": archive["manifest_sha256"]}}
+
+
+def merge_points(computed: np.ndarray, plan: dict, f: dict) -> tuple[np.ndarray, np.ndarray]:
+    """The whole file's records: archived ones where reused, computed ones elsewhere; the check
+    part of `computed` is compared with the archived records it recomputed."""
+    old = np.load(plan["old_rec"])
+    nc = len(plan["compute"])
+    rec = np.zeros(f["count"], dtype=OUT_DTYPE)
+    rec[plan["reuse_new"]] = old[plan["reuse_old"]]
+    rec[plan["compute"]] = computed[:nc]
+    chk = computed[nc:]
+    if len(chk):
+        ref = rec[plan["check"]]
+        bad = np.zeros(len(chk), dtype=bool)
+        for k in CHECK_FIELDS:
+            a, b = chk[k], ref[k]
+            if a.dtype.kind == "f":
+                bad |= a.view(f"<u{a.dtype.itemsize}") != b.view(f"<u{b.dtype.itemsize}")
+            else:
+                bad |= a != b
+        plan["mismatch"] = int(bad.sum())
+    return rec, np.arange(f["count"])
 
 
 def reusable_entries(in_manifest: dict, legacy: str | None) -> tuple[dict, dict]:
