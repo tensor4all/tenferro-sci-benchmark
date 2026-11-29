@@ -69,6 +69,92 @@ def test_r_df64_pairs(small):
     assert r.min() < -0.45 and r.max() > 0.45 and np.all(np.abs(r) <= 0.5)
 
 
+def _old_r_df64(name, order, hi):
+    """The generator before workstream F's correction (lo = k ulp(hi) 2^-54, underflowing to 0
+    below 2^-968), for the identity check."""
+    rng = gen.rng_for(f"R/{gen.stem(name, order, 'df64')}")
+    k = rng.integers(-(1 << 53), (1 << 53) + 1, size=hi.size).astype(np.float64)
+    lo = k * np.ldexp(gen.ulp_above(hi), -54)
+    s = hi + lo
+    bb = s - hi
+    return s, (hi - (s - bb)) + (lo - bb)
+
+
+def _tiny_his(per_binade=3000):
+    """hi in binades 2^e from the subnormals (every 7th) and e = -1022 .. -960, both signs, plus
+    larger ones, in a fixed shuffled order."""
+    rng = np.random.default_rng(7)
+    out = []
+    for e in list(range(-1074, -1022, 7)) + list(range(-1022, -959)):
+        v = np.ldexp(rng.uniform(1.0, 2.0, per_binade), e)
+        v = np.where(v == 0.0, fp.MIN_SUBNORMAL, v)
+        out.append(np.where(rng.random(per_binade) < 0.5, -v, v))
+    out.append(np.ldexp(rng.uniform(1.0, 2.0, per_binade), rng.integers(-960, 1000, per_binade)))
+    x = np.concatenate(out)
+    return x[rng.permutation(x.size)]
+
+
+def test_r_df64_low_words_below_2_minus_968():
+    """Protocol §4 for tiny hi: lo uniform over the representable values of
+    [-ulp(hi)/2, ulp(hi)/2], the multiples m 2^-1074 with |m| <= M = ulp(hi)/2^-1073, and lo = 0
+    where M = 0 (|hi| < 2^-1021). Fails if lo underflows to 0 again."""
+    hi = _tiny_his()
+    pair = gen.r_df64("k0", None, hi).reshape(-1, 2)
+    s, lo = pair[:, 0], pair[:, 1]
+    assert np.all(s + lo == s)
+    a = np.abs(hi)
+    u = gen.ulp_above(hi)
+    tiny = a < 2.0**-968
+    a, u, hi, s = a[tiny], u[tiny], hi[tiny], s[tiny]
+    raw = lo[tiny] + (s - hi)  # the drawn lo before TwoSum (exact: multiples of 2^-1074 this small)
+    m = np.ldexp(raw, 1074)
+    assert np.all(m == np.round(m))
+    assert np.all(np.abs(raw) <= u / 2)
+    below = a < 2.0**-1021
+    assert np.all(raw[below] == 0) and np.all(s[below] == hi[below])
+    _, ex = np.frexp(a)
+    e = ex - 1
+    for b in range(-1021, -968):  # every binade with M >= 1: m uniform on [-M, M]
+        mb = m[e == b]
+        M = 2 ** (b + 1021)
+        assert np.all(np.abs(mb) <= M)
+        if M <= 4:
+            vals, counts = np.unique(mb, return_counts=True)
+            assert list(vals) == list(range(-M, M + 1)), (b, vals)
+            assert np.all(np.abs(counts / counts.mean() - 1) < 0.15), (b, counts)
+        else:
+            r = mb / M
+            assert r.min() < -0.9 and r.max() > 0.9 and abs(r.mean()) < 0.06, b
+            assert abs(np.mean(np.abs(mb) < M / 2) - (M - 1) / (2 * M + 1)) < 0.05, b
+    band = (a >= 2.0**-1021) & (a < 2.0**-968)
+    assert np.mean(raw[band] != 0) > 0.95
+
+
+def test_r_df64_correction_leaves_every_other_point_identical():
+    """Every pair with |hi| >= 2^-968 is bit-identical to the generator before the correction,
+    and so is every pair with |hi| < 2^-1021 (lo = 0 in both)."""
+    hi = _tiny_his()
+    pair = gen.r_df64("k0", None, hi).reshape(-1, 2)
+    s0, lo0 = _old_r_df64("k0", None, hi)
+    big = np.abs(hi) >= 2.0**-968
+    assert big.sum() > 1000
+    assert np.array_equal(pair[big, 0].view("<u8"), s0[big].view("<u8"))
+    assert np.array_equal(pair[big, 1].view("<u8"), lo0[big].view("<u8"))
+    assert np.all(lo0[~big] == 0)  # the defect being corrected
+    sm = np.abs(hi) < 2.0**-1021
+    assert np.array_equal(pair[sm].reshape(-1).view("<u8"), np.stack([s0[sm], lo0[sm]], 1).reshape(-1).view("<u8"))
+
+
+def test_r_df64_real_file_has_low_words_down_to_2_minus_1021(small):
+    hi = gen.r_f64("y0", None)
+    pair = gen.r_df64("y0", None, hi).reshape(-1, 2)
+    a = np.abs(hi)
+    band = (a >= 2.0**-1021) & (a < 2.0**-968)
+    assert band.sum() > 200
+    assert np.mean(pair[band, 1] != 0) > 0.9
+    assert np.all(pair[a < 2.0**-1021, 1] == 0)
+
+
 def test_b_contains_every_switch_triple_and_the_low_word_pairs():
     switches = gen.load_switch_points()
     for typ in ("f64", "df64"):

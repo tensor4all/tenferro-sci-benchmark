@@ -1158,3 +1158,44 @@ Decisions and open points (for the user):
 6. *Oracle manifest format*: `oracle/manifest.json` now carries `input_sha256` and `reused` per
    file and `last_run`/`previous_runs` for the totals; its top-level `points` (now 145,099,848) is
    the sum over all files, not the last invocation.
+
+## 2026-11-29: workstream F, the corrected Df64 R, the pin d34c317, switch points v3, and the §7 gate
+
+### Pre-run note: R's Df64 low words below 2^-968 (written before the regeneration whose data is kept)
+
+This is a **correction of the R generator to conform to protocol §4**, not a protocol change. It
+was found after results existed (workstream E, decision 3): `gen_inputs.r_df64` drew
+`lo = k · ulp(hi) · 2^-54` with `k` a uniform integer in `[-2^53, 2^53]`, and for `|hi| < 2^-968`
+the factor `ulp(hi) · 2^-54` is below `2^-1074` and rounds to 0, so every Df64 R point with
+`|hi| < 2^-968` had `lo = 0` (3,520,683 points over the 68 Df64 R files). §4 says `lo` is uniform
+in `[-ulp(hi)/2, ulp(hi)/2]`, then TwoSum.
+
+The corrected rule, for `|hi| < 2^-968` only (`r_df64`, `tiny_lo_bound`):
+
+- The representable values of `[-ulp(hi)/2, ulp(hi)/2]` there are the multiples `m · 2^-1074`
+  with `|m| <= M`, `M = ulp(hi) / 2^-1073 = 2^(e + 1021)` for `hi` in the binade `2^e`,
+  `e = -1021 .. -969` (so `M = 1 .. 2^52`). `lo` is one of them, drawn uniformly: `m` is uniform
+  on the `2M + 1` integers `[-M, M]` (closed, as the `k` draw is).
+- Where `ulp(hi)/2 < 2^-1074`, i.e. `|hi| < 2^-1021` (subnormal `hi` and the binade `2^-1022`,
+  where `ulp(hi) = 2^-1074` and the interval is `[-2^-1075, 2^-1075]`), the interval holds no
+  representable value but 0, so **`lo = 0`** there, as §4 requires; no draw is made.
+- The `m` come from the same generator (`rng_for("R/<stem>")`), in one second draw after the
+  whole `k` draw: one integer per point with `M >= 1`, in index order. So `k` and every point
+  with `|hi| >= 2^-968` are unchanged bit for bit, and so is every point with `|hi| < 2^-1021`;
+  only the points with `2^-1021 <= |hi| < 2^-968` change (where `m != 0`, and where TwoSum moves
+  `hi` when `|lo| = ulp(hi)/2`).
+- Tests (`tests/test_inputs.py`): the drawn `lo` is a multiple of `2^-1074` within `ulp(hi)/2`,
+  0 below `2^-1021`, uniform on `[-M, M]` in every binade `2^-1021 .. 2^-969` (all values present
+  and equally frequent for `M <= 4`), and every other pair is bit-identical to the old
+  generator. Mutations, each failing: the old underflowing product restored (2 failures); `M`
+  twice too large (1).
+
+**What it invalidates.** Every Df64 score that involves the changed points: the Df64 R tables of
+every Df64 arm (`specials` Df64, `arb106`, `boost-float128`, `boost-cpp_double_double`,
+`libquadmath`, `mpfr106`) in runs 2026-11-28-eval-b, -c and 2026-11-29-eval-e, and every
+statistic over R ∪ B ∪ W that includes them (the Df64 max tables of workstreams B to E, and
+`docs/specials-before-after.md` for Df64 R). The Df64 seeds of set W that came from changed R
+points were chosen on inputs §4 does not produce; the W points themselves stay valid inputs. The
+f64 results and the Df64 B results are not affected. The oracle records are recomputed only for
+the changed points (the others are byte-identical inputs), and the Df64 arms are evaluated on the
+changed points only, with the other outputs carried over by SHA-256 (below).

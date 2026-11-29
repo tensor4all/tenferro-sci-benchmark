@@ -20,7 +20,9 @@ R (random), per file 2^20 points:
     log-uniform x > 0 as above, W-1 all of them in [-1/e, 0).
   * Df64 (protocol §4 clarification): the hi words are the f64 file's points, lo is uniform in
     [-ulp(hi)/2, ulp(hi)/2] (53 random bits, scaled exactly), and the pair is renormalized by
-    TwoSum.
+    TwoSum. Below |hi| = 2^-968, where that scaling underflows, lo is a uniformly drawn multiple
+    of 2^-1074 in the interval, and 0 where the interval holds no other (`r_df64`; corrected in
+    workstream F).
 B (boundary): see `boundary_points`.
 """
 
@@ -120,11 +122,39 @@ def ulp_above(x: np.ndarray) -> np.ndarray:
     return np.where(a < fp.MIN_NORMAL, fp.MIN_SUBNORMAL, u)
 
 
+TINY_LO_HI = 2.0**-968  # below it, ulp(hi) * 2^-54 is below 2^-1074
+
+
+def tiny_lo_bound(hi: np.ndarray) -> np.ndarray:
+    """For |hi| < 2^-968: M, the number of multiples of 2^-1074 in (0, ulp(hi)/2], as int64.
+    M = ulp(hi) / 2^-1073 = 2^(e + 1021) for hi in the binade 2^e, e >= -1021; M = 0 below
+    2^-1021, where ulp(hi) = 2^-1074 and the interval [-2^-1075, 2^-1075] holds only 0."""
+    u = ulp_above(hi)
+    assert np.all(np.abs(hi) < TINY_LO_HI)
+    return np.where(u >= 2.0**-1073, np.ldexp(u, 1073), 0.0).astype(np.int64)
+
+
 def r_df64(name: str, order: int | None, hi: np.ndarray) -> np.ndarray:
     rng = rng_for(f"R/{stem(name, order, 'df64')}")
     # lo uniform in [-ulp(hi)/2, ulp(hi)/2]: a 53-bit signed integer times ulp(hi) * 2^-54.
     k = rng.integers(-(1 << 53), (1 << 53) + 1, size=hi.size).astype(np.float64)
     lo = k * np.ldexp(ulp_above(hi), -54)
+    # Correction of workstream F (docs/worklog.md), to conform to protocol §4: below |hi| = 2^-968
+    # the grid step ulp(hi) 2^-54 is below 2^-1074 and the product above underflows to 0. There
+    # the representable values of [-ulp(hi)/2, ulp(hi)/2] are the multiples m 2^-1074 with
+    # |m| <= M (tiny_lo_bound), and lo is one of them, uniformly: m comes from a second draw of
+    # the same generator, after all of k, one integer in [-M, M] per point with M >= 1, in index
+    # order (2^-1021 <= |hi| < 2^-968). Where M = 0 (|hi| < 2^-1021) the interval holds only 0,
+    # and lo is 0 without a draw. Every point with |hi| >= 2^-968, and every k, is unchanged.
+    tiny = np.nonzero(np.abs(hi) < TINY_LO_HI)[0]
+    if tiny.size:
+        bound = tiny_lo_bound(hi[tiny])
+        lo[tiny] = 0.0
+        draw = tiny[bound >= 1]
+        if draw.size:
+            b = bound[bound >= 1]
+            m = rng.integers(-b, b, endpoint=True)
+            lo[draw] = np.ldexp(m.astype(np.float64), -1074)  # exact: |m| <= 2^52
     s = hi + lo
     bb = s - hi
     err = (hi - (s - bb)) + (lo - bb)
