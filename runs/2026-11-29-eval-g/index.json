@@ -1,0 +1,205 @@
+{
+ "run": "runs/2026-11-29-eval-g",
+ "campaign": {
+  "commit": "77585b77ebfbcecf419d71eee3cad684188d6332",
+  "dirty": true
+ },
+ "measured_pin": "b26ba7468d08fc84fbd57dc21106cfa7c1a983c6",
+ "manifests": [
+  {
+   "file": "manifest-8560122.json",
+   "sha256": "31907164e60d2700aaae70eb9424a1d05a03c3a9ae46bc374d2e2cf5c1d6401b",
+   "campaign": {
+    "commit": "5a8f87eb410584a4998d62537c14340e585cc984",
+    "dirty": false
+   },
+   "sets": [
+    "R",
+    "B",
+    "W"
+   ],
+   "arms": [
+    "specials"
+   ],
+   "specials_pin": {
+    "specials": "8560122a75c740b15483b51b3209537a52db8d8b"
+   },
+   "eval_dir": "eval-8560122",
+   "kind": "eval (accuracy only, no timing)",
+   "files": 408,
+   "failed": 0,
+   "skipped": 0,
+   "unavailable": 0,
+   "include": [],
+   "inputs_manifest_sha256": "5206f5df07ddf6adea19f594c622a863813aca8fe19ff60b6955f62253c5da70",
+   "oracle_manifest_sha256": "d730f06b4eb5ab04d180b3d1cb37fce96246a1391dfec231af8adbf9bf9de44e"
+  },
+  {
+   "file": "manifest-W-delta.json",
+   "sha256": "3a08ec8549fa9d13e57770f4326413ff837067ff31e7dea8e2906b9d29c5aca8",
+   "campaign": {
+    "commit": "5a8f87eb410584a4998d62537c14340e585cc984",
+    "dirty": false
+   },
+   "sets": [
+    "W"
+   ],
+   "arms": [
+    "arb106"
+   ],
+   "specials_pin": {},
+   "eval_dir": "eval",
+   "kind": "eval (accuracy only, no timing): delta evaluation of the changed points, spliced with an earlier run's outputs",
+   "files": 2,
+   "failed": 0,
+   "skipped": 0,
+   "unavailable": 0,
+   "include": [],
+   "inputs_manifest_sha256": "5206f5df07ddf6adea19f594c622a863813aca8fe19ff60b6955f62253c5da70",
+   "oracle_manifest_sha256": "d730f06b4eb5ab04d180b3d1cb37fce96246a1391dfec231af8adbf9bf9de44e"
+  },
+  {
+   "file": "manifest-W.json",
+   "sha256": "85b7fb59770cdf547c9e4efd78ede1276d7e4cfc1841a7add0d5f7af302187be",
+   "campaign": {
+    "commit": "5a8f87eb410584a4998d62537c14340e585cc984",
+    "dirty": false
+   },
+   "sets": [
+    "W"
+   ],
+   "arms": [
+    "specials"
+   ],
+   "specials_pin": {
+    "specials": "b26ba7468d08fc84fbd57dc21106cfa7c1a983c6"
+   },
+   "eval_dir": "eval",
+   "kind": "eval (accuracy only, no timing)",
+   "files": 136,
+   "failed": 0,
+   "skipped": 0,
+   "unavailable": 0,
+   "include": [],
+   "inputs_manifest_sha256": "5206f5df07ddf6adea19f594c622a863813aca8fe19ff60b6955f62253c5da70",
+   "oracle_manifest_sha256": "d730f06b4eb5ab04d180b3d1cb37fce96246a1391dfec231af8adbf9bf9de44e"
+  },
+  {
+   "file": "manifest-c4f6c2e.json",
+   "sha256": "6aa8a3aed81fd6e20411bb91fa11b97c743ce169aeb2d86d98cfdbdc5640e013",
+   "campaign": {
+    "commit": "5a8f87eb410584a4998d62537c14340e585cc984",
+    "dirty": false
+   },
+   "sets": [
+    "R",
+    "B",
+    "W"
+   ],
+   "arms": [
+    "specials"
+   ],
+   "specials_pin": {
+    "specials": "c4f6c2eaebe7a7994abdea4503d0037671b475e5"
+   },
+   "eval_dir": "eval-c4f6c2e",
+   "kind": "eval (accuracy only, no timing)",
+   "files": 408,
+   "failed": 0,
+   "skipped": 0,
+   "unavailable": 0,
+   "include": [],
+   "inputs_manifest_sha256": "5206f5df07ddf6adea19f594c622a863813aca8fe19ff60b6955f62253c5da70",
+   "oracle_manifest_sha256": "d730f06b4eb5ab04d180b3d1cb37fce96246a1391dfec231af8adbf9bf9de44e"
+  },
+  {
+   "file": "manifest-d34c317.json",
+   "sha256": "03580242da57ba5aea6efd98601660c9859fa079345aca928202897fc42072f5",
+   "campaign": {
+    "commit": "5a8f87eb410584a4998d62537c14340e585cc984",
+    "dirty": false
+   },
+   "sets": [
+    "R",
+    "B",
+    "W"
+   ],
+   "arms": [
+    "specials"
+   ],
+   "specials_pin": {
+    "specials": "d34c3173923df53d115118290fc74cd097905874"
+   },
+   "eval_dir": "eval-d34c317",
+   "kind": "eval (accuracy only, no timing)",
+   "files": 408,
+   "failed": 0,
+   "skipped": 0,
+   "unavailable": 0,
+   "include": [],
+   "inputs_manifest_sha256": "5206f5df07ddf6adea19f594c622a863813aca8fe19ff60b6955f62253c5da70",
+   "oracle_manifest_sha256": "d730f06b4eb5ab04d180b3d1cb37fce96246a1391dfec231af8adbf9bf9de44e"
+  },
+  {
+   "file": "manifest.json",
+   "sha256": "cdc48771140323f4fb08aa3ae1fd32acf7e47633cf5b5c3337781dc66941ba7a",
+   "campaign": {
+    "commit": "22ec7871fcaaa2999343f389b476e7a2e98e4212",
+    "dirty": false
+   },
+   "sets": [
+    "R",
+    "B"
+   ],
+   "arms": [
+    "specials"
+   ],
+   "specials_pin": {
+    "specials": "b26ba7468d08fc84fbd57dc21106cfa7c1a983c6"
+   },
+   "eval_dir": "eval",
+   "kind": "eval (accuracy only, no timing)",
+   "files": 272,
+   "failed": 0,
+   "skipped": 0,
+   "unavailable": 0,
+   "include": [],
+   "inputs_manifest_sha256": "22719f1b9a5da01b8cefb31dc4afd9d2b5ea7a4a980f85b83c3201d396ecf5f4",
+   "oracle_manifest_sha256": "1caff456debc966093e3c8409501ca3cfb7c5afd9c07e22d33beb378679db8af"
+  }
+ ],
+ "reused": {
+  "file": "reused.json",
+  "sha256": "6bd44906aa3e5e5e98e6dfb95c1907a43f1ac9d26d5513f162678f5886a6ffd7",
+  "linked": 2500,
+  "unavailable": 1,
+  "sources": {
+   "runs/2026-11-29-eval-f": {
+    "measured_pin": "d34c3173923df53d115118290fc74cd097905874",
+    "manifest_sha256": "f09abf505382adfb689e4a74601602f8c88506c13a267f3ef254b3ef369c97ee"
+   },
+   "runs/2026-11-29-eval-e": {
+    "measured_pin": "c4f6c2eaebe7a7994abdea4503d0037671b475e5",
+    "manifest_sha256": "e2b84ccab2339647ce7ad37f8429a2d7e1a17136a1dfeb15ae496f72eefaf708"
+   },
+   "runs/2026-11-28-eval-c": {
+    "measured_pin": "8560122a75c740b15483b51b3209537a52db8d8b",
+    "manifest_sha256": "045b7b47d8be743e6abfea850f02dbc4744fb140b0f54106b477d4c37f11cc0c"
+   },
+   "runs/2026-11-28-eval-d": {
+    "measured_pin": "8560122a75c740b15483b51b3209537a52db8d8b",
+    "manifest_sha256": "c00a8cca1560702fda846f83655154e8b53f995406dc0b2dab6e30d75f14a4ce"
+   },
+   "runs/2026-11-28-eval-b": {
+    "measured_pin": "8560122a75c740b15483b51b3209537a52db8d8b",
+    "manifest_sha256": "d099581b10ea7f399599da088af78139d403032b996c3d1d3264c0fc2327a103"
+   }
+  }
+ },
+ "pins_involved": [
+  "8560122a75c740b15483b51b3209537a52db8d8b",
+  "b26ba7468d08fc84fbd57dc21106cfa7c1a983c6",
+  "c4f6c2eaebe7a7994abdea4503d0037671b475e5",
+  "d34c3173923df53d115118290fc74cd097905874"
+ ]
+}

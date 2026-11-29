@@ -1,0 +1,306 @@
+{
+ "protocol_version": 1,
+ "kind": "eval (accuracy only, no timing): delta evaluation of the changed points, spliced with an earlier run's outputs",
+ "campaign": {
+  "commit": "5a8f87eb410584a4998d62537c14340e585cc984",
+  "dirty": false
+ },
+ "measured_pin": "b26ba7468d08fc84fbd57dc21106cfa7c1a983c6",
+ "inputs_manifest_sha256": "5206f5df07ddf6adea19f594c622a863813aca8fe19ff60b6955f62253c5da70",
+ "oracle_manifest_sha256": "d730f06b4eb5ab04d180b3d1cb37fce96246a1391dfec231af8adbf9bf9de44e",
+ "host": {
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+  "cpu": "AMD Ryzen 9 6900HX with Radeon Graphics",
+  "nproc": 16
+ },
+ "jobs": 6,
+ "sets": [
+  "W"
+ ],
+ "sources": [
+  "runs/2026-11-29-eval-f",
+  "runs/2026-11-29-eval-e"
+ ],
+ "old_inputs": "/tmp/claude-0/-root-projects-tensor4all-rust-tenferro-sci-rs/793c09b5-e6a4-4a1a-ba35-3edef194d2dd/scratchpad/oldW",
+ "arms": {
+  "arb106": {
+   "build_info": {
+    "arm": "arb106",
+    "library": "Arb (FLINT) at 106-bit precision",
+    "version": "FLINT 3.6.0 (MPFR 4.2.2, GMP 6.3.0)",
+    "licence": "LGPL-3.0-or-later (FLINT, MPFR); LGPL-3.0-or-later OR GPL-2.0-or-later (GMP)",
+    "language": "C (called from C++)",
+    "compiler": "g++ (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0; gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0",
+    "flags": "g++ -std=c++17 -O2 -DNDEBUG -Iarms/cxx-harness/include -c arms/cxx-harness/src/harness.cpp -o arms/arb106/obj/harness.o && g++ -std=c++17 -O2 -DNDEBUG -Iarms/cxx-harness/include -Iarms/arb106/obj -Iarms/_deps/flint-3.6.0/prefix/include -Iarms/_deps/mpfr-4.2.2/prefix/include -Iarms/_deps/gmp-6.3.0/prefix/include -c arms/arb106/main.cpp -o arms/arb106/obj/main.o && g++ arms/arb106/obj/main.o arms/arb106/obj/harness.o arms/_deps/flint-3.6.0/prefix/lib/libflint.a arms/_deps/mpfr-4.2.2/prefix/lib/libmpfr.a arms/_deps/gmp-6.3.0/prefix/lib/libgmp.a -lpthread -lm -o arms/arb106/bin/arb106",
+    "commands": [
+     "g++ -std=c++17 -O2 -DNDEBUG -Iarms/cxx-harness/include -c arms/cxx-harness/src/harness.cpp -o arms/arb106/obj/harness.o",
+     "g++ -std=c++17 -O2 -DNDEBUG -Iarms/cxx-harness/include -Iarms/arb106/obj -Iarms/_deps/flint-3.6.0/prefix/include -Iarms/_deps/mpfr-4.2.2/prefix/include -Iarms/_deps/gmp-6.3.0/prefix/include -c arms/arb106/main.cpp -o arms/arb106/obj/main.o",
+     "g++ arms/arb106/obj/main.o arms/arb106/obj/harness.o arms/_deps/flint-3.6.0/prefix/lib/libflint.a arms/_deps/mpfr-4.2.2/prefix/lib/libmpfr.a arms/_deps/gmp-6.3.0/prefix/lib/libgmp.a -lpthread -lm -o arms/arb106/bin/arb106"
+    ],
+    "deps": [
+     {
+      "name": "flint",
+      "version": "3.6.0",
+      "source": "https://github.com/flintlib/flint/releases/download/v3.6.0/flint-3.6.0.tar.gz",
+      "sha256": "b95e2c7792f5eea4a1c8d2d42c4098434756832e57a094b295eb5dfdc9b4c36b",
+      "licence": "LGPL-3.0-or-later",
+      "build": "./configure --prefix=arms/_deps/flint-3.6.0/prefix --disable-shared --enable-static --host=x86_64-pc-linux-gnu --with-gmp=arms/_deps/gmp-6.3.0/prefix --with-mpfr=arms/_deps/mpfr-4.2.2/prefix CFLAGS=-O2\\ -DNDEBUG && make -j4 && make install",
+      "libflint.a_sha256": "92ff11839a605d42ab6d023422bc4161214130458793fb57b14213293c7b549d"
+     },
+     {
+      "name": "gmp",
+      "version": "6.3.0",
+      "source": "https://ftp.gnu.org/gnu/gmp/gmp-6.3.0.tar.xz",
+      "sha256": "a3c2b80201b89e68616f4ad30bc66aee4927c3ce50e33929ca819d5c43538898",
+      "licence": "LGPL-3.0-or-later OR GPL-2.0-or-later",
+      "build": "./configure --prefix=arms/_deps/gmp-6.3.0/prefix --disable-shared --enable-static --host=x86_64-pc-linux-gnu CFLAGS=-O2\\ -DNDEBUG && make -j4 && make check -j4 && make install",
+      "check": "# TOTAL: 8 # PASS:  8 # SKIP:  0 # XFAIL: 0 # FAIL:  0 # ERROR: 0 # TOTAL: 53 # PASS:  53 # SKIP:  0 # XFAIL: 0 # FAIL:  0 # ERROR: 0 # TOTAL: 64 # PASS:  64 # SKIP:  0 # XFAIL: 0 # FAIL:  0 # ERROR: 0 # TOTAL: 15 # PASS:  15 # SKIP:  0 # XFAIL: 0 # FAIL:  0 # ERROR: 0 # TOTAL: 28 # PASS:  28 # SKIP:  0 # XFAIL: 0 # FAIL:  0 # ERROR: 0 # TOTAL: 7 # PASS:  7 # SKIP:  0 # XFAIL: 0 # FAIL:  0 # ERROR: 0 # TOTAL: 3 # PASS:  3 # SKIP:  0 # XFAIL: 0 # FAIL:  0 # ERROR: 0 # TOTAL: 0 # PASS:  0 # SKIP:  0 # XFAIL: 0 # FAIL:  0 # ERROR: 0 ",
+      "libgmp.a_sha256": "b3ea6a160c83397626418ff047762903003f9444eb52204143431ef5e8bbfec1"
+     },
+     {
+      "name": "mpfr",
+      "version": "4.2.2",
+      "source": "https://www.mpfr.org/mpfr-4.2.2/mpfr-4.2.2.tar.xz",
+      "sha256": "b67ba0383ef7e8a8563734e2e889ef5ec3c3b898a01d00fa0a6869ad81c6ce01",
+      "licence": "LGPL-3.0-or-later",
+      "build": "./configure --prefix=arms/_deps/mpfr-4.2.2/prefix --disable-shared --enable-static --with-gmp=arms/_deps/gmp-6.3.0/prefix CFLAGS=-O2\\ -DNDEBUG && make -j4 && make check -j4 && make install",
+      "check": "# TOTAL: 198 # PASS:  198 # SKIP:  0 # XFAIL: 0 # FAIL:  0 # ERROR: 0 ",
+      "libmpfr.a_sha256": "e13232ce22fd3286b7c2bdc1b7a1b515be9cb53c2aa53451f6079ee2523396f9"
+     }
+    ],
+    "glibc": "ldd (Ubuntu GLIBC 2.35-0ubuntu3.18) 2.35",
+    "campaign": {
+     "commit": "3ec0e8396adb081ea51a50e8950d70c40d152730",
+     "dirty": false
+    },
+    "harness": "arms/cxx-harness",
+    "working_precision_bits": 106,
+    "df64_input": "the exact ball hi + lo (arf_add at ARF_PREC_EXACT, radius 0)",
+    "df64_output": "midpoint: hi = RN(mid), lo = RN(mid - hi); a non-finite ball is NaN with status 1",
+    "flint_cflags": "FLINT Makefile _CFLAGS = -g -O2 -DNDEBUG (configure adds -g)"
+   },
+   "binary": "arms/arb106/bin/arb106",
+   "binary_sha256": "e3b253273c731f5a563cc76f2f07557ea51911cdfe2a50fba701e1e87f32fa72",
+   "list": [
+    {
+     "function": "j0",
+     "type": "df64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "j1",
+     "type": "df64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "y0",
+     "type": "df64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "y1",
+     "type": "df64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "i0",
+     "type": "df64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "i1",
+     "type": "df64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "k0",
+     "type": "df64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "k1",
+     "type": "df64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "k0e",
+     "type": "df64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "k1e",
+     "type": "df64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "kn",
+     "type": "df64",
+     "derived": false,
+     "order": true,
+     "status": true
+    },
+    {
+     "function": "yn",
+     "type": "df64",
+     "derived": false,
+     "order": true,
+     "status": true
+    },
+    {
+     "function": "exp1",
+     "type": "df64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "expi",
+     "type": "df64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "expn",
+     "type": "df64",
+     "derived": false,
+     "order": true,
+     "status": true
+    },
+    {
+     "function": "si",
+     "type": "df64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "ci",
+     "type": "df64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "shi",
+     "type": "df64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "chi",
+     "type": "df64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "spence",
+     "type": "df64",
+     "derived": true,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "lambertw0",
+     "type": "df64",
+     "derived": false,
+     "order": false,
+     "status": true
+    },
+    {
+     "function": "lambertwm1",
+     "type": "df64",
+     "derived": false,
+     "order": false,
+     "status": true
+    }
+   ]
+  }
+ },
+ "files": [
+  {
+   "arm": "arb106",
+   "set": "W",
+   "stem": "si.df64",
+   "function": "si",
+   "type": "df64",
+   "order": null,
+   "exit": 0,
+   "delta": {
+    "source_run": "runs/2026-11-29-eval-e",
+    "source_output_sha256": "8f6ba0df779e75cab1cbe5d25ea1f1658daa6b09fdb1fd807115b6be5206c331",
+    "old_input": "/tmp/claude-0/-root-projects-tensor4all-rust-tenferro-sci-rs/793c09b5-e6a4-4a1a-ba35-3edef194d2dd/scratchpad/oldW/W/si.df64.bin",
+    "old_input_sha256": "e410d3150dab4ab147cb90c2d2ce016839f37dd6753f10efd7a21e28935c0080",
+    "points": 12432,
+    "points_reused": 8400,
+    "points_evaluated": 4032,
+    "delta_wall_s": 0.01,
+    "delta_input_sha256": "fb91a0b3179dd69278d867eb4d9742b510768105961f8c028aedc3aae865fa56",
+    "delta_output_sha256": "3d4540ea38f3f66dec119806aeda6d81f5c4be630b70fb2dfe222eb20211717d",
+    "source_output": "runs/2026-11-29-eval-e/eval/arb106/W/si.df64.out"
+   },
+   "status_errors": 0,
+   "output_sha256": "208f877eb030b6019d7ce99ce3d7c82a3827f6e0090fbf340b11eb5bcb6b9150"
+  },
+  {
+   "arm": "arb106",
+   "set": "W",
+   "stem": "ci.df64",
+   "function": "ci",
+   "type": "df64",
+   "order": null,
+   "exit": 0,
+   "delta": {
+    "source_run": "runs/2026-11-29-eval-e",
+    "source_output_sha256": "93ea326353ade781df79ea0f0bd65a5572b889a320032afa366cd732677ebca2",
+    "old_input": "/tmp/claude-0/-root-projects-tensor4all-rust-tenferro-sci-rs/793c09b5-e6a4-4a1a-ba35-3edef194d2dd/scratchpad/oldW/W/ci.df64.bin",
+    "old_input_sha256": "5853329a1ab120aff64847c811b2cd54a4cda029918f9d70dd5a79221ac853b1",
+    "points": 8442,
+    "points_reused": 8400,
+    "points_evaluated": 42,
+    "delta_wall_s": 0.0,
+    "delta_input_sha256": "7ff9a83c7e122a5a5fbc97a92d614a4146a08423c6b7a987a404947b51edaa35",
+    "delta_output_sha256": "594a5e5132760beefad3fd9ccac49ca351644ced844848f0f72172b6d292a33e",
+    "source_output": "runs/2026-11-29-eval-e/eval/arb106/W/ci.df64.out"
+   },
+   "status_errors": 2226,
+   "output_sha256": "539ea452a3b9aa528a08cb177880d292b6e5cc79243988c537ad3e44ab1dfcda",
+   "verify_full": {
+    "exit": 0,
+    "identical": true,
+    "points_differing": 0,
+    "status_identical": true
+   }
+  }
+ ],
+ "files_failed": 0,
+ "files_skipped": [],
+ "files_unavailable": [],
+ "files_unchanged": [],
+ "eval_dir": "eval",
+ "wall_s": 0.0,
+ "points_evaluated": 4074,
+ "points_reused": 16800
+}
