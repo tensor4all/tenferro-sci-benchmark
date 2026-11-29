@@ -215,6 +215,11 @@ def main() -> None:
         if args.sample:
             raise SystemExit("--merge and --sample exclude each other")
         reused, old_summary = reusable_entries(in_manifest, args.legacy_inputs_manifest)
+        left = [f["path"] for f in in_manifest["files"] if f["set"] not in sets and not f["set"].endswith("-tags")
+                and f["path"] not in reused]
+        if left:
+            # They would be dropped from the merged manifest (workstream F ran into it with W).
+            raise SystemExit(f"--merge: {len(left)} changed files outside --sets {args.sets} (e.g. {left[0]}); add their set")
         entries = [f for f in entries if f["path"] not in reused]
         print(f"merge: {len(reused)} files reused, {len(entries)} to compute", flush=True)
 
