@@ -562,6 +562,17 @@ def main() -> None:
         ],
     }
     out = ROOT / "inputs" / "manifest.json"
+    if out.exists():
+        # Set W (inputs/gen_w.py) is not written here: keep its entries, each checked against
+        # its file, and its section.
+        old = json.loads(out.read_text())
+        keep = [f for f in old["files"] if f["set"] in ("W", "W-tags")]
+        for f in keep:
+            if meta.sha256_file(ROOT / f["path"]) != f["sha256"]:
+                raise SystemExit(f"{f['path']}: SHA-256 differs from the W entry of {out}")
+        manifest["files"] += keep
+        if "W" in old:
+            manifest["W"] = old["W"]
     out.write_text(json.dumps(manifest, indent=1) + "\n")
     print(f"wrote {out} ({len(files)} files)")
 
