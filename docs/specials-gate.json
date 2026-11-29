@@ -1,7 +1,7 @@
 {
  "campaign": {
-  "commit": "72480ff45a5620f145ec15a28bf5615d76e5768d",
-  "dirty": true
+  "commit": "ad46d624e9336a140edbbf994ac55dd8cdd3b90d",
+  "dirty": false
  },
  "measured_pin": "d34c3173923df53d115118290fc74cd097905874",
  "sets": [
