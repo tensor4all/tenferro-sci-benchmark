@@ -14,22 +14,27 @@
 # order (the factor is read as belonging to negative orders, which this campaign does not use).
 # At c4f6c2e (the second pin) the documentation of `spence` gives `Df64` the limit -inf at +inf,
 # the mathematical class, so no rule; `W(RN(-1/e)) = -1` in `f64` is now also what the code does.
+# At d34c317 (the third pin) the same 18 rules, re-located (lib.rs moved by +1 from line 1137 and
+# by +17 from 2851); the changed documentation states no new special value: the overflow points
+# of exprel (716.36) and shi/chi (717.05) are the mathematical ones, and kn's "within the error
+# below of f64::MAX, the classification follows the computed value" is a tolerance, not a value
+# (docs/specials-gate.md counts the class mismatches it would cover).
 
-- {function: j0, input: "+inf", expected: nan, source: "lib.rs:2642 `J_0(±∞)` and NaN give NaN"}
-- {function: j0, input: "-inf", expected: nan, source: "lib.rs:2642"}
-- {function: j1, input: "+inf", expected: nan, source: "lib.rs:2663 `J_1(±∞)` and NaN give NaN"}
-- {function: j1, input: "-inf", expected: nan, source: "lib.rs:2663"}
-- {function: y0, input: "+inf", expected: nan, source: "lib.rs:2680 `Y_0(+∞)` is NaN as in SciPy"}
-- {function: y1, input: "+inf", expected: nan, source: "lib.rs:2699 NaN for `x < 0` and at `+∞`"}
-- {function: yn, input: "+inf", expected: nan, source: "lib.rs:2880-2881 NaN for `x < 0` and at `+∞`"}
-- {function: i0, input: "+inf", expected: nan, source: "lib.rs:2715 `I_0(±∞)` is NaN as in SciPy"}
-- {function: i0, input: "-inf", expected: nan, source: "lib.rs:2715"}
-- {function: i1, input: "+inf", expected: nan, source: "lib.rs:2750 `I_1(±∞)` is NaN as in SciPy"}
-- {function: i1, input: "-inf", expected: nan, source: "lib.rs:2750"}
-- {function: i1, input: "-0", expected: "+0", source: "lib.rs:2750 `I_1(±0) = +0` (as SciPy)"}
+- {function: j0, input: "+inf", expected: nan, source: "lib.rs:2643 `J_0(±∞)` and NaN give NaN"}
+- {function: j0, input: "-inf", expected: nan, source: "lib.rs:2643"}
+- {function: j1, input: "+inf", expected: nan, source: "lib.rs:2664 `J_1(±∞)` and NaN give NaN"}
+- {function: j1, input: "-inf", expected: nan, source: "lib.rs:2664"}
+- {function: y0, input: "+inf", expected: nan, source: "lib.rs:2681 `Y_0(+∞)` is NaN as in SciPy"}
+- {function: y1, input: "+inf", expected: nan, source: "lib.rs:2700 NaN for `x < 0` and at `+∞`"}
+- {function: yn, input: "+inf", expected: nan, source: "lib.rs:2897-2898 NaN for `x < 0` and at `+∞`"}
+- {function: i0, input: "+inf", expected: nan, source: "lib.rs:2716 `I_0(±∞)` is NaN as in SciPy"}
+- {function: i0, input: "-inf", expected: nan, source: "lib.rs:2716"}
+- {function: i1, input: "+inf", expected: nan, source: "lib.rs:2751 `I_1(±∞)` is NaN as in SciPy"}
+- {function: i1, input: "-inf", expected: nan, source: "lib.rs:2751"}
+- {function: i1, input: "-0", expected: "+0", source: "lib.rs:2751 `I_1(±0) = +0` (as SciPy)"}
 - {function: expn, orders: [0], input: negative, expected: nan, source: "lib.rs:1086 NaN for `n < 0`, `x < 0` and NaN (E_0(x) = e^-x/x is real there)"}
 - {function: ci, input: "-inf", expected: nan, source: "lib.rs:1112 `Ci(-∞)` is NaN"}
-- {function: spence, type: f64, input: "+inf", expected: nan, source: "lib.rs:1166-1167 `Df64` returns `spence(+∞) = -∞`, while the `f64` kernel (xsf's Cephes `spence`) returns NaN there"}
-- {function: lambertw0, input: "-0", expected: "+0", source: "lib.rs:1194 `W₀(±0) = +0`"}
-- {function: lambertw0, type: f64, input: "-0x1.78b56362cef38p-2", expected: "-0x1p+0", source: "lib.rs:1194-1197 `W(-1/e) = -1` on both branches; `f64` takes RN(-1/e) = -0.36787944117144233 for the branch point and returns `-1` for it"}
-- {function: lambertwm1, type: f64, input: "-0x1.78b56362cef38p-2", expected: "-0x1p+0", source: "lib.rs:1194-1197"}
+- {function: spence, type: f64, input: "+inf", expected: nan, source: "lib.rs:1167-1168 `Df64` returns `spence(+∞) = -∞`, while the `f64` kernel (xsf's Cephes `spence`) returns NaN there"}
+- {function: lambertw0, input: "-0", expected: "+0", source: "lib.rs:1195 `W₀(±0) = +0`"}
+- {function: lambertw0, type: f64, input: "-0x1.78b56362cef38p-2", expected: "-0x1p+0", source: "lib.rs:1195-1198 `W(-1/e) = -1` on both branches; `f64` takes RN(-1/e) = -0.36787944117144233 for the branch point and returns `-1` for it"}
+- {function: lambertwm1, type: f64, input: "-0x1.78b56362cef38p-2", expected: "-0x1p+0", source: "lib.rs:1195-1198"}
