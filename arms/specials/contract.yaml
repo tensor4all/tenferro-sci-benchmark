@@ -38,3 +38,6 @@
 - {function: lambertw0, input: "-0", expected: "+0", source: "lib.rs:1195 `W₀(±0) = +0`"}
 - {function: lambertw0, type: f64, input: "-0x1.78b56362cef38p-2", expected: "-0x1p+0", source: "lib.rs:1195-1198 `W(-1/e) = -1` on both branches; `f64` takes RN(-1/e) = -0.36787944117144233 for the branch point and returns `-1` for it"}
 - {function: lambertwm1, type: f64, input: "-0x1.78b56362cef38p-2", expected: "-0x1p+0", source: "lib.rs:1195-1198"}
+# Added in workstream F: lib.rs:1086's "NaN for ... x < 0" covers x = -inf as well (the rule above
+# selects finite x < 0 only); the binary returns NaN there, where E_0's limit is -inf.
+- {function: expn, orders: [0], input: "-inf", expected: nan, source: "lib.rs:1086 NaN for `n < 0`, `x < 0` and NaN (x = -inf is below 0)"}

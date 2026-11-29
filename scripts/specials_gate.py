@@ -26,8 +26,10 @@ applied per point, in the units of protocol §5:
 Status: FAIL where the maximum exceeds the bound, or where the run has a class or contract
 mismatch (§7: "no classification mismatch against the documented contract"; a class mismatch
 against the oracle, for example +inf where the value is finite, is an infinite error, so it fails
-too unless the documentation allows it, which it does for kn's overflow within its error bound of
-`f64::MAX`: listed, not failed); PASS otherwise; NO BOUND for f64 rows without a stated bound and
+too unless a contract rule the binary meets covers it or the documentation allows it: kn's
+overflow within its error bound of `f64::MAX`, a Df64 zero within a documented absolute error,
+and an f64 value equal to the xsf arm's where no f64 bound is stated, since the documentation
+there is "xsf's kernel"; the allowed ones are listed apart); PASS otherwise; NO BOUND for f64 rows without a stated bound and
 without mismatches. Generated; do not edit the output.
 """
 
@@ -201,21 +203,28 @@ def main() -> int:
     ap.add_argument("--eval", required=True, help="the specials eval directory (<run>/eval/specials)")
     ap.add_argument("--score", required=True)
     ap.add_argument("--sets", default="R,B,W")
+    ap.add_argument("--xsf", default=None, help="the xsf arm's eval directory (<run>/eval/xsf)")
     ap.add_argument("--out", required=True)
     args = ap.parse_args()
     eval_dir = Path(args.eval)
     score = json.loads(Path(args.score).read_text())
+    import yaml
+
+    all_rules = yaml.safe_load((ROOT / "arms" / "specials" / "contract.yaml").read_text()) or []
     sets = args.sets.split(",")
     rows = []
     for name in FUNCS:
         for typ in ("f64", "df64"):
             orders = ORDERS if FUNCS[name].has_order else (None,)
             per_order = []
+            rules = [r for r in all_rules if r["function"] == name]
             for n in orders:
                 st = stem(name, n, typ)
                 errs, allows, worst = [], [], None
                 low_max = near_max = None
-                kn_cls = [0, 0]  # class mismatches: allowed (next to f64::MAX within the bound), not allowed
+                ccount = [0, 0, 0]  # all, covered by the contract, allowed by kn's documentation
+                cpairs: dict = {}
+                apairs: dict = {}
                 for s in sets:
                     d = load(s, st, eval_dir)
                     if d is None:
@@ -237,8 +246,15 @@ def main() -> int:
                             worst = {"err": float(e[i]), "set": s, "input": inp[i] if inp is not None else float.hex(float(xs[i]))}
                         errs.append(e)
                         allows.append(al)
-                    if name == "kn":
-                        kn_cls += kn_class_points(a, rec, typ, n)
+                    xo = Path(args.xsf) / s / f"{st}.out" if args.xsf else None
+                    t, c, al_, pr, pa = class_points(a, rec, x, typ, name, n, rules,
+                                                     xo if xo is not None and xo.exists() else None)
+                    ccount = [ccount[0] + t, ccount[1] + c, ccount[2] + al_]
+                    for tgt, src_ in ((cpairs, pr), (apairs, pa)):
+                        for k, v in src_.items():
+                            d = tgt.setdefault(f"{s}: {k}", {"count": 0, "examples": []})
+                            d["count"] += v["count"]
+                            d["examples"] = (d["examples"] + v["examples"])[:3]
                 cls, con, checked, pairs = cell_counts(score, sets, st)
                 e = np.concatenate(errs) if errs else np.empty(0)
                 al = np.concatenate(allows) if allows else np.empty(0)
@@ -252,10 +268,11 @@ def main() -> int:
                     "bound_units": (kn_df64_units(n) if typ == "df64" else kn_f64_ulp(n)) if name == "kn" else None,
                     "low_group_max": low_max, "near_branch_max": near_max,
                     "class": cls, "contract": con, "contract_checked": checked, "class_pairs": pairs,
-                    "class_allowed": kn_cls[0] if name == "kn" else 0,
+                    "class_allowed": ccount[1] + ccount[2], "class_contract": ccount[1], "class_kn": ccount[2],
+                    "class_rest": cpairs, "class_allowed_pairs": apairs,
                 })
-                if name == "kn" and sum(kn_cls) != cls:
-                    raise SystemExit(f"{st}: {sum(kn_cls)} class mismatches recounted, the score has {cls}")
+                if ccount[0] != cls:
+                    raise SystemExit(f"{st}: {ccount[0]} class mismatches recounted, the score has {cls}")
             rows.append({"function": name, "type": typ, "orders": per_order})
 
     def status(r, po):
@@ -291,7 +308,9 @@ def main() -> int:
         "protocol §5: f64 in ulps, Df64 in units of 2^-106 of the relative error (1e-30 = 81.1, 1e-29 = 811,",
         "2e-29 = 1623). \"max\" is over the counted points of every order; \"max / bound\" is the largest ratio of",
         "the error to the allowance at its point (with the absolute term where documented); \"over\" counts",
-        "the points above it. Df64 \"below 2^-969\" and \"x + 1/e < 1e-33\" are outside the documented range and",
+        "the points above it. \"class\" is the number of class mismatches against the oracle, and in parentheses",
+        "those not covered by a contract rule the binary meets (arms/specials/contract.yaml) nor by kn's documented",
+        "overflow allowance. Df64 \"below 2^-969\" and \"x + 1/e < 1e-33\" are outside the documented range and",
         "shown, not gated. See the script's header for the reading of each bound and of the status.",
         "",
         "| function | type | documented (source) | max | max / bound | over | class | contract | below 2^-969 / near branch | status |",
@@ -318,7 +337,8 @@ def main() -> int:
         stt, why = status(r, po)
         r.update({"status": stt, "why": why, "max": mx, "ratio": ratio, "over": over, "class": cls, "contract": con})
         doc["rows"].append(r)
-        L.append(f"| {name} | {typ} | {text} ({src}) | {fmt(mx)} | {fmt(ratio)} | {over} | {cls} | {con} of {chk} | {side} | "
+        unc = cls - sum(p["class_allowed"] for p in po)
+        L.append(f"| {name} | {typ} | {text} ({src}) | {fmt(mx)} | {fmt(ratio)} | {over} | {cls} ({unc}) | {con} of {chk} | {side} | "
                  f"**{stt}**{': ' + why if why else ''} |")
         if stt == "FAIL":
             fails.append(r)
@@ -335,6 +355,17 @@ def main() -> int:
             w = p["worst"]
             L.append(f"| {r['function']} | {r['type']} | {p['order']} | {fmt(bnd) if bnd is not None else '–'} | {fmt(p['max'])} | "
                      f"{fmt(p['ratio'])} | {p['over']} | {p['class']} | {'–' if w is None else w['input'] + ' (' + w['set'] + ')'} |")
+    L += ["", "## Class mismatches allowed by the documentation", "",
+          "Not counted as failures; listed so that each can be checked (\"covered by the contract\" are the documented",
+          "special values of arms/specials/contract.yaml, counted per row in the table above and not listed here).", ""]
+    any_allowed = False
+    for r in rows:
+        for p in r["orders"]:
+            for k, v in p["class_allowed_pairs"].items():
+                any_allowed = True
+                L.append(f"- {p['stem']} {k} ×{v['count']} (e.g. {'; '.join(v['examples'])})")
+    if not any_allowed:
+        L.append("None.")
     L += ["", "## Failures", ""]
     if not fails:
         L.append("None.")
@@ -347,8 +378,9 @@ def main() -> int:
                 if p["over"]:
                     parts.append(f"{p['over']} of {p['bounded_points']} points over, max {fmt(p['max_bounded'])} "
                                  f"({fmt(p['ratio'])} times the allowance), worst {w['input']} in {w['set']}")
-                if p["class"]:
-                    parts.append("class " + ", ".join(f"{s}: {k} ×{v}" for s, k, v in p["class_pairs"]))
+                if p["class"] > p["class_allowed"]:
+                    parts.append("class mismatches not covered by the contract: " + "; ".join(
+                        f"{k} ×{v['count']} (e.g. {', '.join(v['examples'])})" for k, v in p["class_rest"].items()))
                 if p["contract"]:
                     parts.append(f"{p['contract']} contract mismatches")
                 L.append(f"  - {p['stem']}: " + "; ".join(parts))
@@ -359,23 +391,85 @@ def main() -> int:
     return 0
 
 
-def kn_class_points(a, rec, typ: str, n: int) -> list[int]:
-    """[allowed, not allowed] class mismatches of kn: its documentation lets the classification
-    follow the computed value "within the error below of f64::MAX", so +inf for a finite K_n(x)
-    within (1.25 n + 16) ulp (Df64: (3.5 n + 40) 2^-106) of the overflow threshold, and a finite
-    value where the oracle overflows by less than that, are allowed; any other is not."""
+CLS = {v: k for k, v in __import__("benchlib.functions", fromlist=["CLS_NAMES"]).CLS_NAMES.items()}
+NAMES = __import__("benchlib.functions", fromlist=["CLS_NAMES"]).CLS_NAMES
+
+
+def class_points(a, rec, x, typ: str, name: str, n, rules, xsf_out=None) -> tuple[int, int, int, dict, dict]:
+    """The class mismatches of one file against the oracle: (all, covered by a contract rule
+    the arm meets, allowed by the documentation, {pair: {count, examples}} of the rest, the same
+    for the allowed ones). Allowed: kn's overflow within its bound of f64::MAX; a Df64 zero where
+    the documented absolute term covers |y| (j0 j1 y0 y1 ci chi expi); an f64 value equal to the
+    xsf arm's where no f64 bound is stated (the documented kernel)."""
     hi = a if typ == "f64" else a[0::2]
+    xh = x if typ == "f64" else x[0::2]
+    xl = None if typ == "f64" else x[1::2]
     ok = scoring.resolved(rec, typ)
     oc, ac = scoring.oracle_class(rec, typ), scoring.value_class(hi)
     bad = ok & ~scoring.class_match(oc, ac)
+    covered = np.zeros_like(bad)
+    for r in rules:
+        if not scoring.rule_applies(r, typ, n):
+            continue
+        m = scoring.input_selector_mask(r["input"], xh)
+        exp = str(r["expected"])
+        v = scoring._hexfloat(exp)
+        if v is None:
+            meets = scoring.class_match(np.full(ac.shape, scoring.CLASS_BY_NAME[exp], dtype=np.uint8), ac)
+        else:
+            meets = (hi == v) & (np.signbit(hi) == (math.copysign(1.0, v) < 0))
+        covered |= m & meets
+    allowed = np.zeros_like(bad)
+    why = np.full(bad.shape, "", dtype=object)
+    if name == "kn":
+        m = kn_allowed(hi, rec, oc, ac, typ, n)
+        allowed |= m
+        why[m] = "kn overflow within the bound of f64::MAX"
+    if typ == "df64" and DF64[name][1] is not None:
+        absf = DF64[name][1]
+        with np.errstate(invalid="ignore", over="ignore"):
+            m = (oc == CLS_FINITE) & ((ac == scoring.CLS_POS_ZERO) | (ac == scoring.CLS_NEG_ZERO)) & \
+                (np.abs(rec["rn"]) <= DF64[name][0] * np.abs(rec["rn"]) + absf(xh))
+        allowed |= m
+        why[m] = "zero within the documented absolute error"
+    if typ == "f64" and xsf_out is not None and name != "kn":
+        xs = np.fromfile(xsf_out, dtype="<f8")
+        same = (xs.view("<u8") == hi.view("<u8")) | (np.isnan(xs) & np.isnan(hi))
+        if name in BRANCH:
+            same &= ~((xh >= Z0) & (xh - Z0 < BRANCH[name]))
+        allowed |= same
+        why[same & (why == "")] = "the same value as the xsf arm (the documented f64 kernel)"
+    rest = bad & ~covered & ~allowed
+
+    def table(sel, label=None):
+        out = {}
+        for i in np.nonzero(sel)[0]:
+            k = f"{NAMES[int(oc[i])]} -> {NAMES[int(ac[i])]}" + (f" ({why[i]})" if label else "")
+            d = out.setdefault(k, {"count": 0, "examples": []})
+            d["count"] += 1
+            if len(d["examples"]) < 3:
+                inp = float.hex(float(xh[i])) if xl is None else f"({float.hex(float(xh[i]))}, {float.hex(float(xl[i]))})"
+                d["examples"].append(f"{inp}: oracle {float.hex(float(rec['rn'][i]))}, specials {float.hex(float(hi[i]))}")
+        return out
+
+    return (int(bad.sum()), int((bad & covered).sum()), int((bad & allowed & ~covered).sum()), table(rest),
+            table(bad & allowed & ~covered, True))
+
+
+def kn_allowed(hi, rec, oc, ac, typ: str, n: int) -> np.ndarray:
+    """The class mismatches of kn that its documentation allows: it lets the classification
+    follow the computed value "within the error below of f64::MAX", so +inf for a finite K_n(x)
+    within (1.25 n + 16) ulp (Df64: (3.5 n + 40) 2^-106) of the overflow threshold, and a finite
+    value where the oracle overflows by less than that, are allowed; any other is not."""
     rel = kn_f64_ulp(n) * 2.0**-52 if typ == "f64" else kn_df64_units(n) * 2.0**-106
-    t = 2.0**1024 - 2.0**970  # as an exact real: the overflow threshold of RN
-    y = np.abs(rec["u0"].astype(np.float64)) * np.exp2(rec["s"].astype(np.float64))  # |y| to 53 bits, inf above MAX
+    # In units of 2^1000, so that the threshold 2^1024 - 2^970 (where RN overflows) is finite.
+    t = 2.0**24 - 2.0**-30
+    y = np.abs(rec["u0"].astype(np.float64)) * np.exp2(rec["s"].astype(np.float64) - 1000.0)
     near = np.where(oc == CLS_FINITE, y * (1 + rel) >= t * (1 - 2.0**-50), False)
     # the oracle overflows: allowed where the arm's value is within the bound below the threshold
-    over = (oc == scoring.CLS_POS_INF) & (ac == CLS_FINITE) & (np.abs(hi) >= t * (1 - rel) * (1 - 2.0**-50))
-    allowed = bad & ((near & (ac == scoring.CLS_POS_INF)) | over)
-    return [int(allowed.sum()), int((bad & ~allowed).sum())]
+    with np.errstate(invalid="ignore"):
+        over = (oc == scoring.CLS_POS_INF) & (ac == CLS_FINITE) & (np.abs(hi) * 2.0**-1000 >= t * (1 - rel) * (1 - 2.0**-50))
+    return (near & (ac == scoring.CLS_POS_INF)) | over
 
 
 if __name__ == "__main__":
