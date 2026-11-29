@@ -390,7 +390,9 @@ def boundary_points(name: str, order: int | None, typ: str, switches, zeros) -> 
 
     * every switch point of switch_points.yaml for this function (both code paths, the entries
       restricted by `orders` to theirs) at next_down, the point and next_up, mirrored for `|x|`;
-      for Df64 also the pairs (t, ±ulp(t)/8) and (t, ±2^-1074), whose lo word alone crosses t;
+      for Df64 also the pairs (t, ±ulp(t)/8) and (t, ±2^-1074), whose lo word alone crosses t
+      (both signs where both pairs are normalized), and the pairs (t, lo) of the entry's
+      `lo_words` where normalized (version 3: the exactness test of Df64 `ln_half`);
     * for j0, j1, y0, y1 the first 1000 positive zeros, the nearest f64 with ±1 and ±2 ulp, and
       for Df64 also the nearest double-double;
     * for expn, x = n/2 and ±1, ±2 ulp;
@@ -415,6 +417,10 @@ def boundary_points(name: str, order: int | None, typ: str, switches, zeros) -> 
                     if d != 0.0 and fp.is_normalized(v, d) and fp.is_normalized(v, -d):
                         pts.add(v, d, f"{where}:lo+")
                         pts.add(v, -d, f"{where}:lo-")
+                for w in sw.get("lo_words", []):
+                    d = float.fromhex(w)
+                    if fp.is_normalized(v, d):
+                        pts.add(v, d, f"{where}:lo={w}")
     if name in zeros:
         for z in zeros[name]:
             pts.add_neighbours(z["f64"], f"zero:{name}:{z['k']}")

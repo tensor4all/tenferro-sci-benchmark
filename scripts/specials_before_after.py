@@ -64,7 +64,7 @@ def _kn_switches() -> tuple[dict, dict]:
     guard, rescale = {}, {}
     for e in doc["entries"]:
         if e["function"] == "kn" and e["type"] == "f64" and e["kind"] == "derived" and e["file"].endswith("xsf/kn.rs"):
-            (rescale if e["line"] == 168 else guard)[e["orders"][0]] = float.fromhex(e["value"])
+            (rescale if "next.is_finite" in e["expr"] else guard)[e["orders"][0]] = float.fromhex(e["value"])
     return guard, rescale
 
 

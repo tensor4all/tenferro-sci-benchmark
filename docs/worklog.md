@@ -1199,3 +1199,16 @@ points were chosen on inputs §4 does not produce; the W points themselves stay 
 f64 results and the Df64 B results are not affected. The oracle records are recomputed only for
 the changed points (the others are byte-identical inputs), and the Df64 arms are evaluated on the
 changed points only, with the other outputs carried over by SHA-256 (below).
+
+### Pre-run note: switch points version 3 (written before the B regeneration whose data is kept)
+
+`inputs/switch_points.yaml` version 3 at d34c317: 229 entries re-located by
+`scripts/relocate_switch_points.py` (a line-level diff per file, c4f6c2e → d34c317), the eight
+Df64 `ln_half` entries rewritten (the code changed: `x.approx_f64() < 2^-1021` became `h + h == x`),
+and 33 entries added for the new branches, read with workstream E's rule (an overflow guard that
+selects another formula or scaling counts; one that returns a special value does not). One B-rule
+addition, entry-specific: `lo_words` adds the Df64 pair `(2^-1021, 2^-1074)` for the `ln_half`
+entries, the normalized pair whose low word alone makes the halving inexact (protocol §4: "each
+switch also gets a normalized pair whose low word alone crosses it"; the generic pairs need both
+signs normalized, and `(2^-1021, -2^-1074)` is not). B is regenerated with the corrected R in one
+`gen_inputs.py` run; every old B point stays in its file.

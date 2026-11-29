@@ -220,3 +220,16 @@ def test_generated_files_match_the_manifest():
         assert p.stat().st_size == f["bytes"], p
         if f["set"] == "B" or f["function"] == "j0":  # hashing all of R takes a minute
             assert meta.sha256_file(p) == f["sha256"], p
+
+
+def test_b_lo_words_pairs():
+    """Version 3: the Df64 ln_half entry adds (2^-1021, 2^-1074), the normalized pair whose odd
+    low word alone makes x/2 inexact; (2^-1021, -2^-1074) is not normalized and is left out."""
+    switches = gen.load_switch_points()
+    have = set(gen.boundary_points("k0", None, "df64", switches, {}).order)
+    t = 2.0**-1021
+    assert (fp.bits(t), fp.bits(fp.MIN_SUBNORMAL)) in have
+    assert (fp.bits(t), fp.bits(-fp.MIN_SUBNORMAL)) not in have
+    assert not fp.is_normalized(t, -fp.MIN_SUBNORMAL)
+    f64 = set(gen.boundary_points("k0", None, "f64", switches, {}).order)
+    assert all(lo == 0 for _, lo in f64)
