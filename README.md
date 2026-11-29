@@ -1,107 +1,173 @@
 # tenferro-sci-benchmark
 
-Accuracy and speed of the `specials` crate of
-[tenferro-sci-rs](https://github.com/tensor4all/tenferro-sci-rs), compared
-with independent implementations of the same functions (Boost.Math, glibc,
-GSL, xsf, Julia, Rust crates, and others).
+Protocol: [protocol version 1](docs/protocol.md), declared before any measurement; timing runs
+follow the [timing policy](docs/timing-policy.md).
 
-**Status: being set up. There are no timing results yet. The accuracy runs (`eval` only) at the first pin (8560122) are `runs/2026-11-28-eval-b` (Rust arms), `runs/2026-11-28-eval-c` (C/C++/Fortran, GSL and the Df64 multiprecision arms) and `runs/2026-11-28-eval-d` (Julia and SciPy arms); at the second pin (c4f6c2e, the fixed `specials`) `runs/2026-11-29-eval-e` holds every arm on R, B and W (outputs that did not change are linked from the earlier runs, `reused.json`); at the third pin (d34c317) `runs/2026-11-29-eval-f` holds every arm on the corrected R (Df64 low words below 2^-968, workstream F), B at switch points version 3 and W after its second round, with the changed points of the other arms evaluated alone and spliced (`scripts/eval_delta.py`), and the three pins' `specials` on identical inputs; at the fourth pin (b26ba74, the third round of fixes) `runs/2026-11-29-eval-g` holds `specials` on R, B and W (inputs unchanged except 4,074 new W points in `si`, `ci` Df64, evaluated for `arb106` by `scripts/eval_delta.py`; every other output linked, `reused.json`) and the four pins' `specials` on identical inputs.** The protocol was written
-before any measurement. The oracle, the input sets R, B and W and the scorer
-exist, and so do all the arms of protocol §2 (see the worklog). `docs/specials-before-after.md` compares the three pins, and `docs/specials-gate.md` checks `specials` against its documented accuracy (protocol §7). The shape follows
-[tlinalg-benchmark](https://github.com/tensor4all/tlinalg-benchmark); moving
-the recording onto
-[campaign-toolkit](https://github.com/tensor4all/campaign-toolkit) is an open
-item (see the worklog).
+Accuracy and speed of the `specials` crate of
+[tenferro-sci-rs](https://github.com/tensor4all/tenferro-sci-rs) (Bessel functions of integer
+order, exponential and trigonometric integrals, `spence`, `exprel`, Lambert W; `f64` and
+`xprec::Df64`), compared with independent implementations of the same functions: xsf, Boost.Math,
+glibc libm, libquadmath, Netlib SPECFUN, GSL, MPFR, Arb, five Rust crates, three Julia packages and
+SciPy. The layout and vocabulary follow
+[tenferro-benchmark](https://github.com/tensor4all/tenferro-benchmark) ([docs/results.md](docs/results.md)).
+
+## Latest Results
+
+The pages cover the target profile **`zen3plus-cpu`** (AMD Ryzen 9 6900HX, Zen 3+, WSL2;
+`benchmarks/profiles.yaml`). Its timings are development measurements (protocol §9).
+
+- Source of truth: the tracked pages under [`result/zen3plus-cpu/`](result/zen3plus-cpu/), each
+  generated from the run it names (`scripts/publish_results.py`; `--check` re-derives them, and the
+  tests run it). Numbers are never copied into this README; the table below is generated
+  (`scripts/generate_readme_results.py`, checked by `tests/test_readme_results.py`).
+- Read the accuracy suite first, then the timing suite, then the diagnostic reports, which answer
+  one question each ([result/README.md](result/README.md) gives the read order).
+
+<!-- results:begin -->
+| Target profile | Suite | Kind | Report |
+|---|---|---|---|
+| `zen3plus-cpu` | `cpu/mapping_check_cxx` | diagnostic | [result/zen3plus-cpu/cpu/mapping_check_cxx.md](result/zen3plus-cpu/cpu/mapping_check_cxx.md) |
+| `zen3plus-cpu` | `cpu/mapping_check_julia_scipy` | diagnostic | [result/zen3plus-cpu/cpu/mapping_check_julia_scipy.md](result/zen3plus-cpu/cpu/mapping_check_julia_scipy.md) |
+| `zen3plus-cpu` | `cpu/mapping_check_rust` | diagnostic | [result/zen3plus-cpu/cpu/mapping_check_rust.md](result/zen3plus-cpu/cpu/mapping_check_rust.md) |
+| `zen3plus-cpu` | `cpu/mapping_controls_cxx` | diagnostic | [result/zen3plus-cpu/cpu/mapping_controls_cxx.md](result/zen3plus-cpu/cpu/mapping_controls_cxx.md) |
+| `zen3plus-cpu` | `cpu/mapping_controls_julia` | diagnostic | [result/zen3plus-cpu/cpu/mapping_controls_julia.md](result/zen3plus-cpu/cpu/mapping_controls_julia.md) |
+| `zen3plus-cpu` | `cpu/mapping_controls_rust` | diagnostic | [result/zen3plus-cpu/cpu/mapping_controls_rust.md](result/zen3plus-cpu/cpu/mapping_controls_rust.md) |
+| `zen3plus-cpu` | `cpu/scipy_vs_xsf` | diagnostic | [result/zen3plus-cpu/cpu/scipy_vs_xsf.md](result/zen3plus-cpu/cpu/scipy_vs_xsf.md) |
+| `zen3plus-cpu` | `cpu/specials_before_after` | diagnostic | [result/zen3plus-cpu/cpu/specials_before_after.md](result/zen3plus-cpu/cpu/specials_before_after.md) |
+| `zen3plus-cpu` | `cpu/specials_gate` | diagnostic | [result/zen3plus-cpu/cpu/specials_gate.md](result/zen3plus-cpu/cpu/specials_gate.md) |
+| `zen3plus-cpu` | `cpu/xsf_vs_specials` | diagnostic | [result/zen3plus-cpu/cpu/xsf_vs_specials.md](result/zen3plus-cpu/cpu/xsf_vs_specials.md) |
+<!-- results:end -->
+
+Status: accuracy is measured at four pins of `specials` (8560122, c4f6c2e, d34c317, b26ba74) on
+the sets R, B and W; the protocol §7 gate is the `specials_gate` page. No formal timing run exists
+yet: the plan for the cell list decided before any formal timing (protocol §6) is the latest run
+under `data/results/zen3plus-cpu/cpu/timing/`.
+
+Raw runs (`run.yaml`, manifests, scores, plans, timing attempts) are in
+`data/results/<target_profile>/<suite_id>/<timestamp>/`; the raw eval outputs are not committed
+(every output's SHA-256 is in a manifest). See [docs/results.md](docs/results.md).
+
+## What is compared
 
 | | |
 | --- | --- |
-| Protocol (declared before any run) | [`docs/protocol.md`](docs/protocol.md) |
-| Measured revision | `pins/tenferro-sci-rs.rev`, written by `scripts/pin.sh` |
+| Functions, orders, types, sets, arms | [`benchmarks/cpu/accuracy.yaml`](benchmarks/cpu/accuracy.yaml) |
+| Timing cell list | [`benchmarks/cpu/timing.yaml`](benchmarks/cpu/timing.yaml) |
+| Measured revision | [`pins/tenferro-sci-rs.rev`](pins/tenferro-sci-rs.rev), written by `scripts/pin.sh` |
 | Arm interface | [`docs/arm-contract.md`](docs/arm-contract.md) |
-| Design record | [`docs/worklog.md`](docs/worklog.md) |
+| Reference | Arb (FLINT 3.6.0 through python-flint) with Ziv's strategy up to 8192 bits; MPFR 4.2.2 as the second reference (protocol §3) |
+| Design record | [`docs/worklogs/`](docs/worklogs/) |
+
+## Prerequisites
+
+- Rust (`cargo`, stable; the runs used rustc 1.98.1), and `gcc`, `g++`, `gfortran` (GCC 11.4),
+  `make`, `curl`, `git`, `tar`.
+- [uv](https://docs.astral.sh/uv/): the Python environment of the oracle, the scorer and the
+  scripts is `pyproject.toml` + `uv.lock` (Python 3.12, exact pins); every script runs as
+  `uv run --python 3.12 python -I scripts/<script>.py`. The SciPy arm has its own uv project
+  (`scripts/scipy_arm/`).
+- Julia 1.12.7 on `PATH` (for example through [juliaup](https://github.com/JuliaLang/juliaup)) for the
+  Julia arms; packages go into the repository-local depot `extern/deps/julia-depot`, never `~/.julia`.
+- The measured library: a tenferro-sci-rs checkout at `extern/tenferro-sci-rs`, checked out at the
+  pin by `./scripts/setup_extern_deps.sh`. Where the pin is not on GitHub yet (the pins measured so
+  far were local commits), point it at a checkout that has it:
+  `TENFERRO_SCI_RS_REPO=../tenferro-sci-rs ./scripts/setup_extern_deps.sh`.
+- Disk: about 3 GB of input sets, 19 GB of oracle records and 2 to 9 GB of outputs per accuracy run.
+
+## Setup
+
+```sh
+uv sync
+./scripts/setup_extern_deps.sh
+scripts/build_arms.sh              # every arm; each build.sh fetches its pinned sources into extern/deps
+scripts/build_arms.sh --selftests  # the harnesses' toy arms and the negative controls
+```
+
+Build from a committed checkout: each `build-info.json` records the campaign commit and whether it
+was dirty, and `run_eval.py` refuses an arm built from a dirty checkout.
+
+## Running
+
+Every new run gets a directory `data/results/<profile>/<suite>/<UTC timestamp>/` (`run.yaml` is
+written by the first script that fills it):
+
+```sh
+export BENCHMARK_TARGET_PROFILE=zen3plus-cpu
+```
+
+### Inputs and oracle (only when they are regenerated)
+
+```sh
+uv run --python 3.12 python -I scripts/gen_inputs.py              # R and B (data/instances/)
+uv run --python 3.12 python -I scripts/oracle.py                  # the oracle (hours of CPU; --workers)
+uv run --python 3.12 python -I scripts/gen_w.py --eval-root <accuracy run>/eval   # set W from a run
+uv run --python 3.12 python -I scripts/oracle.py --merge --sets W # only new or changed files
+uv run --python 3.12 python -I scripts/gen_timing_arrays.py       # the timed arrays (data/instances/T)
+```
+
+### Accuracy
+
+```sh
+run=$(uv run --python 3.12 python -I scripts/new_run.py --suite cpu/accuracy)
+uv run --python 3.12 python -I scripts/run_eval.py --run "$run" --sets R,B,W --jobs 6
+uv run --python 3.12 python -I scripts/score.py --eval-root "$run/eval" --out "$run/score" --sets R,B,W
+uv run --python 3.12 python -I scripts/summarize_score.py "$run/score"
+uv run --python 3.12 python -I scripts/publish_results.py accuracy --run "$run"
+uv run --python 3.12 python -I scripts/generate_readme_results.py
+```
+
+`scripts/link_reused.py` links outputs of earlier runs whose binary, input and output SHA-256 are
+unchanged, and `scripts/eval_delta.py` evaluates only the changed points of an input; the diagnostic
+reports are `scripts/specials_gate.py`, `specials_before_after.py`, `xsf_vs_specials.py`,
+`scipy_vs_xsf.py` and `check_mapping.py` (each script's header has its command).
+
+### Timing
+
+One chunk at a time, pinned to one isolated CPU whose SMT siblings stay idle
+([timing policy](docs/timing-policy.md)):
+
+```sh
+run=$(uv run --python 3.12 python -I scripts/new_run.py --suite cpu/timing)
+uv run --python 3.12 python -I scripts/time_suite.py plan --run "$run" \
+    --eval-run <accuracy run> --cost-from <dry-run suite directory>
+uv run --python 3.12 python -I scripts/time_suite.py commands --run "$run" --suite A --cpu <cpu>
+# run the printed lines one after another, then suite B the same way
+uv run --python 3.12 python -I scripts/time_suite.py status --run "$run"
+uv run --python 3.12 python -I scripts/analyze_timing.py --run "$run"
+uv run --python 3.12 python -I scripts/publish_results.py timing --run "$run"
+```
+
+A host with an external isolation gate wraps the chunks in it instead
+(`commands --wrap '<prefix with {report}>' --gate <name>`); the gate's report then decides.
+
+### Tests
+
+```sh
+uv run --python 3.12 python -I -m pytest                 # unit tests, declarations, run records, pages, README
+uv run --python 3.12 python -I -m pytest tests/harness   # the C++ and Julia harnesses and the SciPy arm (built first)
+(cd src/harness && cargo test --release)                 # the Rust harness
+```
 
 ## Layout
 
-| Path | Contents |
-| --- | --- |
-| `oracle/` | Arb and MPFR reference generation (`oracle.py`); `manifest.json`, `mpfr-report.md` and `cost-sample.json` are committed, `data/` is not |
-| `inputs/` | Input-set generators (`gen_inputs.py`, sets R and B; `gen_w.py`, set W from a run's outputs), the switch points of the measured source (`switch_points.yaml`, derived values from `derive_switch_points.py`) and `manifest.json`; `data/` is not committed |
-| `benchlib/` | Shared Python: exact binary64 arithmetic, the canonical functions, the Arb and MPFR references, the metrics |
-| `scripts/score.py` | Scores arms' `eval` outputs against the oracle (JSON and generated tables) |
-| `tests/` | Known values, Arb identities, the generators and the scorer |
-| `arms/` | One adapter per independent implementation, each a separate executable; `rust-harness`, `cxx-harness` and `julia-harness` (the shared harnesses), `<arm>/contract.yaml` (documented special values), `mapping-notes.yaml` (library defects behind mapping-check failures), `_deps/` (pinned third-party sources and builds; not committed) |
-| `scripts/check_mapping.py` | The mapping check of protocol §2 (report in `docs/mapping-check.md`, negative controls in `docs/mapping-controls.md`) |
-| `scripts/run_eval.py` | Runs every arm's `eval` on R, B or W and writes the run manifest |
-| `scripts/link_reused.py` | Links earlier runs' outputs into a run where binary, input and output SHA-256 still match (`reused.json`) |
-| `scripts/eval_delta.py` | Evaluates only the points of a changed input and splices them with an earlier run's outputs (checked against whole-file evaluations with `--verify`) |
-| `scripts/specials_gate.py` | The §7 gate: `specials` against the bounds of its lib.rs (`docs/specials-gate.md`) |
-| `scripts/relocate_switch_points.py` | Re-locates the switch points' file:line from one tenferro-sci-rs commit to another |
-| `inputs/gen_timing_arrays.py` | The timed arrays of protocol §6 (regimes from the switch points, 4096 R points each with their R indices; rule in `benchlib/regimes.py`); `inputs/timing-arrays.json` is committed, the arrays are not |
-| `scripts/time_suite.py` | The timing suite: `plan` (cells, expected hashes from an eval run, chunks), `commands` (one `ai-run measure --cpus 8` job per chunk), `run` (one chunk; outputs checked against `eval` bit for bit), `status` |
-| `scripts/analyze_timing.py` | Medians with bootstrap intervals, the A/A gate, CLEAN-only chunks, the generated timing tables |
-| `runs/` | Run directories (manifest, raw samples, ai-run reports) |
-| `result/` | Pages generated from runs |
+| Path | Contents | tenferro-benchmark |
+| --- | --- | --- |
+| `benchmarks/` | suite declarations (`cpu/accuracy.yaml`, `cpu/timing.yaml`), `profiles.yaml`, the arms' contracts (`contracts/<arm>.yaml`) and `mapping-notes.yaml` | `benchmarks/` |
+| `src/` | the Rust harness (`src/harness`) and the Rust arms (`src/arms/<arm>`, each its own cargo project and lock) | `src/` |
+| `cpp/` | the C++ harness (`cpp/harness`) and the C, C++ and Fortran arms (`cpp/arms/<arm>`) | `cpp/` |
+| `scripts/` | generators, the oracle, scoring, timing, publishing (Python; library `scripts/benchlib`), the Julia harness and arms (`scripts/julia/`), the SciPy arm (`scripts/scipy_arm/`), build and setup scripts | `scripts/` |
+| `schemas/` | JSON schemas of the suite declarations, `run.yaml` and the summary sidecars | `schemas/` |
+| `data/instances/`, `data/oracle/` | the input sets' and the oracle's committed manifests (the data itself is generated, gitignored) | `data/instances/` |
+| `data/results/` | runs: `<target_profile>/<suite_id>/<timestamp>/` with `run.yaml` | `data/results/` |
+| `result/` | generated pages per target profile, with `.summary.json` sidecars | `result/` |
+| `docs/` | protocol, arm contract, timing policy, result layout, worklogs (`docs/worklogs/`) | `docs/` |
+| `pins/`, `extern/` | the measured revision; the gitignored checkout of tenferro-sci-rs at it, third-party sources (`extern/deps`), archived binaries (`extern/archive`) | `pins/`, `extern/` |
+| `tests/` | unit tests; `tests/harness` (needs the built selftests); the negative-control arms `tests/mapping-controls*` | `tests/` |
 
-## Commands
+## Links
 
-Python runs through uv with the exact pins of `pyproject.toml` (`uv.lock`).
-On the shared host, heavy commands go through `ai-run build`.
-
-```sh
-uv run --python 3.12 python -I -m pytest                      # tests
-ai-run build --mem 3G -- uv run --python 3.12 python -I inputs/gen_inputs.py
-ai-run build --mem 4G -- uv run --python 3.12 python -I oracle/oracle.py
-ai-run build --mem 4G -- uv run --python 3.12 python -I oracle/oracle.py --merge --sets W   # only new or changed files
-ai-run build --mem 4G -- uv run --python 3.12 python -I inputs/gen_w.py --eval-root runs/<run>/eval
-uv run --python 3.12 python -I scripts/score.py --eval-root runs/<run>/eval --out runs/<run>/score
-```
-
-The generators refuse to run on a checkout with uncommitted changes, so the
-commit in each manifest describes the code that wrote the data.
-
-The `specials` adapter lives in this repository (`arms/specials/src/main.rs`).
-`arms/specials/build.sh` takes the library from `arms/specials/src-pin/`, a
-clean `git clone` of tenferro-sci-rs checked out detached at exactly
-`pins/tenferro-sci-rs.rev`, and refuses to build if that checkout is at another
-commit or has any change. Its `build-info.json` records the pin, the campaign
-commit (which identifies the adapter) and the SHA-256 of the arm's `Cargo.lock`.
-
-The C, C++ and Fortran arms (`xsf`, `xsf-real`, `boost`, `boost-nopromote`, `boost-float128`,
-`boost-cpp_double_double`, `glibc`, `libquadmath`, `specfun`, `voigt-li2`, `veberic-lambertw`,
-`gsl`, `mpfr106`, `arb106`) are thin `main.cpp` files over one shared C++ harness,
-`arms/cxx-harness` (the same command line, eval and timed loops as the Rust harness). Each
-`build.sh` fetches its pinned sources (release tarball SHA-256 or git commit) into the gitignored
-`arms/_deps/`, builds any library there (GSL, GMP, MPFR, FLINT), compiles with `-O2 -DNDEBUG`
-and no `-march`, and records every command in `build-info.json`:
-
-```sh
-ai-run build --mem 4G -- arms/<arm>/build.sh                       # each arm
-ai-run build --mem 2G -- arms/cxx-harness/build-selftest.sh        # the harness's toy arm
-uv run --python 3.12 python -I -m pytest arms/cxx-harness/tests    # its tests
-```
-
-Every Rust arm (`specials`, `libm`, `puruspe`, `lambert_w`, `scirs2-special`,
-`russell_lab`) is a thin binary over one shared harness, `arms/rust-harness`,
-so the `eval` and timed loops are the same code for all of them:
-
-```sh
-ai-run build --mem 4G -- arms/<arm>/build.sh                       # each arm
-ai-run build --mem 3G -- sh -c 'cd arms/rust-harness && cargo test --release'
-ai-run build --mem 3G -- uv run --python 3.12 python -I scripts/check_mapping.py --out docs/mapping-check
-ai-run build --mem 8G -- uv run --python 3.12 python -I scripts/run_eval.py --run runs/<run>
-```
-
-The Julia arms (`julia-specialfunctions`, `julia-bessels`, `julia-lambertw`) are small packages over
-one shared harness, `arms/julia-harness` (`BenchHarness`, the same command line and loops). Each has
-an exact compat pin in its `Project.toml` and a committed `Manifest.toml` (versions and git tree
-hashes); `build.sh` installs exactly that into the project-local depot `arms/_deps/julia-depot`
-(never `~/.julia`), precompiles the arm with the run flags (`-O2 --check-bounds=auto`, one thread)
-so that the loops are cached in its package image, and writes `bin/<arm>`, a shell wrapper with the
-fixed environment. The SciPy arm (`scipy`, SciPy 1.16.3) is `arms/scipy/arm.py` in its own uv
-project (`arms/scipy/pyproject.toml`, `uv.lock`), so the oracle's lock is not changed:
-
-```sh
-ai-run build --mem 4G -- arms/<arm>/build.sh                       # each Julia arm, and arms/scipy
-ai-run build --mem 4G -- arms/julia-harness/build-selftest.sh      # the Julia harness's toy arm
-uv run --python 3.12 python -I -m pytest arms/julia-harness/tests arms/scipy/tests
-```
+- [AGENTS.md](AGENTS.md): rules for agents working here.
+- [docs/protocol.md](docs/protocol.md), [docs/timing-policy.md](docs/timing-policy.md),
+  [docs/arm-contract.md](docs/arm-contract.md), [docs/results.md](docs/results.md).
+- Moving the recording onto [campaign-toolkit](https://github.com/tensor4all/campaign-toolkit) is an
+  open item (the toolkit is built around timing; this campaign also records accuracy).

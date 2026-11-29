@@ -30,19 +30,13 @@ def cell(m: float, c: float) -> str:
     return (fmt(m) if m >= 0 else "?") + (f" ({fmt(c)})" if c >= 0 else "")
 
 
-def main() -> None:
-    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    ap.add_argument("type", choices=["f64", "df64"])
-    ap.add_argument("files", nargs="+")
-    ap.add_argument("--arms", default=None)
-    ap.add_argument("--best", action="append", default=[], metavar="LABEL=ARM,...")
-    ap.add_argument("--mark-missing", action="append", default=[], metavar="RUN_DIR")
-    ap.add_argument("--sets", default=None)
-    args = ap.parse_args()
+def render(typ: str, files: list[str], arms: str | None = None, best: list[str] = (), mark_missing: list[str] = (),
+           sets: str | None = None) -> str:
+    """The table as Markdown text (the CLI prints it)."""
     from pathlib import Path
 
     missing = set()
-    for rd in map(Path, args.mark_missing):
+    for rd in map(Path, mark_missing):
         lists = []
         for m in rd.glob("manifest*.json"):
             d = json.loads(m.read_text())
@@ -50,20 +44,19 @@ def main() -> None:
         if (rd / "reused.json").exists():
             lists += json.loads((rd / "reused.json").read_text())["unavailable"]
         for f in lists:
-            if args.sets is None or f["set"] in args.sets.split(","):
+            if sets is None or f["set"] in sets.split(","):
                 p = f["stem"].split(".")
                 missing.add((p[0], p[-1], f["arm"]))
-    typ = args.type
     agg: dict = defaultdict(lambda: [-1.0, -1.0])
-    arms: list[str] = []
+    all_arms: list[str] = []
     fns: list[str] = []
-    for f in args.files:
+    for f in files:
         d = json.load(open(f))
         for a in d["arms"]:
-            if a not in arms:
-                arms.append(a)
+            if a not in all_arms:
+                all_arms.append(a)
         for set_, cells in d["results"].items():
-            if args.sets is not None and set_ not in args.sets.split(","):
+            if sets is not None and set_ not in sets.split(","):
                 continue
             for st, c in cells.items():
                 p = st.split(".")
@@ -85,23 +78,36 @@ def main() -> None:
                         m = ca["max"]
                         m = math.inf if m is None or m != m else m
                         agg[(name, arm)][1] = max(agg[(name, arm)][1], m)
-    use = args.arms.split(",") if args.arms else [a for a in arms if any((fn, a) in agg for fn in fns)]
-    best = [(lab, grp.split(",")) for lab, _, grp in (b.partition("=") for b in args.best)]
-    print("| function | " + " | ".join(use + [lab for lab, _ in best]) + " |")
-    print("| --- |" + " ---: |" * (len(use) + len(best)))
+    use = arms.split(",") if arms else [a for a in all_arms if any((fn, a) in agg for fn in fns)]
+    groups = [(lab, grp.split(",")) for lab, _, grp in (b.partition("=") for b in best)]
+    out = ["| function | " + " | ".join(use + [lab for lab, _ in groups]) + " |",
+           "| --- |" + " ---: |" * (len(use) + len(groups))]
     for fn in fns:
         row = []
         for a in use:
             mark = " †" if (fn, typ, a) in missing else ""
             row.append(cell(*agg[(fn, a)]) + mark if (fn, a) in agg else "–")
-        for _, grp in best:
+        for _, grp in groups:
             have = [(agg[(fn, a)][0], a) for a in grp if (fn, a) in agg and agg[(fn, a)][0] >= 0]
             if not have:
                 row.append("–")
                 continue
             m, a = min(have, key=lambda t: t[0])  # ties: the first listed arm
             row.append(f"{cell(m, agg[(fn, a)][1])} {a}")
-        print(f"| {fn} | " + " | ".join(row) + " |")
+        out.append(f"| {fn} | " + " | ".join(row) + " |")
+    return "\n".join(out) + "\n"
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap.add_argument("type", choices=["f64", "df64"])
+    ap.add_argument("files", nargs="+")
+    ap.add_argument("--arms", default=None)
+    ap.add_argument("--best", action="append", default=[], metavar="LABEL=ARM,...")
+    ap.add_argument("--mark-missing", action="append", default=[], metavar="RUN_DIR")
+    ap.add_argument("--sets", default=None)
+    args = ap.parse_args()
+    print(render(args.type, args.files, args.arms, args.best, args.mark_missing, args.sets), end="")
 
 
 if __name__ == "__main__":

@@ -24,10 +24,7 @@ from benchlib import scoring  # noqa: E402
 from benchlib.functions import FUNCS  # noqa: E402
 
 
-def main() -> None:
-    sdir = Path(sys.argv[1])
-    doc = json.loads((sdir / "score.json").read_text())
-    arms = doc["arms"]
+def aggregate(doc: dict) -> dict:
     agg: dict = {}
     for set_, cells in doc["results"].items():
         for st, cell in cells.items():
@@ -64,7 +61,35 @@ def main() -> None:
                 se = r.get("status_errors")
                 if isinstance(se, int):
                     a["status"] += se
+    return agg
+
+
+def render_tables(doc: dict, arms: list[str] | None = None, level: str = "###") -> str:
+    """The per-function, per-arm tables (f64, then Df64) as Markdown."""
+    agg = aggregate(doc)
+    arms = arms or doc["arms"]
     f = scoring.fmt
+    L = []
+    for typ, unit in (("f64", "ulp"), ("df64", "2^-106")):
+        L += [f"{level} {typ}", "", f"| function | arm | points | max ({unit}) | max on R | where | max/κ | where (max/κ) | class mismatches | contract mismatches | status |",
+              "| --- | --- | ---: | ---: | ---: | --- | ---: | --- | ---: | ---: | ---: |"]
+        for name in FUNCS:
+            for arm in arms:
+                a = agg.get((name, typ, arm))
+                if a is None:
+                    continue
+                L.append(
+                    f"| {name} | {arm} | {a['n']} | {f(a['max']) if a['max'] >= 0 else '-'} | {f(a['max_R']) if a['max_R'] >= 0 else '-'} | {a['where']} "
+                    f"| {f(a['ca']) if a['ca'] >= 0 else '-'} | {a['ca_where']} "
+                    f"| {a['cls']} of {a['classified']} | {a['con']} ({a['con_checked']}) | {a['status']} |"
+                )
+        L.append("")
+    return "\n".join(L)
+
+
+def main() -> None:
+    sdir = Path(sys.argv[1])
+    doc = json.loads((sdir / "score.json").read_text())
     L = [
         "# Accuracy summary",
         "",
@@ -78,21 +103,7 @@ def main() -> None:
         f"Campaign commit `{doc['campaign']['commit']}`.",
         "",
     ]
-    for typ, unit in (("f64", "ulp"), ("df64", "2^-106")):
-        L += [f"## {typ}", "", f"| function | arm | points | max ({unit}) | max on R | where | max/κ | where (max/κ) | class mismatches | contract mismatches | status |",
-              "| --- | --- | ---: | ---: | ---: | --- | ---: | --- | ---: | ---: | ---: |"]
-        for name in FUNCS:
-            for arm in arms:
-                a = agg.get((name, typ, arm))
-                if a is None:
-                    continue
-                L.append(
-                    f"| {name} | {arm} | {a['n']} | {f(a['max']) if a['max'] >= 0 else '-'} | {f(a['max_R']) if a['max_R'] >= 0 else '-'} | {a['where']} "
-                    f"| {f(a['ca']) if a['ca'] >= 0 else '-'} | {a['ca_where']} "
-                    f"| {a['cls']} of {a['classified']} | {a['con']} ({a['con_checked']}) | {a['status']} |"
-                )
-        L.append("")
-    (sdir / "summary.md").write_text("\n".join(L) + "\n")
+    (sdir / "summary.md").write_text("\n".join(L) + "\n" + render_tables(doc, level="##") + "\n")
     print(f"wrote {sdir / 'summary.md'}")
 
 
