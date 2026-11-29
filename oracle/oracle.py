@@ -446,7 +446,7 @@ def point_plan(f: dict, path: Path, archive: dict, n_check: int, check_all_below
         check = reuse_new[np.unique(np.linspace(0, len(reuse_new) - 1, n_check).astype(np.int64))]
     return {"compute": np.array(compute, dtype=np.int64), "check": check, "reuse_new": reuse_new,
             "reuse_old": np.array(reuse_old, dtype=np.int32), "old_rec": old_rec, "mismatch": 0,
-            "source": {"input": str(old_in.relative_to(ROOT)), "record": str(old_rec.relative_to(ROOT)),
+            "source": {"input": str(old_in), "record": str(old_rec),
                        "record_sha256": st["sha256"], "archive_manifest_sha256": archive["manifest_sha256"]}}
 
 
