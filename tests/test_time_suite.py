@@ -130,16 +130,22 @@ def test_chunks_respect_the_target():
 
 
 def write_report(run, suite, k, att, verdict="CLEAN", exit_=0, cmd=None):
+    """An external isolation gate's report: only `verdict` is required; `exit` and `cmd` are checked
+    when present."""
     p = time_suite.report_path(run, suite, k, att)
     p.parent.mkdir(parents=True, exist_ok=True)
-    p.write_text(json.dumps({"mode": "measure", "verdict": verdict, "exit": exit_, "reasons": [] if verdict == "CLEAN" else ["busy"],
-                             "cmd": cmd or f"x time_suite.py run --run r --suite {suite} --chunk {k} --attempt {att} --report y"}))
+    p.write_text(json.dumps({"verdict": verdict, "exit": exit_, "reasons": [] if verdict == "CLEAN" else ["busy"],
+                             "cmd": cmd or f"x time_suite.py run --run r --suite {suite} --chunk {k} --attempt {att} --isolation-report y"}))
 
 
-def write_attempt(run, suite, k, att, ids, complete=True):
+def write_attempt(run, suite, k, att, ids, complete=True, gate=True, self_check=None):
     d = run / f"suite-{suite}" / f"chunk-{k:03d}" / f"attempt-{att}"
     d.mkdir(parents=True)
-    (d / "chunk.json").write_text(json.dumps({"status": "complete" if complete else "running"}))
+    iso = {"cpu": 8, "smt_siblings": [9], "gate": "test-gate" if gate else None,
+           "gate_report": str(time_suite.report_path(run, suite, k, att)) if gate else None}
+    if self_check is not None:
+        iso["self_check"] = {"verdict": self_check, "reasons": [] if self_check == "CLEAN" else ["foreign time"]}
+    (d / "chunk.json").write_text(json.dumps({"status": "complete" if complete else "running", "isolation": iso}))
     for i in ids:
         (d / f"{i}.json").write_text(json.dumps({"id": i}))
 
@@ -163,6 +169,69 @@ def test_which_attempt_counts(tmp_path):
     write_report(tmp_path, "A", 0, 5)
     assert time_suite.valid_attempt(tmp_path, plan, "A", 0) == 5
     assert time_suite.chunk_attempts(tmp_path, "A", 0) == [1, 2, 3, 4, 5]
+
+
+def test_self_check_decides_without_a_gate(tmp_path):
+    plan = {"cells": [{"id": "c1", "chunk": 0}]}
+    write_attempt(tmp_path, "A", 0, 1, ["c1"], gate=False, self_check="CONTAMINATED")
+    ok, why = time_suite.attempt_state(tmp_path, plan, "A", 0, 1)
+    assert not ok and "self-check CONTAMINATED" in why
+    write_attempt(tmp_path, "A", 0, 2, ["c1"], gate=False)  # no self-check recorded
+    assert not time_suite.attempt_state(tmp_path, plan, "A", 0, 2)[0]
+    write_attempt(tmp_path, "A", 0, 3, ["c1"], gate=False, self_check="CLEAN")
+    assert time_suite.attempt_state(tmp_path, plan, "A", 0, 3) == (True, "CLEAN (self-check)")
+    assert time_suite.valid_attempt(tmp_path, plan, "A", 0) == 3
+
+
+def test_gate_verdict_overrides_the_self_check(tmp_path):
+    plan = {"cells": [{"id": "c1", "chunk": 0}]}
+    write_attempt(tmp_path, "A", 0, 1, ["c1"], self_check="CLEAN")
+    assert time_suite.attempt_state(tmp_path, plan, "A", 0, 1)[1].startswith("no isolation report")
+    write_report(tmp_path, "A", 0, 1, verdict="CONTAMINATED")
+    assert not time_suite.attempt_state(tmp_path, plan, "A", 0, 1)[0]
+    write_attempt(tmp_path, "A", 0, 2, ["c1"], self_check="CONTAMINATED")
+    write_report(tmp_path, "A", 0, 2)
+    assert time_suite.attempt_state(tmp_path, plan, "A", 0, 2) == (True, "CLEAN (isolation gate)")
+
+
+def test_attempts_recorded_before_the_isolation_record(tmp_path):
+    # chunk.json of 2026-11-29 (before the restructure) names the gate's report as `report`.
+    plan = {"cells": [{"id": "c1", "chunk": 0}]}
+    d = tmp_path / "suite-A" / "chunk-000" / "attempt-1"
+    d.mkdir(parents=True)
+    (d / "c1.json").write_text("{}")
+    rp = time_suite.report_path(tmp_path, "A", 0, 1)
+    (d / "chunk.json").write_text(json.dumps({"status": "complete", "report": str(rp)}))
+    write_report(tmp_path, "A", 0, 1, exit_=143)
+    assert time_suite.attempt_state(tmp_path, plan, "A", 0, 1) == (False, "exit 143")
+
+
+def test_formal_run_refuses_without_a_single_cpu(tmp_path, monkeypatch):
+    plan = {"settings": {"prime_ms": 1.0, "reps": 1, "min_rep_ms": 1.0}, "arms": {}, "cells": [], "campaign": {"commit": "HEAD", "dirty": False}}
+    (tmp_path / "plan.json").write_text(json.dumps(plan))
+    monkeypatch.setattr(time_suite.os, "sched_getaffinity", lambda pid: {0, 1})
+    monkeypatch.setattr(sys, "argv", ["time_suite.py", "run", "--run", str(tmp_path), "--suite", "A", "--chunk", "0"])
+    with pytest.raises(SystemExit) as e:
+        time_suite.main()
+    assert "pinned to one isolated CPU" in str(e.value)
+
+
+def test_commands_generic_and_gate_forms(tmp_path, monkeypatch, capsys):
+    plan = {"chunks": [{"chunk": 0}, {"chunk": 1}], "cells": [{"id": "c1", "chunk": 0}, {"id": "c2", "chunk": 1}]}
+    run = tmp_path / "run"
+    run.mkdir()
+    (run / "plan.json").write_text(json.dumps(plan))
+    write_attempt(run, "A", 0, 1, ["c1"], gate=False, self_check="CLEAN")  # chunk 0 done
+    monkeypatch.setattr(sys, "argv", ["time_suite.py", "commands", "--run", str(run), "--suite", "A", "--cpu", "5"])
+    time_suite.main()
+    out = capsys.readouterr().out.strip().splitlines()
+    assert len(out) == 1 and out[0].startswith("taskset -c 5 ") and "--chunk 1 --attempt 1" in out[0]
+    monkeypatch.setattr(sys, "argv", ["time_suite.py", "commands", "--run", str(run), "--suite", "A",
+                                      "--wrap", "gate --report {report} --label 'x {chunk}/{n}' --", "--gate", "g"])
+    time_suite.main()
+    out = capsys.readouterr().out.strip().splitlines()
+    assert len(out) == 1 and out[0].startswith("gate --report ") and "--label 'x 1/2'" in out[0]
+    assert out[0].endswith("--isolation-gate g --isolation-report " + time_suite.rel(time_suite.report_path(run, "A", 1, 1)))
 
 
 def test_same_code_compares_the_measured_paths():

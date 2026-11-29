@@ -1,6 +1,6 @@
 """The reference of docs/protocol.md §3 for every input file of `data/instances/manifest.json`.
 
-Usage (from the repository root, through ai-run on the shared machine):
+Usage (from the repository root; hours of CPU at full size, `--workers` processes in parallel):
 
     # cost estimate on a deterministic sample, no data written
     uv run --python 3.12 python -I scripts/oracle.py \\
@@ -195,7 +195,7 @@ def main() -> None:
     ap.add_argument("--check-all-below", type=int, default=10000, help="files up to this size recheck every reused point")
     args = ap.parse_args()
     if args.workers > 6:
-        raise SystemExit("at most 6 worker processes on the shared machine")
+        raise SystemExit("at most 6 worker processes (the campaign's job budget, AGENTS.md)")
 
     state = meta.git_state()
     if state["dirty"] and not args.allow_dirty:

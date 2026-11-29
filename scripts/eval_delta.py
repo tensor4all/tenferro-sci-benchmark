@@ -179,7 +179,7 @@ def main() -> int:
     if meta.git_state()["dirty"]:
         sys.exit("refusing to run on a checkout with uncommitted changes")
     if args.jobs > 6:
-        sys.exit("at most 6 parallel arm processes on this host")
+        sys.exit("at most 6 parallel arm processes (the campaign's job budget, AGENTS.md)")
     run = Path(args.run)
     sets = args.sets.split(",")
     cur = {layout.recorded_key(f["path"]): f["sha256"] for f in json.loads(layout.INPUTS_MANIFEST.read_text())["files"]}

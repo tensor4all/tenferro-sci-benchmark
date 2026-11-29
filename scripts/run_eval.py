@@ -141,7 +141,7 @@ def main() -> int:
     if state["dirty"] and not (args.allow_dirty and args.sample_points):
         sys.exit("refusing to run on a checkout with uncommitted changes (the manifest names the commit)")
     if args.jobs > 6:
-        sys.exit("at most 6 parallel arm processes on this host")
+        sys.exit("at most 6 parallel arm processes (the campaign's job budget, AGENTS.md)")
     run, inputs = Path(args.run), Path(args.inputs)
     sets = args.sets.split(",")
     arms, all_jobs = {}, []

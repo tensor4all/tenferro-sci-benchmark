@@ -1,7 +1,7 @@
 # Arm contract
 
 Every arm, including `specials` itself, is one executable with the same command
-line. Accuracy is scored centrally (`oracle/`, `scripts/score.py`), never inside
+line. Accuracy is scored centrally (`scripts/oracle.py`, `scripts/score.py`), never inside
 an arm, so that every implementation is judged by the same code against the same
 reference.
 
@@ -77,8 +77,13 @@ one order only.
 
 ## Building
 
-Each arm has a `build.sh` that writes its executable to `arms/<arm>/bin/` and
-`arms/<arm>/build-info.json`. That file records the compiler version, the flags,
-and every library version or commit. A library fetched from the network is
-pinned by commit or release hash, and the hash is recorded. The `specials` arm
-is built from the pinned tenferro-sci-rs checkout (`pins/tenferro-sci-rs.rev`).
+Each arm has a `build.sh` in its source directory (`src/arms/<arm>/` for Rust, `cpp/arms/<arm>/`
+for C, C++ and Fortran, `scripts/julia/<arm>/` for Julia, `scripts/scipy_arm/` for SciPy) that
+writes its executable to `bin/<arm>` and its `build-info.json` in that same directory (both
+gitignored). That file records the compiler version, the flags, and every library version or
+commit. A library fetched from the network is pinned by commit or release hash, fetched into
+`extern/deps/<name>/` and checked against the pin, and the hash is recorded. The `specials` arm is
+built from the pinned tenferro-sci-rs checkout `extern/tenferro-sci-rs`
+(`pins/tenferro-sci-rs.rev`, `scripts/setup_extern_deps.sh`). An arm's documented values at
+special inputs are declared in `benchmarks/contracts/<arm>.yaml`, and the library defects behind
+explained mapping-check cells in `benchmarks/mapping-notes.yaml`.

@@ -139,12 +139,14 @@ raw little-endian `f64` files with a SHA-256 in the run manifest.
   compilation, and the version is recorded. A second, optional table may use
   `-C target-cpu=native` / `-march=native` for every arm at once; it is
   never mixed with the first.
-- **Host and isolation.** Every timed run goes through
-  `ai-run measure --cpus 8`, and only a `verdict=CLEAN` report is kept, next
-  to the samples. CPU 8's SMT sibling (9) belongs to the measurement pool and
-  stays idle. The builds that may run before or after a measurement use
-  CPUs 0–7 (physical cores 0–3). All cores share one 16 MiB L3; this is
-  recorded with each run.
+- **Host and isolation.** Every timed chunk runs pinned to one CPU, with
+  that CPU's SMT siblings idle and the rest of the machine quiet, and only a
+  chunk whose isolation verdict is CLEAN is kept, with the verdict next to
+  the samples ([timing policy](timing-policy.md): the requirement, the
+  repository's own isolation self-check, and an optional external isolation
+  gate whose report then decides). Builds and other work run on other
+  cores, never on the measured core or its siblings. The cache topology
+  (which CPUs share an L3) is recorded with each run.
 - **Priming and repetitions.** 0.5 s of untimed, time-based priming on every
   cell, then 15 timed repetitions of at least 0.2 s each. The statistic is
   the median ns/call with a 95% bootstrap interval over the repetitions.
@@ -158,7 +160,8 @@ raw little-endian `f64` files with a SHA-256 in the run manifest.
   reported.
 - **Cell list of the first formal timing run (pre-run note, 2026-11-29).**
   Decided by the user before any formal timing, from the dry-run cost
-  (`docs/worklog.md`, workstream H: 13.8 h per suite for every cell):
+  (`docs/worklogs/2026-11-29-workstream-h-timing-infrastructure.md`: 13.8 h
+  per suite for every cell):
   `kn`, `yn` and `expn` are timed at the orders
   `{0, 1, 2, 5, 10, 31, 32, 100, 1000}`; throughput on every regime and the
   `mixed` array, latency on the `mixed` array only; MPFR and Arb at 106 bits
@@ -194,15 +197,30 @@ Each run records:
 - the `rustc`, `gcc`, `gfortran`, `julia` and Python versions, with every
   library's version or commit;
 - each binary's path and SHA-256, and the input files' SHA-256;
-- the host (CPU model, kernel, WSL2), and the `ai-run` report JSON;
+- the host (CPU model, kernel, virtualization), and each timed chunk's
+  isolation record (the self-check, and the gate's report where one was
+  used);
 - the raw samples.
 
 Pages are generated from the run directory and are never typed by hand.
 
 ## 9. Known limits of this host
 
-The host is a WSL2 guest on an AMD Ryzen 9 6900HX laptop, shared with other
-AI sessions through `ai-run`. It is not one of the campaign-toolkit hardware
-profiles (`zen5-cpu`, `zen2-cpu`). Its timings are development measurements
+The host of the first runs is a WSL2 guest on an AMD Ryzen 9 6900HX laptop
+(target profile `zen3plus-cpu`, `benchmarks/profiles.yaml`), shared with
+other sessions. It is not one of the campaign-toolkit hardware profiles
+(`zen5-cpu`, `zen2-cpu`). Its timings are development measurements
 and are labelled as such; numbers for a published profile are taken on that
 profile's host.
+
+## Revisions
+
+- **2026-11-29, editorial, before any formal timing.** §6 "Host and
+  isolation", §8 and §9 named the host's local job gate and its CPU numbers.
+  They now state the requirement that gate enforced (one CPU, its SMT
+  siblings idle, a quiet machine, only a CLEAN verdict kept), which
+  `docs/timing-policy.md` implements on any Linux host; the host's facts
+  are in `AGENTS.md` and `benchmarks/profiles.yaml`. Nothing a result
+  depends on changed, so the protocol version stays 1. The paths of the
+  other sections follow the repository layout of that date
+  (`docs/results.md`).

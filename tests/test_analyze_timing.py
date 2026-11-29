@@ -74,22 +74,22 @@ def make_run(tmp_path, b_chunk1_clean=True):
               "dropped": 0, "chunk": a // 2} for a in range(4)]
     cells[0]["arm"] = "specials"
     cells[0]["id"] = "specials.j0.f64.b0.throughput"
-    plan = {"campaign": {"commit": "x"}, "measured_pin": "p", "settings": {}, "measure_cpus": "8", "cells": cells,
+    plan = {"campaign": {"commit": "x"}, "measured_pin": "p", "settings": {}, "cells": cells,
             "chunks": [{"chunk": 0}, {"chunk": 1}], "not_timed": []}
     (tmp_path / "plan.json").write_text(json.dumps(plan))
 
     def attempt(suite, k, att, verdict, scale):
         d = tmp_path / f"suite-{suite}" / f"chunk-{k:03d}" / f"attempt-{att}"
         d.mkdir(parents=True)
-        (d / "chunk.json").write_text(json.dumps({"status": "complete"}))
+        rp = time_suite.report_path(tmp_path, suite, k, att)
+        (d / "chunk.json").write_text(json.dumps({"status": "complete", "isolation": {"gate": "test-gate", "gate_report": str(rp)}}))
         for c in cells:
             if c["chunk"] == k:
                 ns = [v * scale * (1 + int(c["arm"][-1:] == "3")) for v in REPS]
                 (d / f"{c['id']}.json").write_text(json.dumps({"id": c["id"], "check": "ok", "exit": 0, "result": {"ns_per_call": ns}}))
-        rp = time_suite.report_path(tmp_path, suite, k, att)
         rp.parent.mkdir(parents=True, exist_ok=True)
-        rp.write_text(json.dumps({"mode": "measure", "verdict": verdict, "exit": 0, "reasons": [] if verdict == "CLEAN" else ["busy"],
-                                  "cmd": f"... --suite {suite} --chunk {k} --attempt {att} --report ..."}))
+        rp.write_text(json.dumps({"verdict": verdict, "exit": 0, "reasons": [] if verdict == "CLEAN" else ["busy"],
+                                  "cmd": f"... --suite {suite} --chunk {k} --attempt {att} --isolation-report ..."}))
 
     attempt("A", 0, 1, "CONTAMINATED", 5.0)  # rejected: its 5x timings must not be used
     attempt("A", 0, 2, "CLEAN", 1.0)

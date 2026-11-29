@@ -1,6 +1,6 @@
 """Statistics of the timing suite (docs/protocol.md §6): the median ns/call per cell with a 95 %
 bootstrap interval over its repetitions, the A/A ratio and gate, and the acceptance of a chunk
-from its `ai-run measure` report."""
+attempt from its isolation verdict (docs/timing-policy.md)."""
 
 from __future__ import annotations
 
@@ -56,26 +56,46 @@ def aa_gate(ratios: list[float]) -> dict:
     }
 
 
-def report_accepts(report_path: Path, suite: str, chunk: int, attempt: int) -> tuple[bool, str]:
-    """A chunk attempt counts only with an `ai-run measure` report for that very command whose
-    verdict is CLEAN and whose exit status is 0."""
+def gate_report_accepts(report_path: Path, suite: str, chunk: int, attempt: int) -> tuple[bool, str]:
+    """An external isolation gate's report (a JSON object) accepts an attempt when its `verdict` is
+    CLEAN; when it also records the process's `exit` that must be 0, and when it records the
+    command (`cmd`) that must be this very chunk and attempt."""
     if not report_path.exists():
-        return False, "no ai-run report"
+        return False, f"no isolation report ({report_path.name})"
     try:
         rep = json.loads(report_path.read_text())
     except ValueError:
-        return False, "unreadable ai-run report"
-    if rep.get("mode") != "measure":
-        return False, f"report mode {rep.get('mode')!r}, not measure"
-    cmd = rep.get("cmd", "")
-    want = f"--suite {suite} --chunk {chunk} --attempt {attempt}"
-    if want not in cmd:
-        return False, "report is for another command"
+        return False, "unreadable isolation report"
+    if not isinstance(rep, dict):
+        return False, "unreadable isolation report"
+    if "cmd" in rep and f"--suite {suite} --chunk {chunk} --attempt {attempt}" not in str(rep["cmd"]):
+        return False, "isolation report is for another command"
     if rep.get("verdict") != "CLEAN":
         return False, f"verdict {rep.get('verdict')}: " + "; ".join(rep.get("reasons", []))
-    if rep.get("exit") != 0:
-        return False, f"exit {rep.get('exit')}"
-    return True, "CLEAN"
+    if "exit" in rep and rep["exit"] != 0:
+        return False, f"exit {rep['exit']}"
+    return True, "CLEAN (isolation gate)"
+
+
+def isolation_accepts(chunk: dict, suite: str, k: int, attempt: int) -> tuple[bool, str]:
+    """The isolation verdict of a complete attempt (its `chunk.json`): with an external gate, the
+    gate's report; without one, the attempt's own self-check (benchlib/isolation.py). Attempts
+    recorded before the isolation record existed (2026-11-29) name the gate's report as `report`."""
+    from benchlib import layout
+
+    iso = chunk.get("isolation")
+    if iso is None and chunk.get("report"):
+        iso = {"gate": "external (recorded before the isolation record)", "gate_report": chunk["report"]}
+    if not iso:
+        return False, "no isolation record"
+    if iso.get("gate"):
+        if not iso.get("gate_report"):
+            return False, "isolation gate without a report path"
+        return gate_report_accepts(layout.resolve_recorded(iso["gate_report"]), suite, k, attempt)
+    sc = iso.get("self_check") or {}
+    if sc.get("verdict") == "CLEAN":
+        return True, "CLEAN (self-check)"
+    return False, f"self-check {sc.get('verdict')}: " + "; ".join(sc.get("reasons", []))
 
 
 def ratio(a: float, b: float) -> float:

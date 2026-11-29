@@ -1,6 +1,6 @@
 """Generate the input sets R and B of docs/protocol.md §4 for every canonical function.
 
-Usage (from the repository root; heavy, so through ai-run on the shared machine):
+Usage (from the repository root; a heavy job: about 1 GB and a minute):
 
     uv run --python 3.12 python -I scripts/gen_inputs.py
 

@@ -1,20 +1,22 @@
-"""The timing suite of docs/protocol.md §6: plan the cells, run them chunk by chunk under
-`ai-run measure`, check every timed output against `eval` bit for bit.
+"""The timing suite of docs/protocol.md §6: plan the cells, run them chunk by chunk on one
+isolated CPU (docs/timing-policy.md), check every timed output against `eval` bit for bit.
 
 Subcommands (from the repository root; every Python call is `uv run --python 3.12 python -I`):
 
-    # 1. plan (reads the eval outputs; heavy I/O, so through ai-run build)
-    uv run --python 3.12 python -I scripts/time_suite.py plan \\
-        --run data/results/<profile>/cpu/timing/<timestamp> --eval-run data/results/zen3plus-cpu/cpu/accuracy/20261129_142308 [--orders ...] [--cost-from DIR]
-    # 2. the measurement commands of a suite (A or B), one per chunk still without a CLEAN attempt
-    uv run --python 3.12 python -I scripts/time_suite.py commands --run data/results/<profile>/cpu/timing/<timestamp> --suite A
-    # 3. what each printed command runs, inside `ai-run measure --cpus 8`
-    scripts/time_suite.py run --run data/results/<profile>/cpu/timing/<timestamp> --suite A --chunk 7 --attempt 1 --report <file>
+    # 1. plan (reads the eval outputs: heavy I/O, no timing). The run directory is new:
+    #    data/results/<profile>/cpu/timing/<UTC YYYYMMDD_HHMMSS> (scripts/new_run.py prints one)
+    uv run --python 3.12 python -I scripts/time_suite.py plan --run <timing run> \
+        --eval-run data/results/<profile>/cpu/accuracy/<timestamp> [--cost-from DIR]
+    # 2. the commands of a suite (A or B), one per chunk still without a valid attempt, each pinned
+    #    to the isolated CPU N (or wrapped in an external isolation gate: --wrap, --gate)
+    uv run --python 3.12 python -I scripts/time_suite.py commands --run <timing run> --suite A --cpu N
+    # 3. what each printed command runs: one chunk, pinned to one CPU
+    taskset -c N uv run --python 3.12 python -I scripts/time_suite.py run --run <timing run> --suite A --chunk 7 --attempt 1
     # 4. progress
-    uv run --python 3.12 python -I scripts/time_suite.py status --run data/results/<profile>/cpu/timing/<timestamp>
+    uv run --python 3.12 python -I scripts/time_suite.py status --run <timing run>
     # dry run (no measurement; tiny settings, several workers; numbers are a cost estimate only)
-    uv run --python 3.12 python -I scripts/time_suite.py run \\
-        --run <scratch-run> --suite DRY --chunk all --dry --workers 6 \\
+    uv run --python 3.12 python -I scripts/time_suite.py run \
+        --run <scratch-run> --suite DRY --chunk all --dry --workers 6 \
         --prime-ms 20 --reps 3 --min-rep-ms 10
 
 **Cells.** A cell is (arm, function, order, type, regime, mode). The regimes and their arrays are
@@ -54,21 +56,32 @@ recorded it and the binary SHA-256 that manifest gives for the arm. A cell whose
 `benchlib.functions.FUNCS`), order, type, regime and mode, and within that group by arm, with the
 arm list rotated by one position per group, so that consecutive cells are different arms on the
 same array and no arm sits at a fixed place in the suite. The list is then cut into chunks of about
-`--chunk-minutes` of estimated wall time; each chunk is one `ai-run measure --cpus 8` job, so
-other sessions' builds can run between chunks. The estimate per cell is the arm's process start
+`--chunk-minutes` of estimated wall time; each chunk is one process pinned to the isolated CPU, so
+the machine can be used between chunks. The estimate per cell is the arm's process start
 plus the priming (whole passes until `prime_ms`) plus `reps` repetitions of whole passes reaching
 `min_rep_ms`, with the pass time from a dry run (`--cost-from`) or a default per arm.
 
 **Commit.** The plan records its campaign commit (clean). A formal `run` needs a clean checkout
-whose measured code (`CODE_PATHS`: this script, benchlib, the arrays and inputs manifests, arms,
-pins) is the same as at that commit, so committing the worklog or finished chunks in between does
+whose measured code (`CODE_PATHS`: this script, scripts/benchlib, the arrays and inputs manifests,
+the arms' sources, pins) is the same as at that commit, so committing the worklog or finished chunks in between does
 not invalidate the plan; the binaries and arrays are also checked by SHA-256 against the plan.
 
+**Isolation.** A formal `run` refuses to start unless its affinity mask holds exactly one CPU
+(`os.sched_getaffinity`), and, without an external gate, unless that CPU, its SMT siblings and the
+rest of the machine are quiet (benchlib/isolation.py). It records in `chunk.json` the CPU, its
+siblings and its own isolation self-check over the chunk (quiet window before and after; foreign
+time on the CPU, sibling and other CPUs during the chunk), with the verdict CLEAN or CONTAMINATED.
+A host with an external isolation gate names it (`--isolation-gate NAME` or $TIMING_ISOLATION_GATE)
+and passes the path the gate writes its report to (`--isolation-report`); that report's verdict
+is then the one that counts (docs/timing-policy.md).
+
 **Attempts.** Each run of a chunk is an attempt (`<run>/suite-<S>/chunk-<KKK>/attempt-<N>/`, one
-JSON per cell and `chunk.json`) with its own `ai-run` report (`<run>/suite-<S>/reports/`). An
-attempt is never overwritten. scripts/analyze_timing.py uses, per chunk, the latest attempt whose
-report is CLEAN with exit 0 and whose cells are all present; a CONTAMINATED chunk is simply run
-again (a new attempt) and the suite stays valid; only an INCONCLUSIVE A/A reruns a whole suite.
+JSON per cell and `chunk.json`); a gate's report goes to `<run>/suite-<S>/reports/`. An attempt is
+never overwritten. scripts/analyze_timing.py uses, per chunk, the latest attempt that is complete
+(every cell present, `chunk.json` complete) and whose isolation verdict is CLEAN (the gate's report
+CLEAN, for this very chunk and attempt, exit 0; or, without a gate, the self-check CLEAN); a
+CONTAMINATED chunk is simply run again (a new attempt) and the suite stays valid; only an
+INCONCLUSIVE A/A reruns a whole suite.
 """
 
 from __future__ import annotations
@@ -80,6 +93,8 @@ import json
 import math
 import os
 import re
+import shlex
+import shutil
 import subprocess
 import sys
 import time
@@ -91,12 +106,10 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 import numpy as np  # noqa: E402
 
-from benchlib import meta, regimes, layout  # noqa: E402
+from benchlib import isolation, layout, meta, regimes, runrecord  # noqa: E402
 from benchlib.functions import FUNCS, ORDERS  # noqa: E402
 
 FORMAL = {"prime_ms": 500.0, "reps": 15, "min_rep_ms": 200.0}
-MEASURE_CPUS = "8"
-DEFAULT_MEM = "2G"
 ARRAYS_MANIFEST = layout.TIMING_ARRAYS_MANIFEST
 
 JULIA_ARMS = ("julia-specialfunctions", "julia-bessels", "julia-lambertw")
@@ -422,7 +435,8 @@ def cmd_plan(args) -> int:
         "eval_run": rel(eval_run),
         "arrays_manifest_sha256": meta.sha256_file(ARRAYS_MANIFEST),
         "settings": settings,
-        "measure_cpus": MEASURE_CPUS,
+        "isolation": {"policy": "docs/timing-policy.md", "requirement": "each chunk pinned to one CPU, its SMT siblings idle, "
+                      "the machine quiet; an attempt counts only with a CLEAN isolation verdict"},
         "selection": {"arms": arms_sel, "orders": sorted(orders), "min_band_points": args.min_band_points,
                       "latency": "all regimes" if args.latency == "all" else "mixed regime only"},
         "cost_from": args.cost_from,
@@ -461,7 +475,8 @@ def cmd_plan(args) -> int:
 
 # What a chunk's measurement depends on: later commits that touch none of these (the worklog, the
 # committed plan or results of earlier chunks) leave a plan valid.
-CODE_PATHS = ("scripts/time_suite.py", "benchlib", "data/instances/timing-arrays.json", "data/instances/manifest.json", "arms", "pins")
+CODE_PATHS = ("scripts/time_suite.py", "scripts/benchlib", "data/instances/timing-arrays.json", "data/instances/manifest.json",
+              "src", "cpp", "scripts/julia", "scripts/scipy_arm", "pins")
 
 
 def same_code(commit: str) -> bool:
@@ -527,15 +542,18 @@ def cmd_run(args) -> int:
     else:
         if args.resume:
             sys.exit("--resume is for dry runs; a formal chunk is rerun as a new attempt")
-        if os.environ.get("AI_RUN_MODE") != "measure" or os.environ.get("AI_RUN_CPUS") != plan["measure_cpus"]:
-            sys.exit(f"a formal run goes through `ai-run measure --cpus {plan['measure_cpus']}` (use --dry otherwise)")
         if args.workers != 1:
             sys.exit("a formal run is sequential")
+        cpu = isolation.pinned_cpu()
+        if cpu is None:
+            sys.exit(f"a formal run is pinned to one isolated CPU (affinity {sorted(os.sched_getaffinity(0))}): "
+                     "`taskset -c N ...` or an isolation gate (docs/timing-policy.md); use --dry otherwise")
         state = meta.git_state()
         if (state["dirty"] or plan["campaign"]["dirty"] or not same_code(plan["campaign"]["commit"])) and not args.allow_dirty:
             sys.exit("the checkout must be clean, and the measured code (CODE_PATHS) as at the plan's campaign commit")
-        if args.report is None:
-            sys.exit("--report (the ai-run report path of this attempt) is required")
+        gate = args.isolation_gate or os.environ.get(isolation.GATE_ENV) or None
+        if gate and args.isolation_report is None:
+            sys.exit(f"--isolation-report (where the isolation gate {gate!r} writes its report) is required with a gate")
     for arm, a in plan["arms"].items():
         if meta.sha256_file(absp(a["binary"])) != a["binary_sha256"]:
             sys.exit(f"{arm}: the binary changed since the plan was made")
@@ -561,16 +579,25 @@ def cmd_run(args) -> int:
             if sha_bytes(absp(c["array"]).read_bytes()) != c["array_sha256"]:
                 sys.exit(f"{c['array']}: differs from the plan")
             seen.add(c["array"])
+    iso = None
+    if not args.dry:
+        sib = isolation.smt_siblings(cpu)
+        pre = isolation.quiet_window(cpu, sib, args.quiet_window)
+        if not pre["quiet"] and not gate:
+            print(f"the machine is not quiet ({'; '.join(pre['reasons'])}); nothing was run", file=sys.stderr)
+            return 75
+        iso = {"cpu": cpu, "smt_siblings": sorted(sib), "gate": gate,
+               "gate_report": rel(absp(args.isolation_report)) if args.isolation_report else None,
+               "verdict_from": "gate report" if gate else "self-check", "pre": pre}
     meta_rec = {
         "suite": args.suite, "chunk": label, "attempt": args.attempt, "dry": args.dry, "settings": s,
-        "report": rel(absp(args.report)) if args.report else None,
         "argv": sys.argv, "campaign": meta.git_state(), "plan_sha256": meta.sha256_file(run / "plan.json"),
-        "ai_run": {k: os.environ.get(k) for k in ("AI_RUN_MODE", "AI_RUN_CPUS", "AI_RUN_MEM_BYTES")},
-        "affinity": sorted(os.sched_getaffinity(0)), "host": host(),
+        "affinity": sorted(os.sched_getaffinity(0)), "isolation": iso, "host": runrecord.host_record(),
         "started": dt.datetime.now().astimezone().isoformat(timespec="seconds"),
         "cells": [c["id"] for c in cells], "status": "running",
     }
     write_json(out_dir / "chunk.json", meta_rec)
+    snap0 = isolation.snapshot()
     t0 = time.monotonic()
     timeout = args.cell_timeout
     if args.workers > 1:
@@ -581,28 +608,20 @@ def cmd_run(args) -> int:
     counts: dict[str, int] = {}
     for r in recs:
         counts[r["check"]] = counts.get(r["check"], 0) + 1
+    snap1 = isolation.snapshot()
     meta_rec.update(status="complete", finished=dt.datetime.now().astimezone().isoformat(timespec="seconds"),
                     wall_s=round(time.monotonic() - t0, 1), checks=counts)
+    if iso is not None:
+        during = isolation.during(snap0, snap1, iso["cpu"], set(iso["smt_siblings"]))
+        post = isolation.quiet_window(iso["cpu"], set(iso["smt_siblings"]), args.quiet_window)
+        iso["self_check"] = isolation.verdict(iso.pop("pre"), during, post)
     write_json(out_dir / "chunk.json", meta_rec)
-    print(f"suite {args.suite} chunk {label} attempt {args.attempt}: {len(recs)} cells, {counts}")
+    print(f"suite {args.suite} chunk {label} attempt {args.attempt}: {len(recs)} cells, {counts}"
+          + (f"; isolation self-check {iso['self_check']['verdict']}" if iso else ""))
     for r in recs:
         if r["check"] in ("differs", "failed"):
             print(f"{r['check'].upper()} {r['id']} exit={r['exit']} {r['stderr'][:200]}")
     return 0
-
-
-def host() -> dict:
-    cpu = ""
-    try:
-        for line in Path("/proc/cpuinfo").read_text().splitlines():
-            if line.startswith("model name"):
-                cpu = line.split(":", 1)[1].strip()
-                break
-    except OSError:
-        pass
-    import platform
-
-    return {"platform": platform.platform(), "cpu": cpu, "nproc": os.cpu_count(), "l3": "16 MiB shared (protocol §6)"}
 
 
 # ---------------------------------------------------------------------------
@@ -622,23 +641,28 @@ def report_path(run: Path, suite: str, k: int, attempt: int) -> Path:
     return run / f"suite-{suite}" / "reports" / f"chunk-{k:03d}.attempt-{attempt}.json"
 
 
-def attempt_state(run: Path, plan: dict, suite: str, k: int, attempt: int, require_report: bool = True) -> tuple[bool, str]:
-    """Whether an attempt counts: a CLEAN report for it (unless `require_report` is off, for tests
-    and dry runs) and every cell of the chunk present in a complete attempt."""
-    from benchlib.timestats import report_accepts
+def attempt_state(run: Path, plan: dict, suite: str, k: int, attempt: int, require_isolation: bool = True) -> tuple[bool, str]:
+    """Whether an attempt counts: complete (`chunk.json` complete, every cell of the chunk present)
+    and its isolation verdict CLEAN (benchlib.timestats.isolation_accepts; not required when
+    `require_isolation` is off, for tests and dry runs)."""
+    from benchlib.timestats import isolation_accepts
 
-    ok, why = report_accepts(report_path(run, suite, k, attempt), suite, k, attempt)
-    if not ok and require_report:
-        return False, why
     d = run / f"suite-{suite}" / f"chunk-{k:03d}" / f"attempt-{attempt}"
     cj = d / "chunk.json"
-    if not cj.exists() or json.loads(cj.read_text()).get("status") != "complete":
+    if not cj.exists():
+        rp = report_path(run, suite, k, attempt)
+        return False, "no attempt directory" + (" (an isolation report only: the gate did not start it)" if rp.exists() else "")
+    chunk = json.loads(cj.read_text())
+    if chunk.get("status") != "complete":
         return False, "attempt incomplete"
     want = {c["id"] for c in plan["cells"] if c["chunk"] == k}
     have = {p.stem for p in d.glob("*.json") if p.name != "chunk.json"}
     if not want <= have:
         return False, f"{len(want - have)} cells missing"
-    return True, "CLEAN" if ok else "complete, no report (not a measurement)"
+    ok, why = isolation_accepts(chunk, suite, k, attempt)
+    if not ok and require_isolation:
+        return False, why
+    return True, why if ok else "complete, no CLEAN isolation verdict (not a measurement)"
 
 
 def valid_attempt(run: Path, plan: dict, suite: str, k: int) -> int | None:
@@ -649,19 +673,31 @@ def valid_attempt(run: Path, plan: dict, suite: str, k: int) -> int | None:
 
 
 def cmd_commands(args) -> int:
+    """One command per chunk of the suite still without a valid attempt. Generic form: the chunk
+    pinned to the isolated CPU with taskset. With --wrap, the command is wrapped in an external
+    isolation gate instead: the template's {report}, {suite}, {chunk}, {n} and {attempt} are
+    filled in, and the chunk records the gate (--gate) and the report path."""
     run = absp(args.run)
     plan = json.loads((run / "plan.json").read_text())
+    if args.wrap is None and args.cpu is None:
+        sys.exit("name the isolated CPU (--cpu N), or an isolation gate's wrapper (--wrap TEMPLATE --gate NAME)")
+    if args.wrap is not None and not args.gate:
+        sys.exit("--wrap needs --gate NAME (recorded with every attempt)")
     n = len(plan["chunks"])
-    py = "/root/.local/bin/uv run --python 3.12 python -I"
+    uv = shutil.which("uv") or "uv"
+    py = f"{uv} run --python 3.12 python -I"
     for ch in plan["chunks"]:
         k = ch["chunk"]
         if valid_attempt(run, plan, args.suite, k) is not None:
             continue
         att = (max(chunk_attempts(run, args.suite, k), default=0)) + 1
         rp = rel(report_path(run, args.suite, k, att))
-        print(f"ai-run measure --cpus {plan['measure_cpus']} --mem {args.mem} --label 'tenferro-sci time {args.suite} {k + 1}/{n}' "
-              f"--report {rp} -- {py} scripts/time_suite.py run --run {rel(run)} --suite {args.suite} --chunk {k} "
-              f"--attempt {att} --report {rp}")
+        inner = f"{py} scripts/time_suite.py run --run {rel(run)} --suite {args.suite} --chunk {k} --attempt {att}"
+        if args.wrap is None:
+            print(f"taskset -c {args.cpu} {inner}")
+        else:
+            pre = args.wrap.format(report=rp, suite=args.suite, chunk=k, n=n, attempt=att)
+            print(f"{pre} {inner} --isolation-gate {shlex.quote(args.gate)} --isolation-report {rp}")
     return 0
 
 
@@ -705,7 +741,9 @@ def main() -> int:
     r.add_argument("--suite", required=True)
     r.add_argument("--chunk", required=True)
     r.add_argument("--attempt", type=int, default=1)
-    r.add_argument("--report", default=None)
+    r.add_argument("--isolation-gate", default=None, help=f"name of the external isolation gate (or ${isolation.GATE_ENV})")
+    r.add_argument("--isolation-report", default=None, help="where the gate writes its report for this attempt")
+    r.add_argument("--quiet-window", type=float, default=isolation.QUIET_WINDOW_S, help="seconds of the quiet check before and after")
     r.add_argument("--dry", action="store_true", help="not a measurement: tiny settings, workers allowed")
     r.add_argument("--workers", type=int, default=1)
     r.add_argument("--prime-ms", type=float, default=20.0)
@@ -719,7 +757,9 @@ def main() -> int:
     c = sub.add_parser("commands")
     c.add_argument("--run", required=True)
     c.add_argument("--suite", required=True, choices=("A", "B"))
-    c.add_argument("--mem", default=DEFAULT_MEM)
+    c.add_argument("--cpu", type=int, default=None, help="the isolated CPU (generic form: taskset -c CPU)")
+    c.add_argument("--wrap", default=None, help="an isolation gate's command prefix; {report} {suite} {chunk} {n} {attempt}")
+    c.add_argument("--gate", default=None, help="the gate's name, recorded with each attempt")
     c.set_defaults(fn=cmd_commands)
     s = sub.add_parser("status")
     s.add_argument("--run", required=True)
