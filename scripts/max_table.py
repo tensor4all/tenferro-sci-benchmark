@@ -9,7 +9,10 @@ f64 in ulps with the condition-aware maximum in parentheses; df64 in units of 2^
 `--arms` selects and orders the columns (default: every arm with a value, in file order). `--best
 LABEL=ARM,...` (repeatable) adds a column with the smallest plain maximum among those arms for each
 function, with the arm's name and its condition-aware maximum. An arm scored in several files
-keeps the larger maximum.
+keeps the larger maximum. `--mark-missing RUN_DIR` (repeatable) marks with `†` every cell for which
+the run left out a file of that function and type (skipped or failed in its `manifest*.json`, or
+unavailable in its `reused.json`), so a maximum over fewer files is visible; `--sets R,B` limits
+the sets.
 """
 from __future__ import annotations
 
@@ -33,7 +36,23 @@ def main() -> None:
     ap.add_argument("files", nargs="+")
     ap.add_argument("--arms", default=None)
     ap.add_argument("--best", action="append", default=[], metavar="LABEL=ARM,...")
+    ap.add_argument("--mark-missing", action="append", default=[], metavar="RUN_DIR")
+    ap.add_argument("--sets", default=None)
     args = ap.parse_args()
+    from pathlib import Path
+
+    missing = set()
+    for rd in map(Path, args.mark_missing):
+        lists = []
+        for m in rd.glob("manifest*.json"):
+            d = json.loads(m.read_text())
+            lists += d.get("files_skipped", []) + [f for f in d["files"] if f["exit"] != 0]
+        if (rd / "reused.json").exists():
+            lists += json.loads((rd / "reused.json").read_text())["unavailable"]
+        for f in lists:
+            if args.sets is None or f["set"] in args.sets.split(","):
+                p = f["stem"].split(".")
+                missing.add((p[0], p[-1], f["arm"]))
     typ = args.type
     agg: dict = defaultdict(lambda: [-1.0, -1.0])
     arms: list[str] = []
@@ -44,6 +63,8 @@ def main() -> None:
             if a not in arms:
                 arms.append(a)
         for set_, cells in d["results"].items():
+            if args.sets is not None and set_ not in args.sets.split(","):
+                continue
             for st, c in cells.items():
                 p = st.split(".")
                 name, t = p[0], p[-1]
@@ -71,7 +92,8 @@ def main() -> None:
     for fn in fns:
         row = []
         for a in use:
-            row.append(cell(*agg[(fn, a)]) if (fn, a) in agg else "–")
+            mark = " †" if (fn, typ, a) in missing else ""
+            row.append(cell(*agg[(fn, a)]) + mark if (fn, a) in agg else "–")
         for _, grp in best:
             have = [(agg[(fn, a)][0], a) for a in grp if (fn, a) in agg and agg[(fn, a)][0] >= 0]
             if not have:
