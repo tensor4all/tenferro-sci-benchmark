@@ -145,7 +145,7 @@ def main() -> int:
                     if len(refs) != len(rows):
                         raise SystemExit(f"{array_path}: refs do not align with input rows")
                     kept_rows, kept_outputs, kept_refs = [], [], []
-                    dropped_domain = dropped_status = 0
+                    dropped_domain = dropped_status = 0  # dropped_status: kept, flagged points
                     for row, ref in zip(rows, refs):
                         region, index = ref["region"], int(ref["index"])
                         source_rows = input_rows.get((fn, region, typ))
@@ -159,18 +159,19 @@ def main() -> int:
                         output, status, eval_rec, output_path = eval_rows[(arm, fn, region, typ)]
                         if index >= len(output):
                             raise SystemExit(f"{arm}/{fn}/{region}/{typ}: R index {index} is out of range")
+                        # Every arm is timed on the same in-domain points: a point whose
+                        # library error flag is set is still computed and timed, and the
+                        # runner checks the flag count against the accuracy evaluation.
                         if status[index] != 0:
                             dropped_status += 1
-                            continue
                         kept_rows.append(row)
                         kept_outputs.append(output[index])
                         kept_refs.append(ref)
                     cell_key = f"{arm}.{fn}.{typ}.{array_name}.throughput"
                     if not kept_rows:
-                        reason = "outside declared domain" if dropped_domain else "all selected eval points had status errors"
                         not_timed.append({"id": cell_key, "arm": arm, "function": fn, "type": typ,
-                                          "array": array_name, "reason": reason,
-                                          "domain_excluded": dropped_domain, "status_excluded": dropped_status})
+                                          "array": array_name, "reason": "outside declared domain",
+                                          "domain_excluded": dropped_domain})
                         continue
                     arm_array_dir = run / "arrays" / arm
                     arm_array_dir.mkdir(parents=True, exist_ok=True)
@@ -200,7 +201,7 @@ def main() -> int:
                         "source_array": str(Path("timing-arrays") / arr_rec["path"]),
                         "source_array_sha256": arr_rec["sha256"],
                         "excluded_domain": dropped_domain,
-                        "excluded_eval_status": dropped_status,
+                        "expected_status_errors": dropped_status,
                         "expected_output_sha256": hashlib.sha256(output_bytes).hexdigest(),
                         "settings": SETTINGS,
                         "binary_path": run_manifest["arms"][arm]["executable"],

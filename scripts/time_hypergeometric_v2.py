@@ -152,9 +152,12 @@ def run_cell(cell: dict, run: Path, timeout_s: float, env: dict[str, str]) -> di
             else:
                 check = "failed"
                 reasons.append(f"status_errors_last_pass={status_errors!r}")
-        elif status_errors != 0:
+        elif status_errors != cell.get("expected_status_errors", 0):
             check = "failed"
-            reasons.append(f"status_errors_last_pass={status_errors!r}")
+            reasons.append(
+                f"status_errors_last_pass={status_errors!r}, "
+                f"accuracy evaluation flagged {cell.get('expected_status_errors', 0)}"
+            )
         samples = result.get("ns_per_call")
         reps = int(cell["settings"]["reps"])
         if (not isinstance(samples, list) or len(samples) != reps

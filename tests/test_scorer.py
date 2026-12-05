@@ -167,6 +167,16 @@ def test_df64_relative_error_in_units_of_2_minus_106():
     assert err[2] == pytest.approx(64.0, rel=1e-15)
 
 
+def test_df64_output_far_above_the_oracle_is_an_infinite_error():
+    # The words of the output, scaled by the oracle's binade (2^-1000 here), overflow: the error is
+    # infinite, not the NaN of inf - inf (which the summaries would drop).
+    y = (1, -1000)  # 2^-1000
+    rec = table([rec_exact(*y)] * 2)
+    err = scoring.dd_rel_error(np.array([1e300, 2.0**-1000]), np.array([0.0, 0.0]), rec)
+    assert err[0] == math.inf
+    assert err[1] == 0.0
+
+
 def test_df64_results_below_2_minus_969_are_a_separate_group():
     big = ((1 << 60) + 1, -60)
     tiny = ((1 << 60) + 1, -1060)  # (1 + 2^-60) 2^-1000

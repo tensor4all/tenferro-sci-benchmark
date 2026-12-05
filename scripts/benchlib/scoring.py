@@ -93,7 +93,10 @@ def dd_rel_error(a_hi: np.ndarray, a_lo: np.ndarray, rec: np.ndarray) -> np.ndar
         d2, e2 = _two_sum(B, -rec["u1"])
         diff = d1 + (d2 + (e1 + e2 - rec["u2"]))
         y = rec["u0"] + rec["u1"]
-        return np.abs(diff) / np.abs(y) * 2.0**106
+        err = np.abs(diff) / np.abs(y) * 2.0**106
+    # An output so far above the oracle that its scaled words overflow (inf - inf would be NaN,
+    # which the summaries would drop): the error is infinite.
+    return np.where(np.isfinite(A) & np.isfinite(B), err, np.inf)
 
 
 def summary(err: np.ndarray, inputs_hex: list[str] | None = None, f64: bool = True) -> dict:
