@@ -163,6 +163,9 @@ def evaluate(name: str, typ: str, row: np.ndarray, arity: int) -> tuple[dict, fl
             if ok64 or okdd:
                 arbref._fill(rec, ends, rn if ok64 else fp.round_dyadic(*ends[0]))
             if rec["flags"] & want:
+                # Earlier precision attempts may have returned a non-finite ball. Once a later
+                # attempt resolves the requested rounding, that transient failure is recovered.
+                failure = None
                 break
     finally:
         ctx.prec = old
