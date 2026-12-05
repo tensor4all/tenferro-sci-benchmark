@@ -11,7 +11,7 @@ path = "src/main.rs"
 
 [dependencies]
 rust-harness = { path = "../../src/harness" }
-specials = { path = "../../extern/tenferro-sci-rs/crates/specials" }
+specials = { package = "tsci-specials", path = "../../extern/tenferro-sci-rs/crates/tsci-specials", features = ["xprec"] }
 xprec = "=0.2.3"
 
 [profile.release]

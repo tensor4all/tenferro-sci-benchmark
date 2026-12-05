@@ -3,7 +3,7 @@
 //!
 //! Every canonical function of docs/arm-contract.md is provided, for both types. The crate's
 //! public API is generic (`pub fn f<T: Real>(..) -> T`); `f64` runs its xsf kernels and `Df64` its
-//! double-double algorithms (`crates/specials/src/lib.rs`). Mapping, canonical name -> call:
+//! double-double algorithms (`crates/tsci-specials/src/lib.rs`; `crates/specials` before tenferro-sci-rs f9c6ad7). Mapping, canonical name -> call:
 //!
 //! | canonical | call |
 //! | --- | --- |

@@ -1,6 +1,6 @@
 """The §7 gate of docs/protocol.md for `specials`: every function against the accuracy its
-documentation states (crates/specials/src/lib.rs at the pin), over R ∪ B ∪ W, with the class and
-contract mismatches of the run.
+documentation states (crates/tsci-specials/src/lib.rs at the pin; crates/specials before
+tenferro-sci-rs f9c6ad7), over R ∪ B ∪ W, with the class and contract mismatches of the run.
 
     uv run --python 3.12 python -I scripts/specials_gate.py \\
         --eval data/results/<profile>/cpu/accuracy/<timestamp>/eval/specials --score data/results/<profile>/cpu/accuracy/<timestamp>/score/score.json --out result/zen3plus-cpu/cpu/specials_gate.md
@@ -352,7 +352,7 @@ def main() -> int:
         f" sets {' ∪ '.join(sets)}. Campaign commit `{doc['campaign']['commit']}`"
         f"{' (dirty)' if doc['campaign']['dirty'] else ''}.",
         "",
-        "Bounds are those of crates/specials/src/lib.rs at the pin (source column), in the units of",
+        "Bounds are those of the crate's src/lib.rs at the pin (source column), in the units of",
         "protocol §5: f64 in ulps, Df64 in units of 2^-106 of the relative error (1e-30 = 81.1, 1e-29 = 811,",
         "2e-29 = 1623). \"max\" is over the counted points of every order; \"max / bound\" is the largest ratio of",
         "the error to the allowance at its point (with the absolute term where documented); \"over\" counts",

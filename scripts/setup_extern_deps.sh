@@ -7,7 +7,7 @@ set -euo pipefail
 #
 # extern/tenferro-sci-rs: the measured library, a clean clone of tenferro-sci-rs checked out
 # detached at exactly pins/tenferro-sci-rs.rev. src/arms/specials (and tests/mapping-controls) take
-# the `specials` crate from it by a path dependency, and src/arms/specials/build.sh refuses to build
+# the `tsci-specials` crate (`specials` before tenferro-sci-rs f9c6ad7) from it by a path dependency, and src/arms/specials/build.sh refuses to build
 # unless its HEAD is the pin and its tree is clean (untracked files included).
 #
 #   TENFERRO_SCI_RS_REPO    clone source (default https://github.com/tensor4all/tenferro-sci-rs.git).

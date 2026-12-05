@@ -12,9 +12,11 @@ path = "src/main.rs"
 [dependencies]
 rust-harness = { path = "../../harness" }
 # The measured library: a clean clone of tenferro-sci-rs at exactly the pin, made and verified by
-# build.sh (gitignored). Its workspace's own versions of xprec, few_special_functions and
-# num-traits are enforced on this Cargo.lock by build.sh.
-specials = { path = "../../../extern/tenferro-sci-rs/crates/specials", features = ["xprec"] }
+# build.sh (gitignored). Its workspace's own versions of its registry dependencies are enforced on
+# this Cargo.lock by build.sh.
+# The crate is `tsci-specials` since tenferro-sci-rs f9c6ad7 (`specials` before); the adapter keeps
+# calling it `specials`.
+specials = { package = "tsci-specials", path = "../../../extern/tenferro-sci-rs/crates/tsci-specials", features = ["xprec"] }
 xprec = "=0.2.3"
 
 # docs/protocol.md §6.

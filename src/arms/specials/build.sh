@@ -36,15 +36,16 @@ import sys, tomllib
 up, here = (tomllib.load(open(p, "rb")) for p in sys.argv[1:3])
 def ver(lock, name):
     return sorted((p["version"], p.get("checksum")) for p in lock["package"] if p["name"] == name)
-bad = [n for n in ("xprec", "few_special_functions", "num-traits") if ver(up, n) != ver(here, n)]
+bad = [n for n in ("xprec", "few_special_functions", "num-traits", "num-complex", "colmat", "thiserror")
+       if ver(up, n) != ver(here, n)]
 if bad:
     sys.exit(f"error: Cargo.lock differs from the pinned tenferro-sci-rs Cargo.lock for {bad}")
 PY
 
 export ARM=specials
-export LIBRARY="specials (tenferro-sci-rs crates/specials)"
+export LIBRARY="specials (tenferro-sci-rs crates/tsci-specials)"
 export VERSION="$PIN"
 export LICENCE="(MIT OR Apache-2.0) AND BSD-3-Clause AND BSL-1.0 AND MIT"
-export LIB_CRATES="specials xprec few_special_functions num-traits"
+export LIB_CRATES="tsci-specials xprec few_special_functions num-traits num-complex colmat thiserror"
 export EXTRA_JSON="{\"measured_pin\": \"$PIN\", \"tenferro_sci_rs\": {\"path\": \"extern/tenferro-sci-rs\", \"commit\": \"$HEAD\", \"clean\": true, \"origin\": \"$ORIGIN\"}}"
 exec "$ARM_DIR/../../harness/scripts/build-arm.sh"

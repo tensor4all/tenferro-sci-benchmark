@@ -1,7 +1,8 @@
 # The documented values of `specials` (tenferro-sci-rs at pins/tenferro-sci-rs.rev) at the special
 # inputs where they differ from the mathematical class of scripts/benchlib/functions.py. The scorer
 # (scripts/score.py) checks each rule on the matching inputs, apart from the oracle comparison.
-# Sources are file:line at the pin, in extern/tenferro-sci-rs/crates/specials/src/lib.rs.
+# Sources are file:line at the pin, in extern/tenferro-sci-rs/crates/tsci-specials/src/lib.rs
+# (crates/specials/src/lib.rs before tenferro-sci-rs f9c6ad7).
 #
 # Format: function; input (nan | +inf | -inf | +0 | -0 | negative | one exact input as a hex
 # float); expected (a class: finite +0 -0 0 +inf -inf nan, or an exact hex-float value);
