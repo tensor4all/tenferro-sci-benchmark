@@ -125,6 +125,7 @@ def run_cell(cell: dict, run: Path, timeout_s: float, env: dict[str, str]) -> di
 
     check = "ok"
     reasons = []
+    status_validation = "checked"
     if exit_code != 0:
         check = "failed"
         reasons.append(f"exit={exit_code}")
@@ -140,9 +141,20 @@ def run_cell(cell: dict, run: Path, timeout_s: float, env: dict[str, str]) -> di
         if result.get("outputs_sha256") != cell["expected_output_sha256"]:
             check = "differs" if check == "ok" else check
             reasons.append("timed output hash differs from accuracy output")
-        if result.get("status_errors_last_pass") != 0:
+        status_errors = result.get("status_errors_last_pass")
+        if status_errors is None:
+            scipy_status_unavailable = (
+                cell["arm"] == "scipy"
+                and result.get("note", "").endswith("status not taken in time")
+            )
+            if scipy_status_unavailable:
+                status_validation = "unavailable_by_adapter_contract"
+            else:
+                check = "failed"
+                reasons.append(f"status_errors_last_pass={status_errors!r}")
+        elif status_errors != 0:
             check = "failed"
-            reasons.append(f"status_errors_last_pass={result.get('status_errors_last_pass')!r}")
+            reasons.append(f"status_errors_last_pass={status_errors!r}")
         samples = result.get("ns_per_call")
         reps = int(cell["settings"]["reps"])
         if (not isinstance(samples, list) or len(samples) != reps
@@ -166,6 +178,7 @@ def run_cell(cell: dict, run: Path, timeout_s: float, env: dict[str, str]) -> di
         "stderr": stderr[-2000:] if stderr else "",
         "result": result,
         "expected_output_sha256": cell["expected_output_sha256"],
+        "status_validation": status_validation,
         "check": check,
         "reasons": reasons,
     }
@@ -190,6 +203,11 @@ def summary_markdown(record: dict) -> str:
         "| Arm | Function | Type | Array | Points | Median ns/call | Check |",
         "| --- | --- | --- | --- | ---: | ---: | --- |",
     ]
+    if any(c.get("status_validation") == "unavailable_by_adapter_contract" for c in record["cells"]):
+        lines[9:9] = [
+            "- SciPy cannot report per-element status during its timed array ufunc call; output hashes are still checked.",
+            "",
+        ]
     for c in record["cells"]:
         median = f"{c['median_ns_per_call']:.6g}" if "median_ns_per_call" in c else "—"
         lines.append(f"| {c['arm']} | {c['function']} | {c['type']} | {c['array']} | {c['points']} | {median} | {c['check']} |")

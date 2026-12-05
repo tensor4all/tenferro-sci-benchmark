@@ -80,7 +80,10 @@ manifest, while the other B points remain scoreable.
 Timing uses 512-point subsets of each R region plus one shuffled mixed array. It uses throughput
 only, five repetitions per cell, the harness's normal priming and minimum-repetition durations,
 and the timing isolation policy in `docs/timing-policy.md`. Every timed output hash is checked
-against the corresponding accuracy evaluation. Only a `CLEAN` ai-run report is retained.
+against the corresponding accuracy evaluation. Status-error counts are checked when the adapter
+reports them. SciPy's timed whole-array ufunc call cannot expose per-element status without changing
+the measured operation, so that count is recorded as unavailable by contract while its output hash
+is still checked. Only a `CLEAN` ai-run report is retained.
 
 ## Reference and scoring
 
