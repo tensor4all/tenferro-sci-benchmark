@@ -85,7 +85,8 @@ points inside its declared domain): a point whose library error flag is set is c
 like any other, and the timed pass's status-error count must equal the accuracy evaluation's count
 on those points when the adapter reports it. SciPy's timed whole-array ufunc call cannot expose per-element status without changing
 the measured operation, so that count is recorded as unavailable by contract while its output hash
-is still checked. Only a `CLEAN` ai-run report is retained.
+is still checked. Only a timing run whose isolation report (`docs/timing-policy.md`) is CLEAN is
+retained.
 
 ## Reference and scoring
 

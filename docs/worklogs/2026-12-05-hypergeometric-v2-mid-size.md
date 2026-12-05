@@ -16,11 +16,12 @@ files; unresolved points are retained in its manifest and excluded from scoring.
 completed 186 arm/input files without file-level failures. Its boundary-point isolation records
 remain in the run manifest. The scorer produced 186 rows without error rows.
 
-The run records are in:
+The run records are in (the three campaign manifests were moved next to the run when the next
+campaign regenerated them):
 
-- `data/hypergeometric-v2/instances-manifest.json`
-- `data/hypergeometric-v2/timing-arrays-manifest.json`
-- `data/hypergeometric-v2/oracle-manifest.json`
+- `data/hypergeometric-v2/runs/campaign-3f5ba72/instances-manifest.json`
+- `data/hypergeometric-v2/runs/campaign-3f5ba72/timing-arrays-manifest.json`
+- `data/hypergeometric-v2/runs/campaign-3f5ba72/oracle-manifest.json`
 - `data/hypergeometric-v2/runs/accuracy-3f5ba72/`
 
 ## Timing
