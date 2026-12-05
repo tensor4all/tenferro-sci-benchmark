@@ -1,0 +1,5634 @@
+{
+ "protocol_version": 2,
+ "kind": "accuracy",
+ "campaign": {
+  "commit": "026ba05c3a0daacfeedfa813832f034a98e2f85a",
+  "dirty": false
+ },
+ "measured_pin": "dedca63d58b01db4e97de7bdbe70efadd478b8f2",
+ "inputs_manifest_sha256": "6005afddc1ab7602d73cae271f4c1753a2c8aa252d66371c902734cdc4cd9b7a",
+ "oracle_manifest_sha256": "77d47605a06f19e63d019d7d2aaaca8b73246cabda4066b4aff65ea50e8948e0",
+ "arms_manifest": "benchmarks/hypergeometric-v2/arms.yaml",
+ "arms_manifest_sha256": "5e42947307da412f0721f358b81547eba660a94f895402eb52afa6e5ddd0c77d",
+ "arms": {
+  "specials": {
+   "executable": "src/arms/specials/bin/specials",
+   "build_info_path": "src/arms/specials/build-info.json",
+   "build_info_sha256": "0c06ba81bf6cf3cac7791211484c0573ab2a4d618a3cb5bcafb841c4feb7cf54",
+   "binary_sha256": "96935fba8cb07365ce90f1bdcbfb0940a81836909a960fafcc6a52b861a16736",
+   "build_info": {
+    "arm": "specials",
+    "library": "specials (tenferro-sci-rs crates/specials)",
+    "version": "dedca63d58b01db4e97de7bdbe70efadd478b8f2",
+    "licence": "(MIT OR Apache-2.0) AND BSD-3-Clause AND BSL-1.0 AND MIT",
+    "language": "Rust",
+    "compiler": "rustc 1.100.1 (20ddd0171 2026-11-25) (LLVM 23.1.5, host x86_64-unknown-linux-gnu)",
+    "flags": "cargo build --release --locked; RUSTFLAGS=\"\"; profile.release codegen-units=1, debug=0, lto=\"fat\", opt-level=3, panic=\"abort\"",
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "crates": [
+     {
+      "name": "specials",
+      "version": "0.1.0",
+      "source": "path",
+      "checksum": null
+     },
+     {
+      "name": "xprec",
+      "version": "0.2.3",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "checksum": "6e736c2312fb577875c99665eae274f51a6b33489f00114602b69cf224f48a7c"
+     },
+     {
+      "name": "few_special_functions",
+      "version": "0.2.1",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "checksum": "d35b743d5d66daf3302159d6595d4fc75dff59be63dc79a93d411e97cb43fee1"
+     },
+     {
+      "name": "num-traits",
+      "version": "0.2.19",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "checksum": "071dfc062690e90b734c0b2273ce72ad0ffa95f0c74596bc250dcfd960262841"
+     }
+    ],
+    "cargo_lock_sha256": "717ab685ac78388228b50d2a916707d745e947cd8937c8dfa8437bb75d58beeb",
+    "campaign": {
+     "commit": "026ba05c3a0daacfeedfa813832f034a98e2f85a",
+     "dirty": false
+    },
+    "harness": "src/harness",
+    "panic_probe": "bin/specials-panic-probe: the same source built with profile eval-probe (release, panic=unwind); eval uses it only to list the inputs that panic",
+    "measured_pin": "dedca63d58b01db4e97de7bdbe70efadd478b8f2",
+    "tenferro_sci_rs": {
+     "path": "extern/tenferro-sci-rs",
+     "commit": "dedca63d58b01db4e97de7bdbe70efadd478b8f2",
+     "clean": true,
+     "origin": "https://github.com/tensor4all/tenferro-sci-rs.git"
+    }
+   },
+   "list": [
+    {
+     "function": "j0",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": false
+    },
+    {
+     "function": "j0",
+     "type": "df64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": false
+    },
+    {
+     "function": "j1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": false
+    },
+    {
+     "function": "j1",
+     "type": "df64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": false
+    },
+    {
+     "function": "y0",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": false
+    },
+    {
+     "function": "y0",
+     "type": "df64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": false
+    },
+    {
+     "function": "y1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": false
+    },
+    {
+     "function": "y1",
+     "type": "df64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": false
+    },
+    {
+     "function": "i0",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": false
+    },
+    {
+     "function": "i0",
+     "type": "df64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": false
+    },
+    {
+     "function": "i1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": false
+    },
+    {
+     "function": "i1",
+     "type": "df64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": false
+    },
+    {
+     "function": "i0e",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": false
+    },
+    {
+     "function": "i0e",
+     "type": "df64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": false
+    },
+    {
+     "function": "i1e",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": false
+    },
+    {
+     "function": "i1e",
+     "type": "df64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": false
+    },
+    {
+     "function": "k0",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": false
+    },
+    {
+     "function": "k0",
+     "type": "df64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": false
+    },
+    {
+     "function": "k1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": false
+    },
+    {
+     "function": "k1",
+     "type": "df64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": false
+    },
+    {
+     "function": "k0e",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": false
+    },
+    {
+     "function": "k0e",
+     "type": "df64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": false
+    },
+    {
+     "function": "k1e",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": false
+    },
+    {
+     "function": "k1e",
+     "type": "df64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": false
+    },
+    {
+     "function": "kn",
+     "type": "f64",
+     "derived": false,
+     "order": true,
+     "arity": 1,
+     "status": false
+    },
+    {
+     "function": "kn",
+     "type": "df64",
+     "derived": false,
+     "order": true,
+     "arity": 1,
+     "status": false
+    },
+    {
+     "function": "yn",
+     "type": "f64",
+     "derived": false,
+     "order": true,
+     "arity": 1,
+     "status": false
+    },
+    {
+     "function": "yn",
+     "type": "df64",
+     "derived": false,
+     "order": true,
+     "arity": 1,
+     "status": false
+    },
+    {
+     "function": "exp1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": false
+    },
+    {
+     "function": "exp1",
+     "type": "df64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": false
+    },
+    {
+     "function": "expi",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": false
+    },
+    {
+     "function": "expi",
+     "type": "df64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": false
+    },
+    {
+     "function": "scaled_exp1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": false
+    },
+    {
+     "function": "scaled_exp1",
+     "type": "df64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": false
+    },
+    {
+     "function": "expn",
+     "type": "f64",
+     "derived": false,
+     "order": true,
+     "arity": 1,
+     "status": false
+    },
+    {
+     "function": "expn",
+     "type": "df64",
+     "derived": false,
+     "order": true,
+     "arity": 1,
+     "status": false
+    },
+    {
+     "function": "si",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": false
+    },
+    {
+     "function": "si",
+     "type": "df64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": false
+    },
+    {
+     "function": "ci",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": false
+    },
+    {
+     "function": "ci",
+     "type": "df64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": false
+    },
+    {
+     "function": "shi",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": false
+    },
+    {
+     "function": "shi",
+     "type": "df64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": false
+    },
+    {
+     "function": "chi",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": false
+    },
+    {
+     "function": "chi",
+     "type": "df64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": false
+    },
+    {
+     "function": "spence",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": false
+    },
+    {
+     "function": "spence",
+     "type": "df64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": false
+    },
+    {
+     "function": "exprel",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": false
+    },
+    {
+     "function": "exprel",
+     "type": "df64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": false
+    },
+    {
+     "function": "lambertw0",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": false
+    },
+    {
+     "function": "lambertw0",
+     "type": "df64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": false
+    },
+    {
+     "function": "lambertwm1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": false
+    },
+    {
+     "function": "lambertwm1",
+     "type": "df64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": false
+    },
+    {
+     "function": "hyp2f1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 4,
+     "status": false
+    },
+    {
+     "function": "hyp2f1",
+     "type": "df64",
+     "derived": false,
+     "order": false,
+     "arity": 4,
+     "status": false
+    },
+    {
+     "function": "hyp1f1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 3,
+     "status": false
+    },
+    {
+     "function": "hyp1f1",
+     "type": "df64",
+     "derived": false,
+     "order": false,
+     "arity": 3,
+     "status": false
+    },
+    {
+     "function": "hyperu",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 3,
+     "status": false
+    },
+    {
+     "function": "hyperu",
+     "type": "df64",
+     "derived": false,
+     "order": false,
+     "arity": 3,
+     "status": false
+    }
+   ]
+  },
+  "xsf": {
+   "executable": "cpp/arms/xsf/bin/xsf",
+   "build_info_path": "cpp/arms/xsf/build-info.json",
+   "build_info_sha256": "c46f73e6990eb3aaea3f6d3c1cc81838d4b54f8cd9dcde30b7d03006e78445aa",
+   "binary_sha256": "ef9eacbbaf23a3c13ee70c58d210f6e926ec9ec276aa611fd5f627927eb1cee7",
+   "build_info": {
+    "arm": "xsf",
+    "library": "scipy/xsf (C++ headers)",
+    "version": "31177fd9a458539cf05c04d215341245d0245e53",
+    "licence": "BSD-3-Clause (xsf LICENSE; bundled code per LICENSES_bundled.txt)",
+    "language": "C++",
+    "compiler": "g++ (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0",
+    "flags": "g++ -std=c++17 -O2 -DNDEBUG -Icpp/harness/include -c cpp/harness/src/harness.cpp -o cpp/arms/xsf/obj/harness.o && g++ -std=c++17 -O2 -DNDEBUG -DSP_SPECFUN_ERROR -Icpp/harness/include -Icpp/arms/xsf -Icpp/arms/xsf/obj -Iextern/deps/xsf-31177fd/src/include -c cpp/arms/xsf/main.cpp -o cpp/arms/xsf/obj/main.o && g++ cpp/arms/xsf/obj/main.o cpp/arms/xsf/obj/harness.o -o cpp/arms/xsf/bin/xsf",
+    "commands": [
+     "g++ -std=c++17 -O2 -DNDEBUG -Icpp/harness/include -c cpp/harness/src/harness.cpp -o cpp/arms/xsf/obj/harness.o",
+     "g++ -std=c++17 -O2 -DNDEBUG -DSP_SPECFUN_ERROR -Icpp/harness/include -Icpp/arms/xsf -Icpp/arms/xsf/obj -Iextern/deps/xsf-31177fd/src/include -c cpp/arms/xsf/main.cpp -o cpp/arms/xsf/obj/main.o",
+     "g++ cpp/arms/xsf/obj/main.o cpp/arms/xsf/obj/harness.o -o cpp/arms/xsf/bin/xsf"
+    ],
+    "deps": [
+     {
+      "name": "xsf",
+      "version": "31177fd9a458539cf05c04d215341245d0245e53",
+      "source": "https://github.com/scipy/xsf.git",
+      "commit": "31177fd9a458539cf05c04d215341245d0245e53",
+      "licence": "BSD-3-Clause"
+     }
+    ],
+    "glibc": "ldd (Ubuntu GLIBC 2.35-0ubuntu3.18) 2.35",
+    "campaign": {
+     "commit": "026ba05c3a0daacfeedfa813832f034a98e2f85a",
+     "dirty": false
+    },
+    "harness": "cpp/harness",
+    "scipy_entry_points": "scipy v1.16.3 scipy/special/_special_ufuncs.cpp and xsf_wrappers.cpp",
+    "sf_error": "compiled with -DSP_SPECFUN_ERROR; xsf::set_error records the status (cpp/arms/xsf/sf_error.hpp)"
+   },
+   "list": [
+    {
+     "function": "j0",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": true
+    },
+    {
+     "function": "j1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": true
+    },
+    {
+     "function": "y0",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": true
+    },
+    {
+     "function": "y1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": true
+    },
+    {
+     "function": "i0",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": true
+    },
+    {
+     "function": "i1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": true
+    },
+    {
+     "function": "i0e",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": true
+    },
+    {
+     "function": "i1e",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": true
+    },
+    {
+     "function": "k0",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": true
+    },
+    {
+     "function": "k1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": true
+    },
+    {
+     "function": "k0e",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": true
+    },
+    {
+     "function": "k1e",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": true
+    },
+    {
+     "function": "kn",
+     "type": "f64",
+     "derived": false,
+     "order": true,
+     "arity": 1,
+     "status": true
+    },
+    {
+     "function": "yn",
+     "type": "f64",
+     "derived": false,
+     "order": true,
+     "arity": 1,
+     "status": true
+    },
+    {
+     "function": "exp1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": true
+    },
+    {
+     "function": "expi",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": true
+    },
+    {
+     "function": "scaled_exp1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": true
+    },
+    {
+     "function": "expn",
+     "type": "f64",
+     "derived": false,
+     "order": true,
+     "arity": 1,
+     "status": true
+    },
+    {
+     "function": "si",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": true
+    },
+    {
+     "function": "ci",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": true
+    },
+    {
+     "function": "shi",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": true
+    },
+    {
+     "function": "chi",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": true
+    },
+    {
+     "function": "spence",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": true
+    },
+    {
+     "function": "exprel",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": true
+    },
+    {
+     "function": "lambertw0",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": true
+    },
+    {
+     "function": "lambertwm1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": true
+    },
+    {
+     "function": "hyp2f1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 4,
+     "status": true
+    },
+    {
+     "function": "hyp1f1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 3,
+     "status": true
+    },
+    {
+     "function": "hyperu",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 3,
+     "status": true
+    }
+   ]
+  },
+  "scipy": {
+   "executable": "scripts/scipy_arm/bin/scipy",
+   "build_info_path": "scripts/scipy_arm/build-info.json",
+   "build_info_sha256": "a1ba873cc1004a51fa0a92ada0bf18c6080d42ad5c2156c2f195204740f0731d",
+   "binary_sha256": "2ea1044a4d7d1c886c11ccb5560d3cba2d4bbbe5762a4c7ce9b8bbe80982a987",
+   "build_info": {
+    "arm": "scipy",
+    "library": "SciPy (scipy.special ufuncs)",
+    "version": "1.16.3",
+    "licence": "BSD-3-Clause (SciPy; bundled code per LICENSES_bundled.txt; the wheels bundle libgfortran and libquadmath, GPL-3.0 with the GCC runtime exception, and OpenBLAS, BSD-3-Clause)",
+    "language": "Python (ufunc over an array)",
+    "compiler": "CPython 3.12.16 (3.12.16 (main, Nov 24 2026, 16:58:06) [Clang 23.1.3 ]); SciPy wheel built with c gcc 10.2.1, cython cython 3.1.6, c++ gcc 10.2.1, fortran gcc 10.2.1, pythran  0.18.0",
+    "flags": "env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 scripts/scipy_arm/.venv/bin/python -I scripts/scipy_arm/arm.py",
+    "python": {
+     "version": "3.12.16",
+     "executable": "/root/projects/tensor4all-rust/tenferro-sci-benchmark-hyp15/scripts/scipy_arm/.venv/bin/python",
+     "implementation": "3.12.16 (main, Nov 24 2026, 16:58:06) [Clang 23.1.3 ]",
+     "platform": "linux-x86_64"
+    },
+    "deps": [
+     {
+      "name": "numpy",
+      "version": "2.5.5",
+      "licence": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0",
+      "wheel_tags": [
+       "cp312-cp312-manylinux_2_27_x86_64",
+       "cp312-cp312-manylinux_2_28_x86_64"
+      ],
+      "wheel": [
+       {
+        "file": "numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+        "url": "https://files.pythonhosted.org/packages/99/61/522b973ba38987b22a4a71beaed2ea6ac9fd4f687baaa2bc9a45100625e0/numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+        "sha256": "704d819265e5d1064d932968e9ee85fff2103ccc78c05b878c06943ba27b8507"
+       }
+      ],
+      "sdist": {
+       "url": "https://files.pythonhosted.org/packages/4e/3a/8770c288c47f0b5c2a786d3c20e79f66fd245f2d42cd232d7cd5e00e83e5/numpy-2.5.5.tar.gz",
+       "sha256": "5cddc243c75114ba845f01b1f87aca1572dbf7b6c2d88636ed3e1d2bccd7f1bf"
+      },
+      "bundled_libraries": [
+       {
+        "file": "numpy.libs/libscipy_openblas64_-4b78795a.so",
+        "sha256": "ad494a874a8241624183202c0313c67605d648c3b3d6807d899bd6b350347472"
+       }
+      ]
+     },
+     {
+      "name": "scipy",
+      "version": "1.16.3",
+      "licence": "BSD-3-Clause (the wheel's LICENSE.txt; no License-Expression in its metadata)",
+      "wheel_tags": [
+       "cp312-cp312-manylinux_2_17_x86_64",
+       "cp312-cp312-manylinux2014_x86_64"
+      ],
+      "wheel": [
+       {
+        "file": "scipy-1.16.3-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+        "url": "https://files.pythonhosted.org/packages/79/2e/415119c9ab3e62249e18c2b082c07aff907a273741b3f8160414b0e9193c/scipy-1.16.3-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+        "sha256": "72d1717fd3b5e6ec747327ce9bda32d5463f472c9dce9f54499e81fbd50245a1"
+       }
+      ],
+      "sdist": {
+       "url": "https://files.pythonhosted.org/packages/0a/ca/d8ace4f98322d01abcd52d381134344bf7b431eba7ed8b42bdea5a3c2ac9/scipy-1.16.3.tar.gz",
+       "sha256": "01e87659402762f43bd2fee13370553a17ada367d42e7487800bf2916535aecb"
+      },
+      "bundled_libraries": [
+       {
+        "file": "scipy.libs/libgfortran-040039e1-0352e75f.so.5.0.0",
+        "sha256": "c6090048eccc763522c12ef016f81da6b627cb3a044f55cf0479a839c41c0980"
+       },
+       {
+        "file": "scipy.libs/libgfortran-040039e1.so.5.0.0",
+        "sha256": "14afb3129b1a8b50bc40a3b0820c7f1152ea9bc10121aab152943f7057472886"
+       },
+       {
+        "file": "scipy.libs/libquadmath-96973f99-934c22de.so.0.0.0",
+        "sha256": "6ed5137f412781ad7863439fb543613f620b43c32b63292a0029246162f5bbc6"
+       },
+       {
+        "file": "scipy.libs/libquadmath-96973f99.so.0.0.0",
+        "sha256": "934c22ded0e7d169c4d4678876c96051adf3d94545da962f60b41659b075da3b"
+       },
+       {
+        "file": "scipy.libs/libscipy_openblas-b75cc656.so",
+        "sha256": "fa75c980087c08189e30c0d8110aab96783e3664425ba5bf32a73d7345fc8d3d"
+       }
+      ]
+     }
+    ],
+    "scipy_build": {
+     "compilers": {
+      "c": {
+       "name": "gcc",
+       "linker": "ld.bfd",
+       "version": "10.2.1",
+       "commands": "cc"
+      },
+      "cython": {
+       "name": "cython",
+       "linker": "cython",
+       "version": "3.1.6",
+       "commands": "cython"
+      },
+      "c++": {
+       "name": "gcc",
+       "linker": "ld.bfd",
+       "version": "10.2.1",
+       "commands": "c++"
+      },
+      "fortran": {
+       "name": "gcc",
+       "linker": "ld.bfd",
+       "version": "10.2.1",
+       "commands": "gfortran"
+      },
+      "pythran": {
+       "version": "0.18.0",
+       "include directory": "../../tmp/build-env-99e64tom/lib/python3.12/site-packages/pythran"
+      }
+     },
+     "machine": {
+      "host": {
+       "cpu": "x86_64",
+       "family": "x86_64",
+       "endian": "little",
+       "system": "linux"
+      },
+      "build": {
+       "cpu": "x86_64",
+       "family": "x86_64",
+       "endian": "little",
+       "system": "linux"
+      },
+      "cross-compiled": false
+     },
+     "build_dependencies": {
+      "blas": {
+       "name": "scipy-openblas",
+       "found": true,
+       "version": "0.3.29.dev",
+       "detection method": "pkgconfig",
+       "include directory": "/opt/_internal/cpython-3.12.11/lib/python3.12/site-packages/scipy_openblas32/include",
+       "lib directory": "/opt/_internal/cpython-3.12.11/lib/python3.12/site-packages/scipy_openblas32/lib",
+       "openblas configuration": "OpenBLAS 0.3.29.dev DYNAMIC_ARCH NO_AFFINITY Haswell MAX_THREADS=64",
+       "pc file directory": "/project"
+      },
+      "lapack": {
+       "name": "scipy-openblas",
+       "found": true,
+       "version": "0.3.29.dev",
+       "detection method": "pkgconfig",
+       "include directory": "/opt/_internal/cpython-3.12.11/lib/python3.12/site-packages/scipy_openblas32/include",
+       "lib directory": "/opt/_internal/cpython-3.12.11/lib/python3.12/site-packages/scipy_openblas32/lib",
+       "openblas configuration": "OpenBLAS 0.3.29.dev DYNAMIC_ARCH NO_AFFINITY Haswell MAX_THREADS=64",
+       "pc file directory": "/project"
+      },
+      "pybind11": {
+       "name": "pybind11",
+       "version": "3.0.1",
+       "detection method": "config-tool",
+       "include directory": "unknown"
+      }
+     }
+    },
+    "numpy_build": {
+     "blas": {
+      "name": "scipy-openblas",
+      "found": true,
+      "version": "0.3.34.237.2",
+      "detection method": "pkgconfig",
+      "include directory": "/opt/_internal/cpython-3.12.16/lib/python3.12/site-packages/scipy_openblas64/include",
+      "lib directory": "/opt/_internal/cpython-3.12.16/lib/python3.12/site-packages/scipy_openblas64/lib",
+      "openblas configuration": "OpenBLAS 0.3.34.237.2  USE64BITINT DYNAMIC_ARCH NO_AFFINITY SkylakeX MAX_THREADS=64",
+      "pc file directory": "/project/.openblas"
+     },
+     "simd": {
+      "baseline": [
+       "X86_V2"
+      ],
+      "found": [
+       "X86_V3"
+      ],
+      "not found": [
+       "X86_V4",
+       "AVX512_ICL",
+       "AVX512_SPR"
+      ]
+     }
+    },
+    "blas": "irrelevant: scipy.special's ufuncs (cephes, AMOS, specfun, xsf) call no BLAS or LAPACK routine; OPENBLAS_NUM_THREADS=1 is set so that importing numpy/scipy starts no BLAS threads",
+    "xsf_vendored": {
+     "commit": "33768a09623689efdf7bcaf0afa167341dda0758",
+     "source": "scipy v1.16.3 submodule subprojects/xsf (GitHub tree API)",
+     "check": "all 111 files of subprojects/xsf/include in the pinned sdist equal the commit's files",
+     "xsf_arm_commit": "31177fd9a458539cf05c04d215341245d0245e53"
+    },
+    "env": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1, python -I",
+    "uv_lock_sha256": "0b579045c10195c7c11de57774aed2edd7ebc53723945f28b5e77503828d897a",
+    "pyproject_sha256": "3204cb6815e8d603ff2abf6b5ddcfccf70b8d8bbd40a38fa50281dbd340cf4e3",
+    "arm_py_sha256": "84e8db50a6cc6b0b63b70063dacd5cafcc54806045249ac356b2b7775be6460c",
+    "campaign": {
+     "commit": "026ba05c3a0daacfeedfa813832f034a98e2f85a",
+     "dirty": false
+    },
+    "harness": "scripts/scipy_arm/arm.py (ufunc over the array; no compiled harness)"
+   },
+   "list": [
+    {
+     "function": "j0",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": true
+    },
+    {
+     "function": "j1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": true
+    },
+    {
+     "function": "y0",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": true
+    },
+    {
+     "function": "y1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": true
+    },
+    {
+     "function": "i0",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": true
+    },
+    {
+     "function": "i0e",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": true
+    },
+    {
+     "function": "i1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": true
+    },
+    {
+     "function": "i1e",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": true
+    },
+    {
+     "function": "k0",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": true
+    },
+    {
+     "function": "k0e",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": true
+    },
+    {
+     "function": "k1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": true
+    },
+    {
+     "function": "k1e",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": true
+    },
+    {
+     "function": "exp1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": true
+    },
+    {
+     "function": "expi",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": true
+    },
+    {
+     "function": "spence",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": true
+    },
+    {
+     "function": "exprel",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": true
+    },
+    {
+     "function": "kn",
+     "type": "f64",
+     "derived": false,
+     "order": true,
+     "arity": 1,
+     "status": true
+    },
+    {
+     "function": "yn",
+     "type": "f64",
+     "derived": false,
+     "order": true,
+     "arity": 1,
+     "status": true
+    },
+    {
+     "function": "expn",
+     "type": "f64",
+     "derived": false,
+     "order": true,
+     "arity": 1,
+     "status": true
+    },
+    {
+     "function": "si",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": true
+    },
+    {
+     "function": "ci",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": true
+    },
+    {
+     "function": "shi",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": true
+    },
+    {
+     "function": "chi",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": true
+    },
+    {
+     "function": "lambertw0",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": true
+    },
+    {
+     "function": "lambertwm1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": true
+    },
+    {
+     "function": "hyp2f1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 4,
+     "status": true
+    },
+    {
+     "function": "hyp1f1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 3,
+     "status": true
+    },
+    {
+     "function": "hyperu",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 3,
+     "status": true
+    }
+   ]
+  },
+  "gsl": {
+   "executable": "cpp/arms/gsl/bin/gsl",
+   "build_info_path": "cpp/arms/gsl/build-info.json",
+   "build_info_sha256": "13b6c38760493af9d63990053e0afec8c654d64151cf9e6c778d6dc7375a2827",
+   "binary_sha256": "e93bb23053a78e4e59c96b775137f3fc8ee9b774f12f17bc9dd656585aa295ee",
+   "build_info": {
+    "arm": "gsl",
+    "library": "GNU Scientific Library",
+    "version": "2.8",
+    "licence": "GPL-3.0-or-later",
+    "language": "C (called from C++)",
+    "compiler": "g++ (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0; gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0",
+    "flags": "g++ -std=c++17 -O2 -DNDEBUG -Icpp/harness/include -c cpp/harness/src/harness.cpp -o cpp/arms/gsl/obj/harness.o && g++ -std=c++17 -O2 -DNDEBUG -Icpp/harness/include -Icpp/arms/gsl/obj -Iextern/deps/gsl-2.8/prefix/include -c cpp/arms/gsl/main.cpp -o cpp/arms/gsl/obj/main.o && g++ cpp/arms/gsl/obj/main.o cpp/arms/gsl/obj/harness.o extern/deps/gsl-2.8/prefix/lib/libgsl.a extern/deps/gsl-2.8/prefix/lib/libgslcblas.a -lm -o cpp/arms/gsl/bin/gsl",
+    "commands": [
+     "g++ -std=c++17 -O2 -DNDEBUG -Icpp/harness/include -c cpp/harness/src/harness.cpp -o cpp/arms/gsl/obj/harness.o",
+     "g++ -std=c++17 -O2 -DNDEBUG -Icpp/harness/include -Icpp/arms/gsl/obj -Iextern/deps/gsl-2.8/prefix/include -c cpp/arms/gsl/main.cpp -o cpp/arms/gsl/obj/main.o",
+     "g++ cpp/arms/gsl/obj/main.o cpp/arms/gsl/obj/harness.o extern/deps/gsl-2.8/prefix/lib/libgsl.a extern/deps/gsl-2.8/prefix/lib/libgslcblas.a -lm -o cpp/arms/gsl/bin/gsl"
+    ],
+    "deps": [
+     {
+      "name": "gsl",
+      "version": "2.8",
+      "source": "https://ftp.gnu.org/gnu/gsl/gsl-2.8.tar.gz",
+      "sha256": "6a99eeed15632c6354895b1dd542ed5a855c0f15d9ad1326c6fe2b2c9e423190",
+      "licence": "GPL-3.0-or-later",
+      "build": "./configure --prefix=extern/deps/gsl-2.8/prefix --disable-shared --enable-static CC=gcc CFLAGS=-O2\\ -DNDEBUG && make -j4 && make install",
+      "libgsl.a_sha256": "5a3e561797f39637bd9e7371bac356950481d5765af7eb8c78323832f914067b"
+     }
+    ],
+    "glibc": "ldd (Ubuntu GLIBC 2.35-0ubuntu3.18) 2.35",
+    "campaign": {
+     "commit": "026ba05c3a0daacfeedfa813832f034a98e2f85a",
+     "dirty": false
+    },
+    "harness": "cpp/harness",
+    "error_handling": "plain gsl_sf_* forms; gsl_set_error_handler records the error (status 1) instead of aborting"
+   },
+   "list": [
+    {
+     "function": "j0",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": true
+    },
+    {
+     "function": "j1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": true
+    },
+    {
+     "function": "y0",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": true
+    },
+    {
+     "function": "y1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": true
+    },
+    {
+     "function": "i0",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": true
+    },
+    {
+     "function": "i1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": true
+    },
+    {
+     "function": "i0e",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": true
+    },
+    {
+     "function": "i1e",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": true
+    },
+    {
+     "function": "k0",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": true
+    },
+    {
+     "function": "k1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": true
+    },
+    {
+     "function": "k0e",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": true
+    },
+    {
+     "function": "k1e",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": true
+    },
+    {
+     "function": "kn",
+     "type": "f64",
+     "derived": false,
+     "order": true,
+     "arity": 1,
+     "status": true
+    },
+    {
+     "function": "yn",
+     "type": "f64",
+     "derived": false,
+     "order": true,
+     "arity": 1,
+     "status": true
+    },
+    {
+     "function": "exp1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": true
+    },
+    {
+     "function": "expi",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": true
+    },
+    {
+     "function": "expn",
+     "type": "f64",
+     "derived": false,
+     "order": true,
+     "arity": 1,
+     "status": true
+    },
+    {
+     "function": "si",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": true
+    },
+    {
+     "function": "ci",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": true
+    },
+    {
+     "function": "shi",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": true
+    },
+    {
+     "function": "chi",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": true
+    },
+    {
+     "function": "spence",
+     "type": "f64",
+     "derived": true,
+     "order": false,
+     "arity": 1,
+     "status": true
+    },
+    {
+     "function": "exprel",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": true
+    },
+    {
+     "function": "lambertw0",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": true
+    },
+    {
+     "function": "lambertwm1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": true
+    },
+    {
+     "function": "hyp2f1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 4,
+     "status": true
+    },
+    {
+     "function": "hyp1f1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 3,
+     "status": true
+    },
+    {
+     "function": "hyperu",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 3,
+     "status": true
+    }
+   ]
+  },
+  "boost": {
+   "executable": "cpp/arms/boost/bin/boost",
+   "build_info_path": "cpp/arms/boost/build-info.json",
+   "build_info_sha256": "904253b3da595f85ab4ba010dda2e045b13b0c12d8cebb875f70fcb833701ffb",
+   "binary_sha256": "dfcbc4ac6cf4f4b017232717e47ce2e90afc34f204bea7ecdc5155fd14f1a13e",
+   "build_info": {
+    "arm": "boost",
+    "library": "Boost.Math (header-only), Boost 1.92.0",
+    "version": "1.92.0",
+    "licence": "BSL-1.0",
+    "language": "C++",
+    "compiler": "g++ (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0",
+    "flags": "g++ -std=c++17 -O2 -DNDEBUG -Icpp/harness/include -c cpp/harness/src/harness.cpp -o cpp/arms/boost/obj/harness.o && g++ -std=c++17 -O2 -DNDEBUG -DBOOST_ARM_VARIANT=1 -Icpp/harness/include -Icpp/arms/boost/obj -isystem extern/deps/boost-1.92.0/src/boost_1_92_0 -c cpp/arms/boost/main.cpp -o cpp/arms/boost/obj/main.o && g++ cpp/arms/boost/obj/main.o cpp/arms/boost/obj/harness.o -o cpp/arms/boost/bin/boost",
+    "commands": [
+     "g++ -std=c++17 -O2 -DNDEBUG -Icpp/harness/include -c cpp/harness/src/harness.cpp -o cpp/arms/boost/obj/harness.o",
+     "g++ -std=c++17 -O2 -DNDEBUG -DBOOST_ARM_VARIANT=1 -Icpp/harness/include -Icpp/arms/boost/obj -isystem extern/deps/boost-1.92.0/src/boost_1_92_0 -c cpp/arms/boost/main.cpp -o cpp/arms/boost/obj/main.o",
+     "g++ cpp/arms/boost/obj/main.o cpp/arms/boost/obj/harness.o -o cpp/arms/boost/bin/boost"
+    ],
+    "deps": [
+     {
+      "name": "boost",
+      "version": "1.92.0",
+      "source": "https://archives.boost.io/release/1.92.0/source/boost_1_92_0.tar.bz2",
+      "sha256": "5c1d40cb8e19adbf740a4ec2da35b3e58f3f5804b1dce44deb53df72193cbc6c",
+      "licence": "BSL-1.0",
+      "used": "headers (boost/math, boost/multiprecision)"
+     }
+    ],
+    "glibc": "ldd (Ubuntu GLIBC 2.35-0ubuntu3.18) 2.35",
+    "campaign": {
+     "commit": "026ba05c3a0daacfeedfa813832f034a98e2f85a",
+     "dirty": false
+    },
+    "harness": "cpp/harness",
+    "policy": "default except domain/pole/overflow/evaluation/rounding_error = errno_on_error",
+    "promote_double": true,
+    "evaluation_type": "double promoted to long double (x87, 64-bit significand)"
+   },
+   "list": [
+    {
+     "function": "j0",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": true
+    },
+    {
+     "function": "j1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": true
+    },
+    {
+     "function": "y0",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": true
+    },
+    {
+     "function": "y1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": true
+    },
+    {
+     "function": "i0",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": true
+    },
+    {
+     "function": "i1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": true
+    },
+    {
+     "function": "k0",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": true
+    },
+    {
+     "function": "k1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": true
+    },
+    {
+     "function": "kn",
+     "type": "f64",
+     "derived": false,
+     "order": true,
+     "arity": 1,
+     "status": true
+    },
+    {
+     "function": "yn",
+     "type": "f64",
+     "derived": false,
+     "order": true,
+     "arity": 1,
+     "status": true
+    },
+    {
+     "function": "exp1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": true
+    },
+    {
+     "function": "expi",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": true
+    },
+    {
+     "function": "expn",
+     "type": "f64",
+     "derived": false,
+     "order": true,
+     "arity": 1,
+     "status": true
+    },
+    {
+     "function": "lambertw0",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": true
+    },
+    {
+     "function": "lambertwm1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": true
+    },
+    {
+     "function": "hyp2f1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 4,
+     "status": true
+    },
+    {
+     "function": "hyp1f1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 3,
+     "status": true
+    }
+   ]
+  },
+  "scirs2-special": {
+   "executable": "src/arms/scirs2-special/bin/scirs2-special",
+   "build_info_path": "src/arms/scirs2-special/build-info.json",
+   "build_info_sha256": "1b3eb9728a21509d8b809797d3025aa3eec912367a640fbc3693c59977c48904",
+   "binary_sha256": "6f625661b6b9a9d2700fc1f804ab1834291cf36991917abcd3128ce99e40f1bd",
+   "build_info": {
+    "arm": "scirs2-special",
+    "library": "scirs2-special (SciRS2)",
+    "version": "0.6.5",
+    "licence": "Apache-2.0",
+    "language": "Rust",
+    "compiler": "rustc 1.100.1 (20ddd0171 2026-11-25) (LLVM 23.1.5, host x86_64-unknown-linux-gnu)",
+    "flags": "cargo build --release --locked; RUSTFLAGS=\"\"; profile.release codegen-units=1, debug=0, lto=\"fat\", opt-level=3, panic=\"abort\"",
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "crates": [
+     {
+      "name": "scirs2-special",
+      "version": "0.6.5",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "checksum": "94350d85540394d20e3eec505052ed052df28c7c0e0d77bebc02d7a9533d2670"
+     },
+     {
+      "name": "scirs2-core",
+      "version": "0.6.5",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "checksum": "f7d5e6d0c09bd4a0307e073f6526d8b7b534e0fd9cd9ee644a73e169e08b45bd"
+     }
+    ],
+    "cargo_lock_sha256": "3218c44ab6f018022f3642de24b2035dcb1ff9b433d20d0beef0051587a04846",
+    "campaign": {
+     "commit": "026ba05c3a0daacfeedfa813832f034a98e2f85a",
+     "dirty": false
+    },
+    "harness": "src/harness",
+    "panic_probe": "bin/scirs2-special-panic-probe: the same source built with profile eval-probe (release, panic=unwind); eval uses it only to list the inputs that panic"
+   },
+   "list": [
+    {
+     "function": "j0",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": false
+    },
+    {
+     "function": "j1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": false
+    },
+    {
+     "function": "y0",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": false
+    },
+    {
+     "function": "y1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": false
+    },
+    {
+     "function": "i0",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": false
+    },
+    {
+     "function": "i1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": false
+    },
+    {
+     "function": "i0e",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": false
+    },
+    {
+     "function": "i1e",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": false
+    },
+    {
+     "function": "k0",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": false
+    },
+    {
+     "function": "k1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": false
+    },
+    {
+     "function": "k0e",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": false
+    },
+    {
+     "function": "k1e",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": false
+    },
+    {
+     "function": "yn",
+     "type": "f64",
+     "derived": false,
+     "order": true,
+     "arity": 1,
+     "status": false
+    },
+    {
+     "function": "exp1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": true
+    },
+    {
+     "function": "expn",
+     "type": "f64",
+     "derived": false,
+     "order": true,
+     "arity": 1,
+     "status": true
+    },
+    {
+     "function": "si",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": true
+    },
+    {
+     "function": "ci",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": true
+    },
+    {
+     "function": "shi",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": true
+    },
+    {
+     "function": "chi",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": true
+    },
+    {
+     "function": "spence",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": true
+    },
+    {
+     "function": "exprel",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": false
+    },
+    {
+     "function": "lambertw0",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 1,
+     "status": true
+    },
+    {
+     "function": "hyp2f1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 4,
+     "status": true
+    },
+    {
+     "function": "hyp1f1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 3,
+     "status": true
+    },
+    {
+     "function": "hyperu",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 3,
+     "status": true
+    }
+   ]
+  },
+  "hypergeometric": {
+   "executable": "src/arms/hypergeometric-v2/bin/hypergeometric",
+   "build_info_path": "src/arms/hypergeometric-v2/build-info.json",
+   "build_info_sha256": "9418e5bfc7d1556bca4a3676473677a1eb3d8c1d58f1520fc061ed7b38721d47",
+   "binary_sha256": "201df6b08008d055a3a1140f0758ab12bfa1939f696b76e7dd8f100263dfaa86",
+   "build_info": {
+    "arm": "hypergeometric",
+    "library": "hypergeometric",
+    "version": "0.1.5",
+    "licence": "MIT OR Apache-2.0",
+    "language": "Rust",
+    "compiler": "rustc 1.100.1 (20ddd0171 2026-11-25) (LLVM 23.1.5, host x86_64-unknown-linux-gnu)",
+    "flags": "cargo build --release --locked; RUSTFLAGS=\"\"; profile.release codegen-units=1, debug=0, lto=\"fat\", opt-level=3, panic=\"abort\"",
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "crates": [
+     {
+      "name": "hypergeometric",
+      "version": "0.1.5",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "checksum": "9b5f769e1d59786e7c819ad71e8231f1549331d2d87d34072a3f8d9dd79beb00"
+     }
+    ],
+    "cargo_lock_sha256": "306bcac4551283b4724d1b63ad94359d9b3394aea591779f3de9949f64b58b02",
+    "campaign": {
+     "commit": "026ba05c3a0daacfeedfa813832f034a98e2f85a",
+     "dirty": false
+    },
+    "harness": "src/harness",
+    "panic_probe": "bin/hypergeometric-panic-probe: the same source built with profile eval-probe (release, panic=unwind); eval uses it only to list the inputs that panic"
+   },
+   "list": [
+    {
+     "function": "hyp2f1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 4,
+     "status": false
+    },
+    {
+     "function": "hyp1f1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 3,
+     "status": false
+    },
+    {
+     "function": "hyperu",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 3,
+     "status": false
+    }
+   ]
+  },
+  "numra-special": {
+   "executable": "src/arms/numra-special/bin/numra-special",
+   "build_info_path": "src/arms/numra-special/build-info.json",
+   "build_info_sha256": "a0491ff46e9a73271d64723ceadc7543b86bcaeb5a83e37f8ef7e43a98489bf9",
+   "binary_sha256": "0d9bb466a01a1afa3a9ba66e89e9ac6c295967f30c7109f2c7829a859808ed74",
+   "build_info": {
+    "arm": "numra-special",
+    "library": "numra-special",
+    "version": "0.1.5",
+    "licence": "Numra Academic and Research License (Non-Commercial)",
+    "language": "Rust",
+    "compiler": "rustc 1.100.1 (20ddd0171 2026-11-25) (LLVM 23.1.5, host x86_64-unknown-linux-gnu)",
+    "flags": "cargo build --release --locked; RUSTFLAGS=\"\"; profile.release codegen-units=1, debug=0, lto=\"fat\", opt-level=3, panic=\"abort\"",
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "crates": [
+     {
+      "name": "numra-special",
+      "version": "0.1.5",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "checksum": "9b3b21c1dd9f54f50b38053e0dbcaf02bd8e1606b87225db1c4ac29c43d73421"
+     },
+     {
+      "name": "numra-core",
+      "version": "0.1.5",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "checksum": "6ea53cc119a1b2f7a3f7d3eecf26cba1244e6f18fc51df7e801c14839b3f5acb"
+     }
+    ],
+    "cargo_lock_sha256": "c378a28c8bf516a4a424be3680c0e8440480728ea627c44a4c17b4b045dfdffd",
+    "campaign": {
+     "commit": "026ba05c3a0daacfeedfa813832f034a98e2f85a",
+     "dirty": false
+    },
+    "harness": "src/harness",
+    "panic_probe": "bin/numra-special-panic-probe: the same source built with profile eval-probe (release, panic=unwind); eval uses it only to list the inputs that panic"
+   },
+   "list": [
+    {
+     "function": "hyp2f1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 4,
+     "status": false
+    },
+    {
+     "function": "hyp1f1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 3,
+     "status": false
+    }
+   ]
+  },
+  "mathru": {
+   "executable": "src/arms/mathru/bin/mathru",
+   "build_info_path": "src/arms/mathru/build-info.json",
+   "build_info_sha256": "a840358da1b96bc6a11ff72b769011e0099af9b94632d4204935634a1207c690",
+   "binary_sha256": "9b7919c2b70c7640643eb0841a661feaa92425ac0e90621990150b1c6a730377",
+   "build_info": {
+    "arm": "mathru",
+    "library": "mathru",
+    "version": "0.16.2",
+    "licence": "Apache-2.0 OR MIT",
+    "language": "Rust",
+    "compiler": "rustc 1.100.1 (20ddd0171 2026-11-25) (LLVM 23.1.5, host x86_64-unknown-linux-gnu)",
+    "flags": "cargo build --release --locked; RUSTFLAGS=\"\"; profile.release codegen-units=1, debug=0, lto=\"fat\", opt-level=3, panic=\"abort\"",
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "crates": [
+     {
+      "name": "mathru",
+      "version": "0.16.2",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "checksum": "ec030dc8fd1b7e687766d33899a5541bcf21630165a06c8a0e55573e7e713387"
+     }
+    ],
+    "cargo_lock_sha256": "5fffbee4d74bfec063e87b94c3556c5e8ff5937fd86b942340403d2c759d734a",
+    "campaign": {
+     "commit": "026ba05c3a0daacfeedfa813832f034a98e2f85a",
+     "dirty": false
+    },
+    "harness": "src/harness",
+    "panic_probe": "bin/mathru-panic-probe: the same source built with profile eval-probe (release, panic=unwind); eval uses it only to list the inputs that panic"
+   },
+   "list": [
+    {
+     "function": "hyp2f1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 4,
+     "status": false
+    }
+   ]
+  },
+  "julia-hypergeometric": {
+   "executable": "scripts/julia/julia-hypergeometric/bin/julia-hypergeometric",
+   "build_info_path": "scripts/julia/julia-hypergeometric/build-info.json",
+   "build_info_sha256": "e1e045786a7ef9602082f880c0c70ad48158250e6c3798ec36000b48b0b38e16",
+   "binary_sha256": "4c44565a4bfbeb2eb06b6415a6e60e0727c2663225b55090388cb0d1cc1b9c97",
+   "build_info": {
+    "arm": "julia-hypergeometric",
+    "library": "HypergeometricFunctions.jl (JuliaMath)",
+    "version": "HypergeometricFunctions.jl 0.3.30",
+    "licence": "MIT",
+    "language": "Julia",
+    "compiler": "Julia 1.12.7 (commit 6d172b025e4), LLVM 18.1.7, JIT for znver3",
+    "flags": "/root/.julia/juliaup/julia-1.12.7+0.x64.linux.gnu/bin/julia --startup-file=no --history-file=no --color=no --threads=1,0 --gcthreads=1 -O2 --check-bounds=auto --compiled-modules=yes --pkgimages=yes --project=scripts/julia/julia-hypergeometric -e 'using ArmHypergeometric; exit(ArmHypergeometric.main(ARGS))'",
+    "julia": {
+     "version": "1.12.7",
+     "commit": "6d172b025e4befc4d274d9fbc9339917a8a86b65",
+     "home": "/root/.julia/juliaup/julia-1.12.7+0.x64.linux.gnu",
+     "binaries_sha256": {
+      "bin/julia": "582718c20c563d824b88a08e2a9d0afcf5015b3053f425697cecc79ec4e9ea36",
+      "lib/libjulia.so.1.12.7": "59edaa8de00fcac7309a3589e387cde9d44d9a741c4cbc0a055be209883e3ded",
+      "lib/julia/libjulia-internal.so.1.12.7": "e36f5186f293ebc66ee8a5ebf0ee29cd6bf5e72ccf091f5a58ab44b59fdf52c5",
+      "lib/julia/libjulia-codegen.so.1.12.7": "eb3f37c97b141619fb08a4fb933c8f7d4fe64b41f0c1804717e04054913feda2",
+      "lib/julia/sys.so": "03041fa63edac21123a7d4ced06364243c5b9653f4ceb6ba618f69876eefa66f"
+     },
+     "versioninfo": "Julia Version 1.12.7\nCommit 6d172b025e4 (2026-08-15 08:05 UTC)\nBuild Info:\n  Official https://julialang.org release\nPlatform Info:\n  OS: Linux (x86_64-linux-gnu)\n  CPU: 16 \u00d7 AMD Ryzen 9 6900HX with Radeon Graphics\n  WORD_SIZE: 64\n  LLVM: libLLVM-18.1.7 (ORCJIT, znver3)\n  GC: Built with stock GC\nThreads: 1 default, 0 interactive, 1 GC (on 16 virtual cores)\nEnvironment:\n  JULIA_DEPOT_PATH = /root/projects/tensor4all-rust/tenferro-sci-benchmark-hyp15/extern/deps/julia-depot:/root/.julia/juliaup/julia-1.12.7+0.x64.linux.gnu/share/julia\n  JULIA_LOAD_PATH = @:@stdlib\n  JULIA_PKG_PRECOMPILE_AUTO = 0\n  JULIA_FLAGS_STR = --startup-file=no --history-file=no --color=no --threads=1,0 --gcthreads=1 -O2 --check-bounds=auto --compiled-modules=yes --pkgimages=yes\n  JULIA_HOME = /root/.julia/juliaup/julia-1.12.7+0.x64.linux.gnu\n",
+     "cpu_name": "znver3",
+     "cpu_target": "native",
+     "opt_level": 2,
+     "check_bounds": 0,
+     "threads": 1,
+     "interactive_threads": 0,
+     "gc_threads": 1,
+     "depot": "extern/deps/julia-depot (gitignored) : /root/.julia/juliaup/julia-1.12.7+0.x64.linux.gnu/share/julia",
+     "load_path": "@:@stdlib",
+     "env": "OPENBLAS_NUM_THREADS=1 JULIA_PKG_OFFLINE=true JULIA_PKG_PRECOMPILE_AUTO=0",
+     "note": "default compilation (protocol \u00a76): the JIT and the package images target the host CPU (znver3), so muladd may become an FMA; the Rust and C/C++ arms are built for generic x86-64"
+    },
+    "deps": [
+     {
+      "name": "Artifacts",
+      "uuid": "56f22d72-fd6d-98f1-02f0-08ddc0907c33",
+      "version": "1.11.0",
+      "tree_hash": null,
+      "is_direct_dep": false,
+      "source": "stdlib (the Julia installation)",
+      "licence_file": null
+     },
+     {
+      "name": "BenchHarness",
+      "uuid": "6013aa77-cf00-4c7d-a6d2-c1383a784f2c",
+      "version": "0.1.0",
+      "tree_hash": null,
+      "is_direct_dep": true,
+      "source": "scripts/julia/julia-harness",
+      "licence_file": null
+     },
+     {
+      "name": "CompilerSupportLibraries_jll",
+      "uuid": "e66e0078-7015-5450-92f7-15fbd957f2ae",
+      "version": "1.3.1+2",
+      "tree_hash": null,
+      "is_direct_dep": false,
+      "source": "stdlib (the Julia installation)",
+      "licence_file": null
+     },
+     {
+      "name": "DocStringExtensions",
+      "uuid": "ffbed154-4ef7-542d-bbb7-c09d3a79fcae",
+      "version": "0.10.2",
+      "tree_hash": "38ef52f18cbdfa783ec6c25acc23fb1e8525ec16",
+      "is_direct_dep": false,
+      "source": "registry General",
+      "licence_file": {
+       "file": "LICENSE.md",
+       "first_line": "The DocStringExtensions.jl package is licensed under the MIT \"Expat\" License:",
+       "sha256": "82cc9268050cd569aeee6f9c1309d965ff70e624197930de568bccf058636539"
+      }
+     },
+     {
+      "name": "Gamma",
+      "uuid": "a0844989-3bd2-4988-8bea-c9407ab0941b",
+      "version": "1.2.1",
+      "tree_hash": "462ab5e6578928370f632705e96af82f6c1c09a1",
+      "is_direct_dep": false,
+      "source": "registry General",
+      "licence_file": {
+       "file": "LICENSE",
+       "first_line": "MIT License",
+       "sha256": "1a8694326fb41657911e44e3454fede6c534f841e33c16571bde43c736e2c161"
+      }
+     },
+     {
+      "name": "HypergeometricFunctions",
+      "uuid": "34004b35-14d8-5ef3-9330-4cdb6864b03a",
+      "version": "0.3.30",
+      "tree_hash": "31bb6c92405c084617facc1d7ed9eb6c402d061e",
+      "is_direct_dep": true,
+      "source": "registry General",
+      "licence_file": {
+       "file": "LICENSE",
+       "first_line": "MIT License",
+       "sha256": "6ca51949f3597bfd1d76d7c0a2585197cdf071bd3d56622e3e90bf52d379ec19"
+      }
+     },
+     {
+      "name": "IrrationalConstants",
+      "uuid": "92d709cd-6900-40b7-9082-c6be49f344b6",
+      "version": "0.2.7",
+      "tree_hash": "d22e8bdb3f03c300a103ff23c0dd5a654c6701de",
+      "is_direct_dep": false,
+      "source": "registry General",
+      "licence_file": {
+       "file": "LICENSE",
+       "first_line": "MIT License",
+       "sha256": "357f48f4d10a999c84941f50bafd0e64fc52f52814f6fcc62c2076212c5bc807"
+      }
+     },
+     {
+      "name": "Libdl",
+      "uuid": "8f399da3-3557-5675-b5ff-fb832c97cbdb",
+      "version": "1.11.0",
+      "tree_hash": null,
+      "is_direct_dep": false,
+      "source": "stdlib (the Julia installation)",
+      "licence_file": null
+     },
+     {
+      "name": "LinearAlgebra",
+      "uuid": "37e2e46d-f89d-539d-b4ee-838fcccc9c8e",
+      "version": "1.12.0",
+      "tree_hash": null,
+      "is_direct_dep": false,
+      "source": "stdlib (the Julia installation)",
+      "licence_file": {
+       "file": "LICENSE.md",
+       "first_line": "MIT License",
+       "sha256": "571e45e1593e1ff8fd2d193fd7289c4cfad65aa58c216a26e90ebf54c4c28b7e"
+      }
+     },
+     {
+      "name": "LogExpFunctions",
+      "uuid": "2ab3a3ac-af41-5b50-aa03-7779005ae688",
+      "version": "1.0.6",
+      "tree_hash": "52847246e86dd3dd88c39716748c57fd2bc43dce",
+      "is_direct_dep": false,
+      "source": "registry General",
+      "licence_file": {
+       "file": "LICENSE.md",
+       "first_line": "The LogExpFunctions.jl package is licensed under the MIT \"Expat\" License:",
+       "sha256": "82abb46c8b9d879f62cbd8da8a1b801f5f524ff8ed5d0186bd284c98acb85ccd"
+      }
+     },
+     {
+      "name": "OpenBLAS_jll",
+      "uuid": "4536629a-c528-5b80-bd46-f80d51c5b363",
+      "version": "0.3.29+0",
+      "tree_hash": null,
+      "is_direct_dep": false,
+      "source": "stdlib (the Julia installation)",
+      "licence_file": null
+     },
+     {
+      "name": "SHA",
+      "uuid": "ea8e919c-243c-51af-8825-aaa63cd721ce",
+      "version": "0.7.0",
+      "tree_hash": null,
+      "is_direct_dep": false,
+      "source": "stdlib (the Julia installation)",
+      "licence_file": {
+       "file": "LICENSE.md",
+       "first_line": "The SHA.jl package is licensed under the MIT \"Expat\" License:",
+       "sha256": "29d4764dc739aa94990bff4d95cae9fab7525c5c80313968a55b7efa41d0b41e"
+      }
+     },
+     {
+      "name": "libblastrampoline_jll",
+      "uuid": "8e850b90-86db-534c-a0d3-1478176c7d93",
+      "version": "5.15.0+0",
+      "tree_hash": null,
+      "is_direct_dep": false,
+      "source": "stdlib (the Julia installation)",
+      "licence_file": null
+     }
+    ],
+    "shared_libraries": [
+     {
+      "path": "/root/.julia/juliaup/julia-1.12.7+0.x64.linux.gnu/bin/../lib/julia/libgfortran.so.5",
+      "realpath_sha256": "9ef2443f986b752e189a3d5b5dc1f987161e0d8bb3a6f0d78ff7a9480230bd36"
+     },
+     {
+      "path": "/root/.julia/juliaup/julia-1.12.7+0.x64.linux.gnu/bin/../lib/julia/libopenlibm.so",
+      "realpath_sha256": "38395d1ab83bf1ef2a42ffd97ea7c00274c3da9a75c5db9f03d6c3003fb17751"
+     },
+     {
+      "path": "/root/.julia/juliaup/julia-1.12.7+0.x64.linux.gnu/bin/../lib/julia/libquadmath.so.0",
+      "realpath_sha256": "56b78da2940e73b707b05e5e1b8d2011fc298589a2f2e96d15b3df74271bb338"
+     }
+    ],
+    "sources_sha256": {
+     "scripts/julia/julia-hypergeometric/Project.toml": "534e533de46e751bc973e031394bcdf4a145394b3dd4813e672147c55eab39ab",
+     "scripts/julia/julia-hypergeometric/Manifest.toml": "bc6615131471d745d18fdd55f2701e1a2785de62cd552ad887c3251089e65438",
+     "scripts/julia/julia-hypergeometric/src/ArmHypergeometric.jl": "e6e1aa0d19c4e38c57e3b9db378e825d5f8a5b8fb1bce63c4702e0731147e196",
+     "scripts/julia/julia-harness/Project.toml": "b31b1a7cfbdb20bc083d6132ccebe7002b616b83cb13ac18b252bb16004b0bce",
+     "scripts/julia/julia-harness/src/BenchHarness.jl": "5641a98c8ff81fcf34c129ea0bb62e220ddd13d93cfe67b07a0772fd79981d89"
+    },
+    "campaign": {
+     "commit": "026ba05c3a0daacfeedfa813832f034a98e2f85a",
+     "dirty": false
+    },
+    "harness": "scripts/julia/julia-harness",
+    "extra": {}
+   },
+   "list": [
+    {
+     "function": "hyp2f1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 4,
+     "status": true
+    },
+    {
+     "function": "hyp1f1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 3,
+     "status": true
+    },
+    {
+     "function": "hyperu",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 3,
+     "status": true
+    }
+   ]
+  },
+  "slatec": {
+   "executable": "cpp/arms/slatec/bin/slatec",
+   "build_info_path": "cpp/arms/slatec/build-info.json",
+   "build_info_sha256": "5be3c160c6adbcad240f843515e16104624415fe765fd60dd451b8b8b72434dd",
+   "binary_sha256": "6414cd5a2e04b0741f3309197286d8fa581b9860376ca1cc1cc5528bb3088d40",
+   "build_info": {
+    "arm": "slatec",
+    "library": "SLATEC FNLIB DCHU",
+    "version": "SLATEC 4.1 DCHU dependency bundle",
+    "licence": "public domain (SLATEC)",
+    "language": "Fortran 77, called from C++",
+    "compiler": "g++ (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0; GNU Fortran (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0",
+    "flags": "g++ -std=c++17 -O2 -DNDEBUG -Icpp/harness/include -c cpp/harness/src/harness.cpp -o cpp/arms/slatec/obj/harness.o && gfortran -O2 -std=legacy -ffixed-line-length-none -c cpp/arms/slatec/obj/dchu-dependencies.f -o cpp/arms/slatec/obj/dchu-dependencies.o && gfortran -O2 -std=legacy -c cpp/arms/slatec/d1mach.f -o cpp/arms/slatec/obj/d1mach.o && gfortran -O2 -std=legacy -c cpp/arms/slatec/xermsg.f -o cpp/arms/slatec/obj/xermsg.o && g++ -std=c++17 -O2 -DNDEBUG -Icpp/harness/include -Icpp/arms/slatec/obj -c cpp/arms/slatec/main.cpp -o cpp/arms/slatec/obj/main.o && g++ cpp/arms/slatec/obj/main.o cpp/arms/slatec/obj/harness.o cpp/arms/slatec/obj/dchu-dependencies.o cpp/arms/slatec/obj/d1mach.o cpp/arms/slatec/obj/xermsg.o -lgfortran -o cpp/arms/slatec/bin/slatec",
+    "commands": [
+     "g++ -std=c++17 -O2 -DNDEBUG -Icpp/harness/include -c cpp/harness/src/harness.cpp -o cpp/arms/slatec/obj/harness.o",
+     "gfortran -O2 -std=legacy -ffixed-line-length-none -c cpp/arms/slatec/obj/dchu-dependencies.f -o cpp/arms/slatec/obj/dchu-dependencies.o",
+     "gfortran -O2 -std=legacy -c cpp/arms/slatec/d1mach.f -o cpp/arms/slatec/obj/d1mach.o",
+     "gfortran -O2 -std=legacy -c cpp/arms/slatec/xermsg.f -o cpp/arms/slatec/obj/xermsg.o",
+     "g++ -std=c++17 -O2 -DNDEBUG -Icpp/harness/include -Icpp/arms/slatec/obj -c cpp/arms/slatec/main.cpp -o cpp/arms/slatec/obj/main.o",
+     "g++ cpp/arms/slatec/obj/main.o cpp/arms/slatec/obj/harness.o cpp/arms/slatec/obj/dchu-dependencies.o cpp/arms/slatec/obj/d1mach.o cpp/arms/slatec/obj/xermsg.o -lgfortran -o cpp/arms/slatec/bin/slatec"
+    ],
+    "deps": [
+     {
+      "name": "slatec-dchu",
+      "version": "SLATEC FNLIB DCHU plus Netlib dependencies",
+      "source": "https://netlib.org/cgi-bin/netlibfiles.pl?filename=%2Fslatec%2Ffnlib%2Fdchu.f (POST format=txt)",
+      "sha256": "b08d570284512369a5b54c0e8f54246c43514c89a2d8f736458bda26dfd69fc0",
+      "licence": "public domain",
+      "local_support": [
+       "D1MACH IEEE constants",
+       "XERMSG status recorder",
+       "XGETF/XSETF/XERCLR state support"
+      ]
+     }
+    ],
+    "glibc": "ldd (Ubuntu GLIBC 2.35-0ubuntu3.18) 2.35",
+    "campaign": {
+     "commit": "026ba05c3a0daacfeedfa813832f034a98e2f85a",
+     "dirty": false
+    },
+    "harness": "cpp/harness",
+    "error_handling": "Netlib XERMSG replaced by a status-recording stub with XGETF/XSETF/XERCLR state support; D1MACH uses IEEE binary64 intrinsics"
+   },
+   "list": [
+    {
+     "function": "hyperu",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 3,
+     "status": true
+    }
+   ]
+  },
+  "toms707": {
+   "executable": "cpp/arms/toms707/bin/toms707",
+   "build_info_path": "cpp/arms/toms707/build-info.json",
+   "build_info_sha256": "bc01cc3ca36f09e1e273511686aaabf7e8aa4f6562dcda17f0a0ebbc60dab50d",
+   "binary_sha256": "469f1a20e62c17473b789dc6b436633ffdd5a2e629a45462f569ac79db73956b",
+   "build_info": {
+    "arm": "toms707",
+    "library": "ACM TOMS Algorithm 707 CONHYP",
+    "version": "TOMS 18(3), 1992, Algorithm 707",
+    "licence": "ACM Algorithms Policy (non-commercial use with retained notices and citation)",
+    "language": "Fortran 77, called from C++",
+    "compiler": "g++ (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0; GNU Fortran (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0",
+    "flags": "g++ -std=c++17 -O2 -DNDEBUG -Icpp/harness/include -c cpp/harness/src/harness.cpp -o cpp/arms/toms707/obj/harness.o && gfortran -O2 -fdefault-real-8 -fdefault-double-8 -std=legacy -ffixed-line-length-none -c cpp/arms/toms707/obj/707-conhyp.f -o cpp/arms/toms707/obj/707-conhyp.o && gfortran -O2 -std=legacy -c cpp/arms/toms707/conhyp_real.f -o cpp/arms/toms707/obj/conhyp_real.o && g++ -std=c++17 -O2 -DNDEBUG -Icpp/harness/include -Icpp/arms/toms707/obj -c cpp/arms/toms707/main.cpp -o cpp/arms/toms707/obj/main.o && g++ cpp/arms/toms707/obj/main.o cpp/arms/toms707/obj/harness.o cpp/arms/toms707/obj/707-conhyp.o cpp/arms/toms707/obj/conhyp_real.o -lgfortran -o cpp/arms/toms707/bin/toms707",
+    "commands": [
+     "g++ -std=c++17 -O2 -DNDEBUG -Icpp/harness/include -c cpp/harness/src/harness.cpp -o cpp/arms/toms707/obj/harness.o",
+     "gfortran -O2 -fdefault-real-8 -fdefault-double-8 -std=legacy -ffixed-line-length-none -c cpp/arms/toms707/obj/707-conhyp.f -o cpp/arms/toms707/obj/707-conhyp.o",
+     "gfortran -O2 -std=legacy -c cpp/arms/toms707/conhyp_real.f -o cpp/arms/toms707/obj/conhyp_real.o",
+     "g++ -std=c++17 -O2 -DNDEBUG -Icpp/harness/include -Icpp/arms/toms707/obj -c cpp/arms/toms707/main.cpp -o cpp/arms/toms707/obj/main.o",
+     "g++ cpp/arms/toms707/obj/main.o cpp/arms/toms707/obj/harness.o cpp/arms/toms707/obj/707-conhyp.o cpp/arms/toms707/obj/conhyp_real.o -lgfortran -o cpp/arms/toms707/bin/toms707"
+    ],
+    "deps": [
+     {
+      "name": "toms707",
+      "version": "ACM TOMS Algorithm 707 / Netlib 707.gz",
+      "source": "https://netlib.org/toms/707.gz",
+      "sha256": "246a64c3aae233bb87c784ce596156e848bd310823620829b8e69e53e4d99d39",
+      "licence": "ACM Software Copyright and License Agreement",
+      "extracted_sha256": "2a240b1c715d85b5f163438465668860444f5661227d207789c551a002445e8a",
+      "excluded": "sample program only"
+     }
+    ],
+    "glibc": "ldd (Ubuntu GLIBC 2.35-0ubuntu3.18) 2.35",
+    "campaign": {
+     "commit": "026ba05c3a0daacfeedfa813832f034a98e2f85a",
+     "dirty": false
+    },
+    "harness": "cpp/harness",
+    "entry_point": "CONHYP via T4A_CONHYP_REAL; LNCHF=0, IP=10",
+    "distribution": "source fetched at build time; original copyright and algorithm citation retained"
+   },
+   "list": [
+    {
+     "function": "hyp1f1",
+     "type": "f64",
+     "derived": false,
+     "order": false,
+     "arity": 3,
+     "status": false
+    }
+   ]
+  }
+ },
+ "sets": [
+  "R",
+  "B"
+ ],
+ "jobs": 6,
+ "point_timeout_seconds": 10.0,
+ "wall_s": 908.9298878060072,
+ "host": {
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+  "cpu": "AMD Ryzen 9 6900HX with Radeon Graphics",
+  "nproc": 16
+ },
+ "files": [
+  {
+   "arm": "specials",
+   "set": "R",
+   "function": "hyp2f1",
+   "region": "abs-x-lt-0.5",
+   "type": "f64",
+   "arity": 4,
+   "count": 4096,
+   "sha256": "93c26cec482032179d242ad10a62bebca912c6ced92d9e09fed5d3dd3a85eaad",
+   "path": "R/hyp2f1.abs-x-lt-0.5.f64.bin",
+   "exit": 0,
+   "wall_s": 0.03199968600529246,
+   "output_sha256": "eaa6b6e78633df45a22e825989ec7cb2fba02f81bfd78419ba4fa91db82c2aed"
+  },
+  {
+   "arm": "specials",
+   "set": "R",
+   "function": "hyp2f1",
+   "region": "abs-x-lt-0.5",
+   "type": "df64",
+   "arity": 4,
+   "count": 4096,
+   "sha256": "dd0c0e2515e127926bdd632d4a7f1637dbbcdf5636fd82cd68dfef69207c2d81",
+   "path": "R/hyp2f1.abs-x-lt-0.5.df64.bin",
+   "exit": 0,
+   "wall_s": 0.28839753101055976,
+   "output_sha256": "c803e1e9ff298db74542c36dbea36b48a44b4de2e9c6a0221ea797963738f760"
+  },
+  {
+   "arm": "specials",
+   "set": "R",
+   "function": "hyp2f1",
+   "region": "0.5-x-0.9",
+   "type": "f64",
+   "arity": 4,
+   "count": 4096,
+   "sha256": "aaa6c0b9bf003254052060f90d8ec4da409e7219682ea9b4d1d3d1a85759bfa3",
+   "path": "R/hyp2f1.0.5-x-0.9.f64.bin",
+   "exit": 0,
+   "wall_s": 0.059167466999497265,
+   "output_sha256": "c9b3a1f6b11f54eb7e361675c776d75bb8af0ab8f613ba73670e3553d88d2597"
+  },
+  {
+   "arm": "specials",
+   "set": "R",
+   "function": "hyp2f1",
+   "region": "0.5-x-0.9",
+   "type": "df64",
+   "arity": 4,
+   "count": 4096,
+   "sha256": "664c1e3db3b0190d3b74cfece96608f4f4e3046b4825262e087d9f5f4c271081",
+   "path": "R/hyp2f1.0.5-x-0.9.df64.bin",
+   "exit": 0,
+   "wall_s": 0.6032718599890359,
+   "output_sha256": "e61f1a079eb9256395aacbb7afcaedf662ae5b1975252694745857537e13074f"
+  },
+  {
+   "arm": "specials",
+   "set": "R",
+   "function": "hyp2f1",
+   "region": "0.9-x-lt-1",
+   "type": "f64",
+   "arity": 4,
+   "count": 4096,
+   "sha256": "f6521aca3d8be2f5e26b003ce7caa639da6431a511a9e4b2934106dc56dbd6f3",
+   "path": "R/hyp2f1.0.9-x-lt-1.f64.bin",
+   "exit": 0,
+   "wall_s": 0.029003788004047237,
+   "output_sha256": "3ba6ff038c00d452982ea4a999846e6463e4a6b034fda28f64330b37f2399267"
+  },
+  {
+   "arm": "specials",
+   "set": "R",
+   "function": "hyp2f1",
+   "region": "0.9-x-lt-1",
+   "type": "df64",
+   "arity": 4,
+   "count": 4096,
+   "sha256": "61f4130789075976ac987448ce129e6ac20426e882b388229a49e65d8078b32f",
+   "path": "R/hyp2f1.0.9-x-lt-1.df64.bin",
+   "exit": 0,
+   "wall_s": 0.15036549500655383,
+   "output_sha256": "06687e7d4b04a34156af4fcf1d99e87676c103466809fc3b3d12a656e9e8528e"
+  },
+  {
+   "arm": "specials",
+   "set": "R",
+   "function": "hyp2f1",
+   "region": "minus-1-x-minus-0.5",
+   "type": "f64",
+   "arity": 4,
+   "count": 4096,
+   "sha256": "81f5c25fd8432456634768142bb5c3c2ebd30e9dec9a786afcffb3a6b8d7e778",
+   "path": "R/hyp2f1.minus-1-x-minus-0.5.f64.bin",
+   "exit": 0,
+   "wall_s": 0.05799459198897239,
+   "output_sha256": "9ef27900cf6b3639afe2c2095ce3e26c8ec311557919df50b22df22ec0e9aff7"
+  },
+  {
+   "arm": "specials",
+   "set": "R",
+   "function": "hyp2f1",
+   "region": "minus-1-x-minus-0.5",
+   "type": "df64",
+   "arity": 4,
+   "count": 4096,
+   "sha256": "a63be2accfd7db68f389ee63999084732c3ef13c445ea3b620d2c1c176e96277",
+   "path": "R/hyp2f1.minus-1-x-minus-0.5.df64.bin",
+   "exit": 0,
+   "wall_s": 0.5598076840105932,
+   "output_sha256": "643660e229a386dd221365fa5f693ba9b68bfd82000592ac4367df581aff5952"
+  },
+  {
+   "arm": "specials",
+   "set": "R",
+   "function": "hyp2f1",
+   "region": "x-lt-minus-1",
+   "type": "f64",
+   "arity": 4,
+   "count": 4096,
+   "sha256": "8bd2f6c0f5c71dadd0ff6ee4ccb78040d2422f686789d27db5c61ba14479970d",
+   "path": "R/hyp2f1.x-lt-minus-1.f64.bin",
+   "exit": 0,
+   "wall_s": 0.07380664799711667,
+   "output_sha256": "f4a63c96b6ccd64983549150d2cf96e9a984f948f236252ef5ae5c10b016dc80"
+  },
+  {
+   "arm": "specials",
+   "set": "R",
+   "function": "hyp2f1",
+   "region": "x-lt-minus-1",
+   "type": "df64",
+   "arity": 4,
+   "count": 4096,
+   "sha256": "b9e7ae33adb1f33624a7e10c161983eb41f22ff7d43e5e9cfa78bb58dfdb4ca9",
+   "path": "R/hyp2f1.x-lt-minus-1.df64.bin",
+   "exit": 0,
+   "wall_s": 0.735404210005072,
+   "output_sha256": "2d3ab39f3b06811b4f7c41a7515b413cde00a7cb65f7ce1ef4bc04bd9f62f57f"
+  },
+  {
+   "arm": "specials",
+   "set": "B",
+   "function": "hyp2f1",
+   "region": "B",
+   "type": "f64",
+   "arity": 4,
+   "count": 384,
+   "sha256": "0bd5b4d1cd7d8820a8bb74d36f62fc0d9e98f09d146acbc8b3614c3982ec3f24",
+   "tags_path": "B/hyp2f1.B.f64.tags.json",
+   "tags_sha256": "c8628145ffb56dcb37aa59a7cec847de9d2c5db029a96cc36ba51dd681d3fcf8",
+   "path": "B/hyp2f1.B.f64.bin",
+   "exit": 0,
+   "wall_s": 0.02443566198053304,
+   "output_sha256": "ca02192d989d6653b066436f70da03856f68dc41bfb8ed728cd1f89228866a08",
+   "point_failures": [],
+   "status_errors": 0
+  },
+  {
+   "arm": "specials",
+   "set": "B",
+   "function": "hyp2f1",
+   "region": "B",
+   "type": "df64",
+   "arity": 4,
+   "count": 452,
+   "sha256": "dcfb3dc953d7b3cee4152bb45950b1f7aef88bc43b8cee3378224e5f5da17835",
+   "tags_path": "B/hyp2f1.B.df64.tags.json",
+   "tags_sha256": "b017c8f8dc2e3960ef5b22c8364fa99dfa323c69708b90e07aef83acd3df49af",
+   "path": "B/hyp2f1.B.df64.bin",
+   "exit": 0,
+   "wall_s": 0.05229357205098495,
+   "output_sha256": "8dc1420625b48b72af067ca881546af36e1c0eea0b7f3441f0bef23237a96548",
+   "point_failures": [],
+   "status_errors": 0
+  },
+  {
+   "arm": "specials",
+   "set": "R",
+   "function": "hyp1f1",
+   "region": "x-minus-large",
+   "type": "f64",
+   "arity": 3,
+   "count": 4096,
+   "sha256": "9368031a706bb3dd7a01b9737632a84eb688a910761624140af62c932f20afa0",
+   "path": "R/hyp1f1.x-minus-large.f64.bin",
+   "exit": 0,
+   "wall_s": 0.01629434700589627,
+   "output_sha256": "30b3892c67989247aca1b45a4fab7c3eb25d737327b1c75117d5851ee8cfdc67"
+  },
+  {
+   "arm": "specials",
+   "set": "R",
+   "function": "hyp1f1",
+   "region": "x-minus-large",
+   "type": "df64",
+   "arity": 3,
+   "count": 4096,
+   "sha256": "4a7d45ee99642407fd56a3e04c640f8015928d4a98c818bc983c64b3eab5b12c",
+   "path": "R/hyp1f1.x-minus-large.df64.bin",
+   "exit": 0,
+   "wall_s": 0.1018333850079216,
+   "output_sha256": "dcb1f7886fc089c10904dca28744edbc427f591d7dedc7a4eb5394c766929a70"
+  },
+  {
+   "arm": "specials",
+   "set": "R",
+   "function": "hyp1f1",
+   "region": "x-minus-mid",
+   "type": "f64",
+   "arity": 3,
+   "count": 4096,
+   "sha256": "f7dab815488b0d8cf7365cc89d37bd9584d72fc79b7bb3dc9e50f0356b2b0a32",
+   "path": "R/hyp1f1.x-minus-mid.f64.bin",
+   "exit": 0,
+   "wall_s": 0.006628249000641517,
+   "output_sha256": "837f3b2930fa6cb0dee57de8e81cbe9ed9e77751df112999fb7827c9c35569e4"
+  },
+  {
+   "arm": "specials",
+   "set": "R",
+   "function": "hyp1f1",
+   "region": "x-minus-mid",
+   "type": "df64",
+   "arity": 3,
+   "count": 4096,
+   "sha256": "8e27a85ae10abe2db53b6de1decf2b6a2fe7b919b8b811aa1b999fdaf8ed2c1a",
+   "path": "R/hyp1f1.x-minus-mid.df64.bin",
+   "exit": 0,
+   "wall_s": 0.04432707099476829,
+   "output_sha256": "5b7763b15cc6951594c50dc84cfe96603581b8837eec4afcae4c84995ea47205"
+  },
+  {
+   "arm": "specials",
+   "set": "R",
+   "function": "hyp1f1",
+   "region": "x-near-zero",
+   "type": "f64",
+   "arity": 3,
+   "count": 4096,
+   "sha256": "109d23a2c3b77bd8590718d4de04c4deef1cac264bea6c167b7b19ded72f26fd",
+   "path": "R/hyp1f1.x-near-zero.f64.bin",
+   "exit": 0,
+   "wall_s": 0.006427291998988949,
+   "output_sha256": "bdbd1832a8b288f682e4a0a9993a710a77e3f1446fa969a00af5356a3e856ab2"
+  },
+  {
+   "arm": "specials",
+   "set": "R",
+   "function": "hyp1f1",
+   "region": "x-near-zero",
+   "type": "df64",
+   "arity": 3,
+   "count": 4096,
+   "sha256": "fbaf438855ae4945890d58c578262dc86118f9125be7c33f664112588dd001e2",
+   "path": "R/hyp1f1.x-near-zero.df64.bin",
+   "exit": 0,
+   "wall_s": 0.03287886700127274,
+   "output_sha256": "d12f906f923b87b59604c17d8c991005a1d63a51c4648be77eac40c0272bce26"
+  },
+  {
+   "arm": "specials",
+   "set": "R",
+   "function": "hyp1f1",
+   "region": "x-plus-mid",
+   "type": "f64",
+   "arity": 3,
+   "count": 4096,
+   "sha256": "91e088a0051bb11f93391fe8d5936680daa84285f99a438d2927e585320ff23a",
+   "path": "R/hyp1f1.x-plus-mid.f64.bin",
+   "exit": 0,
+   "wall_s": 0.007645251011126675,
+   "output_sha256": "989c1241110259a6a4d5181d576b2158f5ab44c980935149870a681542cf60be"
+  },
+  {
+   "arm": "specials",
+   "set": "R",
+   "function": "hyp1f1",
+   "region": "x-plus-mid",
+   "type": "df64",
+   "arity": 3,
+   "count": 4096,
+   "sha256": "e4f0fa7052352148f67996bba57aac890f680521da3b8623c08722e565aa6c9f",
+   "path": "R/hyp1f1.x-plus-mid.df64.bin",
+   "exit": 0,
+   "wall_s": 0.044624032991123386,
+   "output_sha256": "11ba2f49e264639fa7f8d26e43f9742fb0d1d51e31484fc69dfb97c4feae02ee"
+  },
+  {
+   "arm": "specials",
+   "set": "R",
+   "function": "hyp1f1",
+   "region": "x-plus-large",
+   "type": "f64",
+   "arity": 3,
+   "count": 4096,
+   "sha256": "7bd61d6e4c26b82ab8769a53f9b9460af53fed39bda499f40ed3b35d771770a7",
+   "path": "R/hyp1f1.x-plus-large.f64.bin",
+   "exit": 0,
+   "wall_s": 0.011596791999181733,
+   "output_sha256": "8cf85f107e76396a9496ec669ea6e7dd5f271820b17bd0d8a3829cdc6d2826bf"
+  },
+  {
+   "arm": "specials",
+   "set": "R",
+   "function": "hyp1f1",
+   "region": "x-plus-large",
+   "type": "df64",
+   "arity": 3,
+   "count": 4096,
+   "sha256": "31b699da29e4ea36c322b79d9bb880f2a541fed5d68c3ca5005db61b42fcbe74",
+   "path": "R/hyp1f1.x-plus-large.df64.bin",
+   "exit": 0,
+   "wall_s": 0.11468961399805266,
+   "output_sha256": "64e59ab400c63a16f73d640ee436f76d4c8c5092d5ccf53eb098846bb1d3de8a"
+  },
+  {
+   "arm": "specials",
+   "set": "B",
+   "function": "hyp1f1",
+   "region": "B",
+   "type": "f64",
+   "arity": 3,
+   "count": 269,
+   "sha256": "5a411c2529136853815eeca905158af3bebc99cd9caed568e45b46f637db1576",
+   "tags_path": "B/hyp1f1.B.f64.tags.json",
+   "tags_sha256": "a6f9a9760ae861036b296687efa82edab6e6bf1e67db2fe093a1948823674c60",
+   "path": "B/hyp1f1.B.f64.bin",
+   "exit": 0,
+   "wall_s": 0.017611436007427983,
+   "output_sha256": "9b10cf26efe8bceaf77d72bd75bce133933ab5f8282270886f23b62fa9326456",
+   "point_failures": [],
+   "status_errors": 0
+  },
+  {
+   "arm": "specials",
+   "set": "B",
+   "function": "hyp1f1",
+   "region": "B",
+   "type": "df64",
+   "arity": 3,
+   "count": 307,
+   "sha256": "019948a4e2b1fc937fa6fb8f13c2c0551129ee282aa04bf19821f660e33b0e6e",
+   "tags_path": "B/hyp1f1.B.df64.tags.json",
+   "tags_sha256": "3b12502c485af4bccd874b2d987a3a3e5d66eec9428773833497d393d7cc7000",
+   "path": "B/hyp1f1.B.df64.bin",
+   "exit": 0,
+   "wall_s": 0.020778113961569034,
+   "output_sha256": "0cec16b6169d58f4d1f6cd96d5896e5612f61996453b2f8fd102f9cb431a4fe8",
+   "point_failures": [],
+   "status_errors": 0
+  },
+  {
+   "arm": "specials",
+   "set": "R",
+   "function": "hyperu",
+   "region": "x-1e-6-1e-3",
+   "type": "f64",
+   "arity": 3,
+   "count": 4096,
+   "sha256": "1bc9792f0628bd8f12ecdf6817f87ef7c8ec3f584fcd2ae8b944cfe34bf47367",
+   "path": "R/hyperu.x-1e-6-1e-3.f64.bin",
+   "exit": 0,
+   "wall_s": 0.00880684598814696,
+   "output_sha256": "4bcf3843b2de6de0bfa5cd10e5245530ec40f08a889f43a3fedb80793c626c25"
+  },
+  {
+   "arm": "specials",
+   "set": "R",
+   "function": "hyperu",
+   "region": "x-1e-6-1e-3",
+   "type": "df64",
+   "arity": 3,
+   "count": 4096,
+   "sha256": "5914729bfc22f07537deab8fbcdeb1681249b4b127631b1c5a118a51a468d333",
+   "path": "R/hyperu.x-1e-6-1e-3.df64.bin",
+   "exit": 0,
+   "wall_s": 0.05205312400357798,
+   "output_sha256": "4a8ef16400684283ecb8ad36404aee678ab26171eb1112ff76221aaddd4150c9"
+  },
+  {
+   "arm": "specials",
+   "set": "R",
+   "function": "hyperu",
+   "region": "x-1e-3-1e-1",
+   "type": "f64",
+   "arity": 3,
+   "count": 4096,
+   "sha256": "bdcbf52a7efc08029dd37d91a1974160a3c06b9ea969061eee9744ed5ab8b738",
+   "path": "R/hyperu.x-1e-3-1e-1.f64.bin",
+   "exit": 0,
+   "wall_s": 0.0425594709959114,
+   "output_sha256": "d9eac6771681f75bdface2c20f2a4270879c33efb0b96ebd9c94fe6c06a83a1c"
+  },
+  {
+   "arm": "specials",
+   "set": "R",
+   "function": "hyperu",
+   "region": "x-1e-3-1e-1",
+   "type": "df64",
+   "arity": 3,
+   "count": 4096,
+   "sha256": "8f2b5c70131c635485751efd079b5e3a8f3d1e8d7dcfe3fa41db2e620a9e5ed2",
+   "path": "R/hyperu.x-1e-3-1e-1.df64.bin",
+   "exit": 0,
+   "wall_s": 0.20590671998797916,
+   "output_sha256": "b71f9381b156d014d376d0fb3b118dcf7994d115dc7c78cf7085d697678e918f"
+  },
+  {
+   "arm": "specials",
+   "set": "R",
+   "function": "hyperu",
+   "region": "x-1e-1-10",
+   "type": "f64",
+   "arity": 3,
+   "count": 4096,
+   "sha256": "c03376111fa355f7e3c9d2908b650395fc4dd6eec5c4bd6d7105e457c5b8a540",
+   "path": "R/hyperu.x-1e-1-10.f64.bin",
+   "exit": 0,
+   "wall_s": 0.027807121005025692,
+   "output_sha256": "ace1c7e080a06143420ea49e4a888ea3a15cfb6c601c07742dd1e9f9c47acf1c"
+  },
+  {
+   "arm": "specials",
+   "set": "R",
+   "function": "hyperu",
+   "region": "x-1e-1-10",
+   "type": "df64",
+   "arity": 3,
+   "count": 4096,
+   "sha256": "ee88e716886e0ea4c85434b14059445eb35525e23cffcd207d27cdc60827fdb1",
+   "path": "R/hyperu.x-1e-1-10.df64.bin",
+   "exit": 0,
+   "wall_s": 0.5102491150028072,
+   "output_sha256": "ecbde2d790a7d8449805e6306749ff0cd2ce48b99a08bc674d7ab8cb4926ef32"
+  },
+  {
+   "arm": "specials",
+   "set": "R",
+   "function": "hyperu",
+   "region": "x-10-40",
+   "type": "f64",
+   "arity": 3,
+   "count": 4096,
+   "sha256": "a93047fedfbfc62faea840f7cfe504013955357351ef1e945fbe8771dda96765",
+   "path": "R/hyperu.x-10-40.f64.bin",
+   "exit": 0,
+   "wall_s": 0.023283042988623492,
+   "output_sha256": "3f36cc3b0ecd00e0c4a12c1cdc2cd314f18e3fdfd8dd88b867e23708294a43ca"
+  },
+  {
+   "arm": "specials",
+   "set": "R",
+   "function": "hyperu",
+   "region": "x-10-40",
+   "type": "df64",
+   "arity": 3,
+   "count": 4096,
+   "sha256": "74f8cc6a67872750c114137877c4fe9d7d79a62751e9288ed92c9939b6aa8bcd",
+   "path": "R/hyperu.x-10-40.df64.bin",
+   "exit": 0,
+   "wall_s": 0.264986141002737,
+   "output_sha256": "015e4c1581c88a88919f85573f6d30a15143b49eace7397397c00e148b16e713"
+  },
+  {
+   "arm": "specials",
+   "set": "R",
+   "function": "hyperu",
+   "region": "x-40-1e3",
+   "type": "f64",
+   "arity": 3,
+   "count": 4096,
+   "sha256": "f849c0d35a70eae97cb1afddc036969da2203526b55b4dff69312f239492d062",
+   "path": "R/hyperu.x-40-1e3.f64.bin",
+   "exit": 0,
+   "wall_s": 0.024747189003392123,
+   "output_sha256": "0c27dca0307a3bcf1da9e8a48fcf1f2b4981b447b315450b15e5d3825a124318"
+  },
+  {
+   "arm": "specials",
+   "set": "R",
+   "function": "hyperu",
+   "region": "x-40-1e3",
+   "type": "df64",
+   "arity": 3,
+   "count": 4096,
+   "sha256": "a466f1ddbbca76609f4a78bb412357b1f6d334a0bf1d7f38a54e6903fec6679b",
+   "path": "R/hyperu.x-40-1e3.df64.bin",
+   "exit": 0,
+   "wall_s": 0.27935968300153036,
+   "output_sha256": "b4aa2327ddce73c3ca0a7624d07426ebff0bb4f995fae786b26674952204e2ca"
+  },
+  {
+   "arm": "specials",
+   "set": "B",
+   "function": "hyperu",
+   "region": "B",
+   "type": "f64",
+   "arity": 3,
+   "count": 442,
+   "sha256": "f8348dddd669f80a10e95fe4f62d527fc8e95eace9d65679cec89fcab46eb771",
+   "tags_path": "B/hyperu.B.f64.tags.json",
+   "tags_sha256": "08bf165d4d09d2d0007c40cbf96cee371bbd9a312ad615968e0792a9dfb2d232",
+   "path": "B/hyperu.B.f64.bin",
+   "exit": 0,
+   "wall_s": 0.040838609987986274,
+   "output_sha256": "4276883832baddf959f0e9ea518a9b74bd4a24d8bfa9275de6577b6c2a3e80a2",
+   "point_failures": [],
+   "status_errors": 0
+  },
+  {
+   "arm": "specials",
+   "set": "B",
+   "function": "hyperu",
+   "region": "B",
+   "type": "df64",
+   "arity": 3,
+   "count": 622,
+   "sha256": "4bd7632d2fae8ba86b4edc033c039c7acc165f1cd40b1890ec42c2167c681c36",
+   "tags_path": "B/hyperu.B.df64.tags.json",
+   "tags_sha256": "41eafb8a38396345680e8372f7975a7b511ed8ae9f79d7f90cdfde1232f8ec99",
+   "path": "B/hyperu.B.df64.bin",
+   "exit": 0,
+   "wall_s": 0.11085348398773931,
+   "output_sha256": "23b1c2318fa7854b31f5518ed71db00f93dd573f588cc3f128f56974d041383c",
+   "point_failures": [],
+   "status_errors": 0
+  },
+  {
+   "arm": "xsf",
+   "set": "R",
+   "function": "hyp2f1",
+   "region": "abs-x-lt-0.5",
+   "type": "f64",
+   "arity": 4,
+   "count": 4096,
+   "sha256": "93c26cec482032179d242ad10a62bebca912c6ced92d9e09fed5d3dd3a85eaad",
+   "path": "R/hyp2f1.abs-x-lt-0.5.f64.bin",
+   "exit": 0,
+   "wall_s": 0.0042589399963617325,
+   "output_sha256": "8acdaf57e33392cdf8149de608d60b6b9f487e069f82842c77c5ede3ae295e42",
+   "status_errors": 209
+  },
+  {
+   "arm": "xsf",
+   "set": "R",
+   "function": "hyp2f1",
+   "region": "0.5-x-0.9",
+   "type": "f64",
+   "arity": 4,
+   "count": 4096,
+   "sha256": "aaa6c0b9bf003254052060f90d8ec4da409e7219682ea9b4d1d3d1a85759bfa3",
+   "path": "R/hyp2f1.0.5-x-0.9.f64.bin",
+   "exit": 0,
+   "wall_s": 0.005301406999933533,
+   "output_sha256": "64a23dd16c11858fdeaf6b1cb85a82262f595a36f6292f27f27b291cbd20355e",
+   "status_errors": 645
+  },
+  {
+   "arm": "xsf",
+   "set": "R",
+   "function": "hyp2f1",
+   "region": "0.9-x-lt-1",
+   "type": "f64",
+   "arity": 4,
+   "count": 4096,
+   "sha256": "f6521aca3d8be2f5e26b003ce7caa639da6431a511a9e4b2934106dc56dbd6f3",
+   "path": "R/hyp2f1.0.9-x-lt-1.f64.bin",
+   "exit": 0,
+   "wall_s": 0.09829626299324445,
+   "output_sha256": "c90c2ddce3d929e0fdb3f172d27a5280e2b6e25b199536939ef51abcd7e31a77",
+   "status_errors": 47
+  },
+  {
+   "arm": "xsf",
+   "set": "R",
+   "function": "hyp2f1",
+   "region": "minus-1-x-minus-0.5",
+   "type": "f64",
+   "arity": 4,
+   "count": 4096,
+   "sha256": "81f5c25fd8432456634768142bb5c3c2ebd30e9dec9a786afcffb3a6b8d7e778",
+   "path": "R/hyp2f1.minus-1-x-minus-0.5.f64.bin",
+   "exit": 0,
+   "wall_s": 0.004651085997465998,
+   "output_sha256": "e706d34a31cb7ce8dbb555d85b93d0a10af43096f6348af68f313a6af6a6a2db",
+   "status_errors": 280
+  },
+  {
+   "arm": "xsf",
+   "set": "R",
+   "function": "hyp2f1",
+   "region": "x-lt-minus-1",
+   "type": "f64",
+   "arity": 4,
+   "count": 4096,
+   "sha256": "8bd2f6c0f5c71dadd0ff6ee4ccb78040d2422f686789d27db5c61ba14479970d",
+   "path": "R/hyp2f1.x-lt-minus-1.f64.bin",
+   "exit": 0,
+   "wall_s": 0.00574482099909801,
+   "output_sha256": "a3783890bab1ff831f73c5f2ccb682e46e24b445db51e595cd9e3c2076b0fff8",
+   "status_errors": 64
+  },
+  {
+   "arm": "xsf",
+   "set": "B",
+   "function": "hyp2f1",
+   "region": "B",
+   "type": "f64",
+   "arity": 4,
+   "count": 384,
+   "sha256": "0bd5b4d1cd7d8820a8bb74d36f62fc0d9e98f09d146acbc8b3614c3982ec3f24",
+   "tags_path": "B/hyp2f1.B.f64.tags.json",
+   "tags_sha256": "c8628145ffb56dcb37aa59a7cec847de9d2c5db029a96cc36ba51dd681d3fcf8",
+   "path": "B/hyp2f1.B.f64.bin",
+   "exit": 0,
+   "wall_s": 0.017280770000070333,
+   "output_sha256": "92f3ad22b3fbef01d9228415e0f3f32bab7edd55edd97b654e319abce3933260",
+   "point_failures": [],
+   "status_errors": 21
+  },
+  {
+   "arm": "xsf",
+   "set": "R",
+   "function": "hyp1f1",
+   "region": "x-minus-large",
+   "type": "f64",
+   "arity": 3,
+   "count": 4096,
+   "sha256": "9368031a706bb3dd7a01b9737632a84eb688a910761624140af62c932f20afa0",
+   "path": "R/hyp1f1.x-minus-large.f64.bin",
+   "exit": 0,
+   "wall_s": 0.008105650995275937,
+   "output_sha256": "5731c189dd370b3fdde9c2f6b8dec522fb3280ebf2385cf82715112661950760",
+   "status_errors": 0
+  },
+  {
+   "arm": "xsf",
+   "set": "R",
+   "function": "hyp1f1",
+   "region": "x-minus-mid",
+   "type": "f64",
+   "arity": 3,
+   "count": 4096,
+   "sha256": "f7dab815488b0d8cf7365cc89d37bd9584d72fc79b7bb3dc9e50f0356b2b0a32",
+   "path": "R/hyp1f1.x-minus-mid.f64.bin",
+   "exit": 0,
+   "wall_s": 0.0038488549907924607,
+   "output_sha256": "d762eec60c08541e0d05cc97e219a52fc86a5c062ca31fcfcefbdbed9e97c3f4",
+   "status_errors": 0
+  },
+  {
+   "arm": "xsf",
+   "set": "R",
+   "function": "hyp1f1",
+   "region": "x-near-zero",
+   "type": "f64",
+   "arity": 3,
+   "count": 4096,
+   "sha256": "109d23a2c3b77bd8590718d4de04c4deef1cac264bea6c167b7b19ded72f26fd",
+   "path": "R/hyp1f1.x-near-zero.f64.bin",
+   "exit": 0,
+   "wall_s": 0.0032180359994526953,
+   "output_sha256": "c03589260709c60c853e3c156cccf8895111b1bcdae382c4a86b33e621156c37",
+   "status_errors": 0
+  },
+  {
+   "arm": "xsf",
+   "set": "R",
+   "function": "hyp1f1",
+   "region": "x-plus-mid",
+   "type": "f64",
+   "arity": 3,
+   "count": 4096,
+   "sha256": "91e088a0051bb11f93391fe8d5936680daa84285f99a438d2927e585320ff23a",
+   "path": "R/hyp1f1.x-plus-mid.f64.bin",
+   "exit": 0,
+   "wall_s": 0.0031509780092164874,
+   "output_sha256": "8b0309b8f166502f8c4e1c2d2fc1cfc161843792d64443ce51b883476e4107c3",
+   "status_errors": 0
+  },
+  {
+   "arm": "xsf",
+   "set": "R",
+   "function": "hyp1f1",
+   "region": "x-plus-large",
+   "type": "f64",
+   "arity": 3,
+   "count": 4096,
+   "sha256": "7bd61d6e4c26b82ab8769a53f9b9460af53fed39bda499f40ed3b35d771770a7",
+   "path": "R/hyp1f1.x-plus-large.f64.bin",
+   "exit": 0,
+   "wall_s": 0.007074856999679469,
+   "output_sha256": "1b8da4e8aefbffe4196b40e3157cae700a8161cd3090b2d02a1b0b4f1d708e10",
+   "status_errors": 0
+  },
+  {
+   "arm": "xsf",
+   "set": "B",
+   "function": "hyp1f1",
+   "region": "B",
+   "type": "f64",
+   "arity": 3,
+   "count": 269,
+   "sha256": "5a411c2529136853815eeca905158af3bebc99cd9caed568e45b46f637db1576",
+   "tags_path": "B/hyp1f1.B.f64.tags.json",
+   "tags_sha256": "a6f9a9760ae861036b296687efa82edab6e6bf1e67db2fe093a1948823674c60",
+   "path": "B/hyp1f1.B.f64.bin",
+   "exit": 0,
+   "wall_s": 0.012732106013572775,
+   "output_sha256": "cdc6d9d7a58d5f1a371ec24e8ec6e71676da266a9818f81bdb404c69e998803c",
+   "point_failures": [],
+   "status_errors": 0
+  },
+  {
+   "arm": "xsf",
+   "set": "R",
+   "function": "hyperu",
+   "region": "x-1e-6-1e-3",
+   "type": "f64",
+   "arity": 3,
+   "count": 4096,
+   "sha256": "1bc9792f0628bd8f12ecdf6817f87ef7c8ec3f584fcd2ae8b944cfe34bf47367",
+   "path": "R/hyperu.x-1e-6-1e-3.f64.bin",
+   "exit": 0,
+   "wall_s": 1.1719308180036023,
+   "output_sha256": "8545d22df3ca483c8aabf5df652e299d6e5a2aba678bd36fa9538c849e153d14",
+   "status_errors": 622
+  },
+  {
+   "arm": "xsf",
+   "set": "R",
+   "function": "hyperu",
+   "region": "x-1e-3-1e-1",
+   "type": "f64",
+   "arity": 3,
+   "count": 4096,
+   "sha256": "bdcbf52a7efc08029dd37d91a1974160a3c06b9ea969061eee9744ed5ab8b738",
+   "path": "R/hyperu.x-1e-3-1e-1.f64.bin",
+   "exit": 0,
+   "wall_s": 1.0972355769918067,
+   "output_sha256": "cb4fd3794f2a1be33581efe07b6eb5c32436b13e1d32ad01a91477e3baa03dc0",
+   "status_errors": 492
+  },
+  {
+   "arm": "xsf",
+   "set": "R",
+   "function": "hyperu",
+   "region": "x-1e-1-10",
+   "type": "f64",
+   "arity": 3,
+   "count": 4096,
+   "sha256": "c03376111fa355f7e3c9d2908b650395fc4dd6eec5c4bd6d7105e457c5b8a540",
+   "path": "R/hyperu.x-1e-1-10.f64.bin",
+   "exit": 0,
+   "wall_s": 0.9684840379923116,
+   "output_sha256": "8c546c2d512edba04449bc205ea8ef4c31215a0a7549a6a56314dd53a3059d32",
+   "status_errors": 544
+  },
+  {
+   "arm": "xsf",
+   "set": "R",
+   "function": "hyperu",
+   "region": "x-10-40",
+   "type": "f64",
+   "arity": 3,
+   "count": 4096,
+   "sha256": "a93047fedfbfc62faea840f7cfe504013955357351ef1e945fbe8771dda96765",
+   "path": "R/hyperu.x-10-40.f64.bin",
+   "exit": 0,
+   "wall_s": 0.5259604760067305,
+   "output_sha256": "c22332b8671d1a6b704cbfdba9320fca404eeea34e4a5c9c8038b9b4cd3af7b7",
+   "status_errors": 751
+  },
+  {
+   "arm": "xsf",
+   "set": "R",
+   "function": "hyperu",
+   "region": "x-40-1e3",
+   "type": "f64",
+   "arity": 3,
+   "count": 4096,
+   "sha256": "f849c0d35a70eae97cb1afddc036969da2203526b55b4dff69312f239492d062",
+   "path": "R/hyperu.x-40-1e3.f64.bin",
+   "exit": 0,
+   "wall_s": 0.9907979709969368,
+   "output_sha256": "950bea5421650f5ce3723766c7262756474a597f2846287922aece91a5958f5a",
+   "status_errors": 718
+  },
+  {
+   "arm": "xsf",
+   "set": "B",
+   "function": "hyperu",
+   "region": "B",
+   "type": "f64",
+   "arity": 3,
+   "count": 442,
+   "sha256": "f8348dddd669f80a10e95fe4f62d527fc8e95eace9d65679cec89fcab46eb771",
+   "tags_path": "B/hyperu.B.f64.tags.json",
+   "tags_sha256": "08bf165d4d09d2d0007c40cbf96cee371bbd9a312ad615968e0792a9dfb2d232",
+   "path": "B/hyperu.B.f64.bin",
+   "exit": 0,
+   "wall_s": 137.87707091704942,
+   "output_sha256": "d4f0e947e1d8902d4b640ad11771b77efeb6c471ac414660ab40e41105b4ade5",
+   "point_failures": [],
+   "status_errors": 19
+  },
+  {
+   "arm": "scipy",
+   "set": "R",
+   "function": "hyp2f1",
+   "region": "abs-x-lt-0.5",
+   "type": "f64",
+   "arity": 4,
+   "count": 4096,
+   "sha256": "93c26cec482032179d242ad10a62bebca912c6ced92d9e09fed5d3dd3a85eaad",
+   "path": "R/hyp2f1.abs-x-lt-0.5.f64.bin",
+   "exit": 0,
+   "wall_s": 0.20826081099221483,
+   "stderr": "eval: 223 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/hyp2f1: loss of precision\n",
+   "output_sha256": "8acdaf57e33392cdf8149de608d60b6b9f487e069f82842c77c5ede3ae295e42",
+   "status_errors": 223
+  },
+  {
+   "arm": "scipy",
+   "set": "R",
+   "function": "hyp2f1",
+   "region": "0.5-x-0.9",
+   "type": "f64",
+   "arity": 4,
+   "count": 4096,
+   "sha256": "aaa6c0b9bf003254052060f90d8ec4da409e7219682ea9b4d1d3d1a85759bfa3",
+   "path": "R/hyp2f1.0.5-x-0.9.f64.bin",
+   "exit": 0,
+   "wall_s": 0.21485151200613473,
+   "stderr": "eval: 777 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/hyp2f1: loss of precision\n",
+   "output_sha256": "64a23dd16c11858fdeaf6b1cb85a82262f595a36f6292f27f27b291cbd20355e",
+   "status_errors": 777
+  },
+  {
+   "arm": "scipy",
+   "set": "R",
+   "function": "hyp2f1",
+   "region": "0.9-x-lt-1",
+   "type": "f64",
+   "arity": 4,
+   "count": 4096,
+   "sha256": "f6521aca3d8be2f5e26b003ce7caa639da6431a511a9e4b2934106dc56dbd6f3",
+   "path": "R/hyp2f1.0.9-x-lt-1.f64.bin",
+   "exit": 0,
+   "wall_s": 0.5043365790043026,
+   "stderr": "eval: 1701 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/hyp2f1: (domain error) floating point invalid value\n",
+   "output_sha256": "c90c2ddce3d929e0fdb3f172d27a5280e2b6e25b199536939ef51abcd7e31a77",
+   "status_errors": 1701
+  },
+  {
+   "arm": "scipy",
+   "set": "R",
+   "function": "hyp2f1",
+   "region": "minus-1-x-minus-0.5",
+   "type": "f64",
+   "arity": 4,
+   "count": 4096,
+   "sha256": "81f5c25fd8432456634768142bb5c3c2ebd30e9dec9a786afcffb3a6b8d7e778",
+   "path": "R/hyp2f1.minus-1-x-minus-0.5.f64.bin",
+   "exit": 0,
+   "wall_s": 0.2232745130022522,
+   "stderr": "eval: 314 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/hyp2f1: loss of precision\n",
+   "output_sha256": "e706d34a31cb7ce8dbb555d85b93d0a10af43096f6348af68f313a6af6a6a2db",
+   "status_errors": 314
+  },
+  {
+   "arm": "scipy",
+   "set": "R",
+   "function": "hyp2f1",
+   "region": "x-lt-minus-1",
+   "type": "f64",
+   "arity": 4,
+   "count": 4096,
+   "sha256": "8bd2f6c0f5c71dadd0ff6ee4ccb78040d2422f686789d27db5c61ba14479970d",
+   "path": "R/hyp2f1.x-lt-minus-1.f64.bin",
+   "exit": 0,
+   "wall_s": 0.24154435799573548,
+   "stderr": "eval: 1408 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/hyp2f1: (singularity) floating point division by zero\n",
+   "output_sha256": "a3783890bab1ff831f73c5f2ccb682e46e24b445db51e595cd9e3c2076b0fff8",
+   "status_errors": 1408
+  },
+  {
+   "arm": "scipy",
+   "set": "B",
+   "function": "hyp2f1",
+   "region": "B",
+   "type": "f64",
+   "arity": 4,
+   "count": 384,
+   "sha256": "0bd5b4d1cd7d8820a8bb74d36f62fc0d9e98f09d146acbc8b3614c3982ec3f24",
+   "tags_path": "B/hyp2f1.B.f64.tags.json",
+   "tags_sha256": "c8628145ffb56dcb37aa59a7cec847de9d2c5db029a96cc36ba51dd681d3fcf8",
+   "path": "B/hyp2f1.B.f64.bin",
+   "exit": 0,
+   "wall_s": 2.5354491120233433,
+   "output_sha256": "92f3ad22b3fbef01d9228415e0f3f32bab7edd55edd97b654e319abce3933260",
+   "point_failures": [],
+   "status_errors": 29
+  },
+  {
+   "arm": "scipy",
+   "set": "R",
+   "function": "hyp1f1",
+   "region": "x-minus-large",
+   "type": "f64",
+   "arity": 3,
+   "count": 4096,
+   "sha256": "9368031a706bb3dd7a01b9737632a84eb688a910761624140af62c932f20afa0",
+   "path": "R/hyp1f1.x-minus-large.f64.bin",
+   "exit": 0,
+   "wall_s": 0.2542602429894032,
+   "stderr": "eval: 904 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/hyp1f1: (domain error) floating point invalid value\n",
+   "output_sha256": "c937653137b6108d6b88acb972b4cd672f69ef61024c70d2b115edd1021fdf3c",
+   "status_errors": 904
+  },
+  {
+   "arm": "scipy",
+   "set": "R",
+   "function": "hyp1f1",
+   "region": "x-minus-mid",
+   "type": "f64",
+   "arity": 3,
+   "count": 4096,
+   "sha256": "f7dab815488b0d8cf7365cc89d37bd9584d72fc79b7bb3dc9e50f0356b2b0a32",
+   "path": "R/hyp1f1.x-minus-mid.f64.bin",
+   "exit": 0,
+   "wall_s": 0.24938362299872097,
+   "stderr": "eval: 512 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/hyp1f1: (underflow) floating point underflow\n",
+   "output_sha256": "5361660bc601e0d0913ecf6ad3461d53115fdbef62d44c27f707d0456e3686a5",
+   "status_errors": 512
+  },
+  {
+   "arm": "scipy",
+   "set": "R",
+   "function": "hyp1f1",
+   "region": "x-near-zero",
+   "type": "f64",
+   "arity": 3,
+   "count": 4096,
+   "sha256": "109d23a2c3b77bd8590718d4de04c4deef1cac264bea6c167b7b19ded72f26fd",
+   "path": "R/hyp1f1.x-near-zero.f64.bin",
+   "exit": 0,
+   "wall_s": 0.2462954630027525,
+   "stderr": "eval: 430 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/hyp1f1: (underflow) floating point underflow\n",
+   "output_sha256": "a50f0387ee969a629bb4ca835bb2a03bed775f15d99fc121a72136b38885bc8a",
+   "status_errors": 430
+  },
+  {
+   "arm": "scipy",
+   "set": "R",
+   "function": "hyp1f1",
+   "region": "x-plus-mid",
+   "type": "f64",
+   "arity": 3,
+   "count": 4096,
+   "sha256": "91e088a0051bb11f93391fe8d5936680daa84285f99a438d2927e585320ff23a",
+   "path": "R/hyp1f1.x-plus-mid.f64.bin",
+   "exit": 0,
+   "wall_s": 0.2520058280060766,
+   "stderr": "eval: 520 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/hyp1f1: (underflow) floating point underflow\n",
+   "output_sha256": "fc21e5e786c378d5586816ff552a78aba95a94a80ad03a8468b9616075f179dc",
+   "status_errors": 520
+  },
+  {
+   "arm": "scipy",
+   "set": "R",
+   "function": "hyp1f1",
+   "region": "x-plus-large",
+   "type": "f64",
+   "arity": 3,
+   "count": 4096,
+   "sha256": "7bd61d6e4c26b82ab8769a53f9b9460af53fed39bda499f40ed3b35d771770a7",
+   "path": "R/hyp1f1.x-plus-large.f64.bin",
+   "exit": 0,
+   "wall_s": 0.2881182190030813,
+   "stderr": "eval: 1176 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/hyp1f1: (underflow) floating point underflow\n",
+   "output_sha256": "a004def1d1140366030c00800d353094f9d1102c67159b33a0ecfe9486464b6a",
+   "status_errors": 1176
+  },
+  {
+   "arm": "scipy",
+   "set": "B",
+   "function": "hyp1f1",
+   "region": "B",
+   "type": "f64",
+   "arity": 3,
+   "count": 269,
+   "sha256": "5a411c2529136853815eeca905158af3bebc99cd9caed568e45b46f637db1576",
+   "tags_path": "B/hyp1f1.B.f64.tags.json",
+   "tags_sha256": "a6f9a9760ae861036b296687efa82edab6e6bf1e67db2fe093a1948823674c60",
+   "path": "B/hyp1f1.B.f64.bin",
+   "exit": 0,
+   "wall_s": 163.33168783399742,
+   "output_sha256": "d45c7dbe1f697559b24716f87105841294459dd49065f7d91299f1873066cf0f",
+   "point_failures": [
+    {
+     "input_index": 60,
+     "kind": "timeout",
+     "timeout_s": 10.0,
+     "tag": "switch:x:0x1.38d352e5096afp+498:down"
+    },
+    {
+     "input_index": 61,
+     "kind": "timeout",
+     "timeout_s": 10.0,
+     "tag": "switch:x:0x1.38d352e5096afp+498:at"
+    },
+    {
+     "input_index": 62,
+     "kind": "timeout",
+     "timeout_s": 10.0,
+     "tag": "switch:x:0x1.38d352e5096afp+498:up"
+    },
+    {
+     "input_index": 257,
+     "kind": "timeout",
+     "timeout_s": 10.0,
+     "tag": "x:large+"
+    },
+    {
+     "input_index": 259,
+     "kind": "timeout",
+     "timeout_s": 10.0,
+     "tag": "x:+inf"
+    }
+   ],
+   "status_errors": 28
+  },
+  {
+   "arm": "scipy",
+   "set": "R",
+   "function": "hyperu",
+   "region": "x-1e-6-1e-3",
+   "type": "f64",
+   "arity": 3,
+   "count": 4096,
+   "sha256": "1bc9792f0628bd8f12ecdf6817f87ef7c8ec3f584fcd2ae8b944cfe34bf47367",
+   "path": "R/hyperu.x-1e-6-1e-3.f64.bin",
+   "exit": 0,
+   "wall_s": 2.6981722959899344,
+   "stderr": "eval: 1343 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/hyperu: (singularity) floating point division by zero\n",
+   "output_sha256": "0f5a861c670706353430bf7912f177cdb15ef22605b864bc9e643d535efe68c4",
+   "status_errors": 1343
+  },
+  {
+   "arm": "scipy",
+   "set": "R",
+   "function": "hyperu",
+   "region": "x-1e-3-1e-1",
+   "type": "f64",
+   "arity": 3,
+   "count": 4096,
+   "sha256": "bdcbf52a7efc08029dd37d91a1974160a3c06b9ea969061eee9744ed5ab8b738",
+   "path": "R/hyperu.x-1e-3-1e-1.f64.bin",
+   "exit": 0,
+   "wall_s": 2.6860110540001187,
+   "stderr": "eval: 1124 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/hyperu: (singularity) floating point division by zero\n",
+   "output_sha256": "bd5b3f9035ad5c03d9c2e9ff6f88aed61cbbcc638abe952a69c3b8bdd363e947",
+   "status_errors": 1124
+  },
+  {
+   "arm": "scipy",
+   "set": "R",
+   "function": "hyperu",
+   "region": "x-1e-1-10",
+   "type": "f64",
+   "arity": 3,
+   "count": 4096,
+   "sha256": "c03376111fa355f7e3c9d2908b650395fc4dd6eec5c4bd6d7105e457c5b8a540",
+   "path": "R/hyperu.x-1e-1-10.f64.bin",
+   "exit": 0,
+   "wall_s": 1.7470254869986093,
+   "stderr": "eval: 1453 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/hyperu: (overflow) floating point overflow\n",
+   "output_sha256": "30e37d08c46d81448f84b631a5e6a03e6e4c142a8301b765e222f4883c897217",
+   "status_errors": 1453
+  },
+  {
+   "arm": "scipy",
+   "set": "R",
+   "function": "hyperu",
+   "region": "x-10-40",
+   "type": "f64",
+   "arity": 3,
+   "count": 4096,
+   "sha256": "a93047fedfbfc62faea840f7cfe504013955357351ef1e945fbe8771dda96765",
+   "path": "R/hyperu.x-10-40.f64.bin",
+   "exit": 0,
+   "wall_s": 1.2540011709934333,
+   "stderr": "eval: 2283 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/hyperu: (overflow) floating point overflow\n",
+   "output_sha256": "be81f9d2546de9003c65ab93fd019f755aafa2f32e89d2296e4a5fe1a928133a",
+   "status_errors": 2283
+  },
+  {
+   "arm": "scipy",
+   "set": "R",
+   "function": "hyperu",
+   "region": "x-40-1e3",
+   "type": "f64",
+   "arity": 3,
+   "count": 4096,
+   "sha256": "f849c0d35a70eae97cb1afddc036969da2203526b55b4dff69312f239492d062",
+   "path": "R/hyperu.x-40-1e3.f64.bin",
+   "exit": 0,
+   "wall_s": 1.8956692880019546,
+   "stderr": "eval: 1742 input(s) raised SpecialFunctionError under errstate(all='raise'), status 1. First: scipy.special/hyperu: (overflow) floating point overflow\n",
+   "output_sha256": "1198591ca103c63073dcca995dc9032d5b4a2fb362f2d70d5a48a1260e2f600c",
+   "status_errors": 1742
+  },
+  {
+   "arm": "scipy",
+   "set": "B",
+   "function": "hyperu",
+   "region": "B",
+   "type": "f64",
+   "arity": 3,
+   "count": 442,
+   "sha256": "f8348dddd669f80a10e95fe4f62d527fc8e95eace9d65679cec89fcab46eb771",
+   "tags_path": "B/hyperu.B.f64.tags.json",
+   "tags_sha256": "08bf165d4d09d2d0007c40cbf96cee371bbd9a312ad615968e0792a9dfb2d232",
+   "path": "B/hyperu.B.f64.bin",
+   "exit": 0,
+   "wall_s": 257.8070774129883,
+   "output_sha256": "0767ba907a627349e4e3fd17fb36ba0146a7c96def5932984ec5c1dca27348a6",
+   "point_failures": [
+    {
+     "input_index": 27,
+     "kind": "timeout",
+     "timeout_s": 10.0,
+     "tag": "switch:a:0x1.38d352e5096afp+498:down"
+    },
+    {
+     "input_index": 28,
+     "kind": "timeout",
+     "timeout_s": 10.0,
+     "tag": "switch:a:0x1.38d352e5096afp+498:at"
+    },
+    {
+     "input_index": 29,
+     "kind": "timeout",
+     "timeout_s": 10.0,
+     "tag": "switch:a:0x1.38d352e5096afp+498:up"
+    },
+    {
+     "input_index": 435,
+     "kind": "timeout",
+     "timeout_s": 10.0,
+     "tag": "parameter:a:+inf"
+    },
+    {
+     "input_index": 440,
+     "kind": "timeout",
+     "timeout_s": 10.0,
+     "tag": "parameter:b:-inf"
+    }
+   ],
+   "status_errors": 53
+  },
+  {
+   "arm": "gsl",
+   "set": "R",
+   "function": "hyp2f1",
+   "region": "abs-x-lt-0.5",
+   "type": "f64",
+   "arity": 4,
+   "count": 4096,
+   "sha256": "93c26cec482032179d242ad10a62bebca912c6ced92d9e09fed5d3dd3a85eaad",
+   "path": "R/hyp2f1.abs-x-lt-0.5.f64.bin",
+   "exit": 0,
+   "wall_s": 0.003918501010048203,
+   "output_sha256": "f0705ea4482c31cee105534d5d5019f7a95631fa767e2ac77d6d7782d1ef08f5",
+   "status_errors": 786
+  },
+  {
+   "arm": "gsl",
+   "set": "R",
+   "function": "hyp2f1",
+   "region": "0.5-x-0.9",
+   "type": "f64",
+   "arity": 4,
+   "count": 4096,
+   "sha256": "aaa6c0b9bf003254052060f90d8ec4da409e7219682ea9b4d1d3d1a85759bfa3",
+   "path": "R/hyp2f1.0.5-x-0.9.f64.bin",
+   "exit": 0,
+   "wall_s": 0.005325031990651041,
+   "output_sha256": "7590f30be867194bb8799e1576e8abc898dfc308147b9975b6bae1de024da291",
+   "status_errors": 1639
+  },
+  {
+   "arm": "gsl",
+   "set": "R",
+   "function": "hyp2f1",
+   "region": "0.9-x-lt-1",
+   "type": "f64",
+   "arity": 4,
+   "count": 4096,
+   "sha256": "f6521aca3d8be2f5e26b003ce7caa639da6431a511a9e4b2934106dc56dbd6f3",
+   "path": "R/hyp2f1.0.9-x-lt-1.f64.bin",
+   "exit": 0,
+   "wall_s": 0.01786884298780933,
+   "output_sha256": "c579e4ca5a23c01ca2f80072740d98725ea536a481660dd6959968b9c3c3d19b",
+   "status_errors": 1816
+  },
+  {
+   "arm": "gsl",
+   "set": "R",
+   "function": "hyp2f1",
+   "region": "minus-1-x-minus-0.5",
+   "type": "f64",
+   "arity": 4,
+   "count": 4096,
+   "sha256": "81f5c25fd8432456634768142bb5c3c2ebd30e9dec9a786afcffb3a6b8d7e778",
+   "path": "R/hyp2f1.minus-1-x-minus-0.5.f64.bin",
+   "exit": 0,
+   "wall_s": 0.0058201229985570535,
+   "output_sha256": "c18e24addda99c01a0fd6b374532f68dc576efac814139debd8de66935bb6729",
+   "status_errors": 0
+  },
+  {
+   "arm": "gsl",
+   "set": "R",
+   "function": "hyp2f1",
+   "region": "x-lt-minus-1",
+   "type": "f64",
+   "arity": 4,
+   "count": 4096,
+   "sha256": "8bd2f6c0f5c71dadd0ff6ee4ccb78040d2422f686789d27db5c61ba14479970d",
+   "path": "R/hyp2f1.x-lt-minus-1.f64.bin",
+   "exit": 0,
+   "wall_s": 0.0023065620043780655,
+   "output_sha256": "d10f52b1b6bb41e192073fc60dfa2d4c5ea41274ccf6bac6ebee190e3a69b7d3",
+   "status_errors": 4096
+  },
+  {
+   "arm": "gsl",
+   "set": "B",
+   "function": "hyp2f1",
+   "region": "B",
+   "type": "f64",
+   "arity": 4,
+   "count": 384,
+   "sha256": "0bd5b4d1cd7d8820a8bb74d36f62fc0d9e98f09d146acbc8b3614c3982ec3f24",
+   "tags_path": "B/hyp2f1.B.f64.tags.json",
+   "tags_sha256": "c8628145ffb56dcb37aa59a7cec847de9d2c5db029a96cc36ba51dd681d3fcf8",
+   "path": "B/hyp2f1.B.f64.bin",
+   "exit": 0,
+   "wall_s": 0.0175198760261992,
+   "output_sha256": "2c2e4d64535611de0eaedd6ceacfebbaf8b78c8efb79f26daddc51671d9dde83",
+   "point_failures": [],
+   "status_errors": 130
+  },
+  {
+   "arm": "gsl",
+   "set": "R",
+   "function": "hyp1f1",
+   "region": "x-minus-large",
+   "type": "f64",
+   "arity": 3,
+   "count": 4096,
+   "sha256": "9368031a706bb3dd7a01b9737632a84eb688a910761624140af62c932f20afa0",
+   "path": "R/hyp1f1.x-minus-large.f64.bin",
+   "exit": 0,
+   "wall_s": 0.004907196998829022,
+   "output_sha256": "0ff951440211e7f3c199de60de196c75a08785701a8868aa5f20d07f48ecb529",
+   "status_errors": 227
+  },
+  {
+   "arm": "gsl",
+   "set": "R",
+   "function": "hyp1f1",
+   "region": "x-minus-mid",
+   "type": "f64",
+   "arity": 3,
+   "count": 4096,
+   "sha256": "f7dab815488b0d8cf7365cc89d37bd9584d72fc79b7bb3dc9e50f0356b2b0a32",
+   "path": "R/hyp1f1.x-minus-mid.f64.bin",
+   "exit": 0,
+   "wall_s": 0.004646207991754636,
+   "output_sha256": "6c86207115cb8fb90ecaa444999c13cb7acd9fe07c658b442c6fe9e06bac14e6",
+   "status_errors": 32
+  },
+  {
+   "arm": "gsl",
+   "set": "R",
+   "function": "hyp1f1",
+   "region": "x-near-zero",
+   "type": "f64",
+   "arity": 3,
+   "count": 4096,
+   "sha256": "109d23a2c3b77bd8590718d4de04c4deef1cac264bea6c167b7b19ded72f26fd",
+   "path": "R/hyp1f1.x-near-zero.f64.bin",
+   "exit": 0,
+   "wall_s": 0.00485329600633122,
+   "output_sha256": "af069570f918fabbe1844da2664cb16bea10679ec9fb2bf80881b8abd4194bd1",
+   "status_errors": 31
+  },
+  {
+   "arm": "gsl",
+   "set": "R",
+   "function": "hyp1f1",
+   "region": "x-plus-mid",
+   "type": "f64",
+   "arity": 3,
+   "count": 4096,
+   "sha256": "91e088a0051bb11f93391fe8d5936680daa84285f99a438d2927e585320ff23a",
+   "path": "R/hyp1f1.x-plus-mid.f64.bin",
+   "exit": 0,
+   "wall_s": 0.004838559005293064,
+   "output_sha256": "3284794b9205c91f9fdffe8dc220c92257a72556ee6f5cd719f3fa16a641fd6d",
+   "status_errors": 32
+  },
+  {
+   "arm": "gsl",
+   "set": "R",
+   "function": "hyp1f1",
+   "region": "x-plus-large",
+   "type": "f64",
+   "arity": 3,
+   "count": 4096,
+   "sha256": "7bd61d6e4c26b82ab8769a53f9b9460af53fed39bda499f40ed3b35d771770a7",
+   "path": "R/hyp1f1.x-plus-large.f64.bin",
+   "exit": 0,
+   "wall_s": 0.0063564789888914675,
+   "output_sha256": "2c665112ea7b36deaea8ade21385327b72154509dbf4a7a3fd6605debe4f4faa",
+   "status_errors": 386
+  },
+  {
+   "arm": "gsl",
+   "set": "B",
+   "function": "hyp1f1",
+   "region": "B",
+   "type": "f64",
+   "arity": 3,
+   "count": 269,
+   "sha256": "5a411c2529136853815eeca905158af3bebc99cd9caed568e45b46f637db1576",
+   "tags_path": "B/hyp1f1.B.f64.tags.json",
+   "tags_sha256": "a6f9a9760ae861036b296687efa82edab6e6bf1e67db2fe093a1948823674c60",
+   "path": "B/hyp1f1.B.f64.bin",
+   "exit": 0,
+   "wall_s": 190.21343006000097,
+   "output_sha256": "7ce6c9322869598c4bf3ef2519917dc7638c7df9689881deaac2d5acc18b2053",
+   "point_failures": [
+    {
+     "input_index": 0,
+     "kind": "timeout",
+     "timeout_s": 10.0,
+     "tag": "switch:a:-0x1.38d352e5096afp+498:down"
+    },
+    {
+     "input_index": 1,
+     "kind": "timeout",
+     "timeout_s": 10.0,
+     "tag": "switch:a:-0x1.38d352e5096afp+498:at"
+    },
+    {
+     "input_index": 2,
+     "kind": "timeout",
+     "timeout_s": 10.0,
+     "tag": "switch:a:-0x1.38d352e5096afp+498:up"
+    },
+    {
+     "input_index": 15,
+     "kind": "timeout",
+     "timeout_s": 10.0,
+     "tag": "switch:a:0x1.38d352e5096afp+498:down"
+    },
+    {
+     "input_index": 16,
+     "kind": "timeout",
+     "timeout_s": 10.0,
+     "tag": "switch:a:0x1.38d352e5096afp+498:at"
+    },
+    {
+     "input_index": 17,
+     "kind": "timeout",
+     "timeout_s": 10.0,
+     "tag": "switch:a:0x1.38d352e5096afp+498:up"
+    }
+   ],
+   "status_errors": 20
+  },
+  {
+   "arm": "gsl",
+   "set": "R",
+   "function": "hyperu",
+   "region": "x-1e-6-1e-3",
+   "type": "f64",
+   "arity": 3,
+   "count": 4096,
+   "sha256": "1bc9792f0628bd8f12ecdf6817f87ef7c8ec3f584fcd2ae8b944cfe34bf47367",
+   "path": "R/hyperu.x-1e-6-1e-3.f64.bin",
+   "exit": 0,
+   "wall_s": 0.03557763200660702,
+   "output_sha256": "cf6e3d8d7d143d74f8556be9b46d2b0f4dbc6c21c3ddb5e6a988c980e03258ac",
+   "status_errors": 852
+  },
+  {
+   "arm": "gsl",
+   "set": "R",
+   "function": "hyperu",
+   "region": "x-1e-3-1e-1",
+   "type": "f64",
+   "arity": 3,
+   "count": 4096,
+   "sha256": "bdcbf52a7efc08029dd37d91a1974160a3c06b9ea969061eee9744ed5ab8b738",
+   "path": "R/hyperu.x-1e-3-1e-1.f64.bin",
+   "exit": 0,
+   "wall_s": 0.01896544599730987,
+   "output_sha256": "765c6c4f553dfc7aedfbb5185e8bb68777a938f5cecddf01b465e317babe448e",
+   "status_errors": 643
+  },
+  {
+   "arm": "gsl",
+   "set": "R",
+   "function": "hyperu",
+   "region": "x-1e-1-10",
+   "type": "f64",
+   "arity": 3,
+   "count": 4096,
+   "sha256": "c03376111fa355f7e3c9d2908b650395fc4dd6eec5c4bd6d7105e457c5b8a540",
+   "path": "R/hyperu.x-1e-1-10.f64.bin",
+   "exit": 0,
+   "wall_s": 0.008620795008027926,
+   "output_sha256": "656f9e28989c35e718417215bad1755f5374163fedb286ddb40380c3cdea9b2d",
+   "status_errors": 656
+  },
+  {
+   "arm": "gsl",
+   "set": "R",
+   "function": "hyperu",
+   "region": "x-10-40",
+   "type": "f64",
+   "arity": 3,
+   "count": 4096,
+   "sha256": "a93047fedfbfc62faea840f7cfe504013955357351ef1e945fbe8771dda96765",
+   "path": "R/hyperu.x-10-40.f64.bin",
+   "exit": 0,
+   "wall_s": 0.005318259994965047,
+   "output_sha256": "bc195f1ddf8715a4f64649111afa03942014a5fd9b902237a98d8c4fa8bc9153",
+   "status_errors": 678
+  },
+  {
+   "arm": "gsl",
+   "set": "R",
+   "function": "hyperu",
+   "region": "x-40-1e3",
+   "type": "f64",
+   "arity": 3,
+   "count": 4096,
+   "sha256": "f849c0d35a70eae97cb1afddc036969da2203526b55b4dff69312f239492d062",
+   "path": "R/hyperu.x-40-1e3.f64.bin",
+   "exit": 0,
+   "wall_s": 0.004529017998720519,
+   "output_sha256": "dc1fb85d2b94d491e925489f20bbe6f55c8618e5c1a86527970f3ccefd838f6b",
+   "status_errors": 693
+  },
+  {
+   "arm": "gsl",
+   "set": "B",
+   "function": "hyperu",
+   "region": "B",
+   "type": "f64",
+   "arity": 3,
+   "count": 442,
+   "sha256": "f8348dddd669f80a10e95fe4f62d527fc8e95eace9d65679cec89fcab46eb771",
+   "tags_path": "B/hyperu.B.f64.tags.json",
+   "tags_sha256": "08bf165d4d09d2d0007c40cbf96cee371bbd9a312ad615968e0792a9dfb2d232",
+   "path": "B/hyperu.B.f64.bin",
+   "exit": 0,
+   "wall_s": 180.2189988379978,
+   "output_sha256": "114cf6efbfaa6aa1e673c558f943ba625193a19ed3d1ee73627e92081951fa13",
+   "point_failures": [
+    {
+     "input_index": 0,
+     "kind": "timeout",
+     "timeout_s": 10.0,
+     "tag": "switch:a:-0x1.38d352e5096afp+498:down"
+    },
+    {
+     "input_index": 1,
+     "kind": "timeout",
+     "timeout_s": 10.0,
+     "tag": "switch:a:-0x1.38d352e5096afp+498:at"
+    },
+    {
+     "input_index": 2,
+     "kind": "timeout",
+     "timeout_s": 10.0,
+     "tag": "switch:a:-0x1.38d352e5096afp+498:up"
+    },
+    {
+     "input_index": 27,
+     "kind": "timeout",
+     "timeout_s": 10.0,
+     "tag": "switch:a:0x1.38d352e5096afp+498:down"
+    },
+    {
+     "input_index": 28,
+     "kind": "timeout",
+     "timeout_s": 10.0,
+     "tag": "switch:a:0x1.38d352e5096afp+498:at"
+    },
+    {
+     "input_index": 29,
+     "kind": "timeout",
+     "timeout_s": 10.0,
+     "tag": "switch:a:0x1.38d352e5096afp+498:up"
+    }
+   ],
+   "status_errors": 22
+  },
+  {
+   "arm": "boost",
+   "set": "R",
+   "function": "hyp2f1",
+   "region": "abs-x-lt-0.5",
+   "type": "f64",
+   "arity": 4,
+   "count": 4096,
+   "sha256": "93c26cec482032179d242ad10a62bebca912c6ced92d9e09fed5d3dd3a85eaad",
+   "path": "R/hyp2f1.abs-x-lt-0.5.f64.bin",
+   "exit": 0,
+   "wall_s": 0.008983414998510852,
+   "output_sha256": "2d064e1d1399ac83f4adfd053166bf2cdd9bbdc6eaaffff2c6693100f8874044",
+   "status_errors": 267
+  },
+  {
+   "arm": "boost",
+   "set": "R",
+   "function": "hyp2f1",
+   "region": "0.5-x-0.9",
+   "type": "f64",
+   "arity": 4,
+   "count": 4096,
+   "sha256": "aaa6c0b9bf003254052060f90d8ec4da409e7219682ea9b4d1d3d1a85759bfa3",
+   "path": "R/hyp2f1.0.5-x-0.9.f64.bin",
+   "exit": 0,
+   "wall_s": 0.03154856299806852,
+   "output_sha256": "228519549fdea4984a0b6f0ae98b7708971407b8e87661fb295b62ac82da4b03",
+   "status_errors": 581
+  },
+  {
+   "arm": "boost",
+   "set": "R",
+   "function": "hyp2f1",
+   "region": "0.9-x-lt-1",
+   "type": "f64",
+   "arity": 4,
+   "count": 4096,
+   "sha256": "f6521aca3d8be2f5e26b003ce7caa639da6431a511a9e4b2934106dc56dbd6f3",
+   "path": "R/hyp2f1.0.9-x-lt-1.f64.bin",
+   "exit": 0,
+   "wall_s": 26.110003409994533,
+   "output_sha256": "1e3a19ea689e0ef46840b2fccb4e0fcace0d22c970c1a849fd0fbd6f6b1139ed",
+   "status_errors": 1372
+  },
+  {
+   "arm": "boost",
+   "set": "R",
+   "function": "hyp2f1",
+   "region": "minus-1-x-minus-0.5",
+   "type": "f64",
+   "arity": 4,
+   "count": 4096,
+   "sha256": "81f5c25fd8432456634768142bb5c3c2ebd30e9dec9a786afcffb3a6b8d7e778",
+   "path": "R/hyp2f1.minus-1-x-minus-0.5.f64.bin",
+   "exit": 0,
+   "wall_s": 0.12694488400302362,
+   "output_sha256": "d1513c187820ee995ee7800986b18736cd90b6a0f497584c986a7dd6508ecddf",
+   "status_errors": 733
+  },
+  {
+   "arm": "boost",
+   "set": "R",
+   "function": "hyp2f1",
+   "region": "x-lt-minus-1",
+   "type": "f64",
+   "arity": 4,
+   "count": 4096,
+   "sha256": "8bd2f6c0f5c71dadd0ff6ee4ccb78040d2422f686789d27db5c61ba14479970d",
+   "path": "R/hyp2f1.x-lt-minus-1.f64.bin",
+   "exit": 0,
+   "wall_s": 0.0022359699942171574,
+   "output_sha256": "d10f52b1b6bb41e192073fc60dfa2d4c5ea41274ccf6bac6ebee190e3a69b7d3",
+   "status_errors": 4096
+  },
+  {
+   "arm": "boost",
+   "set": "B",
+   "function": "hyp2f1",
+   "region": "B",
+   "type": "f64",
+   "arity": 4,
+   "count": 384,
+   "sha256": "0bd5b4d1cd7d8820a8bb74d36f62fc0d9e98f09d146acbc8b3614c3982ec3f24",
+   "tags_path": "B/hyp2f1.B.f64.tags.json",
+   "tags_sha256": "c8628145ffb56dcb37aa59a7cec847de9d2c5db029a96cc36ba51dd681d3fcf8",
+   "path": "B/hyp2f1.B.f64.bin",
+   "exit": 0,
+   "wall_s": 0.1961820889991941,
+   "output_sha256": "9080aa7772665860409977974c25e7ef24532b6dbb2590f7c4ec4feb07fa8178",
+   "point_failures": [],
+   "status_errors": 118
+  },
+  {
+   "arm": "boost",
+   "set": "R",
+   "function": "hyp1f1",
+   "region": "x-minus-large",
+   "type": "f64",
+   "arity": 3,
+   "count": 4096,
+   "sha256": "9368031a706bb3dd7a01b9737632a84eb688a910761624140af62c932f20afa0",
+   "path": "R/hyp1f1.x-minus-large.f64.bin",
+   "exit": 0,
+   "wall_s": 0.021512125997105613,
+   "output_sha256": "b107f4b27b5c5cf48e1579aee58e10849e97b6079be20122ed34ea2e36d7909f",
+   "status_errors": 59
+  },
+  {
+   "arm": "boost",
+   "set": "R",
+   "function": "hyp1f1",
+   "region": "x-minus-mid",
+   "type": "f64",
+   "arity": 3,
+   "count": 4096,
+   "sha256": "f7dab815488b0d8cf7365cc89d37bd9584d72fc79b7bb3dc9e50f0356b2b0a32",
+   "path": "R/hyp1f1.x-minus-mid.f64.bin",
+   "exit": 0,
+   "wall_s": 0.016301919997204095,
+   "output_sha256": "47a3f9f7641a5bb2ea137c2adcc95fe111aae21e4ef2aacffe2d0514269e684a",
+   "status_errors": 0
+  },
+  {
+   "arm": "boost",
+   "set": "R",
+   "function": "hyp1f1",
+   "region": "x-near-zero",
+   "type": "f64",
+   "arity": 3,
+   "count": 4096,
+   "sha256": "109d23a2c3b77bd8590718d4de04c4deef1cac264bea6c167b7b19ded72f26fd",
+   "path": "R/hyp1f1.x-near-zero.f64.bin",
+   "exit": 0,
+   "wall_s": 0.00956669999868609,
+   "output_sha256": "4173088c4495c9c2ba731dfaecbcf7a69190e9e6e9e02e70ddd869610c1a84f2",
+   "status_errors": 0
+  },
+  {
+   "arm": "boost",
+   "set": "R",
+   "function": "hyp1f1",
+   "region": "x-plus-mid",
+   "type": "f64",
+   "arity": 3,
+   "count": 4096,
+   "sha256": "91e088a0051bb11f93391fe8d5936680daa84285f99a438d2927e585320ff23a",
+   "path": "R/hyp1f1.x-plus-mid.f64.bin",
+   "exit": 0,
+   "wall_s": 0.010427842003991827,
+   "output_sha256": "07c6f0433de5a99e158311ba0981a82a20ebe8dd3443406a931db001e9f3539b",
+   "status_errors": 1
+  },
+  {
+   "arm": "boost",
+   "set": "R",
+   "function": "hyp1f1",
+   "region": "x-plus-large",
+   "type": "f64",
+   "arity": 3,
+   "count": 4096,
+   "sha256": "7bd61d6e4c26b82ab8769a53f9b9460af53fed39bda499f40ed3b35d771770a7",
+   "path": "R/hyp1f1.x-plus-large.f64.bin",
+   "exit": 0,
+   "wall_s": 0.01591854399885051,
+   "output_sha256": "b0336c88b07a68fc4187e93289c4c304c0d9d94203e257003305c39033893ee4",
+   "status_errors": 416
+  },
+  {
+   "arm": "boost",
+   "set": "B",
+   "function": "hyp1f1",
+   "region": "B",
+   "type": "f64",
+   "arity": 3,
+   "count": 269,
+   "sha256": "5a411c2529136853815eeca905158af3bebc99cd9caed568e45b46f637db1576",
+   "tags_path": "B/hyp1f1.B.f64.tags.json",
+   "tags_sha256": "a6f9a9760ae861036b296687efa82edab6e6bf1e67db2fe093a1948823674c60",
+   "path": "B/hyp1f1.B.f64.bin",
+   "exit": 0,
+   "wall_s": 160.20744500597357,
+   "output_sha256": "1b8fecbfa4f0ae9e9db8343e9b3153baa82c8f08ee73f83b20f66bc9b428f3a8",
+   "point_failures": [
+    {
+     "input_index": 60,
+     "kind": "timeout",
+     "timeout_s": 10.0,
+     "tag": "switch:x:0x1.38d352e5096afp+498:down"
+    },
+    {
+     "input_index": 61,
+     "kind": "timeout",
+     "timeout_s": 10.0,
+     "tag": "switch:x:0x1.38d352e5096afp+498:at"
+    },
+    {
+     "input_index": 62,
+     "kind": "timeout",
+     "timeout_s": 10.0,
+     "tag": "switch:x:0x1.38d352e5096afp+498:up"
+    },
+    {
+     "input_index": 257,
+     "kind": "timeout",
+     "timeout_s": 10.0,
+     "tag": "x:large+"
+    },
+    {
+     "input_index": 259,
+     "kind": "timeout",
+     "timeout_s": 10.0,
+     "tag": "x:+inf"
+    }
+   ],
+   "status_errors": 25
+  },
+  {
+   "arm": "scirs2-special",
+   "set": "R",
+   "function": "hyp2f1",
+   "region": "abs-x-lt-0.5",
+   "type": "f64",
+   "arity": 4,
+   "count": 4096,
+   "sha256": "93c26cec482032179d242ad10a62bebca912c6ced92d9e09fed5d3dd3a85eaad",
+   "path": "R/hyp2f1.abs-x-lt-0.5.f64.bin",
+   "exit": 0,
+   "wall_s": 0.0037642200040863827,
+   "output_sha256": "dd00d824dc3c6cf3255395b076c65e21e5288dab98ce6a93212d239287c3c62c",
+   "status_errors": 0
+  },
+  {
+   "arm": "scirs2-special",
+   "set": "R",
+   "function": "hyp2f1",
+   "region": "0.5-x-0.9",
+   "type": "f64",
+   "arity": 4,
+   "count": 4096,
+   "sha256": "aaa6c0b9bf003254052060f90d8ec4da409e7219682ea9b4d1d3d1a85759bfa3",
+   "path": "R/hyp2f1.0.5-x-0.9.f64.bin",
+   "exit": 0,
+   "wall_s": 0.0037542420031968504,
+   "output_sha256": "528076fccd8bd8e8a91161ed47aafd3b973436aa871a634d6f702e9e9771c4b0",
+   "status_errors": 0
+  },
+  {
+   "arm": "scirs2-special",
+   "set": "R",
+   "function": "hyp2f1",
+   "region": "0.9-x-lt-1",
+   "type": "f64",
+   "arity": 4,
+   "count": 4096,
+   "sha256": "f6521aca3d8be2f5e26b003ce7caa639da6431a511a9e4b2934106dc56dbd6f3",
+   "path": "R/hyp2f1.0.9-x-lt-1.f64.bin",
+   "exit": 0,
+   "wall_s": 0.004102836988749914,
+   "output_sha256": "18b966b09194bb55a82e5cc52cdb9adc3623f5ec2d3a5887b2b9ac8464b76616",
+   "status_errors": 0
+  },
+  {
+   "arm": "scirs2-special",
+   "set": "R",
+   "function": "hyp2f1",
+   "region": "minus-1-x-minus-0.5",
+   "type": "f64",
+   "arity": 4,
+   "count": 4096,
+   "sha256": "81f5c25fd8432456634768142bb5c3c2ebd30e9dec9a786afcffb3a6b8d7e778",
+   "path": "R/hyp2f1.minus-1-x-minus-0.5.f64.bin",
+   "exit": 0,
+   "wall_s": 0.004303253008401953,
+   "output_sha256": "669d5ded1585aa445c69e86a14583c692c9b380874547d9f4e11b513f7aed610",
+   "status_errors": 0
+  },
+  {
+   "arm": "scirs2-special",
+   "set": "R",
+   "function": "hyp2f1",
+   "region": "x-lt-minus-1",
+   "type": "f64",
+   "arity": 4,
+   "count": 4096,
+   "sha256": "8bd2f6c0f5c71dadd0ff6ee4ccb78040d2422f686789d27db5c61ba14479970d",
+   "path": "R/hyp2f1.x-lt-minus-1.f64.bin",
+   "exit": 0,
+   "wall_s": 0.005287652995320968,
+   "output_sha256": "0093cba6db14a8358dd77d5239a2bef93453c3c050e9f8a41b1f6028a6afead8",
+   "status_errors": 0
+  },
+  {
+   "arm": "scirs2-special",
+   "set": "B",
+   "function": "hyp2f1",
+   "region": "B",
+   "type": "f64",
+   "arity": 4,
+   "count": 384,
+   "sha256": "0bd5b4d1cd7d8820a8bb74d36f62fc0d9e98f09d146acbc8b3614c3982ec3f24",
+   "tags_path": "B/hyp2f1.B.f64.tags.json",
+   "tags_sha256": "c8628145ffb56dcb37aa59a7cec847de9d2c5db029a96cc36ba51dd681d3fcf8",
+   "path": "B/hyp2f1.B.f64.bin",
+   "exit": 0,
+   "wall_s": 0.023528361023636535,
+   "output_sha256": "4afef6d91b418bf8f11f6b8d0150a2819a91bcf6488f6e06e91ab2508cdf380a",
+   "point_failures": [],
+   "status_errors": 15
+  },
+  {
+   "arm": "scirs2-special",
+   "set": "R",
+   "function": "hyp1f1",
+   "region": "x-minus-large",
+   "type": "f64",
+   "arity": 3,
+   "count": 4096,
+   "sha256": "9368031a706bb3dd7a01b9737632a84eb688a910761624140af62c932f20afa0",
+   "path": "R/hyp1f1.x-minus-large.f64.bin",
+   "exit": 0,
+   "wall_s": 0.004232325998600572,
+   "output_sha256": "a87e4b796b6708ef3920b5379efa9363dd7dac2da5ec237aab1644a931a9f63e",
+   "status_errors": 0
+  },
+  {
+   "arm": "scirs2-special",
+   "set": "R",
+   "function": "hyp1f1",
+   "region": "x-minus-mid",
+   "type": "f64",
+   "arity": 3,
+   "count": 4096,
+   "sha256": "f7dab815488b0d8cf7365cc89d37bd9584d72fc79b7bb3dc9e50f0356b2b0a32",
+   "path": "R/hyp1f1.x-minus-mid.f64.bin",
+   "exit": 0,
+   "wall_s": 0.003412393998587504,
+   "output_sha256": "ee8129d6b17e20eaa23b8d51be935ecb94c98c6a3197e692f6b5feed82f407c6",
+   "status_errors": 0
+  },
+  {
+   "arm": "scirs2-special",
+   "set": "R",
+   "function": "hyp1f1",
+   "region": "x-near-zero",
+   "type": "f64",
+   "arity": 3,
+   "count": 4096,
+   "sha256": "109d23a2c3b77bd8590718d4de04c4deef1cac264bea6c167b7b19ded72f26fd",
+   "path": "R/hyp1f1.x-near-zero.f64.bin",
+   "exit": 0,
+   "wall_s": 0.003066731005674228,
+   "output_sha256": "067aac0fc2d1ac6df40805ec24127ca96651d56550fc5fa91dbd53ea28be987b",
+   "status_errors": 0
+  },
+  {
+   "arm": "scirs2-special",
+   "set": "R",
+   "function": "hyp1f1",
+   "region": "x-plus-mid",
+   "type": "f64",
+   "arity": 3,
+   "count": 4096,
+   "sha256": "91e088a0051bb11f93391fe8d5936680daa84285f99a438d2927e585320ff23a",
+   "path": "R/hyp1f1.x-plus-mid.f64.bin",
+   "exit": 0,
+   "wall_s": 0.0025477449962636456,
+   "output_sha256": "6d1eb77ae1aa1a9811e32b130f7d044e93f7d88e55cf5a230513efcaaa50a5bb",
+   "status_errors": 0
+  },
+  {
+   "arm": "scirs2-special",
+   "set": "R",
+   "function": "hyp1f1",
+   "region": "x-plus-large",
+   "type": "f64",
+   "arity": 3,
+   "count": 4096,
+   "sha256": "7bd61d6e4c26b82ab8769a53f9b9460af53fed39bda499f40ed3b35d771770a7",
+   "path": "R/hyp1f1.x-plus-large.f64.bin",
+   "exit": 0,
+   "wall_s": 0.004389199006254785,
+   "output_sha256": "740c391e9430c895a8ae7ee2f0f734a1b47cff53991bdbf443c69699beb3d9ce",
+   "status_errors": 0
+  },
+  {
+   "arm": "scirs2-special",
+   "set": "B",
+   "function": "hyp1f1",
+   "region": "B",
+   "type": "f64",
+   "arity": 3,
+   "count": 269,
+   "sha256": "5a411c2529136853815eeca905158af3bebc99cd9caed568e45b46f637db1576",
+   "tags_path": "B/hyp1f1.B.f64.tags.json",
+   "tags_sha256": "a6f9a9760ae861036b296687efa82edab6e6bf1e67db2fe093a1948823674c60",
+   "path": "B/hyp1f1.B.f64.bin",
+   "exit": 0,
+   "wall_s": 0.017263322006328963,
+   "output_sha256": "1086a0621f6bfa4f9278d69cbfed932e6090a2b0dea9517d1dd4ab28f680178c",
+   "point_failures": [],
+   "status_errors": 13
+  },
+  {
+   "arm": "scirs2-special",
+   "set": "R",
+   "function": "hyperu",
+   "region": "x-1e-6-1e-3",
+   "type": "f64",
+   "arity": 3,
+   "count": 4096,
+   "sha256": "1bc9792f0628bd8f12ecdf6817f87ef7c8ec3f584fcd2ae8b944cfe34bf47367",
+   "path": "R/hyperu.x-1e-6-1e-3.f64.bin",
+   "exit": 0,
+   "wall_s": 0.003579609008738771,
+   "output_sha256": "8fa4b625c43bc99e37831f852ce9f93fd08ed23e8fea19a5b06550bdf30310a8",
+   "status_errors": 0
+  },
+  {
+   "arm": "scirs2-special",
+   "set": "R",
+   "function": "hyperu",
+   "region": "x-1e-3-1e-1",
+   "type": "f64",
+   "arity": 3,
+   "count": 4096,
+   "sha256": "bdcbf52a7efc08029dd37d91a1974160a3c06b9ea969061eee9744ed5ab8b738",
+   "path": "R/hyperu.x-1e-3-1e-1.f64.bin",
+   "exit": 0,
+   "wall_s": 0.003834182003629394,
+   "output_sha256": "b29882a3aa771b8bf2d99d35bcae3b2dd18e03e1b32f0a531cdabc1d03437db8",
+   "status_errors": 0
+  },
+  {
+   "arm": "scirs2-special",
+   "set": "R",
+   "function": "hyperu",
+   "region": "x-1e-1-10",
+   "type": "f64",
+   "arity": 3,
+   "count": 4096,
+   "sha256": "c03376111fa355f7e3c9d2908b650395fc4dd6eec5c4bd6d7105e457c5b8a540",
+   "path": "R/hyperu.x-1e-1-10.f64.bin",
+   "exit": 0,
+   "wall_s": 0.0045011049951426685,
+   "output_sha256": "d0c983d438606d49847866405333a9109e667951b0754205f9db88fbbf60c006",
+   "status_errors": 0
+  },
+  {
+   "arm": "scirs2-special",
+   "set": "R",
+   "function": "hyperu",
+   "region": "x-10-40",
+   "type": "f64",
+   "arity": 3,
+   "count": 4096,
+   "sha256": "a93047fedfbfc62faea840f7cfe504013955357351ef1e945fbe8771dda96765",
+   "path": "R/hyperu.x-10-40.f64.bin",
+   "exit": 0,
+   "wall_s": 0.006364745000610128,
+   "output_sha256": "33578fe7e18342a92e065f299d3b4b86346838f30d17e528e13c4d54f4732b2c",
+   "status_errors": 0
+  },
+  {
+   "arm": "scirs2-special",
+   "set": "R",
+   "function": "hyperu",
+   "region": "x-40-1e3",
+   "type": "f64",
+   "arity": 3,
+   "count": 4096,
+   "sha256": "f849c0d35a70eae97cb1afddc036969da2203526b55b4dff69312f239492d062",
+   "path": "R/hyperu.x-40-1e3.f64.bin",
+   "exit": 0,
+   "wall_s": 0.0032299209997290745,
+   "output_sha256": "3e6a01f69264c210fc145be0b225114cf36ad0dac13d739132af9555ca426915",
+   "status_errors": 0
+  },
+  {
+   "arm": "scirs2-special",
+   "set": "B",
+   "function": "hyperu",
+   "region": "B",
+   "type": "f64",
+   "arity": 3,
+   "count": 442,
+   "sha256": "f8348dddd669f80a10e95fe4f62d527fc8e95eace9d65679cec89fcab46eb771",
+   "tags_path": "B/hyperu.B.f64.tags.json",
+   "tags_sha256": "08bf165d4d09d2d0007c40cbf96cee371bbd9a312ad615968e0792a9dfb2d232",
+   "path": "B/hyperu.B.f64.bin",
+   "exit": 0,
+   "wall_s": 0.028775207043509,
+   "output_sha256": "d22fb9bde3dcf182dfd23a9bb7fd4480acd2726215e27bd48c3a52b02bd9c466",
+   "point_failures": [],
+   "status_errors": 6
+  },
+  {
+   "arm": "hypergeometric",
+   "set": "R",
+   "function": "hyp2f1",
+   "region": "abs-x-lt-0.5",
+   "type": "f64",
+   "arity": 4,
+   "count": 4096,
+   "sha256": "93c26cec482032179d242ad10a62bebca912c6ced92d9e09fed5d3dd3a85eaad",
+   "path": "R/hyp2f1.abs-x-lt-0.5.f64.bin",
+   "exit": 0,
+   "wall_s": 0.045483453999622725,
+   "output_sha256": "32bb5152b1c92e3837b851cae249728f7f9bf0b9fa35132553f3f6c3b5d38af2"
+  },
+  {
+   "arm": "hypergeometric",
+   "set": "R",
+   "function": "hyp2f1",
+   "region": "0.5-x-0.9",
+   "type": "f64",
+   "arity": 4,
+   "count": 4096,
+   "sha256": "aaa6c0b9bf003254052060f90d8ec4da409e7219682ea9b4d1d3d1a85759bfa3",
+   "path": "R/hyp2f1.0.5-x-0.9.f64.bin",
+   "exit": 0,
+   "wall_s": 0.38087090699991677,
+   "output_sha256": "ef5da539afe9a6a0cc44c71f66b47e7543bba55b852a90bc6a37b6fa405420d2"
+  },
+  {
+   "arm": "hypergeometric",
+   "set": "R",
+   "function": "hyp2f1",
+   "region": "0.9-x-lt-1",
+   "type": "f64",
+   "arity": 4,
+   "count": 4096,
+   "sha256": "f6521aca3d8be2f5e26b003ce7caa639da6431a511a9e4b2934106dc56dbd6f3",
+   "path": "R/hyp2f1.0.9-x-lt-1.f64.bin",
+   "exit": 0,
+   "wall_s": 1.7747439950035186,
+   "output_sha256": "a0e4ce412f459f6750762d670b8916840ca4eaaebd025314d53daf4a26279e2b"
+  },
+  {
+   "arm": "hypergeometric",
+   "set": "R",
+   "function": "hyp2f1",
+   "region": "minus-1-x-minus-0.5",
+   "type": "f64",
+   "arity": 4,
+   "count": 4096,
+   "sha256": "81f5c25fd8432456634768142bb5c3c2ebd30e9dec9a786afcffb3a6b8d7e778",
+   "path": "R/hyp2f1.minus-1-x-minus-0.5.f64.bin",
+   "exit": 0,
+   "wall_s": 0.09074109500215854,
+   "output_sha256": "dcc5f35eea41bff4da76d6c609b46ee1964cdd7d6b7515b6653e32fa1424e1b2"
+  },
+  {
+   "arm": "hypergeometric",
+   "set": "R",
+   "function": "hyp2f1",
+   "region": "x-lt-minus-1",
+   "type": "f64",
+   "arity": 4,
+   "count": 4096,
+   "sha256": "8bd2f6c0f5c71dadd0ff6ee4ccb78040d2422f686789d27db5c61ba14479970d",
+   "path": "R/hyp2f1.x-lt-minus-1.f64.bin",
+   "exit": 0,
+   "wall_s": 0.5231676370021887,
+   "output_sha256": "eaea19ff8bf753b82487ac2be7fe6c65bdd3f212d559580a3ae9da8ad80b0f9d"
+  },
+  {
+   "arm": "hypergeometric",
+   "set": "B",
+   "function": "hyp2f1",
+   "region": "B",
+   "type": "f64",
+   "arity": 4,
+   "count": 384,
+   "sha256": "0bd5b4d1cd7d8820a8bb74d36f62fc0d9e98f09d146acbc8b3614c3982ec3f24",
+   "tags_path": "B/hyp2f1.B.f64.tags.json",
+   "tags_sha256": "c8628145ffb56dcb37aa59a7cec847de9d2c5db029a96cc36ba51dd681d3fcf8",
+   "path": "B/hyp2f1.B.f64.bin",
+   "exit": 0,
+   "wall_s": 0.02277154901821632,
+   "output_sha256": "dc255e942465e95613d643583b068a61fc52a88731b14e61d469db028c55682d",
+   "point_failures": [],
+   "status_errors": 0
+  },
+  {
+   "arm": "hypergeometric",
+   "set": "R",
+   "function": "hyp1f1",
+   "region": "x-minus-large",
+   "type": "f64",
+   "arity": 3,
+   "count": 4096,
+   "sha256": "9368031a706bb3dd7a01b9737632a84eb688a910761624140af62c932f20afa0",
+   "path": "R/hyp1f1.x-minus-large.f64.bin",
+   "exit": 0,
+   "wall_s": 0.7320968759886455,
+   "output_sha256": "85fa7746eee5461ae7eef833dde39a6abb7d60d2dd3ef3960e399189d1cd7251"
+  },
+  {
+   "arm": "hypergeometric",
+   "set": "R",
+   "function": "hyp1f1",
+   "region": "x-minus-mid",
+   "type": "f64",
+   "arity": 3,
+   "count": 4096,
+   "sha256": "f7dab815488b0d8cf7365cc89d37bd9584d72fc79b7bb3dc9e50f0356b2b0a32",
+   "path": "R/hyp1f1.x-minus-mid.f64.bin",
+   "exit": 0,
+   "wall_s": 0.04393751299357973,
+   "output_sha256": "251db90b4924bbb0f06b98806f9814fa2098212d2fed37090f15a2c4ae7b541f"
+  },
+  {
+   "arm": "hypergeometric",
+   "set": "R",
+   "function": "hyp1f1",
+   "region": "x-near-zero",
+   "type": "f64",
+   "arity": 3,
+   "count": 4096,
+   "sha256": "109d23a2c3b77bd8590718d4de04c4deef1cac264bea6c167b7b19ded72f26fd",
+   "path": "R/hyp1f1.x-near-zero.f64.bin",
+   "exit": 0,
+   "wall_s": 0.006782890995964408,
+   "output_sha256": "6d99759d2ec94c6647639c3c31bf9bf856a8e340a0512fed763b138e85ae09aa"
+  },
+  {
+   "arm": "hypergeometric",
+   "set": "R",
+   "function": "hyp1f1",
+   "region": "x-plus-mid",
+   "type": "f64",
+   "arity": 3,
+   "count": 4096,
+   "sha256": "91e088a0051bb11f93391fe8d5936680daa84285f99a438d2927e585320ff23a",
+   "path": "R/hyp1f1.x-plus-mid.f64.bin",
+   "exit": 0,
+   "wall_s": 0.005102754003019072,
+   "output_sha256": "aa23cb1e355bc18d4388a0c4e2ca53b25a97da8a8e166583c8a2c0f5c0d1e9d5"
+  },
+  {
+   "arm": "hypergeometric",
+   "set": "R",
+   "function": "hyp1f1",
+   "region": "x-plus-large",
+   "type": "f64",
+   "arity": 3,
+   "count": 4096,
+   "sha256": "7bd61d6e4c26b82ab8769a53f9b9460af53fed39bda499f40ed3b35d771770a7",
+   "path": "R/hyp1f1.x-plus-large.f64.bin",
+   "exit": 0,
+   "wall_s": 0.01636344299186021,
+   "output_sha256": "284b035bc0f484f0d26c12ec19d14cc13ed40d2ebc9eeee3d35484e481aede5c"
+  },
+  {
+   "arm": "hypergeometric",
+   "set": "B",
+   "function": "hyp1f1",
+   "region": "B",
+   "type": "f64",
+   "arity": 3,
+   "count": 269,
+   "sha256": "5a411c2529136853815eeca905158af3bebc99cd9caed568e45b46f637db1576",
+   "tags_path": "B/hyp1f1.B.f64.tags.json",
+   "tags_sha256": "a6f9a9760ae861036b296687efa82edab6e6bf1e67db2fe093a1948823674c60",
+   "path": "B/hyp1f1.B.f64.bin",
+   "exit": 0,
+   "wall_s": 0.017385666986228898,
+   "output_sha256": "7ba41eae98614157ec222f807e0ef4b8577303835748ee587f0c62b5ce07b2a6",
+   "point_failures": [],
+   "status_errors": 0
+  },
+  {
+   "arm": "hypergeometric",
+   "set": "R",
+   "function": "hyperu",
+   "region": "x-1e-6-1e-3",
+   "type": "f64",
+   "arity": 3,
+   "count": 4096,
+   "sha256": "1bc9792f0628bd8f12ecdf6817f87ef7c8ec3f584fcd2ae8b944cfe34bf47367",
+   "path": "R/hyperu.x-1e-6-1e-3.f64.bin",
+   "exit": 0,
+   "wall_s": 1.1246167289937148,
+   "output_sha256": "c9a893f69c090c0cb7d779d007062ffcc58e2293f813254a0c8ec2bb3d70778a"
+  },
+  {
+   "arm": "hypergeometric",
+   "set": "R",
+   "function": "hyperu",
+   "region": "x-1e-3-1e-1",
+   "type": "f64",
+   "arity": 3,
+   "count": 4096,
+   "sha256": "bdcbf52a7efc08029dd37d91a1974160a3c06b9ea969061eee9744ed5ab8b738",
+   "path": "R/hyperu.x-1e-3-1e-1.f64.bin",
+   "exit": 0,
+   "wall_s": 1.0486503110005287,
+   "output_sha256": "2c69a904984d681c3efad145b632ea9ea87cd1dbd1e1eda85d919f7a2c40e462"
+  },
+  {
+   "arm": "hypergeometric",
+   "set": "R",
+   "function": "hyperu",
+   "region": "x-1e-1-10",
+   "type": "f64",
+   "arity": 3,
+   "count": 4096,
+   "sha256": "c03376111fa355f7e3c9d2908b650395fc4dd6eec5c4bd6d7105e457c5b8a540",
+   "path": "R/hyperu.x-1e-1-10.f64.bin",
+   "exit": 0,
+   "wall_s": 0.8521054390002973,
+   "output_sha256": "c37c25ed7400ad43beab0fe6ba98b96d2e8cb743b41a7de6df76231f6a42c90e"
+  },
+  {
+   "arm": "hypergeometric",
+   "set": "R",
+   "function": "hyperu",
+   "region": "x-10-40",
+   "type": "f64",
+   "arity": 3,
+   "count": 4096,
+   "sha256": "a93047fedfbfc62faea840f7cfe504013955357351ef1e945fbe8771dda96765",
+   "path": "R/hyperu.x-10-40.f64.bin",
+   "exit": 0,
+   "wall_s": 0.41765803200541995,
+   "output_sha256": "039fc21e637f1e10db1c6c9d6c5b3d157b143598e4551f343a4c1ef159cf5bda"
+  },
+  {
+   "arm": "hypergeometric",
+   "set": "R",
+   "function": "hyperu",
+   "region": "x-40-1e3",
+   "type": "f64",
+   "arity": 3,
+   "count": 4096,
+   "sha256": "f849c0d35a70eae97cb1afddc036969da2203526b55b4dff69312f239492d062",
+   "path": "R/hyperu.x-40-1e3.f64.bin",
+   "exit": 0,
+   "wall_s": 0.6834397589991568,
+   "output_sha256": "c601ea2a8fb079623098fd34b52e0a0f46a81b52efef710a7017c8237d4074e2"
+  },
+  {
+   "arm": "hypergeometric",
+   "set": "B",
+   "function": "hyperu",
+   "region": "B",
+   "type": "f64",
+   "arity": 3,
+   "count": 442,
+   "sha256": "f8348dddd669f80a10e95fe4f62d527fc8e95eace9d65679cec89fcab46eb771",
+   "tags_path": "B/hyperu.B.f64.tags.json",
+   "tags_sha256": "08bf165d4d09d2d0007c40cbf96cee371bbd9a312ad615968e0792a9dfb2d232",
+   "path": "B/hyperu.B.f64.bin",
+   "exit": 0,
+   "wall_s": 0.03869798599043861,
+   "output_sha256": "1e46de337b39ccf29bb0c6db2453d8c170b5f0bb25371fa8ecfd748530a43653",
+   "point_failures": [],
+   "status_errors": 0
+  },
+  {
+   "arm": "numra-special",
+   "set": "R",
+   "function": "hyp2f1",
+   "region": "abs-x-lt-0.5",
+   "type": "f64",
+   "arity": 4,
+   "count": 4096,
+   "sha256": "93c26cec482032179d242ad10a62bebca912c6ced92d9e09fed5d3dd3a85eaad",
+   "path": "R/hyp2f1.abs-x-lt-0.5.f64.bin",
+   "exit": 0,
+   "wall_s": 0.003723809990333393,
+   "output_sha256": "c50746d00763a4a9ab17f237b5dafd733d9cb8a2011760267ee75bd1669f8006"
+  },
+  {
+   "arm": "numra-special",
+   "set": "R",
+   "function": "hyp2f1",
+   "region": "0.5-x-0.9",
+   "type": "f64",
+   "arity": 4,
+   "count": 4096,
+   "sha256": "aaa6c0b9bf003254052060f90d8ec4da409e7219682ea9b4d1d3d1a85759bfa3",
+   "path": "R/hyp2f1.0.5-x-0.9.f64.bin",
+   "exit": 0,
+   "wall_s": 0.00504565799201373,
+   "output_sha256": "d4e0dcdf5125a9dd03d7848b4a36c7b9d60853f8d5bbc032706fee220f814213"
+  },
+  {
+   "arm": "numra-special",
+   "set": "R",
+   "function": "hyp2f1",
+   "region": "0.9-x-lt-1",
+   "type": "f64",
+   "arity": 4,
+   "count": 4096,
+   "sha256": "f6521aca3d8be2f5e26b003ce7caa639da6431a511a9e4b2934106dc56dbd6f3",
+   "path": "R/hyp2f1.0.9-x-lt-1.f64.bin",
+   "exit": 0,
+   "wall_s": 0.006426773004932329,
+   "output_sha256": "bb6a88eb2c779422d84f46d1a3b9811832049a14df9cdb1616cf7f9b81e1987c"
+  },
+  {
+   "arm": "numra-special",
+   "set": "R",
+   "function": "hyp2f1",
+   "region": "minus-1-x-minus-0.5",
+   "type": "f64",
+   "arity": 4,
+   "count": 4096,
+   "sha256": "81f5c25fd8432456634768142bb5c3c2ebd30e9dec9a786afcffb3a6b8d7e778",
+   "path": "R/hyp2f1.minus-1-x-minus-0.5.f64.bin",
+   "exit": 0,
+   "wall_s": 0.003889947009156458,
+   "output_sha256": "3871a78014b767273df9a92774ac24ac0226cb552a13e63ed317e035ee7f2508"
+  },
+  {
+   "arm": "numra-special",
+   "set": "R",
+   "function": "hyp2f1",
+   "region": "x-lt-minus-1",
+   "type": "f64",
+   "arity": 4,
+   "count": 4096,
+   "sha256": "8bd2f6c0f5c71dadd0ff6ee4ccb78040d2422f686789d27db5c61ba14479970d",
+   "path": "R/hyp2f1.x-lt-minus-1.f64.bin",
+   "exit": 0,
+   "wall_s": 0.005816234988742508,
+   "output_sha256": "414fd4dc9db0afa35729cc8cf3e9d8098652705caf1ba1c7e493680a3a462e54"
+  },
+  {
+   "arm": "numra-special",
+   "set": "B",
+   "function": "hyp2f1",
+   "region": "B",
+   "type": "f64",
+   "arity": 4,
+   "count": 384,
+   "sha256": "0bd5b4d1cd7d8820a8bb74d36f62fc0d9e98f09d146acbc8b3614c3982ec3f24",
+   "tags_path": "B/hyp2f1.B.f64.tags.json",
+   "tags_sha256": "c8628145ffb56dcb37aa59a7cec847de9d2c5db029a96cc36ba51dd681d3fcf8",
+   "path": "B/hyp2f1.B.f64.bin",
+   "exit": 0,
+   "wall_s": 0.21626002702396363,
+   "output_sha256": "fcfdb75262b1b4350a00de246798ab30913cd5f75b9845c262a85fea5126cf90",
+   "point_failures": [
+    {
+     "input_index": 370,
+     "kind": "exit",
+     "exit": 2,
+     "stderr": "error: eval-child failed: thread 'main' (1482795) has overflowed its stack\nfatal runtime error: stack overflow, aborting\n",
+     "tag": "x:-inf"
+    },
+    {
+     "input_index": 371,
+     "kind": "exit",
+     "exit": 2,
+     "stderr": "error: eval-child failed: thread 'main' (1482797) has overflowed its stack\nfatal runtime error: stack overflow, aborting\n",
+     "tag": "x:nan"
+    }
+   ],
+   "status_errors": 2
+  },
+  {
+   "arm": "numra-special",
+   "set": "R",
+   "function": "hyp1f1",
+   "region": "x-minus-large",
+   "type": "f64",
+   "arity": 3,
+   "count": 4096,
+   "sha256": "9368031a706bb3dd7a01b9737632a84eb688a910761624140af62c932f20afa0",
+   "path": "R/hyp1f1.x-minus-large.f64.bin",
+   "exit": 0,
+   "wall_s": 0.0041161300032399595,
+   "output_sha256": "b1d4895e91168475464492e6f15612215454ef77c06d41d1b38f23f9803b108e"
+  },
+  {
+   "arm": "numra-special",
+   "set": "R",
+   "function": "hyp1f1",
+   "region": "x-minus-mid",
+   "type": "f64",
+   "arity": 3,
+   "count": 4096,
+   "sha256": "f7dab815488b0d8cf7365cc89d37bd9584d72fc79b7bb3dc9e50f0356b2b0a32",
+   "path": "R/hyp1f1.x-minus-mid.f64.bin",
+   "exit": 0,
+   "wall_s": 0.0034745890006888658,
+   "output_sha256": "c2717ee37cc4277380cfe7b4d378c6c34425819dcf28d59e3c473506847cd82e"
+  },
+  {
+   "arm": "numra-special",
+   "set": "R",
+   "function": "hyp1f1",
+   "region": "x-near-zero",
+   "type": "f64",
+   "arity": 3,
+   "count": 4096,
+   "sha256": "109d23a2c3b77bd8590718d4de04c4deef1cac264bea6c167b7b19ded72f26fd",
+   "path": "R/hyp1f1.x-near-zero.f64.bin",
+   "exit": 0,
+   "wall_s": 0.0029031330050202087,
+   "output_sha256": "988ac63592d8c7566bb6799fa65dbae94264cc12e2669fab233204496d09a35c"
+  },
+  {
+   "arm": "numra-special",
+   "set": "R",
+   "function": "hyp1f1",
+   "region": "x-plus-mid",
+   "type": "f64",
+   "arity": 3,
+   "count": 4096,
+   "sha256": "91e088a0051bb11f93391fe8d5936680daa84285f99a438d2927e585320ff23a",
+   "path": "R/hyp1f1.x-plus-mid.f64.bin",
+   "exit": 0,
+   "wall_s": 0.002653243995155208,
+   "output_sha256": "625769d41fce9c3d2e9c882dd32b16ebbb8bb06e79b4a6e14432c849fccbe7e4"
+  },
+  {
+   "arm": "numra-special",
+   "set": "R",
+   "function": "hyp1f1",
+   "region": "x-plus-large",
+   "type": "f64",
+   "arity": 3,
+   "count": 4096,
+   "sha256": "7bd61d6e4c26b82ab8769a53f9b9460af53fed39bda499f40ed3b35d771770a7",
+   "path": "R/hyp1f1.x-plus-large.f64.bin",
+   "exit": 0,
+   "wall_s": 0.0034456470020813867,
+   "output_sha256": "e07deba71dd20edbd5f4955638f957ee8122f0e7ed1899cb64e171141bfe13bb"
+  },
+  {
+   "arm": "numra-special",
+   "set": "B",
+   "function": "hyp1f1",
+   "region": "B",
+   "type": "f64",
+   "arity": 3,
+   "count": 269,
+   "sha256": "5a411c2529136853815eeca905158af3bebc99cd9caed568e45b46f637db1576",
+   "tags_path": "B/hyp1f1.B.f64.tags.json",
+   "tags_sha256": "a6f9a9760ae861036b296687efa82edab6e6bf1e67db2fe093a1948823674c60",
+   "path": "B/hyp1f1.B.f64.bin",
+   "exit": 0,
+   "wall_s": 0.01851738900586497,
+   "output_sha256": "cc4e6e8797776b9dc1a9cf272b2688f2b345e5baf201f4709aebe7e09363ef8b",
+   "point_failures": [],
+   "status_errors": 0
+  },
+  {
+   "arm": "mathru",
+   "set": "R",
+   "function": "hyp2f1",
+   "region": "abs-x-lt-0.5",
+   "type": "f64",
+   "arity": 4,
+   "count": 4096,
+   "sha256": "93c26cec482032179d242ad10a62bebca912c6ced92d9e09fed5d3dd3a85eaad",
+   "path": "R/hyp2f1.abs-x-lt-0.5.f64.bin",
+   "exit": 0,
+   "wall_s": 0.077741742003127,
+   "stderr": "eval: 3589 input(s) panicked in the library, written as NaN with status 1 (3589 found by the panic probe, 8 of them re-checked to panic in this binary; 0 found streaming). First: thread 'main' (1482838) panicked at /kache/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/mathru-0.16.2/src/special/hypergeometric.rs:126:1:\n",
+   "output_sha256": "93fa111ff6f2d04045ce41922f930786c7d8bd77cbf8ec0016e3d958bb2ab35a",
+   "status_errors": 3589
+  },
+  {
+   "arm": "mathru",
+   "set": "R",
+   "function": "hyp2f1",
+   "region": "0.5-x-0.9",
+   "type": "f64",
+   "arity": 4,
+   "count": 4096,
+   "sha256": "aaa6c0b9bf003254052060f90d8ec4da409e7219682ea9b4d1d3d1a85759bfa3",
+   "path": "R/hyp2f1.0.5-x-0.9.f64.bin",
+   "exit": 0,
+   "wall_s": 0.07792575500207022,
+   "stderr": "eval: 3590 input(s) panicked in the library, written as NaN with status 1 (3590 found by the panic probe, 8 of them re-checked to panic in this binary; 0 found streaming). First: thread 'main' (1482850) panicked at /kache/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/mathru-0.16.2/src/special/hypergeometric.rs:126:1:\n",
+   "output_sha256": "88d0b94f37e6e25214076861c43fc270485f5f43e25866bbfb9c27e0279773ff",
+   "status_errors": 3590
+  },
+  {
+   "arm": "mathru",
+   "set": "R",
+   "function": "hyp2f1",
+   "region": "0.9-x-lt-1",
+   "type": "f64",
+   "arity": 4,
+   "count": 4096,
+   "sha256": "f6521aca3d8be2f5e26b003ce7caa639da6431a511a9e4b2934106dc56dbd6f3",
+   "path": "R/hyp2f1.0.9-x-lt-1.f64.bin",
+   "exit": 0,
+   "wall_s": 0.06400688100256957,
+   "stderr": "eval: 3574 input(s) panicked in the library, written as NaN with status 1 (3574 found by the panic probe, 8 of them re-checked to panic in this binary; 0 found streaming). First: thread 'main' (1482862) panicked at /kache/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/mathru-0.16.2/src/special/hypergeometric.rs:126:1:\n",
+   "output_sha256": "d31af60df0cf1e02992d3c39d211ed2e515a045c06e028cc23b8fdeff41c5654",
+   "status_errors": 3574
+  },
+  {
+   "arm": "mathru",
+   "set": "R",
+   "function": "hyp2f1",
+   "region": "minus-1-x-minus-0.5",
+   "type": "f64",
+   "arity": 4,
+   "count": 4096,
+   "sha256": "81f5c25fd8432456634768142bb5c3c2ebd30e9dec9a786afcffb3a6b8d7e778",
+   "path": "R/hyp2f1.minus-1-x-minus-0.5.f64.bin",
+   "exit": 0,
+   "wall_s": 0.06785727299575228,
+   "stderr": "eval: 3583 input(s) panicked in the library, written as NaN with status 1 (3583 found by the panic probe, 8 of them re-checked to panic in this binary; 0 found streaming). First: thread 'main' (1482874) panicked at /kache/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/mathru-0.16.2/src/special/hypergeometric.rs:126:1:\n",
+   "output_sha256": "5211da82019787aa009ecc23f7fc46acab04499f15f7e10db9e129f9b4db963d",
+   "status_errors": 3583
+  },
+  {
+   "arm": "mathru",
+   "set": "R",
+   "function": "hyp2f1",
+   "region": "x-lt-minus-1",
+   "type": "f64",
+   "arity": 4,
+   "count": 4096,
+   "sha256": "8bd2f6c0f5c71dadd0ff6ee4ccb78040d2422f686789d27db5c61ba14479970d",
+   "path": "R/hyp2f1.x-lt-minus-1.f64.bin",
+   "exit": 0,
+   "wall_s": 0.07418575100018643,
+   "stderr": "eval: 3614 input(s) panicked in the library, written as NaN with status 1 (3614 found by the panic probe, 8 of them re-checked to panic in this binary; 0 found streaming). First: thread 'main' (1482886) panicked at /kache/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/mathru-0.16.2/src/special/hypergeometric.rs:126:1:\n",
+   "output_sha256": "432d93f48d96467db434dacb4db0dc45601a5f59cb3503e5fa636f1197b89ee2",
+   "status_errors": 3614
+  },
+  {
+   "arm": "mathru",
+   "set": "B",
+   "function": "hyp2f1",
+   "region": "B",
+   "type": "f64",
+   "arity": 4,
+   "count": 384,
+   "sha256": "0bd5b4d1cd7d8820a8bb74d36f62fc0d9e98f09d146acbc8b3614c3982ec3f24",
+   "tags_path": "B/hyp2f1.B.f64.tags.json",
+   "tags_sha256": "c8628145ffb56dcb37aa59a7cec847de9d2c5db029a96cc36ba51dd681d3fcf8",
+   "path": "B/hyp2f1.B.f64.bin",
+   "exit": 0,
+   "wall_s": 0.44896871702803764,
+   "output_sha256": "75cd9879ebd6d907bda409b66c99e02a913a03a018f0a49c89bf9eb9fa05185d",
+   "point_failures": [],
+   "status_errors": 138
+  },
+  {
+   "arm": "julia-hypergeometric",
+   "set": "R",
+   "function": "hyp2f1",
+   "region": "abs-x-lt-0.5",
+   "type": "f64",
+   "arity": 4,
+   "count": 4096,
+   "sha256": "93c26cec482032179d242ad10a62bebca912c6ced92d9e09fed5d3dd3a85eaad",
+   "path": "R/hyp2f1.abs-x-lt-0.5.f64.bin",
+   "exit": 0,
+   "wall_s": 0.6517539440101245,
+   "output_sha256": "350b1d6d4d8ef9d1b564e47112abfd8f804dae6b266df18611ff365d3bd1d2de",
+   "status_errors": 0
+  },
+  {
+   "arm": "julia-hypergeometric",
+   "set": "R",
+   "function": "hyp2f1",
+   "region": "0.5-x-0.9",
+   "type": "f64",
+   "arity": 4,
+   "count": 4096,
+   "sha256": "aaa6c0b9bf003254052060f90d8ec4da409e7219682ea9b4d1d3d1a85759bfa3",
+   "path": "R/hyp2f1.0.5-x-0.9.f64.bin",
+   "exit": 0,
+   "wall_s": 0.6163547489995835,
+   "output_sha256": "9c964d8ad880594ebce20da13c4b70982685b84d62ba9559da7ca991f990ba33",
+   "status_errors": 0
+  },
+  {
+   "arm": "julia-hypergeometric",
+   "set": "R",
+   "function": "hyp2f1",
+   "region": "0.9-x-lt-1",
+   "type": "f64",
+   "arity": 4,
+   "count": 4096,
+   "sha256": "f6521aca3d8be2f5e26b003ce7caa639da6431a511a9e4b2934106dc56dbd6f3",
+   "path": "R/hyp2f1.0.9-x-lt-1.f64.bin",
+   "exit": 0,
+   "wall_s": 0.6153323190083029,
+   "output_sha256": "f2c649b72e86db3187b0f30e71d688ef6fe094fe46108ac5fbe49da0ef214286",
+   "status_errors": 0
+  },
+  {
+   "arm": "julia-hypergeometric",
+   "set": "R",
+   "function": "hyp2f1",
+   "region": "minus-1-x-minus-0.5",
+   "type": "f64",
+   "arity": 4,
+   "count": 4096,
+   "sha256": "81f5c25fd8432456634768142bb5c3c2ebd30e9dec9a786afcffb3a6b8d7e778",
+   "path": "R/hyp2f1.minus-1-x-minus-0.5.f64.bin",
+   "exit": 0,
+   "wall_s": 0.6307145530008711,
+   "output_sha256": "1e7d7fee56104fbcb3aaa76fe578922c90cbfe909a71ce79ca5a18951bc088da",
+   "status_errors": 0
+  },
+  {
+   "arm": "julia-hypergeometric",
+   "set": "R",
+   "function": "hyp2f1",
+   "region": "x-lt-minus-1",
+   "type": "f64",
+   "arity": 4,
+   "count": 4096,
+   "sha256": "8bd2f6c0f5c71dadd0ff6ee4ccb78040d2422f686789d27db5c61ba14479970d",
+   "path": "R/hyp2f1.x-lt-minus-1.f64.bin",
+   "exit": 0,
+   "wall_s": 0.7664779150072718,
+   "output_sha256": "509b5d567e8d762567aa32504c6b46b6f76666102e72a30b8b002b5cfe6a03ec",
+   "status_errors": 0
+  },
+  {
+   "arm": "julia-hypergeometric",
+   "set": "B",
+   "function": "hyp2f1",
+   "region": "B",
+   "type": "f64",
+   "arity": 4,
+   "count": 384,
+   "sha256": "0bd5b4d1cd7d8820a8bb74d36f62fc0d9e98f09d146acbc8b3614c3982ec3f24",
+   "tags_path": "B/hyp2f1.B.f64.tags.json",
+   "tags_sha256": "c8628145ffb56dcb37aa59a7cec847de9d2c5db029a96cc36ba51dd681d3fcf8",
+   "path": "B/hyp2f1.B.f64.bin",
+   "exit": 0,
+   "wall_s": 7.677392912024516,
+   "output_sha256": "df9fc275fb48d0eb596c78e2726178f43f7b5a80836292f8acdd1bd506390d44",
+   "point_failures": [],
+   "status_errors": 3
+  },
+  {
+   "arm": "julia-hypergeometric",
+   "set": "R",
+   "function": "hyp1f1",
+   "region": "x-minus-large",
+   "type": "f64",
+   "arity": 3,
+   "count": 4096,
+   "sha256": "9368031a706bb3dd7a01b9737632a84eb688a910761624140af62c932f20afa0",
+   "path": "R/hyp1f1.x-minus-large.f64.bin",
+   "exit": 0,
+   "wall_s": 0.62738661300682,
+   "output_sha256": "691f666d9c198975a7930bd4e04ba42dcb03922de6e0ac4a41e919989ab16eb7",
+   "status_errors": 0
+  },
+  {
+   "arm": "julia-hypergeometric",
+   "set": "R",
+   "function": "hyp1f1",
+   "region": "x-minus-mid",
+   "type": "f64",
+   "arity": 3,
+   "count": 4096,
+   "sha256": "f7dab815488b0d8cf7365cc89d37bd9584d72fc79b7bb3dc9e50f0356b2b0a32",
+   "path": "R/hyp1f1.x-minus-mid.f64.bin",
+   "exit": 0,
+   "wall_s": 0.6327918430033606,
+   "output_sha256": "424a4bec1290122fac35c83f8799f7ed97560c22b882de4e9c55ba81d23359f2",
+   "status_errors": 0
+  },
+  {
+   "arm": "julia-hypergeometric",
+   "set": "R",
+   "function": "hyp1f1",
+   "region": "x-near-zero",
+   "type": "f64",
+   "arity": 3,
+   "count": 4096,
+   "sha256": "109d23a2c3b77bd8590718d4de04c4deef1cac264bea6c167b7b19ded72f26fd",
+   "path": "R/hyp1f1.x-near-zero.f64.bin",
+   "exit": 0,
+   "wall_s": 0.633794951994787,
+   "output_sha256": "25e9c706f3052b27d444cb561318d8667a48209defe80ee40d607e1dc371ebfc",
+   "status_errors": 0
+  },
+  {
+   "arm": "julia-hypergeometric",
+   "set": "R",
+   "function": "hyp1f1",
+   "region": "x-plus-mid",
+   "type": "f64",
+   "arity": 3,
+   "count": 4096,
+   "sha256": "91e088a0051bb11f93391fe8d5936680daa84285f99a438d2927e585320ff23a",
+   "path": "R/hyp1f1.x-plus-mid.f64.bin",
+   "exit": 0,
+   "wall_s": 0.6372042769944528,
+   "output_sha256": "0b4b85fac57eaadd77015891078251aeff7a0f3c04d576445525fc860589345f",
+   "status_errors": 0
+  },
+  {
+   "arm": "julia-hypergeometric",
+   "set": "R",
+   "function": "hyp1f1",
+   "region": "x-plus-large",
+   "type": "f64",
+   "arity": 3,
+   "count": 4096,
+   "sha256": "7bd61d6e4c26b82ab8769a53f9b9460af53fed39bda499f40ed3b35d771770a7",
+   "path": "R/hyp1f1.x-plus-large.f64.bin",
+   "exit": 0,
+   "wall_s": 0.6828540319984313,
+   "output_sha256": "3477a23b541602bd82e8b4ef584905a0fd503483cfea6d7a1815f133ee172317",
+   "status_errors": 0
+  },
+  {
+   "arm": "julia-hypergeometric",
+   "set": "B",
+   "function": "hyp1f1",
+   "region": "B",
+   "type": "f64",
+   "arity": 3,
+   "count": 269,
+   "sha256": "5a411c2529136853815eeca905158af3bebc99cd9caed568e45b46f637db1576",
+   "tags_path": "B/hyp1f1.B.f64.tags.json",
+   "tags_sha256": "a6f9a9760ae861036b296687efa82edab6e6bf1e67db2fe093a1948823674c60",
+   "path": "B/hyp1f1.B.f64.bin",
+   "exit": 0,
+   "wall_s": 7.017515037980047,
+   "output_sha256": "a4212937d194063b45a8cd0afd9d6c7c0e83af85fd1746ddf87d38acf1570aae",
+   "point_failures": [],
+   "status_errors": 16
+  },
+  {
+   "arm": "julia-hypergeometric",
+   "set": "R",
+   "function": "hyperu",
+   "region": "x-1e-6-1e-3",
+   "type": "f64",
+   "arity": 3,
+   "count": 4096,
+   "sha256": "1bc9792f0628bd8f12ecdf6817f87ef7c8ec3f584fcd2ae8b944cfe34bf47367",
+   "path": "R/hyperu.x-1e-6-1e-3.f64.bin",
+   "exit": 0,
+   "wall_s": 1.078162809004425,
+   "output_sha256": "6d968564b4ba7458c6030c92ed7035d557483e50a92f72aa8cefc93ff2fbbd8b",
+   "status_errors": 0
+  },
+  {
+   "arm": "julia-hypergeometric",
+   "set": "R",
+   "function": "hyperu",
+   "region": "x-1e-3-1e-1",
+   "type": "f64",
+   "arity": 3,
+   "count": 4096,
+   "sha256": "bdcbf52a7efc08029dd37d91a1974160a3c06b9ea969061eee9744ed5ab8b738",
+   "path": "R/hyperu.x-1e-3-1e-1.f64.bin",
+   "exit": 0,
+   "wall_s": 0.9173887159995502,
+   "output_sha256": "8c42edf6240d2348f12fe0f2d047128ba1f48b1596834020ada558aa5b0c410b",
+   "status_errors": 0
+  },
+  {
+   "arm": "julia-hypergeometric",
+   "set": "R",
+   "function": "hyperu",
+   "region": "x-1e-1-10",
+   "type": "f64",
+   "arity": 3,
+   "count": 4096,
+   "sha256": "c03376111fa355f7e3c9d2908b650395fc4dd6eec5c4bd6d7105e457c5b8a540",
+   "path": "R/hyperu.x-1e-1-10.f64.bin",
+   "exit": 0,
+   "wall_s": 0.8666692859987961,
+   "output_sha256": "40d252de6d458de2ab910c0eccb9aab361e6874ceec2370a7d4b68f310130585",
+   "status_errors": 0
+  },
+  {
+   "arm": "julia-hypergeometric",
+   "set": "R",
+   "function": "hyperu",
+   "region": "x-10-40",
+   "type": "f64",
+   "arity": 3,
+   "count": 4096,
+   "sha256": "a93047fedfbfc62faea840f7cfe504013955357351ef1e945fbe8771dda96765",
+   "path": "R/hyperu.x-10-40.f64.bin",
+   "exit": 0,
+   "wall_s": 0.8284760770038702,
+   "output_sha256": "187e74714729f52396b7cfbd755ebbd3daa5e0c6ee1f1e39ad409880934e1165",
+   "status_errors": 0
+  },
+  {
+   "arm": "julia-hypergeometric",
+   "set": "R",
+   "function": "hyperu",
+   "region": "x-40-1e3",
+   "type": "f64",
+   "arity": 3,
+   "count": 4096,
+   "sha256": "f849c0d35a70eae97cb1afddc036969da2203526b55b4dff69312f239492d062",
+   "path": "R/hyperu.x-40-1e3.f64.bin",
+   "exit": 0,
+   "wall_s": 0.7810769950010581,
+   "output_sha256": "442eb3b8b36c379603934e1c17802e7d55fdd590f94e44e9fd2bf1e296155feb",
+   "status_errors": 0
+  },
+  {
+   "arm": "julia-hypergeometric",
+   "set": "B",
+   "function": "hyperu",
+   "region": "B",
+   "type": "f64",
+   "arity": 3,
+   "count": 442,
+   "sha256": "f8348dddd669f80a10e95fe4f62d527fc8e95eace9d65679cec89fcab46eb771",
+   "tags_path": "B/hyperu.B.f64.tags.json",
+   "tags_sha256": "08bf165d4d09d2d0007c40cbf96cee371bbd9a312ad615968e0792a9dfb2d232",
+   "path": "B/hyperu.B.f64.bin",
+   "exit": 0,
+   "wall_s": 10.162867874969379,
+   "output_sha256": "f0ff9bbff83b3080b93de50d5fca30fd4402aa2678544b1c06552b46e4f38498",
+   "point_failures": [],
+   "status_errors": 12
+  },
+  {
+   "arm": "slatec",
+   "set": "R",
+   "function": "hyperu",
+   "region": "x-1e-6-1e-3",
+   "type": "f64",
+   "arity": 3,
+   "count": 4096,
+   "sha256": "1bc9792f0628bd8f12ecdf6817f87ef7c8ec3f584fcd2ae8b944cfe34bf47367",
+   "path": "R/hyperu.x-1e-6-1e-3.f64.bin",
+   "exit": 0,
+   "wall_s": 0.015087157997186296,
+   "output_sha256": "93a50a3ee7aaf87d50829c39d7c0989da692d068fce577895ac5153b6190cbf0",
+   "status_errors": 992
+  },
+  {
+   "arm": "slatec",
+   "set": "R",
+   "function": "hyperu",
+   "region": "x-1e-3-1e-1",
+   "type": "f64",
+   "arity": 3,
+   "count": 4096,
+   "sha256": "bdcbf52a7efc08029dd37d91a1974160a3c06b9ea969061eee9744ed5ab8b738",
+   "path": "R/hyperu.x-1e-3-1e-1.f64.bin",
+   "exit": 0,
+   "wall_s": 0.01477912999689579,
+   "output_sha256": "d507a23c83b46743bb292bd75d183e6ec6a8166c41d4d302b0e08da4e1742808",
+   "status_errors": 943
+  },
+  {
+   "arm": "slatec",
+   "set": "R",
+   "function": "hyperu",
+   "region": "x-1e-1-10",
+   "type": "f64",
+   "arity": 3,
+   "count": 4096,
+   "sha256": "c03376111fa355f7e3c9d2908b650395fc4dd6eec5c4bd6d7105e457c5b8a540",
+   "path": "R/hyperu.x-1e-1-10.f64.bin",
+   "exit": 0,
+   "wall_s": 0.020082843009731732,
+   "output_sha256": "c3983e706fbaa0175beafca646bc836fad583ff4f36e6f0fbe83cbde007872f9",
+   "status_errors": 993
+  },
+  {
+   "arm": "slatec",
+   "set": "R",
+   "function": "hyperu",
+   "region": "x-10-40",
+   "type": "f64",
+   "arity": 3,
+   "count": 4096,
+   "sha256": "a93047fedfbfc62faea840f7cfe504013955357351ef1e945fbe8771dda96765",
+   "path": "R/hyperu.x-10-40.f64.bin",
+   "exit": 0,
+   "wall_s": 0.018840609001927078,
+   "output_sha256": "ce50c97d6c4d25b6d268126a21440386a35f5c02f816fdd65cc83e58b74397b7",
+   "status_errors": 992
+  },
+  {
+   "arm": "slatec",
+   "set": "R",
+   "function": "hyperu",
+   "region": "x-40-1e3",
+   "type": "f64",
+   "arity": 3,
+   "count": 4096,
+   "sha256": "f849c0d35a70eae97cb1afddc036969da2203526b55b4dff69312f239492d062",
+   "path": "R/hyperu.x-40-1e3.f64.bin",
+   "exit": 0,
+   "wall_s": 0.01741646400478203,
+   "output_sha256": "71f871e6d70e2f77c4b960d73a077c1a956e2ce65d2ded5095485f55016a70cd",
+   "status_errors": 1036
+  },
+  {
+   "arm": "slatec",
+   "set": "B",
+   "function": "hyperu",
+   "region": "B",
+   "type": "f64",
+   "arity": 3,
+   "count": 442,
+   "sha256": "f8348dddd669f80a10e95fe4f62d527fc8e95eace9d65679cec89fcab46eb771",
+   "tags_path": "B/hyperu.B.f64.tags.json",
+   "tags_sha256": "08bf165d4d09d2d0007c40cbf96cee371bbd9a312ad615968e0792a9dfb2d232",
+   "path": "B/hyperu.B.f64.bin",
+   "exit": 0,
+   "wall_s": 97.24072377703851,
+   "output_sha256": "1af3a3f103e0791178833f9513cb090e3fe6a31095b11e1fd50fc9b72adc32de",
+   "point_failures": [
+    {
+     "input_index": 439,
+     "kind": "timeout",
+     "timeout_s": 10.0,
+     "tag": "parameter:b:+inf"
+    },
+    {
+     "input_index": 440,
+     "kind": "timeout",
+     "timeout_s": 10.0,
+     "tag": "parameter:b:-inf"
+    }
+   ],
+   "status_errors": 35
+  },
+  {
+   "arm": "toms707",
+   "set": "R",
+   "function": "hyp1f1",
+   "region": "x-minus-large",
+   "type": "f64",
+   "arity": 3,
+   "count": 4096,
+   "sha256": "9368031a706bb3dd7a01b9737632a84eb688a910761624140af62c932f20afa0",
+   "path": "R/hyp1f1.x-minus-large.f64.bin",
+   "exit": 0,
+   "wall_s": 15.945858913008124,
+   "output_sha256": "247137fdf26dd97aaea7eb48617eebf12a23c73b1de14ea45ae039cc721eac33"
+  },
+  {
+   "arm": "toms707",
+   "set": "R",
+   "function": "hyp1f1",
+   "region": "x-minus-mid",
+   "type": "f64",
+   "arity": 3,
+   "count": 4096,
+   "sha256": "f7dab815488b0d8cf7365cc89d37bd9584d72fc79b7bb3dc9e50f0356b2b0a32",
+   "path": "R/hyp1f1.x-minus-mid.f64.bin",
+   "exit": 0,
+   "wall_s": 0.599272548002773,
+   "output_sha256": "a960325a75e28cc3ccf9ca8ee446a65ea2ecd1dee4ba0c0c280db3fb9f12f0b5"
+  },
+  {
+   "arm": "toms707",
+   "set": "R",
+   "function": "hyp1f1",
+   "region": "x-near-zero",
+   "type": "f64",
+   "arity": 3,
+   "count": 4096,
+   "sha256": "109d23a2c3b77bd8590718d4de04c4deef1cac264bea6c167b7b19ded72f26fd",
+   "path": "R/hyp1f1.x-near-zero.f64.bin",
+   "exit": 0,
+   "wall_s": 0.4475003289990127,
+   "output_sha256": "89680a778fcf5746523a28f8bbe6b6df0769f57fd7a95943b927eb6bc387ccf2"
+  },
+  {
+   "arm": "toms707",
+   "set": "R",
+   "function": "hyp1f1",
+   "region": "x-plus-mid",
+   "type": "f64",
+   "arity": 3,
+   "count": 4096,
+   "sha256": "91e088a0051bb11f93391fe8d5936680daa84285f99a438d2927e585320ff23a",
+   "path": "R/hyp1f1.x-plus-mid.f64.bin",
+   "exit": 0,
+   "wall_s": 0.5813877760083415,
+   "output_sha256": "2446af50365b8e9e2218ffbe90ee18ca79fc02e5cce69511eafd291a3a578433"
+  },
+  {
+   "arm": "toms707",
+   "set": "R",
+   "function": "hyp1f1",
+   "region": "x-plus-large",
+   "type": "f64",
+   "arity": 3,
+   "count": 4096,
+   "sha256": "7bd61d6e4c26b82ab8769a53f9b9460af53fed39bda499f40ed3b35d771770a7",
+   "path": "R/hyp1f1.x-plus-large.f64.bin",
+   "exit": 0,
+   "wall_s": 7.445023854990723,
+   "output_sha256": "5132ae121f85cbc53c214a80b25326c088f0ca1ff4af8d6e35505755a53a810f"
+  },
+  {
+   "arm": "toms707",
+   "set": "B",
+   "function": "hyp1f1",
+   "region": "B",
+   "type": "f64",
+   "arity": 3,
+   "count": 269,
+   "sha256": "5a411c2529136853815eeca905158af3bebc99cd9caed568e45b46f637db1576",
+   "tags_path": "B/hyp1f1.B.f64.tags.json",
+   "tags_sha256": "a6f9a9760ae861036b296687efa82edab6e6bf1e67db2fe093a1948823674c60",
+   "path": "B/hyp1f1.B.f64.bin",
+   "exit": 0,
+   "wall_s": 715.8247757959471,
+   "output_sha256": "e8a44e8feafd00b4322be065500153da647841cdc773bca505eb17ca3ee07551",
+   "point_failures": [
+    {
+     "input_index": 0,
+     "kind": "timeout",
+     "timeout_s": 10.0,
+     "tag": "switch:a:-0x1.38d352e5096afp+498:down"
+    },
+    {
+     "input_index": 1,
+     "kind": "timeout",
+     "timeout_s": 10.0,
+     "tag": "switch:a:-0x1.38d352e5096afp+498:at"
+    },
+    {
+     "input_index": 2,
+     "kind": "timeout",
+     "timeout_s": 10.0,
+     "tag": "switch:a:-0x1.38d352e5096afp+498:up"
+    },
+    {
+     "input_index": 15,
+     "kind": "timeout",
+     "timeout_s": 10.0,
+     "tag": "switch:a:0x1.38d352e5096afp+498:down"
+    },
+    {
+     "input_index": 16,
+     "kind": "timeout",
+     "timeout_s": 10.0,
+     "tag": "switch:a:0x1.38d352e5096afp+498:at"
+    },
+    {
+     "input_index": 17,
+     "kind": "timeout",
+     "timeout_s": 10.0,
+     "tag": "switch:a:0x1.38d352e5096afp+498:up"
+    },
+    {
+     "input_index": 18,
+     "kind": "timeout",
+     "timeout_s": 10.0,
+     "tag": "switch:b:-0x1.38d352e5096afp+498:down"
+    },
+    {
+     "input_index": 19,
+     "kind": "timeout",
+     "timeout_s": 10.0,
+     "tag": "switch:b:-0x1.38d352e5096afp+498:at"
+    },
+    {
+     "input_index": 20,
+     "kind": "timeout",
+     "timeout_s": 10.0,
+     "tag": "switch:b:-0x1.38d352e5096afp+498:up"
+    },
+    {
+     "input_index": 36,
+     "kind": "timeout",
+     "timeout_s": 10.0,
+     "tag": "switch:x:-0x1.38d352e5096afp+498:down"
+    },
+    {
+     "input_index": 37,
+     "kind": "timeout",
+     "timeout_s": 10.0,
+     "tag": "switch:x:-0x1.38d352e5096afp+498:at"
+    },
+    {
+     "input_index": 38,
+     "kind": "timeout",
+     "timeout_s": 10.0,
+     "tag": "switch:x:-0x1.38d352e5096afp+498:up"
+    },
+    {
+     "input_index": 60,
+     "kind": "timeout",
+     "timeout_s": 10.0,
+     "tag": "switch:x:0x1.38d352e5096afp+498:down"
+    },
+    {
+     "input_index": 61,
+     "kind": "timeout",
+     "timeout_s": 10.0,
+     "tag": "switch:x:0x1.38d352e5096afp+498:at"
+    },
+    {
+     "input_index": 62,
+     "kind": "timeout",
+     "timeout_s": 10.0,
+     "tag": "switch:x:0x1.38d352e5096afp+498:up"
+    },
+    {
+     "input_index": 251,
+     "kind": "timeout",
+     "timeout_s": 10.0,
+     "tag": "pole-interaction:b=-2:a=-1"
+    },
+    {
+     "input_index": 257,
+     "kind": "timeout",
+     "timeout_s": 10.0,
+     "tag": "x:large+"
+    },
+    {
+     "input_index": 258,
+     "kind": "timeout",
+     "timeout_s": 10.0,
+     "tag": "x:large-"
+    },
+    {
+     "input_index": 259,
+     "kind": "timeout",
+     "timeout_s": 10.0,
+     "tag": "x:+inf"
+    },
+    {
+     "input_index": 260,
+     "kind": "timeout",
+     "timeout_s": 10.0,
+     "tag": "x:-inf"
+    },
+    {
+     "input_index": 261,
+     "kind": "timeout",
+     "timeout_s": 10.0,
+     "tag": "x:nan"
+    },
+    {
+     "input_index": 262,
+     "kind": "timeout",
+     "timeout_s": 10.0,
+     "tag": "parameter:a:+inf"
+    },
+    {
+     "input_index": 263,
+     "kind": "timeout",
+     "timeout_s": 10.0,
+     "tag": "parameter:a:-inf"
+    },
+    {
+     "input_index": 264,
+     "kind": "timeout",
+     "timeout_s": 10.0,
+     "tag": "parameter:a:nan"
+    },
+    {
+     "input_index": 266,
+     "kind": "timeout",
+     "timeout_s": 10.0,
+     "tag": "parameter:b:+inf"
+    },
+    {
+     "input_index": 267,
+     "kind": "timeout",
+     "timeout_s": 10.0,
+     "tag": "parameter:b:-inf"
+    },
+    {
+     "input_index": 268,
+     "kind": "timeout",
+     "timeout_s": 10.0,
+     "tag": "parameter:b:nan"
+    }
+   ],
+   "status_errors": 27
+  }
+ ],
+ "files_failed": 0
+}

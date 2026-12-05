@@ -1,0 +1,969 @@
+{
+ "protocol_version": 2,
+ "kind": "protocol",
+ "campaign": {
+  "commit": "026ba05c3a0daacfeedfa813832f034a98e2f85a",
+  "dirty": false
+ },
+ "inputs_manifest_sha256": "6005afddc1ab7602d73cae271f4c1753a2c8aa252d66371c902734cdc4cd9b7a",
+ "python_flint": "0.9.0",
+ "flint": "3.6.0",
+ "precision_schedule": [
+  128,
+  256,
+  512,
+  1024,
+  2048,
+  4096,
+  8192
+ ],
+ "timeout_policy": {
+  "file_seconds": 60.0,
+  "point_seconds": 30.0,
+  "initial_chunk_rows": 128,
+  "slow_point_classification": "finite unresolved"
+ },
+ "files": [
+  {
+   "set": "R",
+   "function": "hyp2f1",
+   "region": "abs-x-lt-0.5",
+   "type": "f64",
+   "count": 4096,
+   "unresolved": 0,
+   "precision_histogram": {
+    "128": 3444,
+    "256": 291,
+    "512": 189,
+    "1024": 99,
+    "2048": 54,
+    "4096": 17,
+    "8192": 2
+   },
+   "time_s": 1.362,
+   "output_sha256": "ad2a59294bc7e29191d1644bd2024648eca9477b3d619c352707ef578b3a0d92",
+   "failures": [],
+   "evaluation_mode": "whole-file",
+   "path": "data/hypergeometric-v2/oracle/R/hyp2f1.abs-x-lt-0.5.f64.npy"
+  },
+  {
+   "set": "R",
+   "function": "hyp2f1",
+   "region": "abs-x-lt-0.5",
+   "type": "df64",
+   "count": 4096,
+   "unresolved": 0,
+   "precision_histogram": {
+    "256": 3658,
+    "512": 252,
+    "1024": 112,
+    "2048": 55,
+    "4096": 17,
+    "8192": 2
+   },
+   "time_s": 2.291,
+   "output_sha256": "a5522ec6b2167e4bb981a68d21f668c305f56dd781e60e77eb12daec671a5347",
+   "failures": [],
+   "evaluation_mode": "whole-file",
+   "path": "data/hypergeometric-v2/oracle/R/hyp2f1.abs-x-lt-0.5.df64.npy"
+  },
+  {
+   "set": "R",
+   "function": "hyp2f1",
+   "region": "0.5-x-0.9",
+   "type": "f64",
+   "count": 4096,
+   "unresolved": 0,
+   "precision_histogram": {
+    "128": 2781,
+    "256": 422,
+    "512": 280,
+    "1024": 237,
+    "2048": 199,
+    "4096": 154,
+    "8192": 23
+   },
+   "time_s": 3.778,
+   "output_sha256": "a8bea7d2e779adf7980b0a573c7dce13c47a3c8e49ab18259c823125a5389156",
+   "failures": [],
+   "evaluation_mode": "whole-file",
+   "path": "data/hypergeometric-v2/oracle/R/hyp2f1.0.5-x-0.9.f64.npy"
+  },
+  {
+   "set": "R",
+   "function": "hyp2f1",
+   "region": "0.5-x-0.9",
+   "type": "df64",
+   "count": 4096,
+   "unresolved": 0,
+   "precision_histogram": {
+    "256": 3125,
+    "512": 349,
+    "1024": 246,
+    "2048": 199,
+    "4096": 154,
+    "8192": 23
+   },
+   "time_s": 7.429,
+   "output_sha256": "b003677ba1bf978689390cf24fc93e815324d7ede873607d872c9bb2381f00e2",
+   "failures": [],
+   "evaluation_mode": "whole-file",
+   "path": "data/hypergeometric-v2/oracle/R/hyp2f1.0.5-x-0.9.df64.npy"
+  },
+  {
+   "set": "R",
+   "function": "hyp2f1",
+   "region": "0.9-x-lt-1",
+   "type": "f64",
+   "count": 4096,
+   "unresolved": 4,
+   "precision_histogram": {
+    "128": 4003,
+    "256": 17,
+    "512": 10,
+    "1024": 9,
+    "2048": 24,
+    "4096": 16,
+    "8192": 17
+   },
+   "time_s": 1.914,
+   "output_sha256": "286dc5f77f71b0aa4347dffbda9dc15afe8f9f8ed5e52f6e53c561913894cdd3",
+   "failures": [
+    {
+     "index": 787,
+     "reason": "non-finite ball at 8192 bits"
+    },
+    {
+     "index": 1670,
+     "reason": "non-finite ball at 8192 bits"
+    },
+    {
+     "index": 3152,
+     "reason": "non-finite ball at 8192 bits"
+    },
+    {
+     "index": 3705,
+     "reason": "non-finite ball at 8192 bits"
+    }
+   ],
+   "evaluation_mode": "whole-file",
+   "path": "data/hypergeometric-v2/oracle/R/hyp2f1.0.9-x-lt-1.f64.npy"
+  },
+  {
+   "set": "R",
+   "function": "hyp2f1",
+   "region": "0.9-x-lt-1",
+   "type": "df64",
+   "count": 4096,
+   "unresolved": 5,
+   "precision_histogram": {
+    "0": 1,
+    "256": 4018,
+    "512": 11,
+    "1024": 9,
+    "2048": 24,
+    "4096": 16,
+    "8192": 17
+   },
+   "time_s": 32.08,
+   "output_sha256": "e98adb91a336bfb8f0bf6dd01e9b45d3784d0a642b46a94acf730a4353738650",
+   "failures": [
+    {
+     "index": 787,
+     "reason": "non-finite ball at 8192 bits"
+    },
+    {
+     "index": 1179,
+     "reason": "oracle point timed out after 30s"
+    },
+    {
+     "index": 1670,
+     "reason": "non-finite ball at 8192 bits"
+    },
+    {
+     "index": 3152,
+     "reason": "non-finite ball at 8192 bits"
+    },
+    {
+     "index": 3705,
+     "reason": "non-finite ball at 8192 bits"
+    }
+   ],
+   "evaluation_mode": "recursive-chunks",
+   "path": "data/hypergeometric-v2/oracle/R/hyp2f1.0.9-x-lt-1.df64.npy",
+   "isolation_wall_s": 246.875
+  },
+  {
+   "set": "R",
+   "function": "hyp2f1",
+   "region": "minus-1-x-minus-0.5",
+   "type": "f64",
+   "count": 4096,
+   "unresolved": 0,
+   "precision_histogram": {
+    "128": 2797,
+    "256": 365,
+    "512": 326,
+    "1024": 295,
+    "2048": 225,
+    "4096": 86,
+    "8192": 2
+   },
+   "time_s": 3.22,
+   "output_sha256": "b67cef6d7c83dedcca398241f569100a728e5029da4518f0478b24f075ec98da",
+   "failures": [],
+   "evaluation_mode": "whole-file",
+   "path": "data/hypergeometric-v2/oracle/R/hyp2f1.minus-1-x-minus-0.5.f64.npy"
+  },
+  {
+   "set": "R",
+   "function": "hyp2f1",
+   "region": "minus-1-x-minus-0.5",
+   "type": "df64",
+   "count": 4096,
+   "unresolved": 0,
+   "precision_histogram": {
+    "256": 3103,
+    "512": 372,
+    "1024": 306,
+    "2048": 227,
+    "4096": 86,
+    "8192": 2
+   },
+   "time_s": 10.615,
+   "output_sha256": "0bef3f21ef4abd5c35b40f6cfb364123d7ae5d7b279cf335efebf930145720ad",
+   "failures": [],
+   "evaluation_mode": "whole-file",
+   "path": "data/hypergeometric-v2/oracle/R/hyp2f1.minus-1-x-minus-0.5.df64.npy"
+  },
+  {
+   "set": "R",
+   "function": "hyp2f1",
+   "region": "x-lt-minus-1",
+   "type": "f64",
+   "count": 4096,
+   "unresolved": 10,
+   "precision_histogram": {
+    "128": 3145,
+    "256": 252,
+    "512": 187,
+    "1024": 135,
+    "2048": 163,
+    "4096": 117,
+    "8192": 97
+   },
+   "time_s": 6.887,
+   "output_sha256": "fd7885ba90627dd16fa788e4908ac80a7bd6a90b64445177d6dcfd09ae88d7cb",
+   "failures": [
+    {
+     "index": 579,
+     "reason": "non-finite ball at 8192 bits"
+    },
+    {
+     "index": 729,
+     "reason": "non-finite ball at 8192 bits"
+    },
+    {
+     "index": 1220,
+     "reason": "non-finite ball at 8192 bits"
+    },
+    {
+     "index": 1266,
+     "reason": "non-finite ball at 8192 bits"
+    },
+    {
+     "index": 1278,
+     "reason": "non-finite ball at 8192 bits"
+    },
+    {
+     "index": 1576,
+     "reason": "non-finite ball at 8192 bits"
+    },
+    {
+     "index": 2052,
+     "reason": "non-finite ball at 8192 bits"
+    },
+    {
+     "index": 2337,
+     "reason": "non-finite ball at 8192 bits"
+    },
+    {
+     "index": 2626,
+     "reason": "non-finite ball at 8192 bits"
+    },
+    {
+     "index": 2646,
+     "reason": "non-finite ball at 8192 bits"
+    }
+   ],
+   "evaluation_mode": "whole-file",
+   "path": "data/hypergeometric-v2/oracle/R/hyp2f1.x-lt-minus-1.f64.npy"
+  },
+  {
+   "set": "R",
+   "function": "hyp2f1",
+   "region": "x-lt-minus-1",
+   "type": "df64",
+   "count": 4096,
+   "unresolved": 10,
+   "precision_histogram": {
+    "256": 3370,
+    "512": 212,
+    "1024": 137,
+    "2048": 163,
+    "4096": 117,
+    "8192": 97
+   },
+   "time_s": 9.966,
+   "output_sha256": "89e7ccb1a37662e0a51162f1b762f90c06b5d445645f59b7cf136e85956cc4cf",
+   "failures": [
+    {
+     "index": 579,
+     "reason": "non-finite ball at 8192 bits"
+    },
+    {
+     "index": 729,
+     "reason": "non-finite ball at 8192 bits"
+    },
+    {
+     "index": 1220,
+     "reason": "non-finite ball at 8192 bits"
+    },
+    {
+     "index": 1266,
+     "reason": "non-finite ball at 8192 bits"
+    },
+    {
+     "index": 1278,
+     "reason": "non-finite ball at 8192 bits"
+    },
+    {
+     "index": 1576,
+     "reason": "non-finite ball at 8192 bits"
+    },
+    {
+     "index": 2052,
+     "reason": "non-finite ball at 8192 bits"
+    },
+    {
+     "index": 2337,
+     "reason": "non-finite ball at 8192 bits"
+    },
+    {
+     "index": 2626,
+     "reason": "non-finite ball at 8192 bits"
+    },
+    {
+     "index": 2646,
+     "reason": "non-finite ball at 8192 bits"
+    }
+   ],
+   "evaluation_mode": "whole-file",
+   "path": "data/hypergeometric-v2/oracle/R/hyp2f1.x-lt-minus-1.df64.npy"
+  },
+  {
+   "set": "B",
+   "function": "hyp2f1",
+   "region": "B",
+   "type": "f64",
+   "count": 384,
+   "unresolved": 0,
+   "precision_histogram": {
+    "128": 353,
+    "256": 6,
+    "2048": 2
+   },
+   "time_s": 0.055,
+   "output_sha256": "460562743f7b8a56b14b9df9e72673f342b57a716e6cc0431f1afa82f367f520",
+   "failures": [],
+   "evaluation_mode": "whole-file",
+   "path": "data/hypergeometric-v2/oracle/B/hyp2f1.B.f64.npy"
+  },
+  {
+   "set": "B",
+   "function": "hyp2f1",
+   "region": "B",
+   "type": "df64",
+   "count": 452,
+   "unresolved": 0,
+   "precision_histogram": {
+    "128": 8,
+    "256": 425
+   },
+   "time_s": 0.116,
+   "output_sha256": "435f6762af32fdf403a2ba8a109d4c8337cb97319350844e713ffe3196a143c2",
+   "failures": [],
+   "evaluation_mode": "whole-file",
+   "path": "data/hypergeometric-v2/oracle/B/hyp2f1.B.df64.npy"
+  },
+  {
+   "set": "R",
+   "function": "hyp1f1",
+   "region": "x-minus-large",
+   "type": "f64",
+   "count": 4096,
+   "unresolved": 0,
+   "precision_histogram": {
+    "128": 3193,
+    "256": 310,
+    "512": 286,
+    "1024": 224,
+    "2048": 81,
+    "4096": 2
+   },
+   "time_s": 1.102,
+   "output_sha256": "fed60fc7ae70604bed3d189cc56a93574ac3fdbf1c33d1c00c106e9beb58e415",
+   "failures": [],
+   "evaluation_mode": "whole-file",
+   "path": "data/hypergeometric-v2/oracle/R/hyp1f1.x-minus-large.f64.npy"
+  },
+  {
+   "set": "R",
+   "function": "hyp1f1",
+   "region": "x-minus-large",
+   "type": "df64",
+   "count": 4096,
+   "unresolved": 0,
+   "precision_histogram": {
+    "256": 3436,
+    "512": 325,
+    "1024": 246,
+    "2048": 87,
+    "4096": 2
+   },
+   "time_s": 2.432,
+   "output_sha256": "448780c70b31ae9dd23129a130accf4d80ba48e40fc40fb302c03de4ad0cf3db",
+   "failures": [],
+   "evaluation_mode": "whole-file",
+   "path": "data/hypergeometric-v2/oracle/R/hyp1f1.x-minus-large.df64.npy"
+  },
+  {
+   "set": "R",
+   "function": "hyp1f1",
+   "region": "x-minus-mid",
+   "type": "f64",
+   "count": 4096,
+   "unresolved": 0,
+   "precision_histogram": {
+    "128": 3821,
+    "256": 254,
+    "512": 21
+   },
+   "time_s": 0.272,
+   "output_sha256": "70412d9b1bcf971c5dc8225f5cc7c4dcf981c5586befb14bcbaa30ae1476971b",
+   "failures": [],
+   "evaluation_mode": "whole-file",
+   "path": "data/hypergeometric-v2/oracle/R/hyp1f1.x-minus-mid.f64.npy"
+  },
+  {
+   "set": "R",
+   "function": "hyp1f1",
+   "region": "x-minus-mid",
+   "type": "df64",
+   "count": 4096,
+   "unresolved": 0,
+   "precision_histogram": {
+    "256": 4001,
+    "512": 95
+   },
+   "time_s": 0.737,
+   "output_sha256": "d79b00a2e8a3d48bce4e07ccfb172716b9991f89fe7d00fab0b0f31ac5f97c0f",
+   "failures": [],
+   "evaluation_mode": "whole-file",
+   "path": "data/hypergeometric-v2/oracle/R/hyp1f1.x-minus-mid.df64.npy"
+  },
+  {
+   "set": "R",
+   "function": "hyp1f1",
+   "region": "x-near-zero",
+   "type": "f64",
+   "count": 4096,
+   "unresolved": 0,
+   "precision_histogram": {
+    "128": 4062,
+    "256": 34
+   },
+   "time_s": 0.183,
+   "output_sha256": "79e977d6a3340fdde841a75aeef73461f98c83756c40aeb61a7933fb4949b21b",
+   "failures": [],
+   "evaluation_mode": "whole-file",
+   "path": "data/hypergeometric-v2/oracle/R/hyp1f1.x-near-zero.f64.npy"
+  },
+  {
+   "set": "R",
+   "function": "hyp1f1",
+   "region": "x-near-zero",
+   "type": "df64",
+   "count": 4096,
+   "unresolved": 0,
+   "precision_histogram": {
+    "256": 4096
+   },
+   "time_s": 0.684,
+   "output_sha256": "f932f088b3df7dc517193111880a58e8c20213a95b303c46e73548d6cdd70ab8",
+   "failures": [],
+   "evaluation_mode": "whole-file",
+   "path": "data/hypergeometric-v2/oracle/R/hyp1f1.x-near-zero.df64.npy"
+  },
+  {
+   "set": "R",
+   "function": "hyp1f1",
+   "region": "x-plus-mid",
+   "type": "f64",
+   "count": 4096,
+   "unresolved": 0,
+   "precision_histogram": {
+    "128": 3857,
+    "256": 223,
+    "512": 16
+   },
+   "time_s": 0.435,
+   "output_sha256": "e6005ebb20e853322a9af0da8b74a44fa31f1becb32e66bbafb547d7577f0771",
+   "failures": [],
+   "evaluation_mode": "whole-file",
+   "path": "data/hypergeometric-v2/oracle/R/hyp1f1.x-plus-mid.f64.npy"
+  },
+  {
+   "set": "R",
+   "function": "hyp1f1",
+   "region": "x-plus-mid",
+   "type": "df64",
+   "count": 4096,
+   "unresolved": 0,
+   "precision_histogram": {
+    "256": 4001,
+    "512": 95
+   },
+   "time_s": 0.594,
+   "output_sha256": "b056e800a962365085b34ee93052351b6eceaab9a0ede9b8ab35e0f2062d372e",
+   "failures": [],
+   "evaluation_mode": "whole-file",
+   "path": "data/hypergeometric-v2/oracle/R/hyp1f1.x-plus-mid.df64.npy"
+  },
+  {
+   "set": "R",
+   "function": "hyp1f1",
+   "region": "x-plus-large",
+   "type": "f64",
+   "count": 4096,
+   "unresolved": 0,
+   "precision_histogram": {
+    "128": 3082,
+    "256": 381,
+    "512": 338,
+    "1024": 210,
+    "2048": 77,
+    "4096": 8
+   },
+   "time_s": 1.348,
+   "output_sha256": "d051f260b7affb9b05aa3852f2e27a0fb54d814e1d7ad676a5043ee0592059d5",
+   "failures": [],
+   "evaluation_mode": "whole-file",
+   "path": "data/hypergeometric-v2/oracle/R/hyp1f1.x-plus-large.f64.npy"
+  },
+  {
+   "set": "R",
+   "function": "hyp1f1",
+   "region": "x-plus-large",
+   "type": "df64",
+   "count": 4096,
+   "unresolved": 0,
+   "precision_histogram": {
+    "256": 3384,
+    "512": 393,
+    "1024": 225,
+    "2048": 86,
+    "4096": 8
+   },
+   "time_s": 2.183,
+   "output_sha256": "2cd71fefa22019ea7f92209466ea8e2a3a6012f59b9bb375d2880e881e145589",
+   "failures": [],
+   "evaluation_mode": "whole-file",
+   "path": "data/hypergeometric-v2/oracle/R/hyp1f1.x-plus-large.df64.npy"
+  },
+  {
+   "set": "B",
+   "function": "hyp1f1",
+   "region": "B",
+   "type": "f64",
+   "count": 269,
+   "unresolved": 6,
+   "precision_histogram": {
+    "128": 234,
+    "256": 3,
+    "512": 4,
+    "2048": 4,
+    "8192": 6
+   },
+   "time_s": 0.016,
+   "output_sha256": "8eb3b770b316e0ea3b12ef79181c9bee717e146b3356caf91fa806158416a6d8",
+   "failures": [
+    {
+     "index": 0,
+     "reason": "non-finite ball at 8192 bits"
+    },
+    {
+     "index": 1,
+     "reason": "non-finite ball at 8192 bits"
+    },
+    {
+     "index": 2,
+     "reason": "non-finite ball at 8192 bits"
+    },
+    {
+     "index": 15,
+     "reason": "non-finite ball at 8192 bits"
+    },
+    {
+     "index": 16,
+     "reason": "non-finite ball at 8192 bits"
+    },
+    {
+     "index": 17,
+     "reason": "non-finite ball at 8192 bits"
+    }
+   ],
+   "evaluation_mode": "whole-file",
+   "path": "data/hypergeometric-v2/oracle/B/hyp1f1.B.f64.npy"
+  },
+  {
+   "set": "B",
+   "function": "hyp1f1",
+   "region": "B",
+   "type": "df64",
+   "count": 307,
+   "unresolved": 10,
+   "precision_histogram": {
+    "128": 11,
+    "256": 269,
+    "512": 1,
+    "8192": 10
+   },
+   "time_s": 0.034,
+   "output_sha256": "83ced5d5c6577a4084a5a96818c568ae9744dcf22f9e33b30d0e94467a1b8498",
+   "failures": [
+    {
+     "index": 0,
+     "reason": "non-finite ball at 8192 bits"
+    },
+    {
+     "index": 1,
+     "reason": "non-finite ball at 8192 bits"
+    },
+    {
+     "index": 2,
+     "reason": "non-finite ball at 8192 bits"
+    },
+    {
+     "index": 15,
+     "reason": "non-finite ball at 8192 bits"
+    },
+    {
+     "index": 16,
+     "reason": "non-finite ball at 8192 bits"
+    },
+    {
+     "index": 17,
+     "reason": "non-finite ball at 8192 bits"
+    },
+    {
+     "index": 269,
+     "reason": "non-finite ball at 8192 bits"
+    },
+    {
+     "index": 270,
+     "reason": "non-finite ball at 8192 bits"
+    },
+    {
+     "index": 277,
+     "reason": "non-finite ball at 8192 bits"
+    },
+    {
+     "index": 278,
+     "reason": "non-finite ball at 8192 bits"
+    }
+   ],
+   "evaluation_mode": "whole-file",
+   "path": "data/hypergeometric-v2/oracle/B/hyp1f1.B.df64.npy"
+  },
+  {
+   "set": "R",
+   "function": "hyperu",
+   "region": "x-1e-6-1e-3",
+   "type": "f64",
+   "count": 4096,
+   "unresolved": 0,
+   "precision_histogram": {
+    "128": 4096
+   },
+   "time_s": 0.281,
+   "output_sha256": "99e35a0958a5637bcae1e58a49b90c4600bdea08c1be7c4b3dfca156f37520cf",
+   "failures": [],
+   "evaluation_mode": "whole-file",
+   "path": "data/hypergeometric-v2/oracle/R/hyperu.x-1e-6-1e-3.f64.npy"
+  },
+  {
+   "set": "R",
+   "function": "hyperu",
+   "region": "x-1e-6-1e-3",
+   "type": "df64",
+   "count": 4096,
+   "unresolved": 0,
+   "precision_histogram": {
+    "256": 4096
+   },
+   "time_s": 0.737,
+   "output_sha256": "1b5e7d17841cab94c07cb52f70ed751e930c37f6d289604b42cd3a5b11f855d4",
+   "failures": [],
+   "evaluation_mode": "whole-file",
+   "path": "data/hypergeometric-v2/oracle/R/hyperu.x-1e-6-1e-3.df64.npy"
+  },
+  {
+   "set": "R",
+   "function": "hyperu",
+   "region": "x-1e-3-1e-1",
+   "type": "f64",
+   "count": 4096,
+   "unresolved": 0,
+   "precision_histogram": {
+    "128": 4096
+   },
+   "time_s": 0.572,
+   "output_sha256": "7e6eb3300793c286bf130e0a9ee10f071f36770cfad84e7ba48e119abab76c0b",
+   "failures": [],
+   "evaluation_mode": "whole-file",
+   "path": "data/hypergeometric-v2/oracle/R/hyperu.x-1e-3-1e-1.f64.npy"
+  },
+  {
+   "set": "R",
+   "function": "hyperu",
+   "region": "x-1e-3-1e-1",
+   "type": "df64",
+   "count": 4096,
+   "unresolved": 0,
+   "precision_histogram": {
+    "256": 4096
+   },
+   "time_s": 1.004,
+   "output_sha256": "325404387a84437d18d9fe209922ba02d7b1d020fe91120cf05a0296a96d872f",
+   "failures": [],
+   "evaluation_mode": "whole-file",
+   "path": "data/hypergeometric-v2/oracle/R/hyperu.x-1e-3-1e-1.df64.npy"
+  },
+  {
+   "set": "R",
+   "function": "hyperu",
+   "region": "x-1e-1-10",
+   "type": "f64",
+   "count": 4096,
+   "unresolved": 0,
+   "precision_histogram": {
+    "128": 4017,
+    "256": 79
+   },
+   "time_s": 0.613,
+   "output_sha256": "70ae6908f00b63f816453326878f1ac4d19b0d7b5761391d81518897f6d2fbf8",
+   "failures": [],
+   "evaluation_mode": "whole-file",
+   "path": "data/hypergeometric-v2/oracle/R/hyperu.x-1e-1-10.f64.npy"
+  },
+  {
+   "set": "R",
+   "function": "hyperu",
+   "region": "x-1e-1-10",
+   "type": "df64",
+   "count": 4096,
+   "unresolved": 0,
+   "precision_histogram": {
+    "256": 4034,
+    "512": 62
+   },
+   "time_s": 1.907,
+   "output_sha256": "03a3ba3ae35f70e0eacf9f56c579639742d4875bf28207503780ce229186373a",
+   "failures": [],
+   "evaluation_mode": "whole-file",
+   "path": "data/hypergeometric-v2/oracle/R/hyperu.x-1e-1-10.df64.npy"
+  },
+  {
+   "set": "R",
+   "function": "hyperu",
+   "region": "x-10-40",
+   "type": "f64",
+   "count": 4096,
+   "unresolved": 0,
+   "precision_histogram": {
+    "128": 3687,
+    "256": 351,
+    "512": 55,
+    "1024": 3
+   },
+   "time_s": 1.902,
+   "output_sha256": "5ea07ea16dd8085d05760875513f11537ff3d74a195021588cc85bc74aeed565",
+   "failures": [],
+   "evaluation_mode": "whole-file",
+   "path": "data/hypergeometric-v2/oracle/R/hyperu.x-10-40.f64.npy"
+  },
+  {
+   "set": "R",
+   "function": "hyperu",
+   "region": "x-10-40",
+   "type": "df64",
+   "count": 4096,
+   "unresolved": 0,
+   "precision_histogram": {
+    "256": 3880,
+    "512": 204,
+    "1024": 12
+   },
+   "time_s": 3.384,
+   "output_sha256": "9b36c8aef222e05076bfb512bd7da976650020bb884cd91205ce18f1eab548d6",
+   "failures": [],
+   "evaluation_mode": "whole-file",
+   "path": "data/hypergeometric-v2/oracle/R/hyperu.x-10-40.df64.npy"
+  },
+  {
+   "set": "R",
+   "function": "hyperu",
+   "region": "x-40-1e3",
+   "type": "f64",
+   "count": 4096,
+   "unresolved": 0,
+   "precision_histogram": {
+    "128": 3569,
+    "256": 207,
+    "512": 191,
+    "1024": 106,
+    "2048": 23
+   },
+   "time_s": 1.877,
+   "output_sha256": "8c239e74f8e8497f2cc3f6ba3054eccdd3de197ceec6a1f2bf556066f3956950",
+   "failures": [],
+   "evaluation_mode": "whole-file",
+   "path": "data/hypergeometric-v2/oracle/R/hyperu.x-40-1e3.f64.npy"
+  },
+  {
+   "set": "R",
+   "function": "hyperu",
+   "region": "x-40-1e3",
+   "type": "df64",
+   "count": 4096,
+   "unresolved": 0,
+   "precision_histogram": {
+    "256": 3690,
+    "512": 235,
+    "1024": 148,
+    "2048": 23
+   },
+   "time_s": 4.658,
+   "output_sha256": "e57554ff22d0f98e848285225e4be35aa3649304d2156653c8b8bb2f765bb014",
+   "failures": [],
+   "evaluation_mode": "whole-file",
+   "path": "data/hypergeometric-v2/oracle/R/hyperu.x-40-1e3.df64.npy"
+  },
+  {
+   "set": "B",
+   "function": "hyperu",
+   "region": "B",
+   "type": "f64",
+   "count": 442,
+   "unresolved": 6,
+   "precision_histogram": {
+    "128": 411,
+    "256": 6,
+    "2048": 2,
+    "8192": 6
+   },
+   "time_s": 0.064,
+   "output_sha256": "e3eca310d975ecbd75f2517f94b9bbd9933cb76e6b370143169dc45472b4e2a4",
+   "failures": [
+    {
+     "index": 0,
+     "reason": "non-finite ball at 8192 bits"
+    },
+    {
+     "index": 1,
+     "reason": "non-finite ball at 8192 bits"
+    },
+    {
+     "index": 2,
+     "reason": "non-finite ball at 8192 bits"
+    },
+    {
+     "index": 27,
+     "reason": "non-finite ball at 8192 bits"
+    },
+    {
+     "index": 28,
+     "reason": "non-finite ball at 8192 bits"
+    },
+    {
+     "index": 29,
+     "reason": "non-finite ball at 8192 bits"
+    }
+   ],
+   "evaluation_mode": "whole-file",
+   "path": "data/hypergeometric-v2/oracle/B/hyperu.B.f64.npy"
+  },
+  {
+   "set": "B",
+   "function": "hyperu",
+   "region": "B",
+   "type": "df64",
+   "count": 622,
+   "unresolved": 10,
+   "precision_histogram": {
+    "128": 2,
+    "256": 592,
+    "8192": 10
+   },
+   "time_s": 0.217,
+   "output_sha256": "6ff161e413e8f6f94732d4f1854276114df2b7a6cb3c4f54625cb07615176275",
+   "failures": [
+    {
+     "index": 0,
+     "reason": "non-finite ball at 8192 bits"
+    },
+    {
+     "index": 1,
+     "reason": "non-finite ball at 8192 bits"
+    },
+    {
+     "index": 2,
+     "reason": "non-finite ball at 8192 bits"
+    },
+    {
+     "index": 27,
+     "reason": "non-finite ball at 8192 bits"
+    },
+    {
+     "index": 28,
+     "reason": "non-finite ball at 8192 bits"
+    },
+    {
+     "index": 29,
+     "reason": "non-finite ball at 8192 bits"
+    },
+    {
+     "index": 442,
+     "reason": "non-finite ball at 8192 bits"
+    },
+    {
+     "index": 443,
+     "reason": "non-finite ball at 8192 bits"
+    },
+    {
+     "index": 458,
+     "reason": "non-finite ball at 8192 bits"
+    },
+    {
+     "index": 459,
+     "reason": "non-finite ball at 8192 bits"
+    }
+   ],
+   "evaluation_mode": "whole-file",
+   "path": "data/hypergeometric-v2/oracle/B/hyperu.B.df64.npy"
+  }
+ ],
+ "unresolved": 61,
+ "failures": 61
+}
