@@ -40,6 +40,11 @@ The data files are raw little-endian IEEE binary64, with no header.
 - **Df64:** two values per input, `hi` then `lo`, normalized (`hi + lo == hi`
   when rounded to `f64`). Outputs use the same layout. A quad or MPFR arm
   rounds its result to the nearest normalized double-double.
+- **Version-2 fixed-arity functions:** an input point has `arity` scalar
+  arguments, stored point-major. For Df64, each argument is its own `hi, lo`
+  pair. The function returns one scalar, so outputs remain one f64 or one Df64
+  per point. Tuple entries report their `arity` in `list` and support
+  throughput timing only.
 
 The order `n` is given on the command line, so a file holds the `x` values for
 one order only.
@@ -56,8 +61,8 @@ one order only.
 
 - `info` prints one JSON object: `arm`, `library`, `version` (or commit),
   `licence`, `language`, `compiler` and `flags`, as the build recorded them.
-- `list` prints one JSON object per line: `function`, `type`, and
-  `derived: bool`.
+- `list` prints one JSON object per line: `function`, `type`, `arity`, and
+  `derived: bool`. Unary entries have `arity: 1`.
 - `eval` writes one output per input, in input order. It never stops on a NaN,
   an infinity or a library error flag. A library that reports errors out of
   band (`errno`, GSL status, a C++ exception) has its value written as the

@@ -70,6 +70,34 @@ class Func:
     mpfr: str | None = None
 
 
+@dataclass(frozen=True)
+class TupleFunc:
+    """A fixed-arity real function added by the versioned hypergeometric extension.
+
+    `arguments` names the positional scalar arguments in the input row. These records are kept
+    separate from the version-1 unary/order catalog so existing input and result manifests retain
+    their original meaning.
+    """
+
+    name: str
+    arguments: tuple[str, ...]
+    regions: tuple[str, ...]
+
+    @property
+    def arity(self) -> int:
+        return len(self.arguments)
+
+
+HYPERGEOMETRIC_FUNCS: dict[str, TupleFunc] = {
+    f.name: f
+    for f in (
+        TupleFunc("hyp2f1", ("a", "b", "c", "x"), ("abs-x-lt-0.5", "0.5-x-0.9", "0.9-x-lt-1", "minus-1-x-minus-0.5", "x-lt-minus-1")),
+        TupleFunc("hyp1f1", ("a", "b", "x"), ("x-minus-large", "x-minus-mid", "x-near-zero", "x-plus-mid", "x-plus-large")),
+        TupleFunc("hyperu", ("a", "b", "x"), ("x-1e-6-1e-3", "x-1e-3-1e-1", "x-1e-1-10", "x-10-40", "x-40-1e3")),
+    )
+}
+
+
 def _abs(x: arb) -> arb:
     return -x if x < 0 else x
 

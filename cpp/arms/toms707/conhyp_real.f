@@ -1,0 +1,12 @@
+      SUBROUTINE T4A_CONHYP_REAL(A,B,X,Y)
+      DOUBLE PRECISION A,B,X,Y
+      INTEGER LNCHF,IP
+      COMPLEX*16 CONHYP,Z
+      EXTERNAL CONHYP
+      LNCHF = 0
+      IP = 10
+      Z = CONHYP(DCMPLX(A,0.0D0),DCMPLX(B,0.0D0),
+     1           DCMPLX(X,0.0D0),LNCHF,IP)
+      Y = DBLE(Z)
+      RETURN
+      END

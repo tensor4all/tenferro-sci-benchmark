@@ -84,7 +84,8 @@ module BenchHarness
 
 using SHA: sha256
 
-export Dd, Entry, Arm, entry_f64, entry_f64_order, entry_df64, entry_df64_order, run_main, run_command
+export Dd, Entry, Arm, entry_f64, entry_f64_order, entry_df64, entry_df64_order,
+       entry_tuple_f64, entry_tuple_df64, run_main, run_command
 
 # ---- opaque values (see the module docstring) ----
 
@@ -147,16 +148,38 @@ function with `--order`. `derived`: the library documents the identity used as i
 struct Entry{S,F}
     name::String
     has_order::Bool
+    arity::Int
     derived::Bool
     f::F
 end
 
-entry_f64(name, f; derived::Bool = false) = Entry{Float64,typeof(f)}(name, false, derived, f)
-entry_f64_order(name, f; derived::Bool = false) = Entry{Float64,typeof(f)}(name, true, derived, f)
-entry_df64(name, f; derived::Bool = false) = Entry{Dd,typeof(f)}(name, false, derived, f)
-entry_df64_order(name, f; derived::Bool = false) = Entry{Dd,typeof(f)}(name, true, derived, f)
+entry_f64(name, f; derived::Bool = false) = Entry{Float64,typeof(f)}(name, false, 1, derived, f)
+entry_f64_order(name, f; derived::Bool = false) = Entry{Float64,typeof(f)}(name, true, 1, derived, f)
+entry_df64(name, f; derived::Bool = false) = Entry{Dd,typeof(f)}(name, false, 1, derived, f)
+entry_df64_order(name, f; derived::Bool = false) = Entry{Dd,typeof(f)}(name, true, 1, derived, f)
+
+struct TupleEntry{S,N,F}
+    name::String
+    has_order::Bool
+    arity::Int
+    derived::Bool
+    f::F
+end
+
+function entry_tuple_f64(name, f; arity::Int, derived::Bool = false)
+    arity > 1 || throw(ArgumentError("tuple entries need at least two arguments"))
+    g = xs -> f(xs...)
+    return TupleEntry{Float64,arity,typeof(g)}(name, false, arity, derived, g)
+end
+
+function entry_tuple_df64(name, f; arity::Int, derived::Bool = false)
+    arity > 1 || throw(ArgumentError("tuple entries need at least two arguments"))
+    g = xs -> f(xs...)
+    return TupleEntry{Dd,arity,typeof(g)}(name, false, arity, derived, g)
+end
 
 scalartype(::Entry{S}) where {S} = S
+scalartype(::TupleEntry{S}) where {S} = S
 
 """`x -> f(n, x)` for an entry with an order."""
 struct WithOrder{F}
@@ -202,12 +225,45 @@ function eval_points(f::F, xs::Vector{S}) where {F,S}
     return out, st, nexc, first
 end
 
+function eval_tuple_points(f::F, xs::Vector{I}, ::Type{S}) where {F,I,S}
+    n = length(xs)
+    out = Vector{S}(undef, n)
+    st = zeros(UInt8, n)
+    nexc = 0
+    first = ""
+    for i in 1:n
+        y = try
+            f(xs[i])::S
+        catch err
+            nexc += 1
+            nexc == 1 && (first = sprint(showerror, err))
+            st[i] = 0x01
+            nanof(S)
+        end
+        out[i] = y
+    end
+    return out, st, nexc, first
+end
+
 # ---- the timed loops ----
 
 const LATENCY_MASK = Ref{UInt64}(0)
 
 @noinline function pass_throughput!(f::F, px::Ptr{S}, po::Ptr{S}, n::Int,
                                     acc::Base.RefValue{Tuple{Float64,Float64}}) where {F,S}
+    px = opaque_ptr(px)
+    a0, a1 = acc[]
+    for i in 1:n
+        y = f(unsafe_load(px, i))::S
+        unsafe_store!(po, y, i)
+        a0, a1 = accumulate2(a0, a1, y)
+    end
+    acc[] = (opaque_acc(a0), opaque_acc(a1))
+    return nothing
+end
+
+@noinline function pass_tuple_throughput!(f::F, px::Ptr{I}, po::Ptr{S}, n::Int,
+                                          acc::Base.RefValue{Tuple{Float64,Float64}}) where {F,I,S}
     px = opaque_ptr(px)
     a0, a1 = acc[]
     for i in 1:n
@@ -314,9 +370,51 @@ function time_points(f::F, xs::Vector{S}, opts::TimeOpts) where {F,S}
                       Int64(gcd.allocd))
 end
 
+function time_tuple_points(f::F, xs::Vector{I}, ::Type{S}, opts::TimeOpts) where {F,I,S}
+    opts.throughput || throw(UsageError("tuple functions support throughput timing only"))
+    n = length(xs)
+    out = fill(zeroof(S), n)
+    acc = Ref((0.0, 0.0))
+    ns = Vector{Float64}(undef, opts.reps)
+    rms = Vector{Float64}(undef, opts.reps)
+    Base.cumulative_compile_timing(true)
+    local prime_ms_actual, prime_passes, passes, c0, c1, c2, gcd
+    GC.@preserve xs out begin
+        px = pointer(xs)
+        po = pointer(out)
+        c0 = compile_ns()
+        t0 = time_ns()
+        prime_passes = UInt64(0)
+        while true
+            pass_tuple_throughput!(f, px, po, n, acc)
+            prime_passes += 1
+            (time_ns() - t0) * 1e-6 >= opts.prime_ms && break
+        end
+        prime_ms_actual = (time_ns() - t0) * 1e-6
+        c1 = compile_ns()
+        per_pass_ms = prime_ms_actual / prime_passes
+        passes = per_pass_ms > 0.0 ? max(UInt64(1), UInt64(ceil(opts.min_rep_ms / per_pass_ms))) : UInt64(1)
+        gc0 = Base.gc_num()
+        for k in 1:opts.reps
+            t = time_ns()
+            for _ in 1:passes
+                pass_tuple_throughput!(f, px, po, n, acc)
+            end
+            e = time_ns() - t
+            ns[k] = e / (Float64(passes) * Float64(max(n, 1)))
+            rms[k] = e * 1e-6
+        end
+        c2 = compile_ns()
+        gcd = Base.GC_Diff(Base.gc_num(), gc0)
+    end
+    Base.cumulative_compile_timing(false)
+    return TimeResult(ns, rms, passes * UInt64(n), passes, n, prime_ms_actual, prime_passes,
+                      copy(reinterpret(UInt8, out)), c1 - c0, c2 - c1, UInt64(gcd.total_time), Int64(gcd.allocd))
+end
+
 # ---- one entry, specialized on its function ----
 
-function need_order(e::Entry, order::Union{Nothing,Int})
+function need_order(e, order::Union{Nothing,Int})
     if e.has_order
         order === nothing && throw(UsageError("this function needs --order"))
     else
@@ -328,6 +426,13 @@ function points(::Type{S}, bytes::Vector{UInt8}) where {S}
     w = 8 * nwords(S)
     length(bytes) % w == 0 || throw(UsageError("odd number of words for df64"))
     return copy(reinterpret(S, bytes))
+end
+
+function tuple_points(::Type{S}, ::Val{N}, bytes::Vector{UInt8}) where {S,N}
+    w = 8 * nwords(S) * N
+    length(bytes) % w == 0 || throw(UsageError("input does not contain whole $N-argument points"))
+    flat = copy(reinterpret(S, bytes))
+    return [ntuple(j -> flat[(i - 1) * N + j], N) for i in 1:(length(flat) ÷ N)]
 end
 
 function entry_eval(e::Entry{S,F}, order, bytes::Vector{UInt8}) where {S,F}
@@ -349,6 +454,19 @@ function entry_time(e::Entry{S,F}, order, bytes::Vector{UInt8}, opts::TimeOpts) 
     else
         return time_points(e.f, xs, opts)
     end
+end
+
+function entry_eval(e::TupleEntry{S,N,F}, order, bytes::Vector{UInt8}) where {S,N,F}
+    need_order(e, order)
+    xs = tuple_points(S, Val(N), bytes)
+    out, st, nexc, first = eval_tuple_points(e.f, xs, S)
+    return copy(reinterpret(UInt8, out)), st, nexc, first
+end
+
+function entry_time(e::TupleEntry{S,N,F}, order, bytes::Vector{UInt8}, opts::TimeOpts) where {S,N,F}
+    need_order(e, order)
+    xs = tuple_points(S, Val(N), bytes)
+    return time_tuple_points(e.f, xs, S, opts)
 end
 
 # ---- the command line ----
@@ -420,7 +538,7 @@ function run_command(arm::Arm, args::Vector{String})
         io = IOBuffer()
         for e in arm.entries
             print(io, "{\"function\":\"", e.name, "\",\"type\":\"", typename(scalartype(e)), "\",\"derived\":",
-                  jb(e.derived), ",\"order\":", jb(e.has_order), ",\"status\":true}\n")
+                  jb(e.derived), ",\"order\":", jb(e.has_order), ",\"arity\":", e.arity, ",\"status\":true}\n")
         end
         return String(take!(io))
     end
@@ -497,7 +615,8 @@ function workload(arm::Arm)
     xs = [0.5, 1.5, -0.2, 7.0]
     for e in arm.entries
         S = scalartype(e)
-        w = S === Float64 ? xs : [v for x in xs for v in (x, x * 1e-17)]
+        args = e.arity == 1 ? xs : [0.25 + 0.125 * i for i in 1:(length(xs) * e.arity)]
+        w = S === Float64 ? args : [v for x in args for v in (x, x * 1e-17)]
         bytes = copy(reinterpret(UInt8, w))
         order = e.has_order ? 1 : nothing
         try
@@ -505,6 +624,7 @@ function workload(arm::Arm)
         catch
         end
         for tp in (true, false)
+            e.arity > 1 && !tp && continue
             try
                 entry_time(e, order, bytes, TimeOpts(tp, 0.0, 1, 0.0, UInt64(0)))
             catch
@@ -514,13 +634,17 @@ function workload(arm::Arm)
     mktempdir() do d
         e = arm.entries[1]
         inp, out = joinpath(d, "in.bin"), joinpath(d, "out.bin")
-        write(inp, copy(reinterpret(UInt8, scalartype(e) === Float64 ? xs : [v for x in xs for v in (x, 0.0)])))
+        args = e.arity == 1 ? xs : [0.25 + 0.125 * i for i in 1:(length(xs) * e.arity)]
+        words = scalartype(e) === Float64 ? args : [v for x in args for v in (x, x * 1e-17)]
+        write(inp, copy(reinterpret(UInt8, words)))
         o = e.has_order ? ["--order", "1"] : String[]
         ty = typename(scalartype(e))
         run_main(Arm(arm.info_json, Any[e]), vcat(["eval", "--function", e.name, "--type", ty, "--input", inp, "--output", out], o))
-        redirect_stdout(devnull) do
-            run_main(Arm(arm.info_json, Any[e]), vcat(["time", "--function", e.name, "--type", ty, "--input", inp, "--mode",
-                                                       "throughput", "--prime-ms", "0", "--reps", "1", "--min-rep-ms", "0"], o))
+        if e.arity == 1
+            redirect_stdout(devnull) do
+                run_main(Arm(arm.info_json, Any[e]), vcat(["time", "--function", e.name, "--type", ty, "--input", inp, "--mode",
+                                                           "throughput", "--prime-ms", "0", "--reps", "1", "--min-rep-ms", "0"], o))
+            end
         end
     end
     return nothing

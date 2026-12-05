@@ -32,6 +32,7 @@
 #include <gsl/gsl_sf_exp.h>
 #include <gsl/gsl_sf_expint.h>
 #include <gsl/gsl_sf_lambert.h>
+#include <gsl/gsl_sf_hyperg.h>
 
 #include "harness.hpp"
 
@@ -54,6 +55,12 @@ static const char INFO[] =
     v.push_back(harness::f64_order_status(NAME, [](long n, double x) {                                        \
         gsl_err = 0;                                                                                          \
         double y_ = (EXPR);                                                                                   \
+        return Res<double>{y_, gsl_err != 0};                                                                 \
+    }))
+#define GT(NAME, ARITY, EXPR)                                                                                   \
+    v.push_back(harness::f64_tuple_status(NAME, ARITY, [](const double *x) {                                   \
+        gsl_err = 0;                                                                                          \
+        double y_ = (EXPR);                                                                                  \
         return Res<double>{y_, gsl_err != 0};                                                                 \
     }))
 
@@ -87,5 +94,8 @@ int main(int argc, char **argv) {
     G("exprel", gsl_sf_exprel(x));
     G("lambertw0", gsl_sf_lambert_W0(x));
     G("lambertwm1", gsl_sf_lambert_Wm1(x));
+    GT("hyp2f1", 4, gsl_sf_hyperg_2F1(x[0], x[1], x[2], x[3]));
+    GT("hyp1f1", 3, gsl_sf_hyperg_1F1(x[0], x[1], x[2]));
+    GT("hyperu", 3, gsl_sf_hyperg_U(x[0], x[1], x[2]));
     return harness::run_main(arm, argc, argv);
 }

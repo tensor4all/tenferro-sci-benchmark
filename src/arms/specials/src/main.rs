@@ -18,6 +18,9 @@
 //! | `spence` | `specials::spence(x)` (SciPy's convention, `Li2(1 - x)`: the canonical one) |
 //! | `exprel` | `specials::exprel(x)` |
 //! | `lambertw0`, `lambertwm1` | `specials::lambertw(x, 0)`, `specials::lambertw(x, -1)` |
+//! | `hyp2f1` | `specials::hyp2f1(a, b, c, x)` |
+//! | `hyp1f1` | `specials::hyp1f1(a, b, x)` |
+//! | `hyperu` | `specials::hyperu(a, b, x)` |
 //!
 //! No entry is `derived`: each is a public function of the crate (`sici`/`shichi` return both
 //! integrals; the adapter keeps one of them). The library reports errors in the value only
@@ -91,6 +94,37 @@ fn main() {
     both!(v, "exprel", |x| specials::exprel(x));
     both!(v, "lambertw0", |x| specials::lambertw(x, 0));
     both!(v, "lambertwm1", |x| specials::lambertw(x, -1));
+    v.push(Entry::tuple_f64("hyp2f1", 4, |x| {
+        specials::hyp2f1(x[0], x[1], x[2], x[3])
+    }));
+    v.push(Entry::tuple_df64("hyp2f1", 4, |x| {
+        w(specials::hyp2f1(
+            d(x[0].hi, x[0].lo),
+            d(x[1].hi, x[1].lo),
+            d(x[2].hi, x[2].lo),
+            d(x[3].hi, x[3].lo),
+        ))
+    }));
+    v.push(Entry::tuple_f64("hyp1f1", 3, |x| {
+        specials::hyp1f1(x[0], x[1], x[2])
+    }));
+    v.push(Entry::tuple_df64("hyp1f1", 3, |x| {
+        w(specials::hyp1f1(
+            d(x[0].hi, x[0].lo),
+            d(x[1].hi, x[1].lo),
+            d(x[2].hi, x[2].lo),
+        ))
+    }));
+    v.push(Entry::tuple_f64("hyperu", 3, |x| {
+        specials::hyperu(x[0], x[1], x[2])
+    }));
+    v.push(Entry::tuple_df64("hyperu", 3, |x| {
+        w(specials::hyperu(
+            d(x[0].hi, x[0].lo),
+            d(x[1].hi, x[1].lo),
+            d(x[2].hi, x[2].lo),
+        ))
+    }));
     arm_main(Arm {
         info_json: include_str!(concat!(env!("CARGO_MANIFEST_DIR"), "/build-info.json")),
         entries: v,

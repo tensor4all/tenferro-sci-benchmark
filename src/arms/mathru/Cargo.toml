@@ -1,0 +1,25 @@
+[package]
+name = "arm-mathru"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "Campaign arm for mathru"
+
+[[bin]]
+name = "mathru"
+path = "src/main.rs"
+
+[dependencies]
+rust-harness = { path = "../../harness" }
+mathru = "=0.16.2"
+
+[profile.release]
+opt-level = 3
+codegen-units = 1
+lto = "fat"
+panic = "abort"
+debug = 0
+
+[profile.eval-probe]
+inherits = "release"
+panic = "unwind"

@@ -12,6 +12,10 @@ const ARM = Arm("{\n\"arm\": \"julia-harness-selftest\",\n\"library\": \"none\"\
     entry_f64("sqrt_status", x -> sqrt(x)),
     # lin(n, x) = n x + 1/2.
     entry_f64_order("lin", (n, x) -> n * x + 0.5),
+    # dot2(a, b) = a + 2b: fixed-arity tuple input in argument order.
+    entry_tuple_f64("dot2", (a, b) -> a + 2.0 * b; arity = 2),
+    # dd2(a, b) = (a.hi + 2b.hi, a.lo + 2b.lo).
+    entry_tuple_df64("dd2", (a, b) -> Dd(a.hi + 2.0 * b.hi, a.lo + 2.0 * b.lo); arity = 2),
     # dd(hi, lo) = (2 hi + 1, 3 lo): distinguishes the two words.
     entry_df64("dd", x -> Dd(2.0 * x.hi + 1.0, 3.0 * x.lo)),
     entry_df64_order("ddn", (n, x) -> Dd(x.hi + n, x.lo); derived = true),

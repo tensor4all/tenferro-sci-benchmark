@@ -87,10 +87,11 @@ def test_info_is_one_line_and_list_has_every_entry():
     c, o, _ = run("list")
     assert c == 0
     lines = o.splitlines()
-    assert len(lines) == 7
-    assert lines[0] == '{"function":"sq","type":"f64","derived":false,"order":false,"status":false}'
-    assert '"function":"ddn","type":"df64","derived":true,"order":true' in lines[4]
-    assert lines[1] == '{"function":"sqrt_status","type":"f64","derived":false,"order":false,"status":true}'
+    assert len(lines) == 9
+    assert lines[0] == '{"function":"sq","type":"f64","derived":false,"order":false,"arity":1,"status":false}'
+    assert any('"function":"ddn","type":"df64","derived":true,"order":true' in line for line in lines)
+    assert lines[1] == '{"function":"sqrt_status","type":"f64","derived":false,"order":false,"arity":1,"status":true}'
+    assert any('"function":"dot2"' in line and '"arity":2' in line for line in lines)
 
 
 def test_eval_f64_is_in_input_order_one_value_per_input(tmp_path):
@@ -125,6 +126,25 @@ def test_df64_layout_hi_then_lo(tmp_path):
     assert [bits(v) for v in y] == [bits(v) for v in want]
     assert math.copysign(1.0, y[5]) < 0
     assert read_f64(eval_(tmp_path, "ddn", "df64", "2", x)) == [3.0, 1e-20, 0.0, -3e-17, 2.0, -0.0]
+
+
+def test_tuple_inputs_preserve_argument_order_and_time_all_points(tmp_path):
+    out = eval_(tmp_path, "dot2", "f64", None, [1.0, 10.0, 2.0, 20.0, -3.0, 4.0])
+    assert read_f64(out) == [21.0, 42.0, 5.0]
+    j = time_json(tmp_path, "dot2", "f64", None, "throughput")
+    assert j["points"] == 3 and j["outputs_sha256"] == sha_file(out)
+
+    c, _, e = run("time", "--function", "dot2", "--type", "f64", "--input", str(tmp_path / "dot2.f64.bin"),
+                  "--mode", "latency")
+    assert c == 2 and "throughput timing only" in e
+
+    bad = tmp_path / "bad-tuple.bin"
+    write_f64(bad, [1.0, 2.0, 3.0])
+    c, _, e = run("eval", "--function", "dot2", "--type", "f64", "--input", str(bad), "--output", str(tmp_path / "bad.out"))
+    assert c == 2 and "whole number of 2-argument" in e
+
+    out = eval_(tmp_path, "dd2", "df64", None, [1.0, 0.125, 10.0, 0.25, 2.0, 0.25, 20.0, 0.5])
+    assert read_f64(out) == [21.0, 0.625, 42.0, 1.25]
 
 
 def test_time_hash_equals_eval_hash_in_both_modes(tmp_path):

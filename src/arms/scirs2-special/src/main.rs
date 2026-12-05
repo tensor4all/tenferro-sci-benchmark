@@ -14,6 +14,7 @@
 //! | `spence` | `scirs2_special::spence(x)` (src/logint.rs:938, `Result`; its doc states SciPy's convention `spence(x) = Li2(1 - x)`, spence(0) = pi^2/6, spence(1) = 0) |
 //! | `exprel` | `scirs2_special::exprel(x)` (src/utility.rs:386) |
 //! | `lambertw0` | `scirs2_special::lambert_w_real(x, 1e-8)` (src/lambert.rs:226, `Result`; `tol` is the documented default, 1e-8) |
+//! | `hyp2f1 hyp1f1 hyperu` | `scirs2_special::{hyp2f1, hyp1f1, hyperu}` with positional arguments |
 //!
 //! Functions returning `SpecialResult` report errors out of band: an `Err` is written as NaN
 //! (there is no value) with status 1 in the `.status` sidecar; `Ok(v)` is written as `v`.
@@ -69,6 +70,12 @@ fn main() {
         Entry::f64_status("spence", |x| r(s::spence(x))),
         Entry::f64("exprel", |x| s::exprel(x)),
         Entry::f64_status("lambertw0", |x| r(s::lambert_w_real(x, 1e-8))),
+        Entry::tuple_f64_status("hyp2f1", 4, |x| r(s::hyp2f1(x[0], x[1], x[2], x[3]))),
+        Entry::tuple_f64_status("hyp1f1", 3, |x| r(s::hyp1f1(x[0], x[1], x[2]))),
+        Entry::tuple_f64_status("hyperu", 3, |x| r(s::hyperu(x[0], x[1], x[2]))),
     ];
-    arm_main(Arm { info_json: include_str!(concat!(env!("CARGO_MANIFEST_DIR"), "/build-info.json")), entries: v })
+    arm_main(Arm {
+        info_json: include_str!(concat!(env!("CARGO_MANIFEST_DIR"), "/build-info.json")),
+        entries: v,
+    })
 }

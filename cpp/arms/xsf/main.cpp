@@ -15,6 +15,9 @@
 // | `spence` | `xsf::cephes::spence(x)` (`cephes_spence`), SciPy's convention `Li2(1 - x)`: the canonical one |
 // | `exprel` | `xsf::exprel(x)` |
 // | `lambertw0`, `lambertwm1` | `real(xsf::lambertw(complex(x, 0), k, 1e-8))`, `k = 0, -1`: SciPy's `lambertw(x, k)` (default `tol = 1e-8`) is the complex `_lambertw` ufunc (`Dld_D`), whose result for a real `x` is a complex number; the arm keeps its real part, as `lambertw(x, k).real` in SciPy's own examples. Outside the real domain the real part is finite where the canonical value is NaN |
+// | `hyp2f1` | `xsf::hyp2f1(a, b, c, x)` |
+// | `hyp1f1` | `xsf::hyp1f1(a, b, x)` |
+// | `hyperu` | `xsf::hypu(a, b, x)` |
 //
 // The real-argument overloads that `specials` ports where SciPy calls another entry point
 // (cephes `kn`, and the real `xsf::lambertw(double, long, double)`) are the separate arm
@@ -28,7 +31,9 @@
 #include "xsf/cephes/spence.h"
 #include "xsf/cephes/yn.h"
 #include "xsf/cpu/bessel.h"
+#include "xsf/cpu/specfun.h"
 #include "xsf/expint.h"
+#include "xsf/hyp2f1.h"
 #include "xsf/lambertw.h"
 #include "xsf/log_exp.h"
 #include "xsf/sici.h"
@@ -87,5 +92,20 @@ int main(int argc, char **argv) {
     XSF_ENTRY(v, "exprel", xsf::exprel(x));
     XSF_ENTRY(v, "lambertw0", std::real(xsf::lambertw(std::complex<double>(x, 0.0), 0L, 1e-8)));
     XSF_ENTRY(v, "lambertwm1", std::real(xsf::lambertw(std::complex<double>(x, 0.0), -1L, 1e-8)));
+    v.push_back(harness::f64_tuple_status("hyp2f1", 4, [](const double *x) {
+        xsf_arm::sf_err = 0;
+        const double y = xsf::hyp2f1(x[0], x[1], x[2], x[3]);
+        return harness::Res<double>{y, xsf_arm::sf_err != 0};
+    }));
+    v.push_back(harness::f64_tuple_status("hyp1f1", 3, [](const double *x) {
+        xsf_arm::sf_err = 0;
+        const double y = xsf::hyp1f1(x[0], x[1], x[2]);
+        return harness::Res<double>{y, xsf_arm::sf_err != 0};
+    }));
+    v.push_back(harness::f64_tuple_status("hyperu", 3, [](const double *x) {
+        xsf_arm::sf_err = 0;
+        const double y = xsf::hypu(x[0], x[1], x[2]);
+        return harness::Res<double>{y, xsf_arm::sf_err != 0};
+    }));
     return harness::run_main(arm, argc, argv);
 }

@@ -1,0 +1,62 @@
+protocol_version: 2
+arms:
+  - name: specials
+    executable: src/arms/specials/bin/specials
+    build_info: src/arms/specials/build-info.json
+    functions: {hyp2f1: [f64, df64], hyp1f1: [f64, df64], hyperu: [f64, df64]}
+    domains: {hyp2f1: all, hyp1f1: all, hyperu: all}
+  - name: xsf
+    executable: cpp/arms/xsf/bin/xsf
+    build_info: cpp/arms/xsf/build-info.json
+    functions: {hyp2f1: [f64], hyp1f1: [f64], hyperu: [f64]}
+    domains: {hyp2f1: x_lt_1, hyp1f1: all, hyperu: x_gt_0}
+  - name: scipy
+    executable: scripts/scipy_arm/bin/scipy
+    build_info: scripts/scipy_arm/build-info.json
+    functions: {hyp2f1: [f64], hyp1f1: [f64], hyperu: [f64]}
+    domains: {hyp2f1: x_lt_1, hyp1f1: all, hyperu: x_gt_0}
+  - name: gsl
+    executable: cpp/arms/gsl/bin/gsl
+    build_info: cpp/arms/gsl/build-info.json
+    functions: {hyp2f1: [f64], hyp1f1: [f64], hyperu: [f64]}
+    domains: {hyp2f1: abs_x_lt_1, hyp1f1: all, hyperu: x_gt_0}
+  - name: boost
+    executable: cpp/arms/boost/bin/boost
+    build_info: cpp/arms/boost/build-info.json
+    functions: {hyp2f1: [f64], hyp1f1: [f64]}
+    domains: {hyp2f1: abs_x_lt_1, hyp1f1: all}
+  - name: scirs2-special
+    executable: src/arms/scirs2-special/bin/scirs2-special
+    build_info: src/arms/scirs2-special/build-info.json
+    functions: {hyp2f1: [f64], hyp1f1: [f64], hyperu: [f64]}
+    domains: {hyp2f1: x_lt_1, hyp1f1: all, hyperu: x_gt_0}
+  - name: hypergeometric
+    executable: src/arms/hypergeometric-v2/bin/hypergeometric-v2
+    build_info: src/arms/hypergeometric-v2/build-info.json
+    functions: {hyp2f1: [f64], hyp1f1: [f64], hyperu: [f64]}
+    domains: {hyp2f1: x_lt_1, hyp1f1: all, hyperu: x_gt_0}
+  - name: numra-special
+    executable: src/arms/numra-special/bin/numra-special
+    build_info: src/arms/numra-special/build-info.json
+    functions: {hyp2f1: [f64], hyp1f1: [f64]}
+    domains: {hyp2f1: x_lt_1, hyp1f1: all}
+  - name: mathru
+    executable: src/arms/mathru/bin/mathru
+    build_info: src/arms/mathru/build-info.json
+    functions: {hyp2f1: [f64]}
+    domains: {hyp2f1: abs_x_lt_1}
+  - name: julia-hypergeometric
+    executable: scripts/julia/julia-hypergeometric/bin/julia-hypergeometric
+    build_info: scripts/julia/julia-hypergeometric/build-info.json
+    functions: {hyp2f1: [f64], hyp1f1: [f64], hyperu: [f64]}
+    domains: {hyp2f1: x_lt_1, hyp1f1: all, hyperu: x_gt_0}
+  - name: slatec
+    executable: cpp/arms/slatec/bin/slatec
+    build_info: cpp/arms/slatec/build-info.json
+    functions: {hyperu: [f64]}
+    domains: {hyperu: x_gt_0}
+  - name: toms707
+    executable: cpp/arms/toms707/bin/toms707
+    build_info: cpp/arms/toms707/build-info.json
+    functions: {hyp1f1: [f64]}
+    domains: {hyp1f1: all}

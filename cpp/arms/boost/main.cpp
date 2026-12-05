@@ -42,9 +42,12 @@
 // rounded to the nearest normalized double-double: float128 as hi = RN(y), lo = RN(y - hi);
 // cpp_double_double is already a double-double and its two words are written as they are.
 #include <cerrno>
+#include <limits>
 
 #include <boost/math/special_functions/bessel.hpp>
 #include <boost/math/special_functions/expint.hpp>
+#include <boost/math/special_functions/hypergeometric_1F1.hpp>
+#include <boost/math/special_functions/hypergeometric_pFq.hpp>
 #include <boost/math/special_functions/lambert_w.hpp>
 #include <boost/version.hpp>
 
@@ -84,6 +87,16 @@ using T = double;
         errno = 0;                                                                                            \
         double y_ = (EXPR);                                                                                   \
         return Res<double>{y_, errno != 0};                                                                   \
+    }))
+#define ENTRY_TUPLE(NAME, ARITY, EXPR)                                                                         \
+    v.push_back(harness::f64_tuple_status(NAME, ARITY, [](const double *x) {                                  \
+        errno = 0;                                                                                            \
+        try {                                                                                                 \
+            double y_ = (EXPR);                                                                              \
+            return Res<double>{y_, errno != 0};                                                               \
+        } catch (...) {                                                                                       \
+            return Res<double>{std::numeric_limits<double>::quiet_NaN(), true};                               \
+        }                                                                                                     \
     }))
 #else
 #if BOOST_ARM_VARIANT == 3
@@ -139,5 +152,9 @@ int main(int argc, char **argv) {
     ENTRY_N("expn", bm::expint(static_cast<unsigned>(n), x, Pol()));
     ENTRY("lambertw0", bm::lambert_w0(x, Pol()));
     ENTRY("lambertwm1", bm::lambert_wm1(x, Pol()));
+#if BOOST_ARM_VARIANT == 1 || BOOST_ARM_VARIANT == 2
+    ENTRY_TUPLE("hyp2f1", 4, bm::hypergeometric_pFq({x[0], x[1]}, {x[2]}, x[3], static_cast<double*>(nullptr), Pol()));
+    ENTRY_TUPLE("hyp1f1", 3, bm::hypergeometric_1F1(x[0], x[1], x[2], Pol()));
+#endif
     return harness::run_main(arm, argc, argv);
 }

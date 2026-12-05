@@ -53,6 +53,14 @@ def direct(expr: str, xs) -> list[float]:
     return [float.fromhex(h) for h in json.loads(o.stdout)]
 
 
+def direct_tuple(name: str, rows) -> list[float]:
+    code = ("import sys, json, scipy.special as sc\n"
+            "rows = json.loads(sys.stdin.read())\n"
+            f"print(json.dumps([float.hex(float(sc.{name}(*row))) for row in rows]))\n")
+    o = subprocess.run([str(PY), "-I", "-c", code], input=json.dumps(rows), capture_output=True, text=True, check=True)
+    return [float.fromhex(h) for h in json.loads(o.stdout)]
+
+
 def eval_(d: Path, f: str, order: str | None, x) -> Path:
     inp, out = d / f"{f}.bin", d / f"{f}.out"
     write_f64(inp, x)
@@ -71,9 +79,11 @@ def test_list():
     c, o, _ = run("list")
     assert c == 0
     rows = [json.loads(l) for l in o.splitlines()]
-    assert len(rows) == 25
+    assert len(rows) == 28
     assert {r["function"] for r in rows if r["order"]} == {"kn", "yn", "expn"}
     assert all(r["type"] == "f64" and r["status"] and not r["derived"] for r in rows)
+    assert {r["function"]: r["arity"] for r in rows}["hyp2f1"] == 4
+    assert {r["function"]: r["arity"] for r in rows}["hyp1f1"] == 3
     assert "scaled_exp1" not in {r["function"] for r in rows}
     c, o, _ = run("info")
     assert c == 0 and o.count("\n") == 1 and json.loads(o)["version"] == "1.16.3"
@@ -104,6 +114,31 @@ def test_eval_with_order(tmp_path):
     assert c == 2 and "takes no --order" in e and not outp.exists()
     c, _, e = run("eval", "--function", "j0", "--type", "df64", "--input", str(inp), "--output", str(outp))
     assert c == 2 and "not provided" in e
+
+
+def test_hypergeometric_tuple_layout_accuracy_and_timing(tmp_path):
+    cases = {
+        "hyp2f1": [(1.0, 1.0, 2.0, 0.25), (0.5, 1.5, 2.5, -0.4)],
+        "hyp1f1": [(1.0, 1.0, 0.5), (-0.5, 1.25, 2.0)],
+        "hyperu": [(1.0, 1.0, 1.0), (0.5, 0.5, 2.0)],
+    }
+    for f, rows in cases.items():
+        flat = [v for row in rows for v in row]
+        out = eval_(tmp_path, f, None, flat)
+        actual = read_f64(out)
+        expected = direct_tuple(f, rows)
+        assert [bits(x) for x in actual] == [bits(x) for x in expected]
+        inp = tmp_path / f"{f}.bin"
+        c, o, e = run("time", "--function", f, "--type", "f64", "--input", str(inp), "--mode", "throughput",
+                      "--prime-ms", "5", "--reps", "3", "--min-rep-ms", "2")
+        assert c == 0, e
+        j = json.loads(o)
+        assert j["points"] == len(rows) and j["outputs_sha256"] == hashlib.sha256(out.read_bytes()).hexdigest()
+
+    bad = tmp_path / "bad-tuple.bin"
+    write_f64(bad, [1.0, 2.0, 3.0])
+    c, _, e = run("eval", "--function", "hyp2f1", "--type", "f64", "--input", str(bad), "--output", str(tmp_path / "bad.out"))
+    assert c == 2 and "whole number of 4-argument" in e
 
 
 def test_status_is_per_element_from_scipy_errstate(tmp_path):

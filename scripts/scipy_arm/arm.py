@@ -18,9 +18,14 @@ arm's own pinned environment `scripts/scipy_arm/.venv` (`scripts/scipy_arm/pypro
 | `spence` | `spence(x)`, loop `d->d` | cephes `spence`, SciPy's convention `Li2(1 - x)`: the canonical one |
 | `exprel` | `exprel(x)` | `xsf::exprel` |
 | `lambertw0 lambertwm1` | `lambertw(x, k).real`, `k = 0, -1`, default `tol = 1e-8` | the complex `_lambertw` ufunc (`Dld->D`); the real part, as in SciPy's own examples; outside the real domain the real part is finite where the canonical value is NaN |
+| `hyp2f1` | `hyp2f1(a, b, c, x)` | public SciPy ufunc |
+| `hyp1f1` | `hyp1f1(a, b, x)` | public SciPy ufunc |
+| `hyperu` | `hyperu(a, b, x)` | public SciPy ufunc |
 
 Not provided: `scaled_exp1` (only the private `scipy.special._ufuncs._scaled_exp1` exists; it is not
 public API) and every Df64 entry (scipy.special has no double-double type). No entry is derived.
+The three hypergeometric functions use tuple inputs: each point stores all scalar arguments in
+canonical order and the ufunc is called once with one array per argument.
 
 eval: the values come from one ufunc call over the whole input (`out=` a preallocated array; with
 `scipy.special.errstate(all="ignore")` and `numpy.errstate(all="ignore")`), written in input
@@ -79,16 +84,30 @@ def _entries():
     e["chi"] = (False, sc.shichi, "pair1")
     e["lambertw0"] = (False, lambda x: sc.lambertw(x, 0), "complex")
     e["lambertwm1"] = (False, lambda x: sc.lambertw(x, -1), "complex")
+    e["hyp2f1"] = (False, sc.hyp2f1, "out")
+    e["hyp1f1"] = (False, sc.hyp1f1, "out")
+    e["hyperu"] = (False, sc.hyperu, "out")
     return e
 
 
 ENTRIES = _entries()
+ARITIES = {"hyp2f1": 4, "hyp1f1": 3, "hyperu": 3}
 
 
-def call(name: str, order, x: np.ndarray, out=None, out2=None) -> np.ndarray:
-    """One call of the public function over x; returns the canonical result as float64."""
+def point_args(name: str, words: np.ndarray) -> tuple[np.ndarray, ...]:
+    arity = ARITIES.get(name, 1)
+    if words.size % arity:
+        raise UsageError(f"input does not contain a whole number of {arity}-argument f64 points")
+    if arity == 1:
+        return (words,)
+    matrix = words.reshape((-1, arity))
+    return tuple(np.ascontiguousarray(matrix[:, i]) for i in range(arity))
+
+
+def call_args(name: str, order, xs: tuple[np.ndarray, ...], out=None, out2=None) -> np.ndarray:
+    """One call with each scalar argument represented by a contiguous array."""
     has_order, f, kind = ENTRIES[name]
-    args = (order, x) if has_order else (x,)
+    args = ((order,) if has_order else ()) + xs
     if kind == "out":
         return f(*args, out=out) if out is not None else f(*args)
     if kind in ("pair0", "pair1"):
@@ -97,7 +116,12 @@ def call(name: str, order, x: np.ndarray, out=None, out2=None) -> np.ndarray:
             f(*args, out=pair)
             return out
         return f(*args)[0 if kind == "pair0" else 1]
-    return f(*args)  # complex: a new array (the caller takes .real)
+    return f(*args)  # complex: the caller takes .real
+
+
+def call(name: str, order, x: np.ndarray, out=None, out2=None) -> np.ndarray:
+    """One call of the public function over x; returns the canonical result as float64."""
+    return call_args(name, order, (x,), out=out, out2=out2)
 
 
 def canonical(name: str, y: np.ndarray) -> np.ndarray:
@@ -122,19 +146,22 @@ def need_order(name: str, order):
 
 
 def do_eval(name: str, order, x: np.ndarray, output: str) -> None:
+    xs = point_args(name, x)
+    n = xs[0].size
     with sc.errstate(all="ignore"), np.errstate(all="ignore"):
         if ENTRIES[name][2] == "complex":
-            y = canonical(name, call(name, order, x))
+            y = canonical(name, call_args(name, order, xs))
         else:
-            y = np.empty_like(x)
-            call(name, order, x, out=y, out2=np.empty_like(x))
-    status = np.zeros(x.size, dtype=np.uint8)
+            y = np.empty(n, dtype=np.float64)
+            call_args(name, order, xs, out=y, out2=np.empty_like(y))
+    status = np.zeros(n, dtype=np.uint8)
     mismatch = 0
     first = None
     with sc.errstate(all="raise"), np.errstate(all="ignore"):
-        for i in range(x.size):
+        for i in range(n):
             try:
-                yi = canonical(name, call(name, order, x[i:i + 1]))
+                one = tuple(a[i:i + 1] for a in xs)
+                yi = canonical(name, call_args(name, order, one))
             except sc.SpecialFunctionError as err:
                 status[i] = 1
                 if first is None:
@@ -154,18 +181,19 @@ def do_eval(name: str, order, x: np.ndarray, output: str) -> None:
 
 
 def do_time(name: str, order, x: np.ndarray, prime_ms: float, reps: int, min_rep_ms: float) -> dict:
-    n = x.size
+    xs = point_args(name, x)
+    n = xs[0].size
     kind = ENTRIES[name][2]
-    out = np.zeros_like(x)
-    out2 = np.zeros_like(x)
+    out = np.zeros(n, dtype=np.float64)
+    out2 = np.zeros(n, dtype=np.float64)
     last = [None]
 
     if kind == "complex":
         def one_pass():
-            last[0] = call(name, order, x)
+            last[0] = call_args(name, order, xs)
     else:
         def one_pass():
-            call(name, order, x, out=out, out2=out2)
+            call_args(name, order, xs, out=out, out2=out2)
 
     ns, rms = [], []
     with sc.errstate(all="ignore"), np.errstate(all="ignore"):
@@ -231,7 +259,8 @@ def run_command(args: list[str]) -> str:
         info = json.loads((ARM_DIR / "build-info.json").read_text())
         return json.dumps(info) + "\n"
     if cmd == "list":
-        return "".join(json.dumps({"function": k, "type": "f64", "derived": False, "order": v[0], "status": True},
+        return "".join(json.dumps({"function": k, "type": "f64", "derived": False, "order": v[0],
+                                   "arity": ARITIES.get(k, 1), "status": True},
                                   separators=(",", ":")) + "\n" for k, v in ENTRIES.items())
     if cmd not in ("eval", "time"):
         raise UsageError(f"unknown command {cmd}")

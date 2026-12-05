@@ -201,7 +201,8 @@ std::string run_command(const Arm &arm, const std::vector<std::string> &args) {
         std::string s;
         for (const Entry &e : arm.entries)
             s += "{\"function\":\"" + e.function + "\",\"type\":\"" + e.type + "\",\"derived\":" + b(e.derived) +
-                 ",\"order\":" + b(e.has_order) + ",\"status\":" + b(e.status) + "}\n";
+                 ",\"order\":" + b(e.has_order) + ",\"arity\":" + std::to_string(e.arity) +
+                 ",\"status\":" + b(e.status) + "}\n";
         return s;
     }
     if (cmd != "eval" && cmd != "time") throw UsageError("unknown command " + cmd);
@@ -218,7 +219,11 @@ std::string run_command(const Arm &arm, const std::vector<std::string> &args) {
     if (rest.count("order")) order = static_cast<long>(get_int("order", rest["order"]));
     const std::string &input = get(rest, "input");
     std::vector<double> words = read_words(input);
-    if (ty == "df64" && words.size() % 2 != 0) throw UsageError(input + ": odd number of words for df64");
+    const size_t scalar_words = ty == "df64" ? 2 : 1;
+    const size_t input_words = scalar_words * entry->arity;
+    if (words.size() % input_words != 0)
+        throw UsageError(input + ": words do not contain a whole number of " + std::to_string(entry->arity) +
+                         "-argument " + ty + " points");
     if (cmd == "eval") {
         const std::string &output = get(rest, "output");
         EvalResult r = entry->eval(order, words);

@@ -17,6 +17,12 @@ int main(int argc, char **argv) {
     v.push_back(harness::f64_status("sqrt_status", [](double x) { return Res<double>{std::sqrt(x), x < 0.0}; }));
     // lin(n, x) = n x + 1/2.
     v.push_back(harness::f64_order("lin", [](long n, double x) { return static_cast<double>(n) * x + 0.5; }));
+    // dot2(a, b) = a + 2b: fixed-arity tuple input in argument order.
+    v.push_back(harness::f64_tuple("dot2", 2, [](const double *x) { return x[0] + 2.0 * x[1]; }));
+    // dd2(a, b) = (a.hi + 2b.hi, a.lo + 2b.lo).
+    v.push_back(harness::df64_tuple("dd2", 2, [](const Dd *x) {
+                    return Dd{x[0].hi + 2.0 * x[1].hi, x[0].lo + 2.0 * x[1].lo};
+                }));
     // dd(hi, lo) = (2 hi + 1, 3 lo): distinguishes the two words.
     v.push_back(harness::df64("dd", [](double hi, double lo) { return Dd{2.0 * hi + 1.0, 3.0 * lo}; }));
     v.push_back(harness::df64_order("ddn", [](long n, double hi, double lo) {

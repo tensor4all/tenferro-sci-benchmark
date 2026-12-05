@@ -1,0 +1,25 @@
+[package]
+name = "arm-hypergeometric-v2"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "Campaign arm for the hypergeometric crate"
+
+[[bin]]
+name = "hypergeometric-v2"
+path = "src/main.rs"
+
+[dependencies]
+rust-harness = { path = "../../harness" }
+hypergeometric = "=0.1.5"
+
+[profile.release]
+opt-level = 3
+codegen-units = 1
+lto = "fat"
+panic = "abort"
+debug = 0
+
+[profile.eval-probe]
+inherits = "release"
+panic = "unwind"

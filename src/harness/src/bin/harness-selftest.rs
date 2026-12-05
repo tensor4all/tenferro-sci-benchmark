@@ -12,6 +12,12 @@ fn main() {
             Entry::f64_status("sqrt_status", |x| (x.sqrt(), x < 0.0)),
             // lin(n, x) = n x + 1/2.
             Entry::f64_order("lin", |n, x| n as f64 * x + 0.5),
+            // dot2(a, b) = a + 2b: fixed-arity tuple input in argument order.
+            Entry::tuple_f64("dot2", 2, |x| x[0] + 2.0 * x[1]),
+            // dd2(a, b) = (a.hi + 2b.hi, a.lo + 2b.lo).
+            Entry::tuple_df64("dd2", 2, |x| {
+                (x[0].hi + 2.0 * x[1].hi, x[0].lo + 2.0 * x[1].lo)
+            }),
             // dd(hi, lo) = (2 hi + 1, 3 lo): distinguishes the two words.
             Entry::df64("dd", |hi, lo| (2.0 * hi + 1.0, 3.0 * lo)),
             Entry::df64_order("ddn", |n, hi, lo| (hi + n as f64, lo)).derived(),

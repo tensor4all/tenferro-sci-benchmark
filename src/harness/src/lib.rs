@@ -221,6 +221,8 @@ pub struct Entry {
     pub ty: &'static str,
     /// Whether the function takes `--order`.
     pub has_order: bool,
+    /// Number of scalar arguments stored per input point.
+    pub arity: usize,
     /// The library documents the identity used as its own API (docs/arm-contract.md).
     pub derived: bool,
     /// The library reports errors out of band; `eval` writes the `.status` sidecar.
@@ -240,68 +242,207 @@ fn no_order(order: Option<i64>) -> Result<(), String> {
 }
 
 impl Entry {
-    fn new(function: &'static str, ty: &'static str, has_order: bool, status: bool, run: Runner) -> Self {
-        Entry { function, ty, has_order, derived: false, status, run }
+    fn new(
+        function: &'static str,
+        ty: &'static str,
+        has_order: bool,
+        arity: usize,
+        status: bool,
+        run: Runner,
+    ) -> Self {
+        Entry {
+            function,
+            ty,
+            has_order,
+            arity,
+            derived: false,
+            status,
+            run,
+        }
     }
 
     /// `f64 -> f64`, errors in the value only.
     pub fn f64(function: &'static str, f: impl Fn(f64) -> f64 + 'static) -> Self {
-        Self::new(function, "f64", false, false, Box::new(move |o, t| {
-            no_order(o)?;
-            Ok(drive::<f64, _>(&|x| (f(x), false), t))
-        }))
+        Self::new(
+            function,
+            "f64",
+            false,
+            1,
+            false,
+            Box::new(move |o, t| {
+                no_order(o)?;
+                Ok(drive::<f64, _>(&|x| (f(x), false), t))
+            }),
+        )
     }
 
     /// `f64 -> (value, error flag)`, for a library with out-of-band errors.
     pub fn f64_status(function: &'static str, f: impl Fn(f64) -> (f64, bool) + 'static) -> Self {
-        Self::new(function, "f64", false, true, Box::new(move |o, t| {
-            no_order(o)?;
-            Ok(drive::<f64, _>(&f, t))
-        }))
+        Self::new(
+            function,
+            "f64",
+            false,
+            1,
+            true,
+            Box::new(move |o, t| {
+                no_order(o)?;
+                Ok(drive::<f64, _>(&f, t))
+            }),
+        )
     }
 
     /// `(n, f64) -> f64`.
     pub fn f64_order(function: &'static str, f: impl Fn(i64, f64) -> f64 + 'static) -> Self {
-        Self::new(function, "f64", true, false, Box::new(move |o, t| {
-            let n = need_order(o)?;
-            Ok(drive::<f64, _>(&|x| (f(n, x), false), t))
-        }))
+        Self::new(
+            function,
+            "f64",
+            true,
+            1,
+            false,
+            Box::new(move |o, t| {
+                let n = need_order(o)?;
+                Ok(drive::<f64, _>(&|x| (f(n, x), false), t))
+            }),
+        )
     }
 
     /// `(n, f64) -> (value, error flag)`.
-    pub fn f64_order_status(function: &'static str, f: impl Fn(i64, f64) -> (f64, bool) + 'static) -> Self {
-        Self::new(function, "f64", true, true, Box::new(move |o, t| {
-            let n = need_order(o)?;
-            Ok(drive::<f64, _>(&|x| f(n, x), t))
-        }))
+    pub fn f64_order_status(
+        function: &'static str,
+        f: impl Fn(i64, f64) -> (f64, bool) + 'static,
+    ) -> Self {
+        Self::new(
+            function,
+            "f64",
+            true,
+            1,
+            true,
+            Box::new(move |o, t| {
+                let n = need_order(o)?;
+                Ok(drive::<f64, _>(&|x| f(n, x), t))
+            }),
+        )
     }
 
     /// `(hi, lo) -> (hi, lo)`.
     pub fn df64(function: &'static str, f: impl Fn(f64, f64) -> (f64, f64) + 'static) -> Self {
-        Self::new(function, "df64", false, false, Box::new(move |o, t| {
-            no_order(o)?;
-            Ok(drive::<Dd, _>(
-                &|x: Dd| {
-                    let (hi, lo) = f(x.hi, x.lo);
-                    (Dd { hi, lo }, false)
-                },
-                t,
-            ))
-        }))
+        Self::new(
+            function,
+            "df64",
+            false,
+            1,
+            false,
+            Box::new(move |o, t| {
+                no_order(o)?;
+                Ok(drive::<Dd, _>(
+                    &|x: Dd| {
+                        let (hi, lo) = f(x.hi, x.lo);
+                        (Dd { hi, lo }, false)
+                    },
+                    t,
+                ))
+            }),
+        )
     }
 
     /// `(n, hi, lo) -> (hi, lo)`.
-    pub fn df64_order(function: &'static str, f: impl Fn(i64, f64, f64) -> (f64, f64) + 'static) -> Self {
-        Self::new(function, "df64", true, false, Box::new(move |o, t| {
-            let n = need_order(o)?;
-            Ok(drive::<Dd, _>(
-                &|x: Dd| {
-                    let (hi, lo) = f(n, x.hi, x.lo);
-                    (Dd { hi, lo }, false)
-                },
-                t,
-            ))
-        }))
+    pub fn df64_order(
+        function: &'static str,
+        f: impl Fn(i64, f64, f64) -> (f64, f64) + 'static,
+    ) -> Self {
+        Self::new(
+            function,
+            "df64",
+            true,
+            1,
+            false,
+            Box::new(move |o, t| {
+                let n = need_order(o)?;
+                Ok(drive::<Dd, _>(
+                    &|x: Dd| {
+                        let (hi, lo) = f(n, x.hi, x.lo);
+                        (Dd { hi, lo }, false)
+                    },
+                    t,
+                ))
+            }),
+        )
+    }
+
+    /// A fixed-arity `f64` function. Input files store `arity` interleaved words per point.
+    pub fn tuple_f64(
+        function: &'static str,
+        arity: usize,
+        f: impl Fn(&[f64]) -> f64 + 'static,
+    ) -> Self {
+        assert!(arity > 1, "tuple entries need at least two arguments");
+        Self::new(
+            function,
+            "f64",
+            false,
+            arity,
+            false,
+            Box::new(move |o, t| {
+                no_order(o)?;
+                if matches!(t, Task::Time(_, opts) if opts.mode == Mode::Latency) {
+                    return Err("tuple functions support throughput timing only".to_string());
+                }
+                Ok(drive_tuple::<f64, _>(&|xs| (f(xs), false), arity, t))
+            }),
+        )
+    }
+
+    /// A fixed-arity `f64` function whose library reports errors out of band.
+    pub fn tuple_f64_status(
+        function: &'static str,
+        arity: usize,
+        f: impl Fn(&[f64]) -> (f64, bool) + 'static,
+    ) -> Self {
+        assert!(arity > 1, "tuple entries need at least two arguments");
+        Self::new(
+            function,
+            "f64",
+            false,
+            arity,
+            true,
+            Box::new(move |o, t| {
+                no_order(o)?;
+                if matches!(t, Task::Time(_, opts) if opts.mode == Mode::Latency) {
+                    return Err("tuple functions support throughput timing only".to_string());
+                }
+                Ok(drive_tuple::<f64, _>(&f, arity, t))
+            }),
+        )
+    }
+
+    /// A fixed-arity double-double function. Each argument is stored as `hi, lo`.
+    pub fn tuple_df64(
+        function: &'static str,
+        arity: usize,
+        f: impl Fn(&[Dd]) -> (f64, f64) + 'static,
+    ) -> Self {
+        assert!(arity > 1, "tuple entries need at least two arguments");
+        Self::new(
+            function,
+            "df64",
+            false,
+            arity,
+            false,
+            Box::new(move |o, t| {
+                no_order(o)?;
+                if matches!(t, Task::Time(_, opts) if opts.mode == Mode::Latency) {
+                    return Err("tuple functions support throughput timing only".to_string());
+                }
+                Ok(drive_tuple::<Dd, _>(
+                    &|xs| {
+                        let (hi, lo) = f(xs);
+                        (Dd { hi, lo }, false)
+                    },
+                    arity,
+                    t,
+                ))
+            }),
+        )
     }
 
     /// Marks the entry `derived`: the library documents the identity as its own API.
@@ -343,6 +484,120 @@ pub fn drive<S: Scalar, F: Fn(S) -> (S, bool)>(f: &F, task: &Task) -> Outcome {
             Outcome::Eval(Vec::new(), Vec::new())
         }
         Task::Time(words, opts) => Outcome::Time(time_points(f, &to_points::<S>(words), opts)),
+    }
+}
+
+/// Drives a fixed-arity entry. `xs` contains each point's scalar arguments contiguously.
+fn drive_tuple<S: Scalar, F: Fn(&[S]) -> (S, bool)>(f: &F, arity: usize, task: &Task) -> Outcome {
+    match task {
+        Task::Eval(words) => {
+            let xs = to_points::<S>(words);
+            let points = xs.len() / arity;
+            let mut out = Vec::with_capacity(points * 8 * S::WORDS);
+            let mut status = Vec::with_capacity(points);
+            for args in xs.chunks_exact(arity) {
+                let (y, e) = f(args);
+                y.write(&mut out);
+                status.push(e as u8);
+            }
+            Outcome::Eval(out, status)
+        }
+        Task::EvalStream(words, path) => {
+            let mut file = fs::File::create(path).expect("create the stream file");
+            let mut rec = Vec::with_capacity(8 * S::WORDS + 1);
+            for args in to_points::<S>(words).chunks_exact(arity) {
+                rec.clear();
+                let (y, e) = f(args);
+                y.write(&mut rec);
+                rec.push(e as u8);
+                file.write_all(&rec).expect("write the stream file");
+            }
+            Outcome::Eval(Vec::new(), Vec::new())
+        }
+        Task::Time(words, opts) => {
+            Outcome::Time(time_tuple_points(f, &to_points::<S>(words), arity, opts))
+        }
+    }
+}
+
+#[inline(never)]
+fn pass_tuple_throughput<S: Scalar, F: Fn(&[S]) -> (S, bool)>(
+    f: &F,
+    xs: &[S],
+    arity: usize,
+    out: &mut [S],
+    acc: &mut [f64; 2],
+    errs: &mut u64,
+) {
+    let xs = black_box(xs);
+    let mut a = *acc;
+    let mut e = 0u64;
+    for (o, args) in out.iter_mut().zip(xs.chunks_exact(arity)) {
+        let (y, err) = f(args);
+        *o = y;
+        S::accumulate(&mut a, y);
+        e += err as u64;
+    }
+    *acc = black_box(a);
+    *errs = black_box(e);
+}
+
+fn time_tuple_points<S: Scalar, F: Fn(&[S]) -> (S, bool)>(
+    f: &F,
+    xs: &[S],
+    arity: usize,
+    opts: &TimeOpts,
+) -> TimeResult {
+    let n = xs.len() / arity;
+    let mut out = vec![S::zero(); n];
+    let mut acc = [0.0f64; 2];
+    let mut errs = 0u64;
+    let mut pass = |out: &mut [S]| pass_tuple_throughput(f, xs, arity, out, &mut acc, &mut errs);
+
+    let t0 = Instant::now();
+    let mut prime_passes = 0u64;
+    loop {
+        pass(&mut out);
+        prime_passes += 1;
+        if t0.elapsed().as_secs_f64() * 1e3 >= opts.prime_ms {
+            break;
+        }
+    }
+    let prime_ms_actual = t0.elapsed().as_secs_f64() * 1e3;
+    let per_pass_ms = prime_ms_actual / prime_passes as f64;
+    let passes = if per_pass_ms > 0.0 {
+        ((opts.min_rep_ms / per_pass_ms).ceil() as u64).max(1)
+    } else {
+        1
+    };
+
+    let mut ns_per_call = Vec::with_capacity(opts.reps);
+    let mut rep_ms = Vec::with_capacity(opts.reps);
+    for _ in 0..opts.reps {
+        let t = Instant::now();
+        for _ in 0..passes {
+            pass(&mut out);
+        }
+        let e = t.elapsed();
+        ns_per_call.push(e.as_nanos() as f64 / (passes as f64 * n.max(1) as f64));
+        rep_ms.push(e.as_secs_f64() * 1e3);
+    }
+    drop(pass);
+    black_box(acc);
+    let mut bytes = Vec::with_capacity(n * 8 * S::WORDS);
+    for &y in &out {
+        y.write(&mut bytes);
+    }
+    TimeResult {
+        ns_per_call,
+        rep_ms,
+        calls_per_rep: passes * n as u64,
+        passes_per_rep: passes,
+        points: n,
+        prime_ms_actual,
+        prime_passes,
+        outputs_sha256: sha256_hex(&bytes),
+        status_errors_last_pass: errs,
     }
 }
 
@@ -456,16 +711,25 @@ fn time_points<S: Scalar, F: Fn(S) -> (S, bool)>(f: &F, xs: &[S], opts: &TimeOpt
 
 /// Lower-case hex SHA-256.
 pub fn sha256_hex(bytes: &[u8]) -> String {
-    Sha256::digest(bytes).iter().map(|b| format!("{b:02x}")).collect()
+    Sha256::digest(bytes)
+        .iter()
+        .map(|b| format!("{b:02x}"))
+        .collect()
 }
 
 /// Reads a raw little-endian binary64 file.
 pub fn read_words(path: &Path) -> Result<Vec<f64>, String> {
     let b = fs::read(path).map_err(|e| format!("{}: {e}", path.display()))?;
     if b.len() % 8 != 0 {
-        return Err(format!("{}: {} bytes is not a whole number of f64", path.display(), b.len()));
+        return Err(format!(
+            "{}: {} bytes is not a whole number of f64",
+            path.display(),
+            b.len()
+        ));
     }
-    Ok(b.chunks_exact(8).map(|c| f64::from_le_bytes(c.try_into().unwrap())).collect())
+    Ok(b.chunks_exact(8)
+        .map(|c| f64::from_le_bytes(c.try_into().unwrap()))
+        .collect())
 }
 
 /// An arm: its embedded build record and its entries.
@@ -479,7 +743,9 @@ pub struct Arm {
 impl Arm {
     /// The entry for a function and type.
     pub fn find(&self, function: &str, ty: &str) -> Option<&Entry> {
-        self.entries.iter().find(|e| e.function == function && e.ty == ty)
+        self.entries
+            .iter()
+            .find(|e| e.function == function && e.ty == ty)
     }
 }
 
@@ -492,8 +758,12 @@ fn parse_args(args: &[String]) -> Result<std::collections::HashMap<String, Strin
     let mut m = std::collections::HashMap::new();
     let mut i = 0;
     while i < args.len() {
-        let k = args[i].strip_prefix("--").ok_or_else(|| format!("unexpected argument {}", args[i]))?;
-        let v = args.get(i + 1).ok_or_else(|| format!("--{k} needs a value"))?;
+        let k = args[i]
+            .strip_prefix("--")
+            .ok_or_else(|| format!("unexpected argument {}", args[i]))?;
+        let v = args
+            .get(i + 1)
+            .ok_or_else(|| format!("--{k} needs a value"))?;
         m.insert(k.to_string(), v.clone());
         i += 2;
     }
@@ -501,10 +771,16 @@ fn parse_args(args: &[String]) -> Result<std::collections::HashMap<String, Strin
 }
 
 fn get<'a>(m: &'a std::collections::HashMap<String, String>, k: &str) -> Result<&'a str, String> {
-    m.get(k).map(|s| s.as_str()).ok_or_else(|| format!("missing --{k}"))
+    m.get(k)
+        .map(|s| s.as_str())
+        .ok_or_else(|| format!("missing --{k}"))
 }
 
-fn num<T: std::str::FromStr>(m: &std::collections::HashMap<String, String>, k: &str, default: Option<T>) -> Result<T, String> {
+fn num<T: std::str::FromStr>(
+    m: &std::collections::HashMap<String, String>,
+    k: &str,
+    default: Option<T>,
+) -> Result<T, String> {
     match m.get(k) {
         Some(s) => s.parse().map_err(|_| format!("bad --{k} {s}")),
         None => default.ok_or_else(|| format!("missing --{k}")),
@@ -524,7 +800,9 @@ fn write_indices(path: &Path, idx: &[usize]) -> Result<(), String> {
 
 fn read_indices(path: &Path) -> Result<Vec<usize>, String> {
     let b = fs::read(path).map_err(|e| format!("{}: {e}", path.display()))?;
-    Ok(b.chunks_exact(8).map(|c| u64::from_le_bytes(c.try_into().unwrap()) as usize).collect())
+    Ok(b.chunks_exact(8)
+        .map(|c| u64::from_le_bytes(c.try_into().unwrap()) as usize)
+        .collect())
 }
 
 /// One `eval-child` run on the inputs `todo`; returns (success, records written, stderr).
@@ -549,7 +827,11 @@ fn run_child(
         .output()
         .map_err(|e| format!("spawn eval-child: {e}"))?;
     let bytes = fs::read(part).unwrap_or_default();
-    Ok((o.status.success(), bytes, String::from_utf8_lossy(&o.stderr).into_owned()))
+    Ok((
+        o.status.success(),
+        bytes,
+        String::from_utf8_lossy(&o.stderr).into_owned(),
+    ))
 }
 
 /// What `eval` did about panics, for its stderr line.
@@ -565,23 +847,35 @@ struct PanicReport {
 fn supervise_eval(
     args: &[String],
     n: usize,
-    words: usize,
+    output_words: usize,
     output: &Path,
 ) -> Result<(Vec<u8>, Vec<u8>, PanicReport), String> {
     let exe = std::env::current_exe().map_err(|e| format!("current_exe: {e}"))?;
-    let (part, idx_file, probe_file) =
-        (sibling(output, ".part"), sibling(output, ".idx"), sibling(output, ".probe"));
-    let rec = 8 * words + 1;
-    let mut out: Vec<u8> = std::iter::repeat(f64::NAN.to_le_bytes()).take(n * words).flatten().collect();
+    let (part, idx_file, probe_file) = (
+        sibling(output, ".part"),
+        sibling(output, ".idx"),
+        sibling(output, ".probe"),
+    );
+    let rec = 8 * output_words + 1;
+    let mut out: Vec<u8> = std::iter::repeat(f64::NAN.to_le_bytes())
+        .take(n * output_words)
+        .flatten()
+        .collect();
     let mut status = vec![0u8; n];
-    let mut rep = PanicReport { total: 0, by_probe: 0, verified: 0, by_stream: 0, first: String::new() };
+    let mut rep = PanicReport {
+        total: 0,
+        by_probe: 0,
+        verified: 0,
+        by_stream: 0,
+        first: String::new(),
+    };
     // The child gets the same arguments; it ignores --output.
     let child_args: Vec<String> = args[1..].to_vec();
     let mut todo: Vec<usize> = (0..n).collect();
     let (mut stream, mut probed) = (false, false);
     let fill = |out: &mut Vec<u8>, status: &mut Vec<u8>, idx: &[usize], bytes: &[u8]| {
         for (&i, r) in idx.iter().zip(bytes.chunks_exact(rec)) {
-            out[i * 8 * words..(i + 1) * 8 * words].copy_from_slice(&r[..rec - 1]);
+            out[i * 8 * output_words..(i + 1) * 8 * output_words].copy_from_slice(&r[..rec - 1]);
             status[i] = r[rec - 1];
         }
     };
@@ -593,7 +887,11 @@ fn supervise_eval(
         let (ok, bytes, err) = run_child(&exe, &child_args, &todo, &idx_file, &part, stream)?;
         if ok {
             if bytes.len() != todo.len() * rec {
-                return Err(format!("eval-child wrote {} bytes, expected {}", bytes.len(), todo.len() * rec));
+                return Err(format!(
+                    "eval-child wrote {} bytes, expected {}",
+                    bytes.len(),
+                    todo.len() * rec
+                ));
             }
             fill(&mut out, &mut status, &todo, &bytes);
             break;
@@ -621,15 +919,23 @@ fn supervise_eval(
                         .output()
                         .map_err(|e| format!("spawn panic probe: {e}"))?;
                     if !o.status.success() {
-                        return Err(format!("panic probe failed: {}", String::from_utf8_lossy(&o.stderr).trim()));
+                        return Err(format!(
+                            "panic probe failed: {}",
+                            String::from_utf8_lossy(&o.stderr).trim()
+                        ));
                     }
                     let found = read_indices(&probe_file)?;
                     let _ = fs::remove_file(&probe_file);
                     // Check a spread of the predicted inputs in this (abort) binary: each must panic.
                     let k = found.len().min(8);
                     for j in 0..k {
-                        let i = if k == 1 { found[0] } else { found[j * (found.len() - 1) / (k - 1)] };
-                        let (ok1, _, e1) = run_child(&exe, &child_args, &[i], &idx_file, &part, true)?;
+                        let i = if k == 1 {
+                            found[0]
+                        } else {
+                            found[j * (found.len() - 1) / (k - 1)]
+                        };
+                        let (ok1, _, e1) =
+                            run_child(&exe, &child_args, &[i], &idx_file, &part, true)?;
                         if ok1 || !e1.contains("panicked") {
                             return Err(format!("the panic probe predicts a panic at input {i}, this binary does not panic there"));
                         }
@@ -663,14 +969,22 @@ fn supervise_eval(
 
 /// `probe-panics`: the indices of the inputs whose evaluation panics. Only a build with
 /// `panic = "unwind"` (the arm's `eval-probe` profile) can catch them.
-fn probe_panics(entry: &Entry, order: Option<i64>, words: &[f64], w: usize, part: &Path) -> Result<(), String> {
+fn probe_panics(
+    entry: &Entry,
+    order: Option<i64>,
+    words: &[f64],
+    input_words: usize,
+    part: &Path,
+) -> Result<(), String> {
     if !cfg!(panic = "unwind") {
         return Err("probe-panics needs a build with panic = \"unwind\"".to_string());
     }
     std::panic::set_hook(Box::new(|_| {}));
     let mut found = Vec::new();
-    for (i, x) in words.chunks_exact(w).enumerate() {
-        let r = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| entry.run(order, &Task::Eval(x))));
+    for (i, x) in words.chunks_exact(input_words).enumerate() {
+        let r = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+            entry.run(order, &Task::Eval(x))
+        }));
         if r.is_err() {
             found.push(i);
         }
@@ -688,8 +1002,8 @@ pub fn run_command(arm: &Arm, args: &[String]) -> Result<String, String> {
             let mut s = String::new();
             for e in &arm.entries {
                 s += &format!(
-                    "{{\"function\":\"{}\",\"type\":\"{}\",\"derived\":{},\"order\":{},\"status\":{}}}\n",
-                    e.function, e.ty, e.derived, e.has_order, e.status
+                    "{{\"function\":\"{}\",\"type\":\"{}\",\"derived\":{},\"order\":{},\"arity\":{},\"status\":{}}}\n",
+                    e.function, e.ty, e.derived, e.has_order, e.arity, e.status
                 );
             }
             Ok(s)
@@ -706,13 +1020,21 @@ pub fn run_command(arm: &Arm, args: &[String]) -> Result<String, String> {
             };
             let input = Path::new(get(&rest, "input")?);
             let words = read_words(input)?;
-            if ty == "df64" && words.len() % 2 != 0 {
-                return Err(format!("{}: odd number of words for df64", input.display()));
+            let scalar_words = if ty == "df64" { 2 } else { 1 };
+            let input_words = scalar_words * entry.arity;
+            if words.len() % input_words != 0 {
+                return Err(format!(
+                    "{}: {} words is not a whole number of {}-argument {} points",
+                    input.display(),
+                    words.len(),
+                    entry.arity,
+                    ty
+                ));
             }
-            let w = if ty == "df64" { 2 } else { 1 };
             if cmd == "eval" {
                 let output = Path::new(get(&rest, "output")?);
-                let (out, status, rep) = supervise_eval(args, words.len() / w, w, output)?;
+                let (out, status, rep) =
+                    supervise_eval(args, words.len() / input_words, scalar_words, output)?;
                 fs::write(output, &out).map_err(|e| format!("{}: {e}", output.display()))?;
                 if entry.status || rep.total > 0 {
                     let p = sibling(output, ".status");
@@ -728,14 +1050,24 @@ pub fn run_command(arm: &Arm, args: &[String]) -> Result<String, String> {
                 }
                 Ok(String::new())
             } else if cmd == "probe-panics" {
-                probe_panics(entry, order, &words, w, Path::new(get(&rest, "part")?))?;
+                probe_panics(
+                    entry,
+                    order,
+                    &words,
+                    input_words,
+                    Path::new(get(&rest, "part")?),
+                )?;
                 Ok(String::new())
             } else if cmd == "eval-child" {
                 let part = Path::new(get(&rest, "part")?);
                 let idx = read_indices(Path::new(get(&rest, "indices")?))?;
-                let mut sel = Vec::with_capacity(idx.len() * w);
+                let mut sel = Vec::with_capacity(idx.len() * input_words);
                 for &i in &idx {
-                    sel.extend_from_slice(words.get(i * w..(i + 1) * w).ok_or("index out of range")?);
+                    sel.extend_from_slice(
+                        words
+                            .get(i * input_words..(i + 1) * input_words)
+                            .ok_or("index out of range")?,
+                    );
                 }
                 if rest.get("stream").map(|s| s.as_str()) == Some("1") {
                     entry.run(order, &Task::EvalStream(&sel, part))?;
@@ -743,11 +1075,12 @@ pub fn run_command(arm: &Arm, args: &[String]) -> Result<String, String> {
                     match entry.run(order, &Task::Eval(&sel))? {
                         Outcome::Eval(out, status) => {
                             let mut recs = Vec::with_capacity(out.len() + status.len());
-                            for (o, s) in out.chunks_exact(8 * w).zip(&status) {
+                            for (o, s) in out.chunks_exact(8 * scalar_words).zip(&status) {
                                 recs.extend_from_slice(o);
                                 recs.push(*s);
                             }
-                            fs::write(part, &recs).map_err(|e| format!("{}: {e}", part.display()))?;
+                            fs::write(part, &recs)
+                                .map_err(|e| format!("{}: {e}", part.display()))?;
                         }
                         Outcome::Time(_) => unreachable!(),
                     }

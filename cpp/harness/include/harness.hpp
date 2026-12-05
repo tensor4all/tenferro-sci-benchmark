@@ -48,6 +48,7 @@
 #pragma once
 
 #include <cmath>
+#include <algorithm>
 #include <cstdint>
 #include <cstring>
 #include <functional>
@@ -187,6 +188,32 @@ EvalResult eval_points(const F &f, const std::vector<double> &words) {
 }
 
 template <class S, class F>
+EvalResult eval_tuple_points(const F &f, const std::vector<double> &words, size_t arity) {
+    using T = Scalar<S>;
+    const size_t n = words.size() / (T::WORDS * arity);
+    std::vector<S> xs(words.size() / T::WORDS);
+    for (size_t i = 0; i < xs.size(); i++) xs[i] = T::read(&words[i * T::WORDS]);
+    EvalResult r;
+    r.outputs.assign(n * T::WORDS, 0.0);
+    r.status.assign(n, 0);
+    for (size_t i = 0; i < n; i++) {
+        Res<S> y;
+        try {
+            y = f(xs.data() + i * arity);
+        } catch (const std::exception &e) {
+            y = Res<S>{T::nan(), true};
+            if (r.exceptions++ == 0) r.first_exception = e.what();
+        } catch (...) {
+            y = Res<S>{T::nan(), true};
+            if (r.exceptions++ == 0) r.first_exception = "(not a std::exception)";
+        }
+        T::write(y.y, &r.outputs[i * T::WORDS]);
+        r.status[i] = y.err ? 1 : 0;
+    }
+    return r;
+}
+
+template <class S, class F>
 __attribute__((noinline)) void pass_throughput(const F &f, const S *x, S *out, size_t n, double *acc, uint64_t *errs) {
     x = opaque_ptr(x);
     double a[2] = {acc[0], acc[1]};
@@ -276,9 +303,72 @@ TimeResult time_points(const F &f, const std::vector<double> &words, const TimeO
     return r;
 }
 
+template <class S, class F>
+__attribute__((noinline)) void pass_tuple_throughput(const F &f, const S *xs, S *out, size_t n, size_t arity,
+                                                    double *acc, uint64_t *errs) {
+    xs = opaque_ptr(xs);
+    double a[2] = {acc[0], acc[1]};
+    uint64_t e = 0;
+    for (size_t i = 0; i < n; i++) {
+        Res<S> r = f(xs + i * arity);
+        out[i] = r.y;
+        Scalar<S>::accumulate(a, r.y);
+        e += r.err;
+    }
+    opaque_value(a[0]);
+    opaque_value(a[1]);
+    acc[0] = a[0];
+    acc[1] = a[1];
+    opaque_value(e);
+    *errs = e;
+}
+
+template <class S, class F>
+TimeResult time_tuple_points(const F &f, const std::vector<double> &words, size_t arity, const TimeOpts &opts) {
+    using T = Scalar<S>;
+    const size_t n = words.size() / (T::WORDS * arity);
+    std::vector<S> xs(words.size() / T::WORDS), out(n, T::zero());
+    for (size_t i = 0; i < xs.size(); i++) xs[i] = T::read(&words[i * T::WORDS]);
+    double acc[2] = {0.0, 0.0};
+    uint64_t errs = 0;
+    auto pass = [&]() { pass_tuple_throughput<S, F>(f, xs.data(), out.data(), n, arity, acc, &errs); };
+
+    TimeResult r;
+    const uint64_t t0 = now_ns();
+    uint64_t prime_passes = 0;
+    for (;;) {
+        pass();
+        prime_passes++;
+        if ((now_ns() - t0) * 1e-6 >= opts.prime_ms) break;
+    }
+    const double prime_ms_actual = (now_ns() - t0) * 1e-6;
+    const double per_pass_ms = prime_ms_actual / static_cast<double>(prime_passes);
+    uint64_t passes = 1;
+    if (per_pass_ms > 0.0) passes = std::max<uint64_t>(1, static_cast<uint64_t>(std::ceil(opts.min_rep_ms / per_pass_ms)));
+    for (size_t k = 0; k < opts.reps; k++) {
+        const uint64_t t = now_ns();
+        for (uint64_t p = 0; p < passes; p++) pass();
+        const uint64_t e = now_ns() - t;
+        r.ns_per_call.push_back(static_cast<double>(e) / (static_cast<double>(passes) * static_cast<double>(n ? n : 1)));
+        r.rep_ms.push_back(e * 1e-6);
+    }
+    opaque_value(acc[0]);
+    opaque_value(acc[1]);
+    r.outputs.resize(n * T::WORDS);
+    for (size_t i = 0; i < n; i++) T::write(out[i], &r.outputs[i * T::WORDS]);
+    r.calls_per_rep = passes * n;
+    r.passes_per_rep = passes;
+    r.points = n;
+    r.prime_ms_actual = prime_ms_actual;
+    r.prime_passes = prime_passes;
+    r.status_errors_last_pass = errs;
+    return r;
+}
+
 // One (function, type) an arm provides.
 struct Entry {
     std::string function, type;
+    size_t arity = 1;
     bool has_order = false, derived = false, status = false;
     std::function<EvalResult(std::optional<long>, const std::vector<double> &)> eval;
     std::function<TimeResult(std::optional<long>, const std::vector<double> &, const TimeOpts &)> time;
@@ -319,6 +409,39 @@ Entry f64_status(const char *name, F f) {
     e.time = [f](std::optional<long> o, const std::vector<double> &w, const TimeOpts &t) {
         no_order(o);
         return time_points<double>(f, w, t);
+    };
+    return e;
+}
+
+template <class F>
+Entry f64_tuple(const char *name, size_t arity, F f) {
+    Entry e{name, "f64"};
+    e.arity = arity;
+    e.eval = [f, arity](std::optional<long> o, const std::vector<double> &w) {
+        no_order(o);
+        return eval_tuple_points<double>([&](const double *x) { return Res<double>{f(x), false}; }, w, arity);
+    };
+    e.time = [f, arity](std::optional<long> o, const std::vector<double> &w, const TimeOpts &t) {
+        no_order(o);
+        if (t.mode != Mode::Throughput) throw std::invalid_argument("tuple functions support throughput timing only");
+        return time_tuple_points<double>([&](const double *x) { return Res<double>{f(x), false}; }, w, arity, t);
+    };
+    return e;
+}
+
+template <class F>
+Entry f64_tuple_status(const char *name, size_t arity, F f) {
+    Entry e{name, "f64"};
+    e.arity = arity;
+    e.status = true;
+    e.eval = [f, arity](std::optional<long> o, const std::vector<double> &w) {
+        no_order(o);
+        return eval_tuple_points<double>([&](const double *x) { return f(x); }, w, arity);
+    };
+    e.time = [f, arity](std::optional<long> o, const std::vector<double> &w, const TimeOpts &t) {
+        no_order(o);
+        if (t.mode != Mode::Throughput) throw std::invalid_argument("tuple functions support throughput timing only");
+        return time_tuple_points<double>([&](const double *x) { return f(x); }, w, arity, t);
     };
     return e;
 }
@@ -389,6 +512,22 @@ Entry df64_status(const char *name, F f) {
     e.time = [g](std::optional<long> o, const std::vector<double> &w, const TimeOpts &t) {
         no_order(o);
         return time_points<Dd>(g, w, t);
+    };
+    return e;
+}
+
+template <class F>
+Entry df64_tuple(const char *name, size_t arity, F f) {
+    Entry e{name, "df64"};
+    e.arity = arity;
+    e.eval = [f, arity](std::optional<long> o, const std::vector<double> &w) {
+        no_order(o);
+        return eval_tuple_points<Dd>([&](const Dd *x) { return Res<Dd>{f(x), false}; }, w, arity);
+    };
+    e.time = [f, arity](std::optional<long> o, const std::vector<double> &w, const TimeOpts &t) {
+        no_order(o);
+        if (t.mode != Mode::Throughput) throw std::invalid_argument("tuple functions support throughput timing only");
+        return time_tuple_points<Dd>([&](const Dd *x) { return Res<Dd>{f(x), false}; }, w, arity, t);
     };
     return e;
 }
