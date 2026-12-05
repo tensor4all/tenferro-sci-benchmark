@@ -174,6 +174,7 @@ def run_cell(cell: dict, run: Path, timeout_s: float, env: dict[str, str]) -> di
         "array": cell["array"],
         "mode": cell["mode"],
         "points": cell["points"],
+        "excluded_panics": cell.get("excluded_panics", 0),
         "argv": [str(executable.relative_to(ROOT)), *argv[1:]],
         "started_utc": started,
         "wall_s": round(wall_s, 6),
@@ -213,7 +214,8 @@ def summary_markdown(record: dict) -> str:
         ]
     for c in record["cells"]:
         median = f"{c['median_ns_per_call']:.6g}" if "median_ns_per_call" in c else "—"
-        lines.append(f"| {c['arm']} | {c['function']} | {c['type']} | {c['array']} | {c['points']} | {median} | {c['check']} |")
+        points = f"{c['points']} ({c['excluded_panics']} panics left out)" if c.get("excluded_panics") else f"{c['points']}"
+        lines.append(f"| {c['arm']} | {c['function']} | {c['type']} | {c['array']} | {points} | {median} | {c['check']} |")
     lines.append("")
     return "\n".join(lines)
 

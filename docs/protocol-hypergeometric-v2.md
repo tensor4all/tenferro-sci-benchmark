@@ -83,7 +83,9 @@ and the timing isolation policy in `docs/timing-policy.md`. Every timed output h
 against the corresponding accuracy evaluation. Every arm is timed on the same points of a cell (all
 points inside its declared domain): a point whose library error flag is set is computed and timed
 like any other, and the timed pass's status-error count must equal the accuracy evaluation's count
-on those points when the adapter reports it. SciPy's timed whole-array ufunc call cannot expose per-element status without changing
+on those points when the adapter reports it. The one exception is a point on which the library
+panics: the Rust arms abort on a panic, so such a point cannot be timed; it is left out of that
+arm's cell and the plan records how many (`excluded_panics`). SciPy's timed whole-array ufunc call cannot expose per-element status without changing
 the measured operation, so that count is recorded as unavailable by contract while its output hash
 is still checked. Only a timing run whose isolation report (`docs/timing-policy.md`) is CLEAN is
 retained.

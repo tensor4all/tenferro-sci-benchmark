@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -37,6 +38,23 @@ def domain_allows(domain: str, words: np.ndarray, typ: str, arity: int) -> bool:
     if domain == "x_gt_0":
         return x > 0.0
     raise ValueError(f"unknown declared domain: {domain}")
+
+
+PANICKED = re.compile(r"^eval: (\d+) input\(s\) panicked in the library", re.M)
+
+
+def flags_are_panics(rec: dict) -> bool:
+    """Whether every flagged point of an accuracy evaluation is a panic. The Rust arms are built
+    with `panic = "abort"` (src/harness/src/lib.rs): the timed loop cannot pass such a point, so it
+    is left out of the arm's timing and counted. Other flags (errno, a library status, a caught
+    exception) do not stop the call, and those points are timed."""
+    flagged = int(rec.get("status_errors") or 0)
+    m = PANICKED.search(rec.get("stderr", ""))
+    panicked = int(m.group(1)) if m else 0
+    if panicked and panicked != flagged:
+        raise SystemExit(f"{rec['arm']}/{rec['function']}/{rec['region']}/{rec['type']}: "
+                         f"{panicked} panics among {flagged} flagged points cannot be told apart")
+    return panicked > 0
 
 
 def main() -> int:
@@ -145,7 +163,7 @@ def main() -> int:
                     if len(refs) != len(rows):
                         raise SystemExit(f"{array_path}: refs do not align with input rows")
                     kept_rows, kept_outputs, kept_refs = [], [], []
-                    dropped_domain = dropped_status = 0  # dropped_status: kept, flagged points
+                    dropped_domain = dropped_status = dropped_panic = 0  # dropped_status: kept, flagged points
                     for row, ref in zip(rows, refs):
                         region, index = ref["region"], int(ref["index"])
                         source_rows = input_rows.get((fn, region, typ))
@@ -161,17 +179,22 @@ def main() -> int:
                             raise SystemExit(f"{arm}/{fn}/{region}/{typ}: R index {index} is out of range")
                         # Every arm is timed on the same in-domain points: a point whose
                         # library error flag is set is still computed and timed, and the
-                        # runner checks the flag count against the accuracy evaluation.
+                        # runner checks the flag count against the accuracy evaluation. Only a
+                        # point that panics (the timed binary aborts) is left out and counted.
                         if status[index] != 0:
+                            if flags_are_panics(eval_rec):
+                                dropped_panic += 1
+                                continue
                             dropped_status += 1
                         kept_rows.append(row)
                         kept_outputs.append(output[index])
                         kept_refs.append(ref)
                     cell_key = f"{arm}.{fn}.{typ}.{array_name}.throughput"
                     if not kept_rows:
+                        reason = "outside declared domain" if dropped_domain else "every point panics in the library"
                         not_timed.append({"id": cell_key, "arm": arm, "function": fn, "type": typ,
-                                          "array": array_name, "reason": "outside declared domain",
-                                          "domain_excluded": dropped_domain})
+                                          "array": array_name, "reason": reason,
+                                          "domain_excluded": dropped_domain, "panic_excluded": dropped_panic})
                         continue
                     arm_array_dir = run / "arrays" / arm
                     arm_array_dir.mkdir(parents=True, exist_ok=True)
@@ -202,6 +225,7 @@ def main() -> int:
                         "source_array_sha256": arr_rec["sha256"],
                         "excluded_domain": dropped_domain,
                         "expected_status_errors": dropped_status,
+                        "excluded_panics": dropped_panic,
                         "expected_output_sha256": hashlib.sha256(output_bytes).hexdigest(),
                         "settings": SETTINGS,
                         "binary_path": run_manifest["arms"][arm]["executable"],
