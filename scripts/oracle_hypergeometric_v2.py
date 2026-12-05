@@ -37,6 +37,23 @@ def _eval(name: str, values: list[arb]) -> arb:
     raise ValueError(f"unknown hypergeometric function {name}")
 
 
+def _nonpos_int(v: arb) -> bool:
+    return v <= 0 and v.is_exact() and (v - v.floor()).is_zero()
+
+
+def _domain_nan(name: str, values: list[arb]) -> bool:
+    """Inputs where the real function is undefined or infinite by mathematics (not by precision)."""
+    z = values[-1]
+    if name == "hyp2f1":
+        a, b, c = values[:3]
+        if _nonpos_int(c) and not ((_nonpos_int(a) and a >= c) or (_nonpos_int(b) and b >= c)):
+            return True
+        return z > 1 and not (_nonpos_int(a) or _nonpos_int(b)) or z == 1
+    if name == "hyp1f1":
+        return _nonpos_int(values[1]) and not (_nonpos_int(values[0]) and values[0] >= values[1])
+    return z < 0
+
+
 def _exact_values(words: np.ndarray, typ: str, arity: int) -> list[arb] | None:
     result = []
     for j in range(arity):
@@ -124,12 +141,17 @@ def evaluate(name: str, typ: str, row: np.ndarray, arity: int) -> tuple[dict, fl
                 failure = f"{type(err).__name__}: {err}"
                 continue
             rec["prec"] = prec
-            if y.is_nan():
-                return _class_record(CLS_NAN), (time.perf_counter() - start) * 1e6, None
-            if not y.is_finite():
-                v = float(y)
-                cls = CLS_POS_INF if v > 0 else CLS_NEG_INF if v < 0 else CLS_NAN
-                return _class_record(cls), (time.perf_counter() - start) * 1e6, None
+            if y.is_nan() or not y.is_finite():
+                # An Arb NaN or infinite ball is "not enough precision" unless the input is a
+                # genuine pole or outside the real domain (_domain_nan): escalate, never classify.
+                if _domain_nan(name, values):
+                    if y.is_nan():
+                        return _class_record(CLS_NAN), (time.perf_counter() - start) * 1e6, None
+                    v = float(y)
+                    cls = CLS_POS_INF if v > 0 else CLS_NEG_INF if v < 0 else CLS_NAN
+                    return _class_record(cls), (time.perf_counter() - start) * 1e6, None
+                failure = f"non-finite ball at {prec} bits"
+                continue
             if y.is_exact() and y.is_zero():
                 return arbref._empty(CLS_ZERO, arbref.FLAG_F64 | arbref.FLAG_DD), (time.perf_counter() - start) * 1e6, None
             ends = arbref._ball_ends(y)
