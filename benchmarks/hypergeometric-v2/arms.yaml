@@ -31,7 +31,7 @@ arms:
     functions: {hyp2f1: [f64], hyp1f1: [f64], hyperu: [f64]}
     domains: {hyp2f1: x_lt_1, hyp1f1: all, hyperu: x_gt_0}
   - name: hypergeometric
-    executable: src/arms/hypergeometric-v2/bin/hypergeometric-v2
+    executable: src/arms/hypergeometric-v2/bin/hypergeometric
     build_info: src/arms/hypergeometric-v2/build-info.json
     functions: {hyp2f1: [f64], hyp1f1: [f64], hyperu: [f64]}
     domains: {hyp2f1: x_lt_1, hyp1f1: all, hyperu: x_gt_0}
