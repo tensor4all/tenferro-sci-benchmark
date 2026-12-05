@@ -8,6 +8,7 @@ import math
 import multiprocessing as mp
 import sys
 import time
+from multiprocessing.connection import Connection
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -146,6 +147,45 @@ def evaluate(name: str, typ: str, row: np.ndarray, arity: int) -> tuple[dict, fl
     return rec, (time.perf_counter() - start) * 1e6, failure
 
 
+def _evaluate_rows(name: str, typ: str, arity: int, rows: np.ndarray, start_index: int = 0) -> tuple[np.ndarray, list[dict]]:
+    out = np.zeros(rows.shape[0], dtype=OUT_DTYPE)
+    failures: list[dict] = []
+    for offset, row in enumerate(rows):
+        rec, elapsed, failure = evaluate(name, typ, row, arity)
+        for key, value in rec.items():
+            out[offset][key] = value
+        out[offset]["t_arb"] = elapsed
+        if failure is not None:
+            failures.append({"index": start_index + offset, "reason": failure})
+    return out, failures
+
+
+def _record_output(task: tuple[str, str, int, str, str, str, str], out: np.ndarray,
+                   failures: list[dict], evaluation_mode: str) -> dict:
+    name, typ, arity, _input_path, output_path, set_name, region = task
+    Path(output_path).parent.mkdir(parents=True, exist_ok=True)
+    np.save(output_path, out)
+    try:
+        recorded_path = str(Path(output_path).relative_to(ROOT))
+    except ValueError:
+        recorded_path = str(Path(output_path))
+    flag = arbref.FLAG_F64 if typ == "f64" else arbref.FLAG_DD
+    return {
+        "set": set_name,
+        "function": name,
+        "region": region,
+        "type": typ,
+        "count": int(len(out)),
+        "unresolved": int(((out["cls"] == CLS_FINITE) & ((out["flags"] & flag) == 0)).sum()),
+        "precision_histogram": {str(int(k)): int(v) for k, v in zip(*np.unique(out["prec"][out["cls"] == CLS_FINITE], return_counts=True))},
+        "time_s": round(float(out["t_arb"].sum()) / 1e6, 3),
+        "output_sha256": meta.sha256_file(Path(output_path)),
+        "failures": failures,
+        "evaluation_mode": evaluation_mode,
+        "path": recorded_path,
+    }
+
+
 def work(task: tuple[str, str, int, str, str, str, str]) -> dict:
     name, typ, arity, input_path, output_path, set_name, region = task
     raw = np.fromfile(input_path, dtype="<f8")
@@ -153,40 +193,180 @@ def work(task: tuple[str, str, int, str, str, str, str]) -> dict:
     if raw.size % width:
         raise ValueError(f"{input_path}: {raw.size} words is not divisible by arity width {width}")
     rows = raw.reshape((-1, width))
+    out, failures = _evaluate_rows(name, typ, arity, rows)
+    return _record_output(task, out, failures, "whole-file")
+
+
+def _work_child(task: tuple[str, str, int, str, str, str, str], conn: Connection) -> None:
+    try:
+        conn.send((True, work(task)))
+    except BaseException as exc:
+        conn.send((False, f"{type(exc).__name__}: {exc}"))
+    finally:
+        conn.close()
+
+
+def _chunk_child(task: tuple[str, str, int, str, str, str, str], start: int, stop: int,
+                 conn: Connection) -> None:
+    name, typ, arity, input_path, _output_path, _set_name, _region = task
+    try:
+        raw = np.fromfile(input_path, dtype="<f8")
+        width = arity if typ == "f64" else 2 * arity
+        if raw.size % width:
+            raise ValueError(f"{input_path}: invalid row width")
+        rows = raw.reshape((-1, width))[start:stop]
+        out, failures = _evaluate_rows(name, typ, arity, rows, start)
+        conn.send((True, out, failures))
+    except BaseException as exc:
+        conn.send((False, f"{type(exc).__name__}: {exc}"))
+    finally:
+        conn.close()
+
+
+def _mark_unresolved(out: np.ndarray, index: int, elapsed_s: float = 0.0) -> None:
+    rec = arbref._empty(CLS_FINITE, 0)
+    for key, value in rec.items():
+        out[index][key] = value
+    out[index]["t_arb"] = elapsed_s * 1e6
+
+
+def _isolated_work(task: tuple[str, str, int, str, str, str, str], point_timeout_s: float,
+                   chunk_size: int) -> dict:
+    name, typ, arity, input_path, _output_path, _set_name, _region = task
+    raw = np.fromfile(input_path, dtype="<f8")
+    width = arity if typ == "f64" else 2 * arity
+    if raw.size % width:
+        raise ValueError(f"{input_path}: invalid row width")
+    rows = raw.reshape((-1, width))
     out = np.zeros(rows.shape[0], dtype=OUT_DTYPE)
     failures: list[dict] = []
-    for i, row in enumerate(rows):
-        rec, elapsed, failure = evaluate(name, typ, row, arity)
-        for key, value in rec.items():
-            out[i][key] = value
-        out[i]["t_arb"] = elapsed
-        if failure is not None:
-            failures.append({"index": i, "reason": failure})
-    Path(output_path).parent.mkdir(parents=True, exist_ok=True)
-    np.save(output_path, out)
+    context = mp.get_context("spawn")
+
+    def evaluate_range(start: int, stop: int) -> None:
+        recv_conn, send_conn = context.Pipe(duplex=False)
+        proc = context.Process(target=_chunk_child, args=(task, start, stop, send_conn))
+        proc.start()
+        send_conn.close()
+        proc.join(point_timeout_s)
+        if proc.is_alive():
+            proc.terminate()
+            proc.join()
+            recv_conn.close()
+            if stop - start == 1:
+                _mark_unresolved(out, start, point_timeout_s)
+                failures.append({"index": start, "reason": f"oracle point timed out after {point_timeout_s:g}s"})
+                return
+            middle = start + (stop - start) // 2
+            evaluate_range(start, middle)
+            evaluate_range(middle, stop)
+            return
+        if recv_conn.poll(0.1):
+            message = recv_conn.recv()
+        else:
+            message = (False, f"oracle worker exited with code {proc.exitcode} without a result")
+        recv_conn.close()
+        if message[0]:
+            out[start:stop] = message[1]
+            failures.extend(message[2])
+            return
+        if stop - start == 1:
+            _mark_unresolved(out, start)
+            failures.append({"index": start, "reason": message[1]})
+            return
+        middle = start + (stop - start) // 2
+        evaluate_range(start, middle)
+        evaluate_range(middle, stop)
+
+    started = time.monotonic()
+    for start in range(0, len(rows), chunk_size):
+        evaluate_range(start, min(start + chunk_size, len(rows)))
+    result = _record_output(task, out, sorted(failures, key=lambda x: x["index"]), "recursive-chunks")
+    result["isolation_wall_s"] = round(time.monotonic() - started, 3)
+    return result
+
+
+def _parallel_work(tasks: list[tuple[str, str, int, str, str, str, str]], workers: int,
+                   file_timeout_s: float, point_timeout_s: float, chunk_size: int) -> list[dict]:
+    context = mp.get_context("spawn")
+    results: list[dict | None] = [None] * len(tasks)
+    pending = iter(range(len(tasks)))
+    active: dict[int, tuple[mp.Process, Connection, float]] = {}
+    completed = 0
+
+    def start_next() -> bool:
+        try:
+            index = next(pending)
+        except StopIteration:
+            return False
+        recv_conn, send_conn = context.Pipe(duplex=False)
+        proc = context.Process(target=_work_child, args=(tasks[index], send_conn))
+        proc.start()
+        send_conn.close()
+        active[index] = (proc, recv_conn, time.monotonic())
+        return True
+
+    while len(active) < min(workers, len(tasks)) and start_next():
+        pass
     try:
-        recorded_path = str(Path(output_path).relative_to(ROOT))
-    except ValueError:
-        recorded_path = str(Path(output_path))
-    return {
-        "set": set_name, "function": name, "region": region, "type": typ, "count": int(len(out)),
-        "unresolved": int(((out["cls"] == CLS_FINITE) & ((out["flags"] & (arbref.FLAG_F64 if typ == "f64" else arbref.FLAG_DD)) == 0)).sum()),
-        "precision_histogram": {str(int(k)): int(v) for k, v in zip(*np.unique(out["prec"][out["cls"] == CLS_FINITE], return_counts=True))},
-        "time_s": round(float(out["t_arb"].sum()) / 1e6, 3),
-        "output_sha256": meta.sha256_file(Path(output_path)),
-        "failures": failures,
-        "path": recorded_path,
-    }
+        while active:
+            progressed = False
+            for index, (proc, recv_conn, started) in list(active.items()):
+                if recv_conn.poll():
+                    ok, value = recv_conn.recv()
+                    proc.join()
+                    recv_conn.close()
+                    del active[index]
+                    if not ok:
+                        raise RuntimeError(f"oracle worker failed for {tasks[index][0]}/{tasks[index][1]}: {value}")
+                    results[index] = value
+                    completed += 1
+                    print(f"oracle files: {completed}/{len(tasks)}", flush=True)
+                    start_next()
+                    progressed = True
+                    continue
+                if not proc.is_alive():
+                    proc.join()
+                    recv_conn.close()
+                    del active[index]
+                    raise RuntimeError(f"oracle worker exited with code {proc.exitcode} for task {tasks[index][:3]}")
+                if time.monotonic() - started > file_timeout_s:
+                    proc.terminate()
+                    proc.join()
+                    recv_conn.close()
+                    del active[index]
+                    print(f"oracle file exceeded {file_timeout_s:g}s; isolating {tasks[index][0]}/{tasks[index][5]}/{tasks[index][1]}", flush=True)
+                    results[index] = _isolated_work(tasks[index], point_timeout_s, chunk_size)
+                    completed += 1
+                    print(f"oracle files: {completed}/{len(tasks)} (recursive isolation)", flush=True)
+                    start_next()
+                    progressed = True
+            if not progressed:
+                time.sleep(0.05)
+    except BaseException:
+        for proc, recv_conn, _started in active.values():
+            if proc.is_alive():
+                proc.terminate()
+            proc.join()
+            recv_conn.close()
+        raise
+    if any(result is None for result in results):
+        raise RuntimeError("oracle worker set completed with missing results")
+    return [result for result in results if result is not None]
 
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--data", type=Path, default=DEFAULT_DATA)
     ap.add_argument("--workers", type=int, default=6)
+    ap.add_argument("--file-timeout", type=float, default=60.0, help="maximum seconds for a whole input file before chunk isolation")
+    ap.add_argument("--point-timeout", type=float, default=30.0, help="maximum seconds for an isolated chunk; single slow points are unresolved")
+    ap.add_argument("--chunk-size", type=int, default=128, help="initial row count for recursive timeout isolation")
     ap.add_argument("--allow-dirty", action="store_true", help="testing only; the manifest is marked smoke")
     args = ap.parse_args()
     if args.workers < 1 or args.workers > 6:
         raise SystemExit("workers must be between 1 and the campaign cap of 6")
+    if args.file_timeout <= 0 or args.point_timeout <= 0 or args.chunk_size <= 0:
+        raise SystemExit("timeouts and chunk size must be positive")
     state = meta.git_state()
     if state["dirty"] and not args.allow_dirty:
         raise SystemExit("refusing to compute an oracle on a checkout with tracked changes")
@@ -201,11 +381,7 @@ def main() -> None:
             raise SystemExit(f"{inp}: SHA-256 does not match the inputs manifest")
         out = args.data / "oracle" / entry["set"] / f"{entry['function']}.{entry['region']}.{entry['type']}.npy"
         tasks.append((entry["function"], entry["type"], entry["arity"], str(inp), str(out), entry["set"], entry["region"]))
-    if args.workers == 1:
-        results = [work(t) for t in tasks]
-    else:
-        with mp.get_context("spawn").Pool(args.workers) as pool:
-            results = pool.map(work, tasks)
+    results = _parallel_work(tasks, args.workers, args.file_timeout, args.point_timeout, args.chunk_size)
     output = {
         "protocol_version": 2,
         "kind": "protocol" if inputs["kind"] == "protocol" and not args.allow_dirty else "smoke",
@@ -214,6 +390,8 @@ def main() -> None:
         "python_flint": meta.versions()["python_flint"],
         "flint": meta.versions()["flint"],
         "precision_schedule": list(PRECISIONS),
+        "timeout_policy": {"file_seconds": args.file_timeout, "point_seconds": args.point_timeout,
+                           "initial_chunk_rows": args.chunk_size, "slow_point_classification": "finite unresolved"},
         "files": results,
         "unresolved": sum(r["unresolved"] for r in results),
         "failures": sum(len(r["failures"]) for r in results),

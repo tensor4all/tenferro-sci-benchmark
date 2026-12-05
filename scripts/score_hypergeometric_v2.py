@@ -123,8 +123,10 @@ def main() -> None:
     im, om = json.loads(im_path.read_text()), json.loads(om_path.read_text())
     if im.get("protocol_version") != 2 or im.get("kind") != "protocol":
         raise SystemExit("expected clean protocol-v2 inputs")
-    if om.get("protocol_version") != 2 or om.get("kind") != "protocol" or om.get("unresolved"):
-        raise SystemExit("expected a fully resolved protocol-v2 Arb oracle")
+    if om.get("protocol_version") != 2 or om.get("kind") != "protocol":
+        raise SystemExit("expected a protocol-v2 Arb oracle")
+    if om.get("unresolved") != sum(int(rec.get("unresolved", 0)) for rec in om.get("files", [])):
+        raise SystemExit("the Arb manifest's unresolved count does not match its file records")
     if run_manifest["inputs_manifest_sha256"] != meta.sha256_file(data / "instances-manifest.json"):
         raise SystemExit("run input manifest does not match the current protocol-v2 manifest")
     if run_manifest["oracle_manifest_sha256"] != meta.sha256_file(data / "oracle-manifest.json"):

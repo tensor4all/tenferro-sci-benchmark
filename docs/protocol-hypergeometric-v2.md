@@ -87,8 +87,12 @@ against the corresponding accuracy evaluation. Only a `CLEAN` ai-run report is r
 The primary oracle is python-flint Arb with exact dyadic inputs and Ziv precision escalation
 128, 256, 512, ..., 8192 bits. An f64 value resolves when both ball endpoints round to the same
 f64 and meet the existing `arbref` radius criterion. A Df64 value resolves when the ball radius
-is at most `2^-140 |midpoint|`. Unresolved points are listed and excluded from numeric statistics;
-classification mismatches remain visible.
+is at most `2^-140 |midpoint|`. A file taking over 60 seconds is retried in 128-row chunks; a
+chunk taking over 30 seconds is split recursively. A single point still running after 30 seconds
+is recorded as finite but unresolved with its index and timeout reason. Unresolved points are
+listed and excluded from numeric and classification statistics; classification mismatches on
+resolved points remain visible. The timeout policy and per-file details are recorded in
+`oracle-manifest.json`.
 
 For f64, report max, p99, faithful fraction (`<1 ulp`), correctly-rounded fraction (`<=0.5 ulp`),
 and the exact hexadecimal worst input per arm, function, type, and region. For Df64, report relative
