@@ -1,0 +1,32 @@
+{
+  "mode": "measure",
+  "cmd": "uv run --python 3.12 python -I scripts/time_hypergeometric_v2.py --run data/hypergeometric-v2/runs/timing-3f5ba72 --attempt 1",
+  "cwd": "/root/projects/tensor4all-rust/tenferro-sci-benchmark-hyp15",
+  "label": null,
+  "unit": "ai-run-measure-998653-1796475045.scope",
+  "cpus": "8",
+  "mem_limit": 4294967296,
+  "started": "2026-12-05T13:50:45+0100",
+  "pre_guard": {
+    "ok": true,
+    "mean_busy": 0.02,
+    "peak_busy": 0.03
+  },
+  "exit": 0,
+  "wall_sec": 323.62,
+  "mem_peak": 206245888,
+  "mem_peak_anon_sampled": 202596352,
+  "oom_kills": 0,
+  "verdict": "CLEAN",
+  "reasons": [],
+  "job_cpu_sec": 323.41,
+  "foreign_cpu_sec_on_measure_cpus": 0.05,
+  "foreign_frac": 0.0002,
+  "others_busy_cpus": 0.49,
+  "mem_stall_frac": 0.0,
+  "thresholds": {
+    "foreign_frac": 0.03,
+    "others_busy_cpus": 1.0,
+    "mem_stall_frac": 0.01
+  }
+}
