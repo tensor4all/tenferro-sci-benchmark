@@ -15,6 +15,7 @@ import json
 import math
 import os
 import platform
+import re
 import struct
 import subprocess
 import sys
@@ -53,6 +54,11 @@ def host() -> dict:
 PIECE_ROWS = 32
 
 
+# The harness's summary of the points that panicked (src/harness); the timing plan reads it from
+# the file's `stderr` to leave those points out (`flags_are_panics`).
+PANICKED = re.compile(r"^eval: (\d+) input\(s\) panicked in the library", re.M)
+
+
 def eval_boundary_file(job: dict, exe: Path, src: Path, out: Path, tags_path: Path | None,
                        point_timeout: float, first_rows: int = PIECE_ROWS,
                        first_timeout: float | None = None) -> tuple[bytes, bytes, list[dict], float]:
@@ -69,13 +75,15 @@ def eval_boundary_file(job: dict, exe: Path, src: Path, out: Path, tags_path: Pa
     failures: list[dict] = []
     elapsed = 0.0
     sequence = 0
+    panicked = 0
+    notes: list[str] = []  # the stderr of the pieces that completed, in order
     nan_word = struct.pack("<d", math.nan)
 
     with tempfile.TemporaryDirectory(prefix=f".{out.name}.", dir=out.parent) as temp_name:
         temp = Path(temp_name)
 
         def eval_range(start: int, end: int, timeout: float) -> None:
-            nonlocal elapsed, sequence
+            nonlocal elapsed, sequence, panicked
             seq = sequence
             sequence += 1
             in_path = temp / f"input-{seq}.bin"
@@ -94,6 +102,10 @@ def eval_boundary_file(job: dict, exe: Path, src: Path, out: Path, tags_path: Pa
                         and len(status) == end - start):
                     outputs[start * output_width : end * output_width] = out_path.read_bytes()
                     statuses[start:end] = status
+                    if process.stderr.strip():
+                        m = PANICKED.search(process.stderr)
+                        panicked += int(m.group(1)) if m else 0
+                        notes.append(f"rows {start}..{end}: {process.stderr.strip()}")
                     for path in (in_path, out_path, sidecar):
                         path.unlink(missing_ok=True)
                     return
@@ -125,7 +137,12 @@ def eval_boundary_file(job: dict, exe: Path, src: Path, out: Path, tags_path: Pa
             eval_range(start, min(start + first_rows, count), first_timeout or point_timeout)
 
     out.write_bytes(outputs)
-    return bytes(outputs), bytes(statuses), failures, elapsed
+    stderr = "\n".join(notes)
+    if panicked:
+        # The same first line as an evaluation of the whole file, with the sum over the pieces.
+        stderr = (f"eval: {panicked} input(s) panicked in the library, written as NaN with status 1 "
+                  f"(the sum over the pieces below)\n{stderr}")
+    return bytes(outputs), bytes(statuses), failures, elapsed, stderr
 
 
 def run_job(job: dict, exe: Path, inputs_dir: Path, out_dir: Path, timeout: float, point_timeout: float,
@@ -138,7 +155,7 @@ def run_job(job: dict, exe: Path, inputs_dir: Path, out_dir: Path, timeout: floa
         first_rows, first_timeout = (PIECE_ROWS, point_timeout) if job["set"] == "B" else (chunk_rows, timeout)
         t0 = time.monotonic()
         try:
-            _, status, point_failures, wall_s = eval_boundary_file(
+            _, status, point_failures, wall_s, stderr = eval_boundary_file(
                 job, exe, src, out, inputs_dir / job["tags_path"] if job.get("tags_path") else None, point_timeout,
                 first_rows, first_timeout,
             )
@@ -148,6 +165,8 @@ def run_job(job: dict, exe: Path, inputs_dir: Path, out_dir: Path, timeout: floa
             result.update({"path": job["path"], "exit": 0, "wall_s": wall_s,
                            "output_sha256": sha(out), "point_failures": point_failures})
             result["status_errors"] = int(sum(status_path.read_bytes()))
+            if stderr:
+                result["stderr"] = stderr if len(stderr) <= 3000 else stderr[:1500] + "\n...\n" + stderr[-1500:]
             return result
         except Exception as error:
             return {k: v for k, v in job.items() if k != "path"} | {
