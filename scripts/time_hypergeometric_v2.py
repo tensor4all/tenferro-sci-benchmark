@@ -48,8 +48,10 @@ def load_and_validate(run: Path, state: dict) -> tuple[dict, list[dict]]:
     if plan.get("affinity_cpu_required") != 1:
         raise SystemExit("timing plan does not require a single-CPU affinity")
 
-    input_manifest = DATA / "instances-manifest.json"
-    timing_manifest = DATA / "timing-arrays-manifest.json"
+    # The plan names its data directory (the full run's is not the mid-size default).
+    data = resolve_repo_path(plan["data"]) if "data" in plan else DATA
+    input_manifest = data / "instances-manifest.json"
+    timing_manifest = data / "timing-arrays-manifest.json"
     arms_manifest = ROOT / plan["arms_manifest"]
     eval_run = resolve_repo_path(plan["created_from_accuracy_run"])
     run_manifest = eval_run / "run-manifest.json"
@@ -70,7 +72,7 @@ def load_and_validate(run: Path, state: dict) -> tuple[dict, list[dict]]:
         binary = resolve_repo_path(cell["binary_path"])
         input_path = run / cell["input_path"]
         refs_path = run / cell["refs_path"]
-        source_array = DATA / cell["source_array"]
+        source_array = data / cell["source_array"]
         for path, expected in (
             (binary, cell["binary_sha256"]),
             (input_path, cell["input_sha256"]),

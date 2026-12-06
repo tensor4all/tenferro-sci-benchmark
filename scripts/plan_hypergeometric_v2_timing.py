@@ -246,6 +246,7 @@ def main() -> int:
         "kind": "timing-plan",
         "campaign": state,
         "created_from_accuracy_run": str(eval_run.relative_to(ROOT)) if eval_run.is_relative_to(ROOT) else str(eval_run),
+        "data": str(data.relative_to(ROOT)) if data.is_relative_to(ROOT) else str(data),
         "run_manifest_sha256": sha(run_manifest_path),
         "inputs_manifest_sha256": sha(im_path),
         "timing_arrays_manifest_sha256": sha(tm_path),
