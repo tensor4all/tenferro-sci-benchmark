@@ -62,7 +62,11 @@ def main() -> int:
     ap.add_argument("--eval-run", type=Path, required=True, help="completed protocol-v2 accuracy run")
     ap.add_argument("--run", type=Path, required=True, help="new, unique timing result directory")
     ap.add_argument("--data", type=Path, default=DATA)
+    ap.add_argument("--reps", type=int, default=SETTINGS["reps"], help="timed repetitions per cell (the full run: 15)")
     args = ap.parse_args()
+    if args.reps < 1:
+        raise SystemExit("--reps must be positive")
+    settings = {**SETTINGS, "reps": args.reps}
     state = meta.git_state()
     if state["dirty"]:
         raise SystemExit("refusing to plan timing from a dirty campaign checkout")
@@ -227,7 +231,7 @@ def main() -> int:
                         "expected_status_errors": dropped_status,
                         "excluded_panics": dropped_panic,
                         "expected_output_sha256": hashlib.sha256(output_bytes).hexdigest(),
-                        "settings": SETTINGS,
+                        "settings": settings,
                         "binary_path": run_manifest["arms"][arm]["executable"],
                         "binary_sha256": run_manifest["arms"][arm]["binary_sha256"],
                         "eval_outputs": sorted({
@@ -247,14 +251,14 @@ def main() -> int:
         "timing_arrays_manifest_sha256": sha(tm_path),
         "arms_manifest": str(ARMS_FILE.relative_to(ROOT)),
         "arms_manifest_sha256": sha(ARMS_FILE),
-        "settings": SETTINGS,
+        "settings": settings,
         "affinity_cpu_required": 1,
         "cells": cells,
         "not_timed": not_timed,
     }
     plan_path = run / "timing-plan.json"
     plan_path.write_text(json.dumps(plan, indent=1) + "\n")
-    est_s = len(cells) * (SETTINGS["prime_ms"] + SETTINGS["reps"] * SETTINGS["min_rep_ms"]) / 1000
+    est_s = len(cells) * (settings["prime_ms"] + settings["reps"] * settings["min_rep_ms"]) / 1000
     print(f"{len(cells)} timing cells, {len(not_timed)} not timed, about {est_s / 60:.1f} min; wrote {plan_path}")
     return 0
 

@@ -1,4 +1,11 @@
-"""Generate the version-2 Arb oracle records for the issue #15 tuple functions."""
+"""Generate the version-2 Arb oracle records for the issue #15 tuple functions.
+
+By default every input file is one task (the mid-size runs). With `--parallel-chunk-rows N` (the full
+run) every file is split into N-row ranges that run in parallel; a range taking over
+`--file-timeout` seconds is retried in `--chunk-size`-row pieces with `--point-timeout`, which are
+halved until the slow point is isolated, as a whole file is in the default mode. Each point's record
+depends only on its input, so the two modes give the same values (`t_arb` aside).
+"""
 
 from __future__ import annotations
 
@@ -379,18 +386,139 @@ def _parallel_work(tasks: list[tuple[str, str, int, str, str, str, str]], worker
     return [result for result in results if result is not None]
 
 
+def _parallel_chunks(tasks: list[tuple[str, str, int, str, str, str, str]], workers: int, chunk_rows: int,
+                     chunk_timeout_s: float, point_timeout_s: float, piece_rows: int) -> list[dict]:
+    """Every file split into `chunk_rows`-row ranges, all ranges of all files run in parallel."""
+    context = mp.get_context("spawn")
+    outs: list[np.ndarray] = []
+    fails: list[list[dict]] = []
+    remaining: list[int] = []
+    queue: list[tuple[int, int, int, float, str]] = []  # (file, start, stop, timeout, stage)
+    for f, task in enumerate(tasks):
+        name, typ, arity, input_path = task[0], task[1], task[2], task[3]
+        width = arity if typ == "f64" else 2 * arity
+        words = np.fromfile(input_path, dtype="<f8").size
+        if words % width:
+            raise ValueError(f"{input_path}: invalid row width")
+        n = words // width
+        outs.append(np.zeros(n, dtype=OUT_DTYPE))
+        fails.append([])
+        remaining.append(n)
+        for start in range(0, n, chunk_rows):
+            queue.append((f, start, min(start + chunk_rows, n), chunk_timeout_s, "chunk"))
+    queue.reverse()  # pop() from the end: files in order
+    results: list[dict | None] = [None] * len(tasks)
+    active: dict[int, tuple[tuple[int, int, int, float, str], mp.Process, Connection, float]] = {}
+    next_id = 0
+    done_files = 0
+    started_all = time.monotonic()
+
+    def finish_rows(f: int, rows: int) -> None:
+        nonlocal done_files
+        remaining[f] -= rows
+        if remaining[f] == 0:
+            results[f] = _record_output(tasks[f], outs[f], sorted(fails[f], key=lambda x: x["index"]),
+                                        "parallel-chunks")
+            done_files += 1
+            print(f"oracle files: {done_files}/{len(tasks)} ({time.monotonic() - started_all:.0f}s)", flush=True)
+
+    def split(item: tuple[int, int, int, float, str], reason: str, elapsed: float) -> None:
+        f, start, stop, _timeout, stage = item
+        if stop - start == 1:
+            _mark_unresolved(outs[f], start, elapsed)
+            fails[f].append({"index": start, "reason": reason})
+            finish_rows(f, 1)
+            return
+        if stage == "chunk":
+            pieces = [(f, s, min(s + piece_rows, stop), point_timeout_s, "piece") for s in range(start, stop, piece_rows)]
+        else:
+            middle = start + (stop - start) // 2
+            pieces = [(f, start, middle, point_timeout_s, "piece"), (f, middle, stop, point_timeout_s, "piece")]
+        queue.extend(reversed(pieces))
+
+    def start_next() -> bool:
+        nonlocal next_id
+        if not queue:
+            return False
+        item = queue.pop()
+        f, start, stop, _timeout, _stage = item
+        recv_conn, send_conn = context.Pipe(duplex=False)
+        proc = context.Process(target=_chunk_child, args=(tasks[f], start, stop, send_conn))
+        proc.start()
+        send_conn.close()
+        active[next_id] = (item, proc, recv_conn, time.monotonic())
+        next_id += 1
+        return True
+
+    try:
+        while queue or active:
+            while len(active) < workers and start_next():
+                pass
+            progressed = False
+            for key, (item, proc, recv_conn, started) in list(active.items()):
+                f, start, stop, timeout, _stage = item
+                if recv_conn.poll():
+                    try:
+                        message = recv_conn.recv()
+                    except EOFError:
+                        message = (False, f"oracle worker exited with code {proc.exitcode} without a result")
+                    proc.join()
+                    recv_conn.close()
+                    del active[key]
+                    progressed = True
+                    if message[0]:
+                        outs[f][start:stop] = message[1]
+                        fails[f].extend(message[2])
+                        finish_rows(f, stop - start)
+                    else:
+                        split(item, message[1], 0.0)
+                    continue
+                if not proc.is_alive():
+                    proc.join()
+                    recv_conn.close()
+                    del active[key]
+                    progressed = True
+                    split(item, f"oracle worker exited with code {proc.exitcode} without a result", 0.0)
+                    continue
+                if time.monotonic() - started > timeout:
+                    proc.terminate()
+                    proc.join()
+                    recv_conn.close()
+                    del active[key]
+                    progressed = True
+                    if stop - start > 1:
+                        print(f"oracle range {tasks[f][0]}/{tasks[f][5]}/{tasks[f][6]}/{tasks[f][1]} [{start}, {stop}) "
+                              f"exceeded {timeout:g}s; isolating", flush=True)
+                    split(item, f"oracle point timed out after {timeout:g}s", timeout)
+            if not progressed:
+                time.sleep(0.05)
+    except BaseException:
+        for _item, proc, recv_conn, _started in active.values():
+            if proc.is_alive():
+                proc.terminate()
+            proc.join()
+            recv_conn.close()
+        raise
+    if any(result is None for result in results):
+        raise RuntimeError("oracle chunk set completed with missing results")
+    return [result for result in results if result is not None]
+
+
 def main() -> None:
-    ap = argparse.ArgumentParser(description=__doc__)
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--data", type=Path, default=DEFAULT_DATA)
     ap.add_argument("--workers", type=int, default=6)
     ap.add_argument("--file-timeout", type=float, default=60.0, help="maximum seconds for a whole input file before chunk isolation")
     ap.add_argument("--point-timeout", type=float, default=30.0, help="maximum seconds for an isolated chunk; single slow points are unresolved")
     ap.add_argument("--chunk-size", type=int, default=128, help="initial row count for recursive timeout isolation")
+    ap.add_argument("--parallel-chunk-rows", type=int, default=0,
+                    help="split every file into ranges of this many rows run in parallel (0: one task per file); "
+                         "--file-timeout then applies to each range")
     ap.add_argument("--allow-dirty", action="store_true", help="testing only; the manifest is marked smoke")
     args = ap.parse_args()
     if args.workers < 1 or args.workers > 6:
         raise SystemExit("workers must be between 1 and the campaign cap of 6")
-    if args.file_timeout <= 0 or args.point_timeout <= 0 or args.chunk_size <= 0:
+    if args.file_timeout <= 0 or args.point_timeout <= 0 or args.chunk_size <= 0 or args.parallel_chunk_rows < 0:
         raise SystemExit("timeouts and chunk size must be positive")
     state = meta.git_state()
     if state["dirty"] and not args.allow_dirty:
@@ -406,7 +534,13 @@ def main() -> None:
             raise SystemExit(f"{inp}: SHA-256 does not match the inputs manifest")
         out = args.data / "oracle" / entry["set"] / f"{entry['function']}.{entry['region']}.{entry['type']}.npy"
         tasks.append((entry["function"], entry["type"], entry["arity"], str(inp), str(out), entry["set"], entry["region"]))
-    results = _parallel_work(tasks, args.workers, args.file_timeout, args.point_timeout, args.chunk_size)
+    t0 = time.monotonic()
+    if args.parallel_chunk_rows:
+        results = _parallel_chunks(tasks, args.workers, args.parallel_chunk_rows, args.file_timeout,
+                                   args.point_timeout, args.chunk_size)
+    else:
+        results = _parallel_work(tasks, args.workers, args.file_timeout, args.point_timeout, args.chunk_size)
+    wall_s = time.monotonic() - t0
     output = {
         "protocol_version": 2,
         "kind": "protocol" if inputs["kind"] == "protocol" and not args.allow_dirty else "smoke",
@@ -416,7 +550,9 @@ def main() -> None:
         "flint": meta.versions()["flint"],
         "precision_schedule": list(PRECISIONS),
         "timeout_policy": {"file_seconds": args.file_timeout, "point_seconds": args.point_timeout,
-                           "initial_chunk_rows": args.chunk_size, "slow_point_classification": "finite unresolved"},
+                           "initial_chunk_rows": args.chunk_size, "slow_point_classification": "finite unresolved",
+                           "parallel_chunk_rows": args.parallel_chunk_rows or None},
+        "wall_s": round(wall_s, 1),
         "files": results,
         "unresolved": sum(r["unresolved"] for r in results),
         "failures": sum(len(r["failures"]) for r in results),

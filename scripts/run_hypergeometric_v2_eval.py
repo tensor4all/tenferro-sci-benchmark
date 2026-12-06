@@ -1,4 +1,11 @@
-"""Run the protocol-v2 hypergeometric arms on the versioned R and B inputs."""
+"""Run the protocol-v2 hypergeometric arms on the versioned R, B and W inputs.
+
+B files are evaluated in 32-row chunks; a chunk that exits or times out is halved until the failing
+point is isolated, and that point is stored as NaN with status 1. With `--chunk-rows N` (the full
+run) R and W files are evaluated the same way in N-row chunks with `--timeout` each; a failing chunk
+is retried in 32-row pieces with `--point-timeout`. Without it an R or W file is one call, and a
+failure fails the file (the mid-size runs).
+"""
 
 from __future__ import annotations
 
@@ -43,8 +50,12 @@ def host() -> dict:
     return {"platform": platform.platform(), "cpu": cpu, "nproc": os.cpu_count()}
 
 
+PIECE_ROWS = 32
+
+
 def eval_boundary_file(job: dict, exe: Path, src: Path, out: Path, tags_path: Path | None,
-                       point_timeout: float) -> tuple[bytes, bytes, list[dict], float]:
+                       point_timeout: float, first_rows: int = PIECE_ROWS,
+                       first_timeout: float | None = None) -> tuple[bytes, bytes, list[dict], float]:
     raw = src.read_bytes()
     input_words = job["arity"] * (1 if job["type"] == "f64" else 2)
     input_width = input_words * 8
@@ -63,7 +74,7 @@ def eval_boundary_file(job: dict, exe: Path, src: Path, out: Path, tags_path: Pa
     with tempfile.TemporaryDirectory(prefix=f".{out.name}.", dir=out.parent) as temp_name:
         temp = Path(temp_name)
 
-        def eval_range(start: int, end: int) -> None:
+        def eval_range(start: int, end: int, timeout: float) -> None:
             nonlocal elapsed, sequence
             seq = sequence
             sequence += 1
@@ -74,7 +85,7 @@ def eval_boundary_file(job: dict, exe: Path, src: Path, out: Path, tags_path: Pa
                    "--input", str(in_path), "--output", str(out_path)]
             t0 = time.monotonic()
             try:
-                process = subprocess.run(cmd, capture_output=True, text=True, timeout=point_timeout)
+                process = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
                 elapsed += time.monotonic() - t0
                 sidecar = out_path.with_name(out_path.name + ".status")
                 expected_bytes = (end - start) * output_width
@@ -83,16 +94,24 @@ def eval_boundary_file(job: dict, exe: Path, src: Path, out: Path, tags_path: Pa
                         and len(status) == end - start):
                     outputs[start * output_width : end * output_width] = out_path.read_bytes()
                     statuses[start:end] = status
+                    for path in (in_path, out_path, sidecar):
+                        path.unlink(missing_ok=True)
                     return
                 error = {"kind": "exit", "exit": process.returncode, "stderr": process.stderr[-1000:]}
             except subprocess.TimeoutExpired:
                 elapsed += time.monotonic() - t0
-                error = {"kind": "timeout", "timeout_s": point_timeout}
+                error = {"kind": "timeout", "timeout_s": timeout}
+            in_path.unlink(missing_ok=True)
+            out_path.unlink(missing_ok=True)
 
+            if end - start > PIECE_ROWS:
+                for piece in range(start, end, PIECE_ROWS):
+                    eval_range(piece, min(piece + PIECE_ROWS, end), point_timeout)
+                return
             if end - start > 1:
                 middle = start + (end - start) // 2
-                eval_range(start, middle)
-                eval_range(middle, end)
+                eval_range(start, middle, point_timeout)
+                eval_range(middle, end, point_timeout)
                 return
 
             outputs[start * output_width : (start + 1) * output_width] = nan_word * (1 if job["type"] == "f64" else 2)
@@ -102,23 +121,26 @@ def eval_boundary_file(job: dict, exe: Path, src: Path, out: Path, tags_path: Pa
                 failure["tag"] = tags[start]
             failures.append(failure)
 
-        for start in range(0, count, 32):
-            eval_range(start, min(start + 32, count))
+        for start in range(0, count, first_rows):
+            eval_range(start, min(start + first_rows, count), first_timeout or point_timeout)
 
     out.write_bytes(outputs)
     return bytes(outputs), bytes(statuses), failures, elapsed
 
 
-def run_job(job: dict, exe: Path, inputs_dir: Path, out_dir: Path, timeout: float, point_timeout: float) -> dict:
+def run_job(job: dict, exe: Path, inputs_dir: Path, out_dir: Path, timeout: float, point_timeout: float,
+            chunk_rows: int = 0) -> dict:
     src = inputs_dir / job["path"]
     out = out_dir / job["arm"] / job["set"] / Path(job["path"]).name
     out = out.with_suffix(".out")
     out.parent.mkdir(parents=True, exist_ok=True)
-    if job["set"] == "B":
+    if job["set"] == "B" or chunk_rows:
+        first_rows, first_timeout = (PIECE_ROWS, point_timeout) if job["set"] == "B" else (chunk_rows, timeout)
         t0 = time.monotonic()
         try:
             _, status, point_failures, wall_s = eval_boundary_file(
-                job, exe, src, out, inputs_dir / job["tags_path"] if job.get("tags_path") else None, point_timeout
+                job, exe, src, out, inputs_dir / job["tags_path"] if job.get("tags_path") else None, point_timeout,
+                first_rows, first_timeout,
             )
             result = {k: v for k, v in job.items() if k != "path"}
             status_path = out.with_name(out.name + ".status")
@@ -162,12 +184,15 @@ def main() -> int:
     ap.add_argument("--sets", default="R,B")
     ap.add_argument("--jobs", type=int, default=6)
     ap.add_argument("--timeout", type=float, default=1800.0)
-    ap.add_argument("--point-timeout", type=float, default=10.0, help="per chunk while recovering a B-set file")
+    ap.add_argument("--point-timeout", type=float, default=10.0, help="per 32-row piece while recovering a file")
+    ap.add_argument("--chunk-rows", type=int, default=0, help="evaluate R and W files in chunks of this many rows (0: whole files)")
     args = ap.parse_args()
     if not 1 <= args.jobs <= 6:
         raise SystemExit("--jobs must be between 1 and 6")
     if args.timeout <= 0 or args.point_timeout <= 0:
         raise SystemExit("timeouts must be positive")
+    if args.chunk_rows < 0:
+        raise SystemExit("--chunk-rows must not be negative")
     state = meta.git_state()
     if state["dirty"]:
         raise SystemExit("refusing to evaluate from a dirty campaign checkout")
@@ -205,8 +230,8 @@ def main() -> int:
     if len(set(selected)) != len(selected) or set(selected) - set(by_name):
         raise SystemExit(f"unknown or duplicate arm selection: {selected}")
     sets = args.sets.split(",")
-    if not set(sets) <= {"R", "B"}:
-        raise SystemExit("only R and B are defined for protocol v2")
+    if not set(sets) <= {"R", "B", "W"}:
+        raise SystemExit("only R, B and W are defined for protocol v2")
 
     arms, jobs = {}, []
     for name in selected:
@@ -234,7 +259,8 @@ def main() -> int:
     t0 = time.monotonic()
     with concurrent.futures.ThreadPoolExecutor(max_workers=args.jobs) as pool:
         results = list(pool.map(lambda j: run_job(j, (ROOT / by_name[j["arm"]]["executable"]).resolve(),
-                                                  data / "instances", out_dir, args.timeout, args.point_timeout), jobs))
+                                                  data / "instances", out_dir, args.timeout, args.point_timeout,
+                                                  args.chunk_rows), jobs))
     wall_s = time.monotonic() - t0
     failed = [x for x in results if x["exit"] != 0]
     point_failures = sum(len(x.get("point_failures", [])) for x in results)
@@ -252,6 +278,8 @@ def main() -> int:
         "sets": sets,
         "jobs": args.jobs,
         "point_timeout_seconds": args.point_timeout,
+        "chunk_rows": args.chunk_rows or None,
+        "timeout_seconds": args.timeout,
         "wall_s": wall_s,
         "host": host(),
         "files": results,

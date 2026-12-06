@@ -1,4 +1,10 @@
-"""Generate the fixed v2 R and B inputs declared in docs/protocol-hypergeometric-v2.md."""
+"""Generate the fixed v2 R and B inputs declared in docs/protocol-hypergeometric-v2.md.
+
+`--profile midsize` (the default) writes the mid-size sets to `data/hypergeometric-v2`; `--profile
+full` writes the full run's to `data/hypergeometric-v2-full`. The full R draws its points from
+streams of its own (keys prefixed `full/`), so it shares no random point with the mid-size R on
+which the fixes of tenferro-sci-rs#15 were made. B is the same in both profiles.
+"""
 
 from __future__ import annotations
 
@@ -19,7 +25,12 @@ from benchlib.functions import HYPERGEOMETRIC_FUNCS  # noqa: E402
 
 SEED = 20261205
 POINTS_PER_REGION = 4096
-DEFAULT_OUT = ROOT / "data" / "hypergeometric-v2" / "instances"
+# profile: (R rows per region, prefix of the R streams' keys, data directory)
+PROFILES = {
+    "midsize": (POINTS_PER_REGION, "", ROOT / "data" / "hypergeometric-v2"),
+    "full": (1 << 18, "full/", ROOT / "data" / "hypergeometric-v2-full"),
+}
+DEFAULT_OUT = PROFILES["midsize"][2] / "instances"
 
 
 def rng_for(key: str) -> np.random.Generator:
@@ -34,8 +45,8 @@ def signed_log(rng: np.random.Generator, n: int, low: float = 1e-3, high: float 
     return magnitude * sign
 
 
-def random_rows(name: str, region: str, n: int) -> np.ndarray:
-    rng = rng_for(f"R/{name}/{region}")
+def random_rows(name: str, region: str, n: int, prefix: str = "") -> np.ndarray:
+    rng = rng_for(f"{prefix}R/{name}/{region}")
     fn = HYPERGEOMETRIC_FUNCS[name]
     rows = np.empty((n, fn.arity), dtype=np.float64)
     for j in range(fn.arity - 1):
@@ -90,19 +101,26 @@ def random_rows(name: str, region: str, n: int) -> np.ndarray:
 
 
 def _switch_values(name: str) -> dict[int, tuple[float, ...]]:
-    """The numeric routing thresholds in the pinned `specials` implementation, by argument."""
+    """The numeric routing thresholds in the pinned `specials` implementation, by argument.
+
+    Read from tenferro-sci-rs 3d9c7cb: `hyp2f1` f64 leaves xsf's kernel above `max(|a|, |b|, |c|) =
+    20` (`LARGE_PARAMETER`), for `0.9 < x < 1` and for `a, b < -5` with `x < 0`; `generic` treats
+    parameters up to 40 as small in the integer-`c-a-b` case and runs the contiguous relation for
+    `a < -1`; `hyp1f1` integrates its equation from `x >= 10` and caps `|a|` at `2^22` for the
+    recurrence. The thresholds of earlier pins are kept where they are still in the source.
+    """
     if name == "hyp2f1":
         return {
-            0: (-40.0, -5.0, 40.0),
-            1: (-40.0, -5.0, 40.0),
-            2: (-40.0, -5.0, 40.0),
+            0: (-40.0, -20.0, -5.0, -1.0, 0.0, 20.0, 40.0),
+            1: (-40.0, -20.0, -5.0, -1.0, 0.0, 20.0, 40.0),
+            2: (-40.0, -20.0, -5.0, -1.0, 0.0, 20.0, 40.0),
             3: (-1.0, -0.5, -1e-3, 0.0, 1e-3, 0.5, 0.9, 0.92, 0.99, 1.0),
         }
     if name == "hyp1f1":
         return {
-            0: (-1e150, -5.0, -1e-8, 0.0, 1e-8, 1e150),
+            0: (-1e150, -4194304.0, -5.0, -1e-8, 0.0, 1e-8, 4194304.0, 1e150),
             1: (-1e150, -5.0, -1e-8, 0.0, 1e-8, 1e150),
-            2: (-1e150, -30.0, -20.0, -1e-3, 0.0, 1e-3, 20.0, 30.0, 1e150),
+            2: (-1e150, -30.0, -20.0, -1e-3, 0.0, 1e-3, 10.0, 20.0, 30.0, 1e150),
         }
     return {
         0: (-1e150, -5.0, -1e-3, -1e-8, 0.0, 1e-8, 1e-3, 10.0, 50.0, 1e150),
@@ -379,13 +397,19 @@ def low_word_crossings(name: str) -> tuple[np.ndarray, list[str]]:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--out", type=Path, default=DEFAULT_OUT)
-    ap.add_argument("--count", type=int, default=POINTS_PER_REGION, help="R rows per region (non-protocol smoke runs must be labelled)")
+    ap.add_argument("--profile", choices=sorted(PROFILES), default="midsize")
+    ap.add_argument("--out", type=Path, default=None, help="default: the profile's data directory / instances")
+    ap.add_argument("--count", type=int, default=None, help="R rows per region; a count other than the profile's is a smoke run")
     ap.add_argument("--allow-dirty", action="store_true", help="testing only; the manifest is marked smoke")
     args = ap.parse_args()
     state = meta.git_state()
     if state["dirty"] and not args.allow_dirty:
         raise SystemExit("refusing to generate on a checkout with tracked changes")
+    profile_count, prefix, profile_dir = PROFILES[args.profile]
+    if args.out is None:
+        args.out = profile_dir / "instances"
+    if args.count is None:
+        args.count = profile_count
     if args.count < 1:
         raise SystemExit("--count must be positive")
     args.out.mkdir(parents=True, exist_ok=True)
@@ -393,15 +417,17 @@ def main() -> None:
         "protocol_version": 2,
         "campaign": state,
         "seed": SEED,
+        "profile": args.profile,
+        "random_stream_prefix": prefix,
         "points_per_region": args.count,
-        "kind": "protocol" if args.count == POINTS_PER_REGION and not args.allow_dirty else "smoke",
+        "kind": "protocol" if args.count == profile_count and not args.allow_dirty else "smoke",
         "files": [],
     }
     for name, fn in HYPERGEOMETRIC_FUNCS.items():
         for region in fn.regions:
-            base = random_rows(name, region, args.count)
+            base = random_rows(name, region, args.count, prefix)
             for typ in ("f64", "df64"):
-                rows = base if typ == "f64" else _as_df64(base, rng_for(f"Df64/{name}/{region}"))
+                rows = base if typ == "f64" else _as_df64(base, rng_for(f"{prefix}Df64/{name}/{region}"))
                 path = args.out / "R" / f"{name}.{region}.{typ}.bin"
                 path.parent.mkdir(parents=True, exist_ok=True)
                 payload = np.asarray(rows, dtype="<f8").tobytes(order="C")

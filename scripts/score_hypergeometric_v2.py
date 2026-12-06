@@ -54,6 +54,30 @@ def input_hexes(rows: np.ndarray, typ: str, arity: int) -> list[str]:
             for row in rows]
 
 
+GROSS_RELATIVE = 1e-2
+GROSS_DEFINITION = ("points whose oracle value is finite, resolved and a normal f64 (2^-1022 <= |y| <= 1.7e308) "
+                    "and where the arm returns NaN, an infinity, or a value with relative error above 1e-2 "
+                    "(f64: ulp error * 2^-52; Df64: error in 2^-106 units * 2^-106)")
+
+
+def gross_count(out_rows: np.ndarray, rec: np.ndarray, typ: str) -> dict:
+    """Gross failures (GROSS_DEFINITION): the count reported next to the ulp statistics."""
+    rn = rec["rn"]
+    with np.errstate(invalid="ignore"):
+        ok = (scoring.resolved(rec, typ) & (rec["cls"] == scoring.CLS_FINITE) & np.isfinite(rn)
+              & (np.abs(rn) >= 2.0**-1022) & (np.abs(rn) <= 1.7e308))
+    if typ == "f64":
+        rel = scoring.f64_ulp_error(out_rows, rec) * 2.0**-52
+        finite = np.isfinite(out_rows)
+    else:
+        rel = scoring.dd_rel_error(out_rows[:, 0], out_rows[:, 1], rec) * 2.0**-106
+        finite = np.isfinite(out_rows[:, 0])
+    rel = np.where(finite, rel, np.inf)
+    with np.errstate(invalid="ignore"):
+        bad = ok & ((rel > GROSS_RELATIVE) | ~np.isfinite(rel))
+    return {"n": int(ok.sum()), "gross": int(bad.sum())}
+
+
 def score_cell(out_path: Path, input_path: Path, oracle_path: Path, tags_path: Path | None,
                typ: str, function: str, region: str, arm: dict, point_failures: list[dict]) -> dict:
     arity = HYPERGEOMETRIC_FUNCS[function].arity
@@ -95,7 +119,9 @@ def score_cell(out_path: Path, input_path: Path, oracle_path: Path, tags_path: P
             if key in numeric and numeric[key].get("n"):
                 numeric[key]["worst_tag"] = selected_tags[numeric[key]["worst_index"]]
     unresolved = int((~scoring.resolved(selected_rec, typ)).sum())
+    gross = gross_count(selected_out, selected_rec, typ)
     return {
+        "gross": gross,
         "provided": int(keep.sum()),
         "not_provided": int((~keep).sum()),
         "domain": domain,
@@ -176,19 +202,23 @@ def main() -> None:
         "inputs_manifest_sha256": run_manifest["inputs_manifest_sha256"],
         "oracle_manifest_sha256": run_manifest["oracle_manifest_sha256"],
         "arms_manifest_sha256": run_manifest["arms_manifest_sha256"],
+        "gross_definition": GROSS_DEFINITION,
         "results": results,
     }
     (out_dir / "score.json").write_text(json.dumps(result_doc, indent=1) + "\n")
     lines = ["# Hypergeometric accuracy, protocol v2", "", "Generated from `score.json`; f64 error is in ulps and Df64 error is in units of 2^-106.", "",
-             "| Arm | Function | Set | Region | Type | Provided | Unresolved | Class mismatches | Max error | p99 | Faithful | CR | Status errors | Isolated point failures |",
-             "| --- | --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |"]
+             "Gross: " + GROSS_DEFINITION + ".", "",
+             "| Arm | Function | Set | Region | Type | Provided | Unresolved | Class mismatches | Gross | Max error | p99 | Faithful | CR | Status errors | Isolated point failures |",
+             "| --- | --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |"]
     for row in results:
         numeric = row.get("numeric", {})
         metric = numeric.get("ulp") or numeric.get("rel_2^-106") or {}
-        lines.append("| {arm} | {function} | {set} | {region} | {type} | {provided} | {unresolved} | {mismatch} | {maximum} | {p99} | {faithful} | {cr} | {status} | {point_failures} |".format(
+        gross = row.get("gross")
+        lines.append("| {arm} | {function} | {set} | {region} | {type} | {provided} | {unresolved} | {mismatch} | {gross} | {maximum} | {p99} | {faithful} | {cr} | {status} | {point_failures} |".format(
             arm=row["arm"], function=row["function"], set=row["set"], region=row["region"], type=row["type"],
             provided=row.get("provided", 0), unresolved=row.get("unresolved", 0),
             mismatch=row.get("classification", {}).get("mismatch", "—"),
+            gross=f"{gross['gross']}/{gross['n']}" if gross else "—",
             maximum=f"{metric['max']:.6g}" if metric.get("n") else "—", p99=f"{metric['p99']:.6g}" if metric.get("n") else "—",
             faithful=f"{metric.get('faithful', math.nan):.4f}" if "faithful" in metric else "—",
             cr=f"{metric.get('correctly_rounded', math.nan):.4f}" if "correctly_rounded" in metric else "—",

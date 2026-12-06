@@ -10,6 +10,8 @@ precision far beyond the result's, so it serves only the listed points.
 
 Reads `<run>/crosscheck.json` and writes `<run>/arbitration.json`: for each disagreement, which
 side the series agrees with (Arb to 2^-60 for f64 points and 2^-120 for Df64, mpmath to 2^-100).
+A disagreement outside the series' reach (`2F1` with `|x| >= 1`, `U` with an integer `b`) is listed
+as `no-series`, to be settled otherwise.
 """
 
 from __future__ import annotations
@@ -86,7 +88,11 @@ def arbitrate(data: Path, f: dict, item: dict) -> dict:
     vals = []
     for prec in PRECS:
         mpmath.mp.prec = prec
-        vals.append(value(f["function"], [mpmath.ldexp(mpmath.mpf(m), e) for m, e in dy], prec))
+        try:
+            vals.append(value(f["function"], [mpmath.ldexp(mpmath.mpf(m), e) for m, e in dy], prec))
+        except ValueError as exc:
+            return {"function": f["function"], "region": f["region"], "type": typ, "set": f["set"],
+                    "index": item["index"], "settled": False, "agrees_with": "no-series", "reason": str(exc)}
     mpmath.mp.prec = PRECS[-1]
     y = vals[1]
     settled = bool(vals[1] == vals[0] or abs((vals[1] - vals[0]) / vals[1]) < mpmath.mpf(2) ** -2000)
