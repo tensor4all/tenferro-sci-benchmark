@@ -8,7 +8,7 @@ dependencies = [
     "python-flint==0.9.0",  # Arb (FLINT 3), the primary oracle
     "gmpy2==2.3.2",         # MPFR 4.2.2, the second oracle
     "numpy==2.5.5",
-    "mpmath==1.4.1",        # initial guesses only (Bessel zeros), never values
+    "mpmath==1.4.1",        # initial guesses (Bessel zeros) and the hypergeometric cross-check, never the oracle
     "pyyaml==6.0.4",
     "pytest==9.2.0",
 ]
