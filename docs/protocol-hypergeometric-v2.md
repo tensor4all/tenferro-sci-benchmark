@@ -102,6 +102,24 @@ listed and excluded from numeric and classification statistics; classification m
 resolved points remain visible. The timeout policy and per-file details are recorded in
 `oracle-manifest.json`.
 
+The oracle is cross-checked against mpmath (`scripts/crosscheck_hypergeometric_v2.py`), whose
+hypergeometric functions are an implementation independent of Arb's. mpmath is not an oracle: on the
+version-2 sets it returns, at every precision, values wrong by hundreds of orders of magnitude where
+a large negative `c` (`2F1`) or `b` (`M`, `U`) makes the series terms grow only after many small
+ones. Every finite resolved point is evaluated with mpmath on its exact inputs at 256, 512, ...,
+8192 bits until two precisions agree to `2^-130`, and compared with the oracle's midpoint: f64 must
+round to the oracle's value and agree to `2^-10 ulp`, Df64 to `2^-120` relative. Every disagreement
+is arbitrated by a third reference (`scripts/arbitrate_hypergeometric_v2.py`): the defining series
+summed term by term at 3000 and 6000 bits past the index beyond which no term grows, with a
+geometric bound of the tail (`U` by DLMF 13.2.42). A disagreement the series settles against Arb is
+an oracle defect, recorded and investigated, not averaged away.
+
+Arb's `hypgeom_1f1` is wrong where the series terminates before a non-positive integer `b` (`a` a
+non-positive integer, `a > b`) with `x < 0`: python-flint 0.9.0 returns `4.8e-19` with radius
+`9e-95` for `M(-2, -5, -50) = 106` and NaN for `M(-2, -5, -700) = 24221`. No point of the version-2
+sets is of this kind with `x < 0` (the B set's three terminating points have `x > 0`, where Arb
+returns the exact polynomials); the cross-check would list one.
+
 For f64, report max, p99, faithful fraction (`<1 ulp`), correctly-rounded fraction (`<=0.5 ulp`),
 and the exact hexadecimal worst input per arm, function, type, and region. For Df64, report relative
 error in units of `2^-106`, the exact input pair, and classification counts. Domain-restricted
