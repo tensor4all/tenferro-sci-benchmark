@@ -194,7 +194,8 @@ def main() -> None:
     oracle = json.loads(oracle_path.read_text())
     if oracle["inputs_manifest_sha256"] != meta.sha256_file(inputs_path):
         raise SystemExit("the oracle manifest was not computed from these inputs")
-    out_sha = {f["path"]: f["output_sha256"] for f in oracle["files"]}
+    # The oracle records a path relative to the repository, or absolute outside it: compare resolved.
+    out_sha = {str((ROOT / f["path"]).resolve()): f["output_sha256"] for f in oracle["files"]}
     tasks = []
     files = []
     for entry in inputs["files"]:
@@ -202,8 +203,9 @@ def main() -> None:
         if meta.sha256_file(inp) != entry["sha256"]:
             raise SystemExit(f"{inp}: SHA-256 does not match the inputs manifest")
         orc = args.data / "oracle" / entry["set"] / f"{entry['function']}.{entry['region']}.{entry['type']}.npy"
-        rel = str(orc.relative_to(ROOT))
-        if meta.sha256_file(orc) != out_sha[rel]:
+        full = orc.resolve()
+        rel = str(full.relative_to(ROOT)) if full.is_relative_to(ROOT) else str(full)
+        if meta.sha256_file(orc) != out_sha[str(full)]:
             raise SystemExit(f"{orc}: SHA-256 does not match the oracle manifest")
         n = len(np.load(orc))
         if args.only:

@@ -110,8 +110,9 @@ differs from the mid-size runs only as follows; everything else above applies un
   union over the arms, without duplicates and without points of R or B, and every arm is scored on
   all of it. W is its own data directory (`data/hypergeometric-v2-full/W/`), generated from the
   scored R and B run, so the R and B manifests do not change.
-* **Oracle.** As above, with every file split into 8192-row ranges run in parallel
-  (`--parallel-chunk-rows 8192`); a range over 600 seconds is retried in 128-row pieces with the
+* **Oracle.** As above, with every file split into 4096-row ranges run in parallel
+  (`--parallel-chunk-rows 4096`); a range over 180 seconds (the slowest file of the mid-size runs
+  needs about 32 seconds per 4096 rows) is retried in 128-row pieces with the
   30-second point limit and halved down to the slow point, which is recorded as unresolved. A
   point's record depends only on its input.
 * **Evaluation.** R and W files are evaluated in 32768-row chunks (`--chunk-rows 32768`, 3600
