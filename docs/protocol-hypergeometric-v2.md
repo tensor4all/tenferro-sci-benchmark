@@ -90,6 +90,51 @@ the measured operation, so that count is recorded as unavailable by contract whi
 is still checked. Only a timing run whose isolation report (`docs/timing-policy.md`) is CLEAN is
 retained.
 
+## Full run (declared 2026-12-06, before any full-run data)
+
+The mid-size runs above found the problems that tenferro-sci-rs#15 fixed, on their own points. The
+full run measures the fixed pin on points no fix was made on, at the size of protocol version 1. It
+differs from the mid-size runs only as follows; everything else above applies unchanged.
+
+* **Data.** `data/hypergeometric-v2-full/` (`scripts/gen_hypergeometric_v2.py --profile full`).
+* **R.** `2^18` rows in each region (`2^18 * 5` per function and type), same distributions and seed
+  as above, drawn from streams whose keys carry the prefix `full/`: no point is shared with the
+  mid-size R. B is the same construction as above, with the routing thresholds of the pinned source
+  (the full run pins tenferro-sci-rs `3d9c7cb`; `_switch_values` names them).
+* **W (worst-case search).** Protocol version 1's §4 W, extended to argument tuples
+  (`scripts/gen_hypergeometric_v2_w.py`): for each (arm, function, type), the 100 points of R and B
+  with the largest error of the main column (f64 ulps; Df64 `2^-106` units for `|y| >= 2^-969`)
+  inside the arm's declared domain seed one round of a local search that moves each argument in
+  turn by `±2^k` steps, `k = 0..20` (f64 representable steps; Df64 `2^k ulp(hi) 2^-53` from the
+  exact value, rounded to the nearest double-double). One W file per (function, type) is the
+  union over the arms, without duplicates and without points of R or B, and every arm is scored on
+  all of it. W is its own data directory (`data/hypergeometric-v2-full/W/`), generated from the
+  scored R and B run, so the R and B manifests do not change.
+* **Oracle.** As above, with every file split into 8192-row ranges run in parallel
+  (`--parallel-chunk-rows 8192`); a range over 600 seconds is retried in 128-row pieces with the
+  30-second point limit and halved down to the slow point, which is recorded as unresolved. A
+  point's record depends only on its input.
+* **Evaluation.** R and W files are evaluated in 32768-row chunks (`--chunk-rows 32768`, 3600
+  seconds each); a chunk that exits or times out is retried in 32-row pieces with the point limit,
+  as B is, and an isolated failing point is stored as NaN with status 1 and listed in the run
+  manifest. Such a point counts as the arm's failure, never as unresolved.
+* **Cross-check.** Every finite resolved point of R, B and W is cross-checked against mpmath and
+  every disagreement arbitrated, as above.
+* **Scoring.** As above, plus the gross count of every cell: points whose oracle value is finite,
+  resolved and a normal f64, where the arm returns NaN, an infinity, or a relative error above
+  `1e-2`.
+* **Timing.** 4096-point arrays (one per region and one mixed, `--points 4096`), throughput only
+  (the version-2 arm contract has no latency mode for tuples), 15 repetitions per cell (`--reps
+  15`). The complete suite runs twice, A and B, each in one isolated measurement whose isolation
+  report is CLEAN. Per cell: suite A's median ns/call with a 95 % percentile-bootstrap interval, and
+  the A/A ratio median(B) / median(A). Protocol version 1's §6 A/A gate applies: if the median
+  ratio is outside [0.97, 1.03] or more than 5 % of the cells are outside [0.90, 1.10], both suites
+  are rerun completely (`scripts/aa_hypergeometric_v2_timing.py`).
+* **Order.** Inputs and oracle; evaluation and scoring of R and B; W generated, its oracle, its
+  evaluation and scoring; cross-check and arbitration; timing. Results are reported as they are
+  found and not tuned afterwards: a defect the full run finds in `specials` is fixed in
+  tenferro-sci-rs and measured by a later run, not by editing this one.
+
 ## Reference and scoring
 
 The primary oracle is python-flint Arb with exact dyadic inputs and Ziv precision escalation
