@@ -20,7 +20,8 @@ from benchlib import layout, meta
 
 SCHEMA_VERSION = 1
 PROFILE_ENV = "BENCHMARK_TARGET_PROFILE"
-SUITES = {"cpu/accuracy": "benchmarks/cpu/accuracy.yaml", "cpu/timing": "benchmarks/cpu/timing.yaml"}
+SUITES = {"cpu/accuracy": "benchmarks/cpu/accuracy.yaml", "cpu/timing": "benchmarks/cpu/timing.yaml",
+          "cpu/minimize": "benchmarks/cpu/minimize.yaml", "cpu/interpolate": "benchmarks/cpu/interpolate.yaml"}
 _STAMP = re.compile(r"^\d{8}_\d{6}$")
 
 

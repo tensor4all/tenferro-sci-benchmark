@@ -1,0 +1,22 @@
+schema_version: 1
+suite_id: cpu/interpolate
+title: Speed of tsci-interpolate's AAA against SciPy's AAA
+description: >-
+  AAA fit time and evaluation time per point of the barycentric rational, on the samples and
+  options of tsci-interpolate's AAA reference data. Declared before any measurement.
+protocol: docs/protocol.md
+timing_policy: docs/timing-policy.md
+regime: throughput
+defaults:
+  regime: throughput
+  pin: pins/tenferro-sci-rs-solvers.rev
+  run: {prime_ms: 500, reps: 15, min_rep_ms: 200}
+  # crates/tsci-interpolate/tests/data/aaa/cases.csv: fit rows with status ok and more than 10
+  # samples; x, y, rtol, max_terms, clean_up, clean_up_tol as recorded.
+  min_samples: 11
+  # Evaluated at the midpoints of consecutive samples (sample order), so no point is a support point.
+  eval_points: midpoints
+  arms:
+    tsci-interpolate: Aaa::fit_best_effort and Aaa::eval
+    scipy: scipy.interpolate.AAA 1.16.3
+    baryrat: "only if it imports in scripts/scipy_arm (not a dependency there)"

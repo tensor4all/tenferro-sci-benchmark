@@ -48,6 +48,26 @@ Raw runs (`run.yaml`, manifests, scores, plans, timing attempts) are in
 `data/results/<target_profile>/<suite_id>/<timestamp>/`; the raw eval outputs are not committed
 (every output's SHA-256 is in a manifest). See [docs/results.md](docs/results.md).
 
+## `minimize` and `interpolate`
+
+The suites [`cpu/minimize`](benchmarks/cpu/minimize.yaml) (tsci-optimize against SciPy and argmin)
+and [`cpu/interpolate`](benchmarks/cpu/interpolate.yaml) (tsci-interpolate's AAA against SciPy's)
+measure tenferro-sci-rs at [`pins/tenferro-sci-rs-solvers.rev`](pins/tenferro-sci-rs-solvers.rev).
+No run is published yet. This pin is not yet the pin of `specials` below: moving that one means
+re-measuring `specials`, which has to happen on the target profile's host.
+
+```sh
+src/solvers/build.sh
+uv run --python 3.12 python -I scripts/solver_suite.py smoke minimize      # or interpolate; not a measurement
+taskset -c 8 uv run --python 3.12 python -I scripts/solver_suite.py run minimize --profile zen3plus-cpu
+uv run --python 3.12 python -I scripts/publish_results.py minimize --run <printed run directory>
+```
+
+A formal `run` refuses a host that is not the profile's CPU, is not pinned to one CPU or is not
+quiet. It runs the suite twice (A, B), keeps it only if both isolation self-checks are CLEAN, and
+the page prints the A/A ratio of every row. Unlike the `specials` timing suite it has no chunked
+attempts and no gate wrapper.
+
 ## What is compared
 
 | | |
