@@ -211,7 +211,7 @@ fn argmin_solve(p: &Problem, method: &str, o: &Options) -> Result<Solve, Error> 
             let res = Executor::new(problem, $solver).configure($conf).run()?;
             let s = res.state();
             Ok(Solve {
-                x: s.get_best_param().cloned().unwrap_or_default(),
+                x: s.get_param().or(s.get_best_param()).cloned().unwrap_or_default(),
                 nit: s.get_iter() as usize,
                 nfev: cost.get(),
                 njev: grad.get(),
