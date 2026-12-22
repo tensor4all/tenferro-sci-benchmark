@@ -220,10 +220,12 @@ class Clock:
         self.thread = threading.Thread(target=self.poll, daemon=True)
 
     def poll(self):
-        while not self.stop.wait(MHZ_PERIOD_S):
+        while True:
             value = read_sys(self.path)
             if value:
                 self.khz.append(int(value))
+            if self.stop.wait(MHZ_PERIOD_S):
+                return
 
     def __enter__(self):
         self.thread.start()
