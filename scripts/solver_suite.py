@@ -364,7 +364,7 @@ def render(run_dir: Path) -> tuple[str, str, Path]:
              "times are medians of replicate A, A/A is replicate B over A.", ""]
 
     def table_head():
-        return [f"tenferro-sci-rs `{commit}`", "", "| " + " | ".join(head) + " |", "|---" * len(head) + "|"]
+        return [f"tenferro-sci-rs `{commit}`", "", "| " + " | ".join(h.replace("|", "\\|") for h in head) + " |", "|---" * len(head) + "|"]
 
     lines += table_head()
     for r in doc["replicates"]["A"]["rows"]:
