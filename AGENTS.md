@@ -70,6 +70,13 @@ complement the shared tensor4all agent rules
 
 `benchmarks/profiles.yaml` declares the profiles; `suite_id` never encodes hardware.
 
+### `evo2-zen5-16c-smt-off`
+
+The target profile of the `minimize` and `interpolate` suites: evo2 (16 logical CPUs, SMT off in
+firmware), boost off, performance governor. Everything runs through Slurm, one cell per exclusive
+job (`scripts/evo2/`), pinned to CPU 8; nothing is measured on the login shell and results stay
+outside worker slots until they are copied in to be published.
+
 ### `zen3plus-cpu`
 
 AMD Ryzen 9 6900HX laptop (Zen 3+, 8 cores, 16 threads, SMT pairs (0,1) ... (14,15), one 16 MiB L3

@@ -42,9 +42,9 @@ if bad:
 PY
 
 export ARM=specials
-export LIBRARY="specials (tenferro-sci-rs crates/specials)"
+export LIBRARY="tsci-specials (tenferro-sci-rs crates/tsci-specials)"
 export VERSION="$PIN"
 export LICENCE="(MIT OR Apache-2.0) AND BSD-3-Clause AND BSL-1.0 AND MIT"
-export LIB_CRATES="specials xprec few_special_functions num-traits"
+export LIB_CRATES="tsci-specials xprec few_special_functions num-traits"
 export EXTRA_JSON="{\"measured_pin\": \"$PIN\", \"tenferro_sci_rs\": {\"path\": \"extern/tenferro-sci-rs\", \"commit\": \"$HEAD\", \"clean\": true, \"origin\": \"$ORIGIN\"}}"
 exec "$ARM_DIR/../../harness/scripts/build-arm.sh"
