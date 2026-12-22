@@ -56,7 +56,20 @@ def test_page_has_the_full_pin_in_its_table_header(tmp_path, monkeypatch):
     assert json.loads(summary)["tenferro_sci_rs"] == commit and out.name == "minimize.md"
 
 
-@pytest.mark.parametrize("boost,governors,word", [("on", ["performance"], "boost"),
+def test_page_says_why_the_pin_does_not_contain_main(tmp_path, monkeypatch):
+    monkeypatch.setattr(layout, "RESULT_PAGES", tmp_path / "result")
+    commit = solver_suite.pin()
+    (tmp_path / "run.yaml").write_text(yaml.safe_dump(
+        {"suite_id": "cpu/minimize", "target_profile": "evo2-zen5-16c-smt-off", "timestamp": "t",
+         "tenferro_sci_rs": {"commit": commit}, "harness": {"commit": "1" * 40}}))
+    rep = {"rows": []}
+    (tmp_path / "samples.json").write_text(json.dumps({"versions": {}, "replicates": {"A": rep, "B": rep}}))
+    lines = solver_suite.render(tmp_path)[0].splitlines()
+    assert lines[0] == f"tenferro-sci-rs `{commit}`"
+    assert "does not contain tenferro-sci-rs `main`" in lines[1]
+
+
+@pytest.mark.parametrize("boost,governors,word",[("on", ["performance"], "boost"),
                                                   ("off", ["powersave"], "governors")])
 def test_formal_run_refuses_boost_or_another_governor(monkeypatch, boost, governors, word):
     monkeypatch.setattr(solver_suite.runrecord, "host_record",
