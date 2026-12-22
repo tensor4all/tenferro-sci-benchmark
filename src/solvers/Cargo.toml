@@ -10,10 +10,10 @@ name = "solvers"
 path = "src/main.rs"
 
 [dependencies]
-# The measured libraries: a clean clone of tenferro-sci-rs at pins/tenferro-sci-rs-solvers.rev,
+# The measured libraries: a clean clone of tenferro-sci-rs at pins/tenferro-sci-rs.rev,
 # made and verified by build.sh (gitignored).
-tsci-optimize = { path = "../../extern/tenferro-sci-rs-solvers/crates/tsci-optimize" }
-tsci-interpolate = { path = "../../extern/tenferro-sci-rs-solvers/crates/tsci-interpolate" }
+tsci-optimize = { path = "../../extern/tenferro-sci-rs/crates/tsci-optimize" }
+tsci-interpolate = { path = "../../extern/tenferro-sci-rs/crates/tsci-interpolate" }
 argmin = "=0.11.0"
 argmin-math = { version = "=0.5.1", features = ["vec"] }
 serde_json = "1"

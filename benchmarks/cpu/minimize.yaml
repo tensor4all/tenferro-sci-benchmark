@@ -10,7 +10,8 @@ timing_policy: docs/timing-policy.md
 regime: throughput
 defaults:
   regime: throughput
-  pin: pins/tenferro-sci-rs-solvers.rev
+  pin: pins/tenferro-sci-rs.rev
+  target_profile: evo2-zen5-16c-smt-off
   run: {prime_ms: 500, reps: 15, min_rep_ms: 200}
   methods: [BFGS, L-BFGS-B]
   # crates/tsci-optimize/tests/data/bfgs/{problems,runs}.csv: the runs that SciPy and the crate both

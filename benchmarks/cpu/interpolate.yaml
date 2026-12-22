@@ -9,7 +9,8 @@ timing_policy: docs/timing-policy.md
 regime: throughput
 defaults:
   regime: throughput
-  pin: pins/tenferro-sci-rs-solvers.rev
+  pin: pins/tenferro-sci-rs.rev
+  target_profile: evo2-zen5-16c-smt-off
   run: {prime_ms: 500, reps: 15, min_rep_ms: 200}
   # crates/tsci-interpolate/tests/data/aaa/cases.csv: fit rows with status ok and more than 10
   # samples; x, y, rtol, max_terms, clean_up, clean_up_tol as recorded.

@@ -41,14 +41,48 @@ def test_page_has_the_full_pin_in_its_table_header(tmp_path, monkeypatch):
     commit = "0" * 40
     (tmp_path / "run.yaml").write_text(yaml.safe_dump(
         {"suite_id": "cpu/minimize", "target_profile": "zen3plus-cpu", "timestamp": "t",
-         "tenferro_sci_rs": {"commit": commit}}))
-    row = {"id": "p", "method": "BFGS", "arm": "scipy", "nit": 2, "nfev": 3, "njev": 3, "gnorm_inf": 0.0,
+         "tenferro_sci_rs": {"commit": commit},
+         "harness": {"commit": "1" * 40}}))
+    row = {"hostname": "h", "nproc": 16, "mhz": 3000, "slurm_job_id": "7", "id": "p", "method": "BFGS", "arm": "scipy", "nit": 2, "nfev": 3, "njev": 3, "gnorm_inf": 0.0,
            "termination": "ok", "solve_ns": [4000.0]}
     rep = {"rows": [row]}
     (tmp_path / "samples.json").write_text(json.dumps({"versions": {}, "replicates": {"A": rep, "B": rep}}))
     page, summary, out = solver_suite.render(tmp_path)
     lines = page.splitlines()
-    header = next(i for i, line in enumerate(lines) if line.startswith("| problem"))
+    header = next(i for i, line in enumerate(lines) if line.startswith("| tenferro-sci-rs | problem"))
     assert lines[header - 2] == f"tenferro-sci-rs `{commit}`"
-    assert "| p | BFGS | scipy | 2 | 3 / 3 | 0.0e+00 | 2 | 1.000 | ok |" in lines
+    assert lines[0] == f"tenferro-sci-rs `{commit}`"
+    assert f"| `{commit}` | p | BFGS | scipy | 2 | 3 / 3 | 0.0e+00 | 2 | 1.000 | ok | h | 16 | 3000 / 3000 | 7 |" in lines
     assert json.loads(summary)["tenferro_sci_rs"] == commit and out.name == "minimize.md"
+
+
+@pytest.mark.parametrize("boost,governors,word", [("on", ["performance"], "boost"),
+                                                  ("off", ["powersave"], "governors")])
+def test_formal_run_refuses_boost_or_another_governor(monkeypatch, boost, governors, word):
+    monkeypatch.setattr(solver_suite.runrecord, "host_record",
+                        lambda: {"cpu": "AMD RYZEN AI MAX+ 395 w/ Radeon 8060S"})
+    monkeypatch.setattr(solver_suite, "power_state", lambda: {"boost": boost, "governors": governors})
+    with pytest.raises(SystemExit, match=word):
+        solver_suite.check_host("evo2-zen5-16c-smt-off")
+
+
+def a_cell(index, **changes):
+    rep = {"rows": [{"id": f"p{index}", "arm": "scipy"}], "mhz": {"median": 3000}, "isolation": {}}
+    doc = {"index": index, "cells": 2, "name": f"p{index}", "dry_run": False, "slurm_job_id": str(index),
+           "started": "2026-12-22T00:00:00Z", "power": {}, "replicates": {"A": rep, "B": rep}}
+    doc |= {k: "same" for k in solver_suite.SAME_IN_EVERY_CELL if k != "cells"}
+    return doc | changes
+
+
+def test_merge_keeps_every_cell_and_records_its_host_and_clock():
+    doc = solver_suite.merge([a_cell(1), a_cell(0)])
+    assert [r["id"] for r in doc["replicates"]["A"]["rows"]] == ["p0", "p1"]
+    assert doc["replicates"]["B"]["rows"][1] == {"id": "p1", "arm": "scipy", "hostname": "same", "nproc": "same",
+                                                 "mhz": 3000, "slurm_job_id": "1"}
+
+
+@pytest.mark.parametrize("cells", [[a_cell(0)], [a_cell(0), a_cell(1, dry_run=True)],
+                                   [a_cell(0), a_cell(1, binary_sha256="other")]])
+def test_merge_refuses_a_missing_dry_or_differing_cell(cells):
+    with pytest.raises(SystemExit, match="refusing"):
+        solver_suite.merge(cells)
