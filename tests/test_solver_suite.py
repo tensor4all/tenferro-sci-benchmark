@@ -80,8 +80,20 @@ def test_formal_run_refuses_boost_or_another_governor(monkeypatch, boost, govern
         solver_suite.check_host("evo2-zen5-16c-smt-off")
 
 
+@pytest.mark.parametrize("job_id", [None, ""])
+def test_formal_cell_requires_slurm_job_id(monkeypatch, tmp_path, job_id):
+    if job_id is None:
+        monkeypatch.delenv("SLURM_JOB_ID", raising=False)
+    else:
+        monkeypatch.setenv("SLURM_JOB_ID", job_id)
+    with pytest.raises(SystemExit, match="formal cell requires SLURM_JOB_ID"):
+        solver_suite.cell("minimize", 0, "evo2-zen5-16c-smt-off", tmp_path, dry=False)
+    assert not list(tmp_path.iterdir())
+
+
 def a_cell(index, **changes):
-    rep = {"rows": [{"id": f"p{index}", "arm": "scipy"}], "mhz": {"median": 3000}, "isolation": {}}
+    rep = {"rows": [{"id": f"p{index}", "arm": "scipy"}], "mhz": {"median": 3000},
+           "isolation": {"verdict": "CLEAN"}}
     doc = {"index": index, "cells": 2, "name": f"p{index}", "dry_run": False, "slurm_job_id": str(index),
            "started": "2026-12-22T00:00:00Z", "power": {}, "replicates": {"A": rep, "B": rep}}
     doc |= {k: "same" for k in solver_suite.SAME_IN_EVERY_CELL if k != "cells"}
@@ -100,6 +112,24 @@ def test_merge_keeps_every_cell_and_records_its_host_and_clock():
 def test_merge_refuses_a_missing_dry_or_differing_cell(cells):
     with pytest.raises(SystemExit, match="refusing"):
         solver_suite.merge(cells)
+
+
+@pytest.mark.parametrize("replicate,got", [({"isolation": {"verdict": "CONTAMINATED"}}, "CONTAMINATED"),
+                                           ({"isolation": {}}, "missing"), (None, "missing")])
+def test_merge_requires_clean_isolation_for_both_replicates(replicate, got):
+    second = a_cell(1)
+    if replicate is None:
+        del second["replicates"]["B"]
+    else:
+        second["replicates"]["B"] = second["replicates"]["B"] | replicate
+    with pytest.raises(SystemExit, match=rf"cell 1 replicate B needs a CLEAN isolation verdict \(got {got}\)"):
+        solver_suite.merge([a_cell(0), second])
+
+
+@pytest.mark.parametrize("job_id", [None, ""])
+def test_merge_requires_recorded_slurm_job_id(job_id):
+    with pytest.raises(SystemExit, match="cell 1 has no Slurm job ID"):
+        solver_suite.merge([a_cell(0), a_cell(1, slurm_job_id=job_id)])
 
 
 def test_dry_timing_clears_isolation_tick_quantization():

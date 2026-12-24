@@ -262,6 +262,9 @@ def now() -> str:
 
 
 def cell(suite: str, index: int, profile: str, out: Path, dry: bool) -> int:
+    job_id = os.environ.get("SLURM_JOB_ID")
+    if not dry and not job_id:
+        raise SystemExit("refusing: a formal cell requires SLURM_JOB_ID (run it through Slurm)")
     cpu = check_host(profile)
     check_checkout()
     harness = meta.git_state()
@@ -277,7 +280,7 @@ def cell(suite: str, index: int, profile: str, out: Path, dry: bool) -> int:
     doc = {"suite": suite, "profile": profile, "index": index, "cells": total, "name": cell_name(data["items"][0]),
            "dry_run": dry, "tenferro_sci_rs": pin(), "harness": harness, "binary_sha256": meta.sha256_file(BINARY),
            "hostname": socket.gethostname(), "nproc": os.cpu_count(), "cpu": cpu, "host": runrecord.host_record(),
-           "power": power_state(), "slurm_job_id": os.environ.get("SLURM_JOB_ID"), "started": now(),
+           "power": power_state(), "slurm_job_id": job_id, "started": now(),
            "replicates": {}}
     for name in ("A", "B"):
         pre = isolation.quiet_window(cpu, siblings)
@@ -310,8 +313,7 @@ SAME_IN_EVERY_CELL = ("profile", "cells", "tenferro_sci_rs", "harness", "binary_
 
 
 def merge(cells: list[dict]) -> dict:
-    """The samples.json of a run from the cells of one whole suite; refuses a missing, dry or
-    differing cell."""
+    """The samples.json of a run from one whole suite of clean, formal cells."""
     cells = sorted(cells, key=lambda c: c["index"])
     if not cells or [c["index"] for c in cells] != list(range(cells[0]["cells"])):
         raise SystemExit(f"refusing: cells {[c['index'] for c in cells]} are not the whole suite")
@@ -320,6 +322,15 @@ def merge(cells: list[dict]) -> dict:
     for key in SAME_IN_EVERY_CELL:
         if any(c[key] != cells[0][key] for c in cells):
             raise SystemExit(f"refusing: the cells differ in {key}")
+    for c in cells:
+        if not c.get("slurm_job_id"):
+            raise SystemExit(f"refusing: cell {c['index']} has no Slurm job ID")
+        for name in ("A", "B"):
+            rep = (c.get("replicates") or {}).get(name) or {}
+            verdict = (rep.get("isolation") or {}).get("verdict")
+            if verdict != "CLEAN":
+                raise SystemExit(f"refusing: cell {c['index']} replicate {name} needs a CLEAN isolation verdict "
+                                 f"(got {verdict or 'missing'})")
     doc = {key: cells[0][key] for key in ("hostname", "nproc", "cpu", "versions", "binary_sha256")}
     doc["replicates"] = {}
     for name in ("A", "B"):
