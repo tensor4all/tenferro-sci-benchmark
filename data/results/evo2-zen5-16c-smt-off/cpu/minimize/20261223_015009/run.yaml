@@ -1,0 +1,42 @@
+schema_version: 1
+target_profile: evo2-zen5-16c-smt-off
+suite_id: cpu/minimize
+timestamp: '2026-12-23T01:50:09Z'
+suite_file: benchmarks/cpu/minimize.yaml
+protocol_version: 1
+kind: timing
+status: result
+tenferro_sci_rs:
+  path: extern/tenferro-sci-rs
+  commit: 74958ecdbc8c528b33e0b3f22476fa16cc287850
+  dirty: false
+harness:
+  commit: 7c0f0730669ab4be3c9fbf70832b04e53927b1c7
+  dirty: false
+host:
+  cpu: AMD RYZEN AI MAX+ 395 w/ Radeon 8060S
+  platform: Linux-7.0.0-44-generic-x86_64-with-glibc2.39
+  logical_cpus: 16
+  smt_siblings:
+  - '0'
+  - '1'
+  - '2'
+  - '3'
+  - '4'
+  - '5'
+  - '6'
+  - '7'
+  - '8'
+  - '9'
+  - '10'
+  - '11'
+  - '12'
+  - '13'
+  - '14'
+  - '15'
+  l3_domains:
+  - 0-7
+  - 8-15
+  l3_size: 32768K
+records:
+- file: samples.json

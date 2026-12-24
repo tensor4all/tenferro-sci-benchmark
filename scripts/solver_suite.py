@@ -41,6 +41,9 @@ SYS_CPU = Path("/sys/devices/system/cpu")
 MHZ_PERIOD_S = 0.25
 BINARY = layout.ROOT / "src" / "solvers" / "target" / "release" / "solvers"
 SMOKE_TIMING = {"prime_ms": 1, "reps": 3, "min_rep_ms": 2}
+# Dry-run cells still run the 3% /proc/stat isolation self-check (SC_CLK_TCK = 100 -> 10 ms/tick);
+# each arm runs ~1.1 s so 1-2 ticks of counter quantization stay well below FOREIGN_MAX_FRAC (0.03).
+DRY_TIMING = {"prime_ms": 100, "reps": 5, "min_rep_ms": 200}
 # Why a measured revision does not contain tenferro-sci-rs `main`; a page says so under its sha.
 NOT_MAIN = {"74958ecdbc8c528b33e0b3f22476fa16cc287850":
             "This revision does not contain tenferro-sci-rs `main` (f324c43bdbfbc03b5b2db1a2f9473eb1596c556e on "
@@ -268,7 +271,7 @@ def cell(suite: str, index: int, profile: str, out: Path, dry: bool) -> int:
     if path.exists():
         raise SystemExit(f"refusing: {path} exists (a measured cell is not overwritten)")
     siblings = isolation.smt_siblings(cpu)
-    data = build_input(suite, SMOKE_TIMING if dry else declaration(suite)["run"])
+    data = build_input(suite, DRY_TIMING if dry else declaration(suite)["run"])
     total = len(data["items"])
     data["items"] = [data["items"][index]]
     doc = {"suite": suite, "profile": profile, "index": index, "cells": total, "name": cell_name(data["items"][0]),
@@ -286,7 +289,11 @@ def cell(suite: str, index: int, profile: str, out: Path, dry: bool) -> int:
         verdict = isolation.verdict(pre, isolation.during(a, isolation.snapshot(), cpu, siblings),
                                     isolation.quiet_window(cpu, siblings))
         if verdict["verdict"] != "CLEAN":
-            raise SystemExit(f"{name} CONTAMINATED, nothing kept: {'; '.join(verdict['reasons'])}")
+            d = verdict["during"]
+            raise SystemExit(
+                f"{name} CONTAMINATED, nothing kept: {'; '.join(verdict['reasons'])} "
+                f"(wall={d['wall_s']}s cpu={d['cpu_busy_s']}s own={d['own_cpu_s']}s foreign={d['foreign_s']}s)"
+            )
         doc["replicates"][name] = {"isolation": verdict, "mhz": clock.mhz(), "rows": rows}
         errors = [r for r in rows if "error" in r]
         if errors:

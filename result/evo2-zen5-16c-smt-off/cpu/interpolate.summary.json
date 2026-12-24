@@ -1,0 +1,13 @@
+{
+ "schema_version": 1,
+ "target_profile": "evo2-zen5-16c-smt-off",
+ "suite_id": "cpu/interpolate",
+ "timestamp": "2026-12-23T02:03:06Z",
+ "tenferro_sci_rs": "74958ecdbc8c528b33e0b3f22476fa16cc287850",
+ "source_runs": [
+  {
+   "run": "data/results/evo2-zen5-16c-smt-off/cpu/interpolate/20261223_020306",
+   "samples_sha256": "6cdc788651cfa08c0b3b4f435ed0a5effa2a916ae821af6ddd44de502006ddd4"
+  }
+ ]
+}

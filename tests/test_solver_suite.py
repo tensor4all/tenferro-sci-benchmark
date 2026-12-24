@@ -2,6 +2,7 @@
 reference data at the pin (when the checkout is there), the page renderer and the host refusal."""
 
 import json
+import os
 import re
 
 import pytest
@@ -99,3 +100,10 @@ def test_merge_keeps_every_cell_and_records_its_host_and_clock():
 def test_merge_refuses_a_missing_dry_or_differing_cell(cells):
     with pytest.raises(SystemExit, match="refusing"):
         solver_suite.merge(cells)
+
+
+def test_dry_timing_clears_isolation_tick_quantization():
+    t = solver_suite.DRY_TIMING
+    min_arm_s = (t["prime_ms"] + t["reps"] * t["min_rep_ms"]) / 1e3
+    tick_s = 1.0 / os.sysconf("SC_CLK_TCK")
+    assert 2 * tick_s / min_arm_s < solver_suite.isolation.FOREIGN_MAX_FRAC
