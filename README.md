@@ -30,6 +30,8 @@ Two target profiles (`benchmarks/profiles.yaml`):
 <!-- results:begin -->
 | Target profile | Suite | Kind | Report |
 |---|---|---|---|
+| `evo2-zen5-16c-smt-off` | `cpu/interpolate` | timing | [result/evo2-zen5-16c-smt-off/cpu/interpolate.md](result/evo2-zen5-16c-smt-off/cpu/interpolate.md) |
+| `evo2-zen5-16c-smt-off` | `cpu/minimize` | timing | [result/evo2-zen5-16c-smt-off/cpu/minimize.md](result/evo2-zen5-16c-smt-off/cpu/minimize.md) |
 | `zen3plus-cpu` | `cpu/accuracy` | accuracy | [result/zen3plus-cpu/cpu/accuracy.md](result/zen3plus-cpu/cpu/accuracy.md) |
 | `zen3plus-cpu` | `cpu/mapping_check_cxx` | diagnostic | [result/zen3plus-cpu/cpu/mapping_check_cxx.md](result/zen3plus-cpu/cpu/mapping_check_cxx.md) |
 | `zen3plus-cpu` | `cpu/mapping_check_julia_scipy` | diagnostic | [result/zen3plus-cpu/cpu/mapping_check_julia_scipy.md](result/zen3plus-cpu/cpu/mapping_check_julia_scipy.md) |
