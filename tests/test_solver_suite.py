@@ -132,6 +132,13 @@ def test_merge_requires_recorded_slurm_job_id(job_id):
         solver_suite.merge([a_cell(0), a_cell(1, slurm_job_id=job_id)])
 
 
+def test_merge_rejects_null_median_mhz():
+    second = a_cell(1)
+    second["replicates"]["B"] = second["replicates"]["B"] | {"mhz": {"median": None}}
+    with pytest.raises(SystemExit, match="cell 1 replicate B has no median MHz"):
+        solver_suite.merge([a_cell(0), second])
+
+
 def test_dry_timing_clears_isolation_tick_quantization():
     t = solver_suite.DRY_TIMING
     min_arm_s = (t["prime_ms"] + t["reps"] * t["min_rep_ms"]) / 1e3

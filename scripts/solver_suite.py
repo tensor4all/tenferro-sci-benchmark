@@ -319,10 +319,10 @@ def merge(cells: list[dict]) -> dict:
         raise SystemExit(f"refusing: cells {[c['index'] for c in cells]} are not the whole suite")
     if any(c["dry_run"] for c in cells):
         raise SystemExit("refusing: a dry-run cell")
-    for key in SAME_IN_EVERY_CELL:
-        if any(c[key] != cells[0][key] for c in cells):
-            raise SystemExit(f"refusing: the cells differ in {key}")
     for c in cells:
+        for key in ("hostname", "nproc"):
+            if not c.get(key):
+                raise SystemExit(f"refusing: cell {c['index']} has no {key}")
         if not c.get("slurm_job_id"):
             raise SystemExit(f"refusing: cell {c['index']} has no Slurm job ID")
         for name in ("A", "B"):
@@ -331,6 +331,11 @@ def merge(cells: list[dict]) -> dict:
             if verdict != "CLEAN":
                 raise SystemExit(f"refusing: cell {c['index']} replicate {name} needs a CLEAN isolation verdict "
                                  f"(got {verdict or 'missing'})")
+            if not (rep.get("mhz") or {}).get("median"):
+                raise SystemExit(f"refusing: cell {c['index']} replicate {name} has no median MHz")
+    for key in SAME_IN_EVERY_CELL:
+        if any(c[key] != cells[0][key] for c in cells):
+            raise SystemExit(f"refusing: the cells differ in {key}")
     doc = {key: cells[0][key] for key in ("hostname", "nproc", "cpu", "versions", "binary_sha256")}
     doc["replicates"] = {}
     for name in ("A", "B"):
