@@ -35,6 +35,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import yaml  # noqa: E402
 
 import max_table  # noqa: E402
+import solver_suite  # noqa: E402
 import summarize_score  # noqa: E402
 from benchlib import layout, meta, runrecord, schema, scoring  # noqa: E402
 from benchlib.functions import FUNCS, file_keys, stem  # noqa: E402
@@ -214,7 +215,8 @@ def render_timing(run: Path) -> tuple[str, str, Path]:
     return md, json.dumps(summary, indent=1) + "\n", layout.RESULT_PAGES / profile / DEVICE / "timing.md"
 
 
-RENDER = {"cpu/accuracy": render_accuracy, "cpu/timing": render_timing}
+RENDER = {"cpu/accuracy": render_accuracy, "cpu/timing": render_timing,
+          "cpu/minimize": solver_suite.render, "cpu/interpolate": solver_suite.render}
 
 
 def publish(kind: str, run: Path) -> int:
@@ -252,7 +254,7 @@ def check() -> int:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    ap.add_argument("kind", nargs="?", choices=("accuracy", "timing"))
+    ap.add_argument("kind", nargs="?", choices=("accuracy", "timing", "minimize", "interpolate"))
     ap.add_argument("--run", default=None)
     ap.add_argument("--check", action="store_true")
     args = ap.parse_args()

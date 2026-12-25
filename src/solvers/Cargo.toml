@@ -1,0 +1,29 @@
+[package]
+name = "solvers-arm"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "Arms of the minimize and interpolate suites: tsci-optimize, tsci-interpolate, argmin"
+
+[[bin]]
+name = "solvers"
+path = "src/main.rs"
+
+[dependencies]
+# The measured libraries: a clean clone of tenferro-sci-rs at pins/tenferro-sci-rs.rev,
+# made and verified by build.sh (gitignored).
+tsci-optimize = { path = "../../extern/tenferro-sci-rs/crates/tsci-optimize" }
+tsci-interpolate = { path = "../../extern/tenferro-sci-rs/crates/tsci-interpolate" }
+argmin = "=0.11.0"
+argmin-math = { version = "=0.5.1", features = ["vec"] }
+serde_json = "1"
+
+# docs/protocol.md §6.
+[profile.release]
+opt-level = 3
+codegen-units = 1
+lto = "fat"
+panic = "abort"
+debug = 0
+
+[workspace]

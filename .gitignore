@@ -19,6 +19,8 @@ scripts/scipy_arm/build-info.json
 tests/mapping-controls-cxx/bin/
 tests/mapping-controls-julia/bin/
 
+src/solvers/target/
+
 # Repository-local external checkouts (scripts/setup_extern_deps.sh), the pinned third-party
 # sources and their builds (extern/deps), archived arm binaries (extern/archive).
 extern/

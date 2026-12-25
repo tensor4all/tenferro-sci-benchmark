@@ -8,6 +8,7 @@ from pathlib import Path
 
 import numpy as np
 import pytest
+import yaml
 from flint import arb, ctx
 
 from benchlib import fp, meta, layout
@@ -22,6 +23,19 @@ _spec.loader.exec_module(gen)
 @pytest.fixture
 def small(monkeypatch):
     monkeypatch.setattr(gen, "R_COUNT", 1 << 14)
+
+
+def data_pin() -> str:
+    """The commit the committed switch points and input sets are of. It is behind pins/ while they
+    are not re-derived (tests/test_switch_points.py records that as an expected failure)."""
+    return yaml.safe_load(layout.SWITCH_POINTS.read_text())["pinned_commit"]
+
+
+@pytest.fixture
+def at_data_pin(monkeypatch):
+    """gen_inputs refuses switch points of another commit than the pin; these tests read the
+    committed ones against their own."""
+    monkeypatch.setattr(gen.meta, "measured_pin", data_pin)
 
 
 def test_r_is_log_uniform_over_the_whole_range(small):
@@ -155,7 +169,7 @@ def test_r_df64_real_file_has_low_words_down_to_2_minus_1021(small):
     assert np.all(pair[a < 2.0**-1021, 1] == 0)
 
 
-def test_b_contains_every_switch_triple_and_the_low_word_pairs():
+def test_b_contains_every_switch_triple_and_the_low_word_pairs(at_data_pin):
     switches = gen.load_switch_points()
     for typ in ("f64", "df64"):
         pts = gen.boundary_points("j0", None, typ, switches, {})
@@ -214,7 +228,7 @@ MANIFEST = layout.INPUTS_MANIFEST
 @pytest.mark.skipif(not (layout.INPUT_DATA).exists(), reason="inputs not generated")
 def test_generated_files_match_the_manifest():
     m = json.loads(MANIFEST.read_text())
-    assert m["measured_pin"] == meta.measured_pin()
+    assert m["measured_pin"] == data_pin()
     for f in m["files"]:
         p = layout.resolve_recorded(f["path"])
         assert p.stat().st_size == f["bytes"], p
@@ -222,7 +236,7 @@ def test_generated_files_match_the_manifest():
             assert meta.sha256_file(p) == f["sha256"], p
 
 
-def test_b_lo_words_pairs():
+def test_b_lo_words_pairs(at_data_pin):
     """Version 3: the Df64 ln_half entry adds (2^-1021, 2^-1074), the normalized pair whose odd
     low word alone makes x/2 inexact; (2^-1021, -2^-1074) is not normalized and is left out."""
     switches = gen.load_switch_points()

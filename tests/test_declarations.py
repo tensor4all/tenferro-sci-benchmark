@@ -26,7 +26,7 @@ def test_schema_validator_reports_what_it_checks():
 
 def test_profiles_declare_this_campaigns_profiles():
     doc = yaml.safe_load((ROOT / "benchmarks" / "profiles.yaml").read_text())
-    assert doc["maintained"] == ["zen3plus-cpu"]
+    assert doc["maintained"] == ["evo2-zen5-16c-smt-off", "zen3plus-cpu"]
     for name in doc["maintained"] + (doc.get("optional") or []):
         assert name in doc["profiles"], name
     assert runrecord.declared_profiles()["zen3plus-cpu"]["role"] == "maintained"

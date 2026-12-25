@@ -1,0 +1,33 @@
+schema_version: 1
+suite_id: cpu/minimize
+title: Speed and evaluations to convergence of tsci-optimize's quasi-Newton minimizers
+description: >-
+  Time per iteration and objective evaluations to convergence of BFGS and L-BFGS-B on the problems
+  of tsci-optimize's BFGS and L-BFGS-B reference data, with that data's starting points and
+  tolerances, against SciPy 1.16.3 and argmin. Declared before any measurement.
+protocol: docs/protocol.md
+timing_policy: docs/timing-policy.md
+regime: throughput
+defaults:
+  regime: throughput
+  pin: pins/tenferro-sci-rs.rev
+  target_profile: evo2-zen5-16c-smt-off
+  run: {prime_ms: 500, reps: 15, min_rep_ms: 200}
+  methods: [BFGS, L-BFGS-B]
+  # crates/tsci-optimize/tests/data/bfgs/{problems,runs}.csv: the runs that SciPy and the crate both
+  # end on the gradient test (parity, GradTol) after at least one iteration. x0, gtol and maxiter
+  # are the recorded ones. L-BFGS-B runs the same problems without bounds: ftol 0, maxcor 10,
+  # maxls 20, maxfun = maxiter.
+  bfgs_runs: [rosen2_a, rosen2_b, rosen2_c, rosen2_tight, rosen5, himmelblau, beale, powell, quad5,
+              quad10_k1e2, quad10_k1e4]
+  # crates/tsci-optimize/tests/data/lbfgsb/runs.csv: all of it (bounds and options as recorded;
+  # L-BFGS-B only, argmin has no bounded solver).
+  lbfgsb_runs: [bounded_rosenbrock, active_bound_quadratic, inactive_bounds_quadratic,
+                partial_bounds_quadratic, start_outside_box]
+  arms:
+    tsci-optimize: bfgs::minimize and lbfgsb::minimize
+    scipy: "scipy.optimize.minimize 1.16.3, jac=True; the objective is Python"
+    argmin: >-
+      argmin 0.11.0, BFGS and LBFGS with More-Thuente (c1 1e-4, c2 0.9), tolerance_cost 0. Its
+      gradient test is the L2 norm, not the infinity norm: stricter by at most sqrt(n). Each row
+      prints the infinity norm reached. Cost and gradient calls are counted separately.

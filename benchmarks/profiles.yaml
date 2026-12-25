@@ -6,10 +6,21 @@
 # CPU, platform, SMT siblings, L3 domains); what is written here is what a run must know before it
 # starts. A new run names its profile with --profile or $BENCHMARK_TARGET_PROFILE.
 maintained:
+  - evo2-zen5-16c-smt-off
   - zen3plus-cpu
 optional: []
 
 profiles:
+  # The target profile of the minimize and interpolate suites: evo2, a dedicated Slurm host. One
+  # cell per exclusive job (scripts/evo2/); a formal run refuses a host with frequency boost on or
+  # a governor other than performance.
+  evo2-zen5-16c-smt-off:
+    cpu: AMD RYZEN AI MAX+ 395 (Zen 5, 16 physical cores, SMT off in firmware, 16 logical CPUs)
+    l3: two 32 MiB L3 domains
+    os: Linux, Ubuntu, bare metal, Slurm
+    timing: boost off, performance governor
+    requires: {boost: off, governor: performance, logical_cpus: 16}
+    isolated_cpu: 8
   zen3plus-cpu:
     cpu: AMD Ryzen 9 6900HX (Zen 3+, 8 cores, 16 threads; SMT pairs (0,1) ... (14,15))
     l3: one 16 MiB L3 shared by all cores

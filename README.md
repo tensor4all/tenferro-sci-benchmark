@@ -13,10 +13,14 @@ SciPy. The layout and vocabulary follow
 
 ## Latest Results
 
-The pages cover the target profile **`zen3plus-cpu`** (AMD Ryzen 9 6900HX, Zen 3+, WSL2;
-`benchmarks/profiles.yaml`). Its timings are development measurements (protocol §9).
+Two target profiles (`benchmarks/profiles.yaml`):
 
-- Source of truth: the tracked pages under [`result/zen3plus-cpu/`](result/zen3plus-cpu/), each
+- **`evo2-zen5-16c-smt-off`** (AMD Ryzen AI MAX+ 395, 16 cores, SMT off, boost off, performance
+  governor, Slurm): the target profile of the `minimize` and `interpolate` suites.
+- **`zen3plus-cpu`** (AMD Ryzen 9 6900HX, Zen 3+, WSL2): the `specials` pages. Its timings are
+  development measurements (protocol §9).
+
+- Source of truth: the tracked pages under [`result/`](result/), one directory per profile, each
   generated from the run it names (`scripts/publish_results.py`; `--check` re-derives them, and the
   tests run it). Numbers are never copied into this README; the table below is generated
   (`scripts/generate_readme_results.py`, checked by `tests/test_readme_results.py`).
@@ -26,6 +30,8 @@ The pages cover the target profile **`zen3plus-cpu`** (AMD Ryzen 9 6900HX, Zen 3
 <!-- results:begin -->
 | Target profile | Suite | Kind | Report |
 |---|---|---|---|
+| `evo2-zen5-16c-smt-off` | `cpu/interpolate` | timing | [result/evo2-zen5-16c-smt-off/cpu/interpolate.md](result/evo2-zen5-16c-smt-off/cpu/interpolate.md) |
+| `evo2-zen5-16c-smt-off` | `cpu/minimize` | timing | [result/evo2-zen5-16c-smt-off/cpu/minimize.md](result/evo2-zen5-16c-smt-off/cpu/minimize.md) |
 | `zen3plus-cpu` | `cpu/accuracy` | accuracy | [result/zen3plus-cpu/cpu/accuracy.md](result/zen3plus-cpu/cpu/accuracy.md) |
 | `zen3plus-cpu` | `cpu/mapping_check_cxx` | diagnostic | [result/zen3plus-cpu/cpu/mapping_check_cxx.md](result/zen3plus-cpu/cpu/mapping_check_cxx.md) |
 | `zen3plus-cpu` | `cpu/mapping_check_julia_scipy` | diagnostic | [result/zen3plus-cpu/cpu/mapping_check_julia_scipy.md](result/zen3plus-cpu/cpu/mapping_check_julia_scipy.md) |
@@ -47,6 +53,34 @@ under `data/results/zen3plus-cpu/cpu/timing/`.
 Raw runs (`run.yaml`, manifests, scores, plans, timing attempts) are in
 `data/results/<target_profile>/<suite_id>/<timestamp>/`; the raw eval outputs are not committed
 (every output's SHA-256 is in a manifest). See [docs/results.md](docs/results.md).
+
+## `minimize` and `interpolate`
+
+The suites [`cpu/minimize`](benchmarks/cpu/minimize.yaml) (tsci-optimize against SciPy and argmin)
+and [`cpu/interpolate`](benchmarks/cpu/interpolate.yaml) (tsci-interpolate's AAA against SciPy's)
+measure tenferro-sci-rs at [`pins/tenferro-sci-rs.rev`](pins/tenferro-sci-rs.rev) on the target
+profile `evo2-zen5-16c-smt-off`. No run is published yet.
+
+The pin is also what the `specials` arm builds against (crate `tsci-specials`, feature `xprec`), but
+the `specials` pages, input sets and switch points are of earlier commits, named in each page and
+record; they have not been re-derived or re-measured at the current pin.
+
+A formal measurement is one cell (a problem and method, or an AAA case) per exclusive Slurm job:
+
+```sh
+# on evo2, <campaign dir> outside any worker slot, holding repo/ (a clean checkout of this repository)
+<campaign dir>/repo/scripts/evo2/submit.sh <campaign dir> 27 15      # build, dry run, cells, collect
+# then copy <campaign dir>/repo/data/results/evo2-zen5-16c-smt-off/ into a checkout and publish
+uv run --python 3.12 python -I scripts/publish_results.py minimize --run <run directory>
+uv run --python 3.12 python -I scripts/publish_results.py interpolate --run <run directory>
+uv run --python 3.12 python -I scripts/generate_readme_results.py
+```
+
+A cell refuses a host that is not the profile's CPU, has boost on or another governor, is not pinned
+to one CPU or is not quiet; it runs A and B and is kept only if both isolation self-checks are CLEAN.
+Every row records the host, its logical CPU count, the measured CPU's MHz and the Slurm job.
+`scripts/solver_suite.py smoke <suite>` (after `src/solvers/build.sh`) checks the arms anywhere and
+is not a measurement.
 
 ## What is compared
 

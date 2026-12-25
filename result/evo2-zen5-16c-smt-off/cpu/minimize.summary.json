@@ -1,0 +1,13 @@
+{
+ "schema_version": 1,
+ "target_profile": "evo2-zen5-16c-smt-off",
+ "suite_id": "cpu/minimize",
+ "timestamp": "2026-12-23T01:50:09Z",
+ "tenferro_sci_rs": "74958ecdbc8c528b33e0b3f22476fa16cc287850",
+ "source_runs": [
+  {
+   "run": "data/results/evo2-zen5-16c-smt-off/cpu/minimize/20261223_015009",
+   "samples_sha256": "54e9eccf7494695b0b268ad9fe6514046e994c14c157544bd74f1390af0131e8"
+  }
+ ]
+}
