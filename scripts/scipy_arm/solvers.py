@@ -9,11 +9,15 @@ import json
 import sys
 import time
 import warnings
+from pathlib import Path
 
 import numpy as np
 import scipy
 from scipy.interpolate import AAA
 from scipy.optimize import minimize
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from benchlib.solver_metrics import projected_gradient_norm_inf  # noqa: E402
 
 try:
     import baryrat
@@ -98,10 +102,14 @@ def run_minimize(data):
 
         r = solve()
         v, g = f(r.x)
-        print(json.dumps({"arm": "scipy", "id": item["id"], "method": method, "nit": int(r.nit),
-                          "nfev": int(r.nfev), "njev": int(r.njev), "f": float(v),
-                          "gnorm_inf": float(np.max(np.abs(g))), "termination": str(r.message),
-                          "solve_ns": sample(solve, data["timing"])}))
+        row = {"arm": "scipy", "id": item["id"], "method": method, "nit": int(r.nit),
+               "nfev": int(r.nfev), "njev": int(r.njev), "f": float(v),
+               "gnorm_inf": float(np.max(np.abs(g))), "termination": str(r.message),
+               "solve_ns": sample(solve, data["timing"])}
+        if item.get("bounds") is not None:
+            row["gnorm_projected_inf"] = float(projected_gradient_norm_inf(
+                r.x.tolist(), g.tolist(), item["bounds"]))
+        print(json.dumps(row))
 
 
 def vector(item, key):

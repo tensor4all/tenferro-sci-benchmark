@@ -9,35 +9,35 @@ Each cell ran alone in an exclusive Slurm job, pinned to one CPU, boost off, per
 
 tenferro-sci-rs `74958ecdbc8c528b33e0b3f22476fa16cc287850`
 
-| tenferro-sci-rs | case | arm | samples | terms | max error | fit µs | eval ns/point | A/A fit | host | nproc | MHz (A / B) | Slurm job |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| `74958ecdbc8c528b33e0b3f22476fa16cc287850` | exp_real | scipy | 30 | 5 | 1.2e-12 | 541 | 415 | 0.999 | EVO-X2 | 16 | 2988 / 2987 | 1534 |
-| `74958ecdbc8c528b33e0b3f22476fa16cc287850` | exp_real | tsci-interpolate | 30 | 5 | 1.2e-12 | 25.7 | 19.7 | 1.003 | EVO-X2 | 16 | 2988 / 2987 | 1534 |
-| `74958ecdbc8c528b33e0b3f22476fa16cc287850` | runge_real | scipy | 60 | 3 | 2.4e-16 | 420 | 210 | 1.005 | EVO-X2 | 16 | 2987 / 2987 | 1535 |
-| `74958ecdbc8c528b33e0b3f22476fa16cc287850` | runge_real | tsci-interpolate | 60 | 3 | 3.9e-16 | 13.3 | 13.4 | 0.995 | EVO-X2 | 16 | 2987 / 2987 | 1535 |
-| `74958ecdbc8c528b33e0b3f22476fa16cc287850` | pole_on_interval | scipy | 100 | 6 | 1.5e-12 | 626 | 138 | 0.999 | EVO-X2 | 16 | 2988 / 2988 | 1536 |
-| `74958ecdbc8c528b33e0b3f22476fa16cc287850` | pole_on_interval | tsci-interpolate | 100 | 6 | 1.6e-12 | 55.5 | 17.9 | 1.007 | EVO-X2 | 16 | 2988 / 2988 | 1536 |
-| `74958ecdbc8c528b33e0b3f22476fa16cc287850` | abs_x_rtol1e-8 | scipy | 200 | 24 | 3.2e-09 | 2.97e+03 | 91 | 1.003 | EVO-X2 | 16 | 2988 / 2988 | 1537 |
-| `74958ecdbc8c528b33e0b3f22476fa16cc287850` | abs_x_rtol1e-8 | tsci-interpolate | 200 | 24 | 3.2e-09 | 1.34e+03 | 143 | 0.998 | EVO-X2 | 16 | 2988 / 2988 | 1537 |
-| `74958ecdbc8c528b33e0b3f22476fa16cc287850` | explicit_rtol_1e-6 | scipy | 41 | 5 | 4.0e-07 | 550 | 306 | 0.996 | EVO-X2 | 16 | 2988 / 2987 | 1538 |
-| `74958ecdbc8c528b33e0b3f22476fa16cc287850` | explicit_rtol_1e-6 | tsci-interpolate | 41 | 5 | 4.0e-07 | 29 | 18.1 | 0.998 | EVO-X2 | 16 | 2988 / 2987 | 1538 |
-| `74958ecdbc8c528b33e0b3f22476fa16cc287850` | tan_spiral | scipy | 240 | 12 | 5.3e-14 | 1.67e+03 | 115 | 1.000 | EVO-X2 | 16 | 2987 / 2988 | 1539 |
-| `74958ecdbc8c528b33e0b3f22476fa16cc287850` | tan_spiral | tsci-interpolate | 240 | 12 | 5.2e-14 | 635 | 167 | 1.000 | EVO-X2 | 16 | 2987 / 2988 | 1539 |
-| `74958ecdbc8c528b33e0b3f22476fa16cc287850` | green_matsubara | scipy | 40 | 4 | 2.5e-16 | 496 | 337 | 1.021 | EVO-X2 | 16 | 2988 / 2988 | 1540 |
-| `74958ecdbc8c528b33e0b3f22476fa16cc287850` | green_matsubara | tsci-interpolate | 40 | 4 | 2.4e-16 | 25.3 | 30.3 | 1.008 | EVO-X2 | 16 | 2988 / 2988 | 1540 |
-| `74958ecdbc8c528b33e0b3f22476fa16cc287850` | froissart_30_none_found | scipy | 200 | 30 | 1.5e-12 | 5.8e+03 | 204 | 1.007 | EVO-X2 | 16 | 2987 / 2987 | 1541 |
-| `74958ecdbc8c528b33e0b3f22476fa16cc287850` | froissart_30_none_found | tsci-interpolate | 200 | 30 | 1.5e-12 | 3.77e+03 | 382 | 1.001 | EVO-X2 | 16 | 2987 / 2987 | 1541 |
-| `74958ecdbc8c528b33e0b3f22476fa16cc287850` | froissart_45_three_doublets | scipy | 200 | 44 | 1.8e-16 | 1.36e+04 | 268 | 0.991 | EVO-X2 | 16 | 2988 / 2987 | 1542 |
-| `74958ecdbc8c528b33e0b3f22476fa16cc287850` | froissart_45_three_doublets | tsci-interpolate | 200 | 45 | 2.1e-16 | 9.45e+03 | 569 | 0.995 | EVO-X2 | 16 | 2988 / 2987 | 1542 |
-| `74958ecdbc8c528b33e0b3f22476fa16cc287850` | froissart_50_eight_doublets | scipy | 200 | 49 | 1.8e-16 | 1.72e+04 | 290 | 0.998 | EVO-X2 | 16 | 2987 / 2986 | 1543 |
-| `74958ecdbc8c528b33e0b3f22476fa16cc287850` | froissart_50_eight_doublets | tsci-interpolate | 200 | 50 | 2.5e-16 | 1.22e+04 | 629 | 0.999 | EVO-X2 | 16 | 2987 / 2986 | 1543 |
-| `74958ecdbc8c528b33e0b3f22476fa16cc287850` | froissart_50_cleanup_in_fit | scipy | 200 | 41 | 2.6e-15 | 2.11e+04 | 252 | 1.009 | EVO-X2 | 16 | 2987 / 2988 | 1544 |
-| `74958ecdbc8c528b33e0b3f22476fa16cc287850` | froissart_50_cleanup_in_fit | tsci-interpolate | 200 | 43 | 2.5e-16 | 1.43e+04 | 544 | 1.000 | EVO-X2 | 16 | 2987 / 2988 | 1544 |
-| `74958ecdbc8c528b33e0b3f22476fa16cc287850` | max_terms_reached | scipy | 30 | 3 | 1.4e-05 | 426 | 408 | 0.987 | EVO-X2 | 16 | 2988 / 2988 | 1545 |
-| `74958ecdbc8c528b33e0b3f22476fa16cc287850` | max_terms_reached | tsci-interpolate | 30 | 3 | 1.4e-05 | 10.7 | 15.6 | 1.000 | EVO-X2 | 16 | 2988 / 2988 | 1545 |
-| `74958ecdbc8c528b33e0b3f22476fa16cc287850` | converged_on_last_term | scipy | 30 | 4 | 6.4e-09 | 480 | 410 | 1.000 | EVO-X2 | 16 | 2988 / 2987 | 1546 |
-| `74958ecdbc8c528b33e0b3f22476fa16cc287850` | converged_on_last_term | tsci-interpolate | 30 | 4 | 6.4e-09 | 17.9 | 17.1 | 1.005 | EVO-X2 | 16 | 2988 / 2987 | 1546 |
-| `74958ecdbc8c528b33e0b3f22476fa16cc287850` | converged_one_term_spare | scipy | 30 | 4 | 6.4e-09 | 480 | 409 | 0.988 | EVO-X2 | 16 | 2988 / 2987 | 1547 |
-| `74958ecdbc8c528b33e0b3f22476fa16cc287850` | converged_one_term_spare | tsci-interpolate | 30 | 4 | 6.4e-09 | 17.9 | 17.1 | 1.017 | EVO-X2 | 16 | 2988 / 2987 | 1547 |
-| `74958ecdbc8c528b33e0b3f22476fa16cc287850` | max_terms_1 | scipy | 30 | 1 | 1.7e+00 | 297 | 397 | 0.995 | EVO-X2 | 16 | 2987 / 2987 | 1548 |
-| `74958ecdbc8c528b33e0b3f22476fa16cc287850` | max_terms_1 | tsci-interpolate | 30 | 1 | 1.7e+00 | 3.04 | 11.1 | 1.022 | EVO-X2 | 16 | 2987 / 2987 | 1548 |
+| tenferro-sci-rs | case | arm | samples | terms | max error | fit µs | eval ns/point | A/A fit | A/A eval | host | nproc | MHz (A / B) | Slurm job |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| `74958ecdbc8c528b33e0b3f22476fa16cc287850` | exp_real | scipy | 30 | 5 | 1.2e-12 | 541 | 415 | 0.999 | 1.006 | EVO-X2 | 16 | 2988 / 2987 | 1534 |
+| `74958ecdbc8c528b33e0b3f22476fa16cc287850` | exp_real | tsci-interpolate | 30 | 5 | 1.2e-12 | 25.7 | 19.7 | 1.003 | 0.997 | EVO-X2 | 16 | 2988 / 2987 | 1534 |
+| `74958ecdbc8c528b33e0b3f22476fa16cc287850` | runge_real | scipy | 60 | 3 | 2.4e-16 | 420 | 210 | 1.005 | 1.000 | EVO-X2 | 16 | 2987 / 2987 | 1535 |
+| `74958ecdbc8c528b33e0b3f22476fa16cc287850` | runge_real | tsci-interpolate | 60 | 3 | 3.9e-16 | 13.3 | 13.4 | 0.995 | 1.023 | EVO-X2 | 16 | 2987 / 2987 | 1535 |
+| `74958ecdbc8c528b33e0b3f22476fa16cc287850` | pole_on_interval | scipy | 100 | 6 | 1.5e-12 | 626 | 138 | 0.999 | 0.997 | EVO-X2 | 16 | 2988 / 2988 | 1536 |
+| `74958ecdbc8c528b33e0b3f22476fa16cc287850` | pole_on_interval | tsci-interpolate | 100 | 6 | 1.6e-12 | 55.5 | 17.9 | 1.007 | 0.997 | EVO-X2 | 16 | 2988 / 2988 | 1536 |
+| `74958ecdbc8c528b33e0b3f22476fa16cc287850` | abs_x_rtol1e-8 | scipy | 200 | 24 | 3.2e-09 | 2.97e+03 | 91 | 1.003 | 1.011 | EVO-X2 | 16 | 2988 / 2988 | 1537 |
+| `74958ecdbc8c528b33e0b3f22476fa16cc287850` | abs_x_rtol1e-8 | tsci-interpolate | 200 | 24 | 3.2e-09 | 1.34e+03 | 143 | 0.998 | 0.995 | EVO-X2 | 16 | 2988 / 2988 | 1537 |
+| `74958ecdbc8c528b33e0b3f22476fa16cc287850` | explicit_rtol_1e-6 | scipy | 41 | 5 | 4.0e-07 | 550 | 306 | 0.996 | 1.016 | EVO-X2 | 16 | 2988 / 2987 | 1538 |
+| `74958ecdbc8c528b33e0b3f22476fa16cc287850` | explicit_rtol_1e-6 | tsci-interpolate | 41 | 5 | 4.0e-07 | 29 | 18.1 | 0.998 | 0.992 | EVO-X2 | 16 | 2988 / 2987 | 1538 |
+| `74958ecdbc8c528b33e0b3f22476fa16cc287850` | tan_spiral | scipy | 240 | 12 | 5.3e-14 | 1.67e+03 | 115 | 1.000 | 1.007 | EVO-X2 | 16 | 2987 / 2988 | 1539 |
+| `74958ecdbc8c528b33e0b3f22476fa16cc287850` | tan_spiral | tsci-interpolate | 240 | 12 | 5.2e-14 | 635 | 167 | 1.000 | 1.000 | EVO-X2 | 16 | 2987 / 2988 | 1539 |
+| `74958ecdbc8c528b33e0b3f22476fa16cc287850` | green_matsubara | scipy | 40 | 4 | 2.5e-16 | 496 | 337 | 1.021 | 0.993 | EVO-X2 | 16 | 2988 / 2988 | 1540 |
+| `74958ecdbc8c528b33e0b3f22476fa16cc287850` | green_matsubara | tsci-interpolate | 40 | 4 | 2.4e-16 | 25.3 | 30.3 | 1.008 | 1.006 | EVO-X2 | 16 | 2988 / 2988 | 1540 |
+| `74958ecdbc8c528b33e0b3f22476fa16cc287850` | froissart_30_none_found | scipy | 200 | 30 | 1.5e-12 | 5.8e+03 | 204 | 1.007 | 0.995 | EVO-X2 | 16 | 2987 / 2987 | 1541 |
+| `74958ecdbc8c528b33e0b3f22476fa16cc287850` | froissart_30_none_found | tsci-interpolate | 200 | 30 | 1.5e-12 | 3.77e+03 | 382 | 1.001 | 1.000 | EVO-X2 | 16 | 2987 / 2987 | 1541 |
+| `74958ecdbc8c528b33e0b3f22476fa16cc287850` | froissart_45_three_doublets | scipy | 200 | 44 | 1.8e-16 | 1.36e+04 | 268 | 0.991 | 0.990 | EVO-X2 | 16 | 2988 / 2987 | 1542 |
+| `74958ecdbc8c528b33e0b3f22476fa16cc287850` | froissart_45_three_doublets | tsci-interpolate | 200 | 45 | 2.1e-16 | 9.45e+03 | 569 | 0.995 | 1.000 | EVO-X2 | 16 | 2988 / 2987 | 1542 |
+| `74958ecdbc8c528b33e0b3f22476fa16cc287850` | froissart_50_eight_doublets | scipy | 200 | 49 | 1.8e-16 | 1.72e+04 | 290 | 0.998 | 0.996 | EVO-X2 | 16 | 2987 / 2986 | 1543 |
+| `74958ecdbc8c528b33e0b3f22476fa16cc287850` | froissart_50_eight_doublets | tsci-interpolate | 200 | 50 | 2.5e-16 | 1.22e+04 | 629 | 0.999 | 1.000 | EVO-X2 | 16 | 2987 / 2986 | 1543 |
+| `74958ecdbc8c528b33e0b3f22476fa16cc287850` | froissart_50_cleanup_in_fit | scipy | 200 | 41 | 2.6e-15 | 2.11e+04 | 252 | 1.009 | 1.025 | EVO-X2 | 16 | 2987 / 2988 | 1544 |
+| `74958ecdbc8c528b33e0b3f22476fa16cc287850` | froissart_50_cleanup_in_fit | tsci-interpolate | 200 | 43 | 2.5e-16 | 1.43e+04 | 544 | 1.000 | 1.000 | EVO-X2 | 16 | 2987 / 2988 | 1544 |
+| `74958ecdbc8c528b33e0b3f22476fa16cc287850` | max_terms_reached | scipy | 30 | 3 | 1.4e-05 | 426 | 408 | 0.987 | 0.990 | EVO-X2 | 16 | 2988 / 2988 | 1545 |
+| `74958ecdbc8c528b33e0b3f22476fa16cc287850` | max_terms_reached | tsci-interpolate | 30 | 3 | 1.4e-05 | 10.7 | 15.6 | 1.000 | 0.985 | EVO-X2 | 16 | 2988 / 2988 | 1545 |
+| `74958ecdbc8c528b33e0b3f22476fa16cc287850` | converged_on_last_term | scipy | 30 | 4 | 6.4e-09 | 480 | 410 | 1.000 | 0.998 | EVO-X2 | 16 | 2988 / 2987 | 1546 |
+| `74958ecdbc8c528b33e0b3f22476fa16cc287850` | converged_on_last_term | tsci-interpolate | 30 | 4 | 6.4e-09 | 17.9 | 17.1 | 1.005 | 1.004 | EVO-X2 | 16 | 2988 / 2987 | 1546 |
+| `74958ecdbc8c528b33e0b3f22476fa16cc287850` | converged_one_term_spare | scipy | 30 | 4 | 6.4e-09 | 480 | 409 | 0.988 | 0.997 | EVO-X2 | 16 | 2988 / 2987 | 1547 |
+| `74958ecdbc8c528b33e0b3f22476fa16cc287850` | converged_one_term_spare | tsci-interpolate | 30 | 4 | 6.4e-09 | 17.9 | 17.1 | 1.017 | 1.032 | EVO-X2 | 16 | 2988 / 2987 | 1547 |
+| `74958ecdbc8c528b33e0b3f22476fa16cc287850` | max_terms_1 | scipy | 30 | 1 | 1.7e+00 | 297 | 397 | 0.995 | 0.994 | EVO-X2 | 16 | 2987 / 2987 | 1548 |
+| `74958ecdbc8c528b33e0b3f22476fa16cc287850` | max_terms_1 | tsci-interpolate | 30 | 1 | 1.7e+00 | 3.04 | 11.1 | 1.022 | 1.001 | EVO-X2 | 16 | 2987 / 2987 | 1548 |
