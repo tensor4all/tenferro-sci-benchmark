@@ -59,7 +59,8 @@ Raw runs (`run.yaml`, manifests, scores, plans, timing attempts) are in
 The suites [`cpu/minimize`](benchmarks/cpu/minimize.yaml) (tsci-optimize against SciPy and argmin)
 and [`cpu/interpolate`](benchmarks/cpu/interpolate.yaml) (tsci-interpolate's AAA against SciPy's)
 measure tenferro-sci-rs at [`pins/tenferro-sci-rs.rev`](pins/tenferro-sci-rs.rev) on the target
-profile `evo2-zen5-16c-smt-off`. No run is published yet.
+profile `evo2-zen5-16c-smt-off`. Both suites are published from the 2026-12-23 runs on this profile; the
+pages are linked in the results table above.
 
 The pin is also what the `specials` arm builds against (crate `tsci-specials`, feature `xprec`), but
 the `specials` pages, input sets and switch points are of earlier commits, named in each page and

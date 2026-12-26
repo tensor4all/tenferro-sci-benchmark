@@ -2153,7 +2153,8 @@
      "hostname": "EVO-X2",
      "nproc": 16,
      "mhz": 2987,
-     "slurm_job_id": "1528"
+     "slurm_job_id": "1528",
+     "gnorm_projected_inf": 4.002527642920518e-09
     },
     {
      "arm": "tsci-optimize",
@@ -2185,7 +2186,8 @@
      "hostname": "EVO-X2",
      "nproc": 16,
      "mhz": 2987,
-     "slurm_job_id": "1528"
+     "slurm_job_id": "1528",
+     "gnorm_projected_inf": 4.002570275484581e-09
     },
     {
      "arm": "scipy",
@@ -2217,7 +2219,8 @@
      "hostname": "EVO-X2",
      "nproc": 16,
      "mhz": 2987,
-     "slurm_job_id": "1529"
+     "slurm_job_id": "1529",
+     "gnorm_projected_inf": 0.0
     },
     {
      "arm": "tsci-optimize",
@@ -2249,7 +2252,8 @@
      "hostname": "EVO-X2",
      "nproc": 16,
      "mhz": 2987,
-     "slurm_job_id": "1529"
+     "slurm_job_id": "1529",
+     "gnorm_projected_inf": 0.0
     },
     {
      "arm": "scipy",
@@ -2281,7 +2285,8 @@
      "hostname": "EVO-X2",
      "nproc": 16,
      "mhz": 2987,
-     "slurm_job_id": "1530"
+     "slurm_job_id": "1530",
+     "gnorm_projected_inf": 1.1102230246251565e-16
     },
     {
      "arm": "tsci-optimize",
@@ -2313,7 +2318,8 @@
      "hostname": "EVO-X2",
      "nproc": 16,
      "mhz": 2987,
-     "slurm_job_id": "1530"
+     "slurm_job_id": "1530",
+     "gnorm_projected_inf": 1.1102230246251565e-16
     },
     {
      "arm": "scipy",
@@ -2345,7 +2351,8 @@
      "hostname": "EVO-X2",
      "nproc": 16,
      "mhz": 2988,
-     "slurm_job_id": "1531"
+     "slurm_job_id": "1531",
+     "gnorm_projected_inf": 1.1102230246251565e-16
     },
     {
      "arm": "tsci-optimize",
@@ -2377,7 +2384,8 @@
      "hostname": "EVO-X2",
      "nproc": 16,
      "mhz": 2988,
-     "slurm_job_id": "1531"
+     "slurm_job_id": "1531",
+     "gnorm_projected_inf": 2.220446049250313e-16
     },
     {
      "arm": "scipy",
@@ -2409,7 +2417,8 @@
      "hostname": "EVO-X2",
      "nproc": 16,
      "mhz": 2987,
-     "slurm_job_id": "1532"
+     "slurm_job_id": "1532",
+     "gnorm_projected_inf": 0.0
     },
     {
      "arm": "tsci-optimize",
@@ -2441,7 +2450,8 @@
      "hostname": "EVO-X2",
      "nproc": 16,
      "mhz": 2987,
-     "slurm_job_id": "1532"
+     "slurm_job_id": "1532",
+     "gnorm_projected_inf": 0.0
     }
    ],
    "cells": [
@@ -6049,7 +6059,8 @@
      "hostname": "EVO-X2",
      "nproc": 16,
      "mhz": 2986,
-     "slurm_job_id": "1528"
+     "slurm_job_id": "1528",
+     "gnorm_projected_inf": 4.002527642920518e-09
     },
     {
      "arm": "tsci-optimize",
@@ -6081,7 +6092,8 @@
      "hostname": "EVO-X2",
      "nproc": 16,
      "mhz": 2986,
-     "slurm_job_id": "1528"
+     "slurm_job_id": "1528",
+     "gnorm_projected_inf": 4.002570275484581e-09
     },
     {
      "arm": "scipy",
@@ -6113,7 +6125,8 @@
      "hostname": "EVO-X2",
      "nproc": 16,
      "mhz": 2987,
-     "slurm_job_id": "1529"
+     "slurm_job_id": "1529",
+     "gnorm_projected_inf": 0.0
     },
     {
      "arm": "tsci-optimize",
@@ -6145,7 +6158,8 @@
      "hostname": "EVO-X2",
      "nproc": 16,
      "mhz": 2987,
-     "slurm_job_id": "1529"
+     "slurm_job_id": "1529",
+     "gnorm_projected_inf": 0.0
     },
     {
      "arm": "scipy",
@@ -6177,7 +6191,8 @@
      "hostname": "EVO-X2",
      "nproc": 16,
      "mhz": 2987,
-     "slurm_job_id": "1530"
+     "slurm_job_id": "1530",
+     "gnorm_projected_inf": 1.1102230246251565e-16
     },
     {
      "arm": "tsci-optimize",
@@ -6209,7 +6224,8 @@
      "hostname": "EVO-X2",
      "nproc": 16,
      "mhz": 2987,
-     "slurm_job_id": "1530"
+     "slurm_job_id": "1530",
+     "gnorm_projected_inf": 1.1102230246251565e-16
     },
     {
      "arm": "scipy",
@@ -6241,7 +6257,8 @@
      "hostname": "EVO-X2",
      "nproc": 16,
      "mhz": 2988,
-     "slurm_job_id": "1531"
+     "slurm_job_id": "1531",
+     "gnorm_projected_inf": 1.1102230246251565e-16
     },
     {
      "arm": "tsci-optimize",
@@ -6273,7 +6290,8 @@
      "hostname": "EVO-X2",
      "nproc": 16,
      "mhz": 2988,
-     "slurm_job_id": "1531"
+     "slurm_job_id": "1531",
+     "gnorm_projected_inf": 2.220446049250313e-16
     },
     {
      "arm": "scipy",
@@ -6305,7 +6323,8 @@
      "hostname": "EVO-X2",
      "nproc": 16,
      "mhz": 2987,
-     "slurm_job_id": "1532"
+     "slurm_job_id": "1532",
+     "gnorm_projected_inf": 0.0
     },
     {
      "arm": "tsci-optimize",
@@ -6337,7 +6356,8 @@
      "hostname": "EVO-X2",
      "nproc": 16,
      "mhz": 2987,
-     "slurm_job_id": "1532"
+     "slurm_job_id": "1532",
+     "gnorm_projected_inf": 0.0
     }
    ],
    "cells": [

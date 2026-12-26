@@ -20,6 +20,7 @@ import argparse
 import csv
 import datetime as dt
 import json
+import math
 import os
 import socket
 import subprocess
@@ -32,7 +33,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import yaml  # noqa: E402
 
-from benchlib import isolation, layout, meta, runrecord  # noqa: E402
+from benchlib import isolation, layout, meta, runrecord, timestats  # noqa: E402
 
 SUITES = ("minimize", "interpolate")
 SRC = layout.TENFERRO_SCI_RS
@@ -161,6 +162,67 @@ def execute(suite: str, data: dict) -> tuple[list[dict], dict]:
 def median(v: list[float]) -> float:
     s = sorted(v)
     return (s[(len(s) - 1) // 2] + s[len(s) // 2]) / 2
+
+
+AA_METRICS = {"minimize": ("solve_ns",), "interpolate": ("fit_ns", "eval_ns_per_point")}
+
+
+def _row_key(row: dict) -> tuple:
+    return (row["id"], row.get("method"), row["arm"])
+
+
+def _index_rows(rows: list[dict], name: str) -> dict[tuple, dict]:
+    out = {}
+    for row in rows:
+        key = _row_key(row)
+        if key in out:
+            raise SystemExit(f"refusing: duplicate replicate {name} row {key}")
+        out[key] = row
+    return out
+
+
+def _timing_median(row: dict, metric: str, key: tuple, name: str) -> float:
+    samples = row.get(metric)
+    if not isinstance(samples, list) or not samples:
+        raise SystemExit(f"refusing: replicate {name} row {key} has no {metric}")
+    try:
+        values = [float(v) for v in samples]
+    except (TypeError, ValueError):
+        raise SystemExit(f"refusing: replicate {name} row {key} has a non-numeric {metric}")
+    if any(not math.isfinite(v) or v <= 0 for v in values):
+        raise SystemExit(f"refusing: replicate {name} row {key} has an invalid {metric} sample")
+    return median(values)
+
+
+def check_aa(suite: str, doc: dict) -> dict:
+    """Apply protocol §6's A/A gate to every timing metric of a whole suite (fail closed)."""
+    if suite not in AA_METRICS:
+        raise SystemExit(f"refusing: unknown suite {suite} for the A/A gate")
+    a_rows = _index_rows(doc["replicates"]["A"]["rows"], "A")
+    b_rows = _index_rows(doc["replicates"]["B"]["rows"], "B")
+    if set(a_rows) != set(b_rows):
+        missing = sorted(set(a_rows) ^ set(b_rows), key=repr)
+        raise SystemExit(f"refusing: A/A rows differ between replicates: {missing[:3]}")
+    gates = {}
+    for metric in AA_METRICS[suite]:
+        ratios = []
+        for key in sorted(a_rows, key=repr):
+            a, b = a_rows[key], b_rows[key]
+            if "error" in a or "error" in b:
+                if ("error" in a) != ("error" in b):
+                    raise SystemExit(f"refusing: A/A row {key} errored in one replicate only")
+                continue
+            ratio = timestats.ratio(_timing_median(a, metric, key, "A"), _timing_median(b, metric, key, "B"))
+            if not math.isfinite(ratio):
+                raise SystemExit(f"refusing: A/A row {key} has a non-finite {metric} ratio")
+            ratios.append(ratio)
+        gate = timestats.aa_gate(ratios)
+        if gate["verdict"] != "PASS":
+            detail = (f" (median ratio {gate['median_ratio']:.4f}, {gate['cells_outside']} of {gate['cells']} "
+                      f"cells outside [0.90, 1.10])" if "median_ratio" in gate else "")
+            raise SystemExit(f"refusing: {suite} A/A {metric} is {gate['verdict']}{detail}; rerun the whole suite")
+        gates[metric] = gate
+    return gates
 
 
 def smoke(suite: str) -> int:
@@ -347,6 +409,10 @@ def merge(cells: list[dict]) -> dict:
             "cells": [{"index": c["index"], "name": c["name"], "slurm_job_id": c["slurm_job_id"],
                        "started": c["started"], "power": c["power"], "mhz": c["replicates"][name]["mhz"],
                        "isolation": c["replicates"][name]["isolation"]} for c in cells]}
+    suite = cells[0].get("suite")
+    if suite not in AA_METRICS:
+        raise SystemExit(f"refusing: cell 0 has no known suite (got {suite!r})")
+    check_aa(suite, doc)
     return doc
 
 
@@ -376,12 +442,13 @@ def render(run_dir: Path) -> tuple[str, str, Path]:
     doc = json.loads((run_dir / "samples.json").read_text())
     suite, profile = record["suite_id"].split("/")[1], record["target_profile"]
     commit = record["tenferro_sci_rs"]["commit"]
+    check_aa(suite, doc)
     b = {(r["id"], r.get("method"), r["arm"]): r for r in doc["replicates"]["B"]["rows"]}
     if suite == "minimize":
-        head = ["problem", "method", "arm", "iterations", "evaluations (f / g)", "final |g|inf",
-                "µs/iteration", "A/A", "termination"]
+        head = ["problem", "method", "arm", "iterations", "evaluations (f / g)", "projected |g|inf",
+                "final |g|inf (raw)", "µs/iteration", "A/A", "termination"]
     else:
-        head = ["case", "arm", "samples", "terms", "max error", "fit µs", "eval ns/point", "A/A fit"]
+        head = ["case", "arm", "samples", "terms", "max error", "fit µs", "eval ns/point", "A/A fit", "A/A eval"]
     head = ["tenferro-sci-rs", *head, "host", "nproc", "MHz (A / B)", "Slurm job"]
     why = [NOT_MAIN[commit]] if commit in NOT_MAIN else []
     lines = [f"tenferro-sci-rs `{commit}`", *why, "", f"# `{suite}` on `{profile}`", "",
@@ -389,7 +456,13 @@ def render(run_dir: Path) -> tuple[str, str, Path]:
              f"Harness commit `{record['harness']['commit']}`. "
              f"Versions: {', '.join(f'{k} {v}' for k, v in doc['versions'].items() if v)}.",
              "Each cell ran alone in an exclusive Slurm job, pinned to one CPU, boost off, performance governor; "
-             "times are medians of replicate A, A/A is replicate B over A.", ""]
+             "times are medians of replicate A, A/A is replicate B over A."]
+    if suite == "minimize":
+        lines.append("For the bounded L-BFGS-B rows (SciPy and tsci-optimize) the stopping test is the projected "
+                     "gradient norm; `projected |g|inf` is that norm and `final |g|inf (raw)` is the raw gradient "
+                     "norm kept alongside (the projected norm equals the raw norm on unbounded rows).")
+    lines.append("")
+    bounded_runs = set(declaration("minimize")["lbfgsb_runs"]) if suite == "minimize" else set()
 
     def table_head():
         return [f"tenferro-sci-rs `{commit}`", "", "| " + " | ".join(h.replace("|", "\\|") for h in head) + " |", "|---" * len(head) + "|"]
@@ -404,15 +477,22 @@ def render(run_dir: Path) -> tuple[str, str, Path]:
             cells += ["-"] * (width - len(cells))
         elif suite == "minimize":
             t = median(r["solve_ns"])
+            if r["id"] in bounded_runs:
+                projected = (f"{r['gnorm_projected_inf']:.1e}" if "gnorm_projected_inf" in r
+                             else "not recorded")
+            else:
+                projected = f"{r['gnorm_inf']:.1e}"
             cells = [r["id"], r["method"], r["arm"], str(r["nit"]), f"{r['nfev']} / {r['njev']}",
-                     f"{r['gnorm_inf']:.1e}", f"{t / r['nit'] / 1e3:.3g}" if r["nit"] else "-",
+                     projected, f"{r['gnorm_inf']:.1e}", f"{t / r['nit'] / 1e3:.3g}" if r["nit"] else "-",
                      f"{median(other['solve_ns']) / t:.3f}",
                      r["termination"]]
         else:
             t = median(r["fit_ns"])
+            te = median(r["eval_ns_per_point"])
             cells = [r["id"], r["arm"], str(r["samples"]), str(r["terms"]), f"{r['max_error']:.1e}",
-                     f"{t / 1e3:.3g}", f"{median(r['eval_ns_per_point']):.3g}",
-                     f"{median(other['fit_ns']) / t:.3f}"]
+                     f"{t / 1e3:.3g}", f"{te:.3g}",
+                     f"{median(other['fit_ns']) / t:.3f}",
+                     f"{median(other['eval_ns_per_point']) / te:.3f}"]
         cells = [f"`{commit}`", *cells, *host]
         lines.append("| " + " | ".join(c.replace("|", "\\|") for c in cells) + " |")
     summary = {"schema_version": 1, "target_profile": profile, "suite_id": record["suite_id"],

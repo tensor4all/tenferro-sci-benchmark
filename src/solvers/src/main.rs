@@ -231,12 +231,41 @@ fn argmin_solve(p: &Problem, method: &str, o: &Options) -> Result<Solve, Error> 
     }
 }
 
-fn row(p: &Problem, id: &str, arm: &str, method: &str, s: &Solve, samples: Vec<f64>) -> Value {
+fn projected_gnorm_inf(x: &[f64], g: &[f64], bounds: Option<&[(Option<f64>, Option<f64>)]>) -> f64 {
+    let Some(bounds) = bounds else {
+        return g.iter().fold(0.0f64, |m, v| m.max(v.abs()));
+    };
+    x.iter().zip(g).zip(bounds).fold(0.0f64, |m, ((&xi, &gi), &(lo, hi))| {
+        let projected = if lo.is_some() && hi.is_some() && lo == hi {
+            0.0
+        } else if gi > 0.0 {
+            match lo {
+                Some(l) => gi.min(xi - l),
+                None => gi,
+            }
+        } else if gi < 0.0 {
+            match hi {
+                Some(u) => gi.max(xi - u),
+                None => gi,
+            }
+        } else {
+            0.0
+        };
+        m.max(projected.abs())
+    })
+}
+
+fn row(p: &Problem, id: &str, arm: &str, method: &str, s: &Solve, samples: Vec<f64>,
+       bounds: Option<&[(Option<f64>, Option<f64>)]>) -> Value {
     let mut g = vec![0.0; s.x.len()];
     let f = if s.x.is_empty() { f64::NAN } else { p.eval(&s.x, &mut g) };
-    json!({"arm": arm, "id": id, "method": method, "nit": s.nit, "nfev": s.nfev, "njev": s.njev,
+    let mut doc = json!({"arm": arm, "id": id, "method": method, "nit": s.nit, "nfev": s.nfev, "njev": s.njev,
            "f": f, "gnorm_inf": g.iter().fold(0.0f64, |m, v| m.max(v.abs())),
-           "termination": s.termination, "solve_ns": samples})
+           "termination": s.termination, "solve_ns": samples});
+    if bounds.is_some() {
+        doc["gnorm_projected_inf"] = json!(projected_gnorm_inf(&s.x, &g, bounds));
+    }
+    doc
 }
 
 fn minimize(input: &Value, t: &Timing) {
@@ -264,7 +293,7 @@ fn minimize(input: &Value, t: &Timing) {
         let samples = t.sample(|| {
             black_box(tsci(&p, method, black_box(&o)).nit);
         });
-        println!("{}", row(&p, id, "tsci-optimize", method, &s, samples));
+        println!("{}", row(&p, id, "tsci-optimize", method, &s, samples, o.bounds.as_deref()));
         if o.bounds.is_some() {
             continue; // argmin has no bound-constrained quasi-Newton solver
         }
@@ -273,7 +302,7 @@ fn minimize(input: &Value, t: &Timing) {
                 let samples = t.sample(|| {
                     black_box(argmin_solve(&p, method, black_box(&o)).map(|s| s.nit).ok());
                 });
-                println!("{}", row(&p, id, "argmin", method, &s, samples));
+                println!("{}", row(&p, id, "argmin", method, &s, samples, None));
             }
             Err(e) => println!(
                 "{}",
@@ -328,6 +357,36 @@ fn interpolate(input: &Value, t: &Timing) {
         } else {
             aaa(id, re("x_re"), re("y_re"), re("z_re"), &cfg, t);
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::projected_gnorm_inf;
+
+    #[test]
+    fn projected_norm_clips_by_bound_distance_like_lbfgsb() {
+        let x = [0.5, -1.0];
+        let g = [-1.5, 0.0];
+        assert_eq!(projected_gnorm_inf(&x, &g, Some(&[(None, Some(0.5)), (None, None)])), 0.0);
+        let x = [0.0, 0.0];
+        let g = [2.0, -3.0];
+        assert_eq!(projected_gnorm_inf(&x, &g, Some(&[(Some(0.0), None), (None, None)])), 3.0);
+        let x = [0.5, 0.0];
+        let g = [1.5, -0.2];
+        assert_eq!(projected_gnorm_inf(&x, &g, Some(&[(None, Some(0.5)), (None, None)])), 1.5);
+        let x = [0.1];
+        let g = [2.0];
+        assert_eq!(projected_gnorm_inf(&x, &g, Some(&[(Some(0.0), Some(1.0))])), 0.1);
+        let x = [0.3, -0.4];
+        let g = [0.1, -0.9];
+        assert_eq!(projected_gnorm_inf(&x, &g, Some(&[(Some(-2.0), Some(2.0)), (Some(-2.0), Some(2.0))])), 0.9);
+        let x = [1.0, 1.0];
+        let g = [-4.0, 0.5];
+        assert_eq!(projected_gnorm_inf(&x, &g, Some(&[(Some(0.0), Some(2.0)), (Some(0.0), Some(3.0))])), 1.0);
+        let x = [1.0, 1.0];
+        let g = [-4.0, 0.5];
+        assert_eq!(projected_gnorm_inf(&x, &g, None), 4.0);
     }
 }
 
