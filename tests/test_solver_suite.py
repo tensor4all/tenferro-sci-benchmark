@@ -11,7 +11,7 @@ import pytest
 import yaml
 
 import solver_suite
-from benchlib import layout, solver_metrics
+from benchlib import layout, solver_metrics, timestats
 
 DATA = solver_suite.SRC / "crates"
 ROOT = Path(__file__).resolve().parents[1]
@@ -104,7 +104,7 @@ def a_cell(index, **changes):
     doc = {"suite": "minimize", "index": index, "cells": 2, "name": f"p{index}", "dry_run": False,
            "slurm_job_id": str(index), "started": "2026-12-22T00:00:00Z", "power": {},
            "replicates": {"A": rep, "B": copy.deepcopy(rep)}}
-    doc |= {k: "same" for k in solver_suite.SAME_IN_EVERY_CELL if k != "cells"}
+    doc |= {k: "same" for k in solver_suite.SAME_IN_EVERY_CELL if k not in ("cells", "suite")}
     return doc | changes
 
 
@@ -220,6 +220,56 @@ def test_aa_gate_fails_closed_on_malformed_rows():
     bad["replicates"]["A"]["rows"][0]["solve_ns"] = [0.0]
     with pytest.raises(SystemExit, match="invalid solve_ns sample"):
         solver_suite.check_aa("minimize", bad)
+
+
+
+def test_aa_gate_refuses_median_ok_with_more_than_five_percent_outside():
+    ratios = [1.0] * 18 + [0.85] * 2
+    gate = timestats.aa_gate(ratios)
+    assert gate["verdict"] == "INCONCLUSIVE"
+    assert gate["median_ratio"] == 1.0 and gate["median_in_range"] and not gate["fraction_ok"]
+    assert gate["cells_outside"] == 2 and gate["cells"] == 20
+    rows_a, rows_b = [], []
+    for i, ratio in enumerate(ratios):
+        base = {"hostname": "h", "nproc": 16, "mhz": 3000, "slurm_job_id": "7", "id": f"p{i}",
+                "method": "BFGS", "arm": "scipy", "nit": 1, "nfev": 2, "njev": 2, "gnorm_inf": 0.0,
+                "termination": "ok"}
+        rows_a.append(dict(base, solve_ns=[1000.0]))
+        rows_b.append(dict(base, solve_ns=[1000.0 * ratio]))
+    doc = {"versions": {}, "replicates": {"A": {"rows": rows_a}, "B": {"rows": rows_b}}}
+    with pytest.raises(SystemExit, match="minimize A/A solve_ns is INCONCLUSIVE \\(median ratio 1.0000, 2 of 20 cells outside"):
+        solver_suite.check_aa("minimize", doc)
+
+
+def test_replay_sidecar_checks_f_and_gnorm_bit_exact_and_covers_every_bounded_row():
+    run = ROOT / "data" / "results" / "evo2-zen5-16c-smt-off" / "cpu" / "minimize" / "20261223_015009"
+    doc = json.loads((run / "samples.json").read_text())
+    bounded = set(solver_suite.declaration("minimize")["lbfgsb_runs"])
+    replay = solver_suite.load_replay_sidecar(run, doc, bounded)
+    key = ("bounded_rosenbrock", "L-BFGS-B", "scipy")
+    assert replay["projected"][key] == 4.002616460762494e-09
+    assert replay["versions"]["scipy"] == "1.16.3" and replay["versions"]["numpy"] == "2.5.5"
+    bad = copy.deepcopy(doc)
+    for row in bad["replicates"]["B"]["rows"]:
+        if (row["id"], row["method"], row["arm"]) == key:
+            row["gnorm_inf"] = 4.002527642920518e-09
+    with pytest.raises(SystemExit, match="not bit-exact equal to samples.json replicate B"):
+        solver_suite.load_replay_sidecar(run, bad, bounded)
+    bad = copy.deepcopy(doc)
+    for name in ("A", "B"):
+        bad["replicates"][name]["rows"] = [r for r in bad["replicates"][name]["rows"] if r["id"] != "start_outside_box"]
+    with pytest.raises(SystemExit, match="rows do not match the bounded rows"):
+        solver_suite.load_replay_sidecar(run, bad, bounded)
+
+
+def test_committed_minimize_page_discloses_the_replay_sidecar(tmp_path, monkeypatch):
+    monkeypatch.setattr(layout, "RESULT_PAGES", tmp_path / "result")
+    run = ROOT / "data" / "results" / "evo2-zen5-16c-smt-off" / "cpu" / "minimize" / "20261223_015009"
+    page = solver_suite.render(run)[0]
+    assert "replay_gnorm_projected.json" in page
+    assert "not from Slurm jobs 1528..1532" in page
+    assert "scipy 1.16.3" in page and "numpy 2.5.5" in page
+    assert "| bounded_rosenbrock | L-BFGS-B | scipy | 19 | 27 / 27 | 4.0e-09 | 4.0e-09 |" in page
 
 
 def test_page_reports_projected_gradient_and_marks_missing_historical_data(tmp_path, monkeypatch):

@@ -1,0 +1,93 @@
+{
+ "schema_version": 1,
+ "description": "Deterministic replay of the committed final iterates of the bounded L-BFGS-B rows of this run (no timing; not Slurm jobs 1528..1532). f and gnorm_inf are checked bit-exact against samples.json by scripts/solver_suite.py.",
+ "versions": {
+  "tenferro-sci-rs": "74958ecdbc8c528b33e0b3f22476fa16cc287850",
+  "scipy": "1.16.3",
+  "numpy": "2.5.5",
+  "rustc": "1.100.0",
+  "python": "3.12.12"
+ },
+ "rows": [
+  {
+   "id": "bounded_rosenbrock",
+   "method": "L-BFGS-B",
+   "arm": "scipy",
+   "f": 1.4065461153572087e-20,
+   "gnorm_inf": 4.002616460762494e-09,
+   "gnorm_projected_inf": 4.002616460762494e-09
+  },
+  {
+   "id": "bounded_rosenbrock",
+   "method": "L-BFGS-B",
+   "arm": "tsci-optimize",
+   "f": 1.4062285746248275e-20,
+   "gnorm_inf": 4.002570275484581e-09,
+   "gnorm_projected_inf": 4.002570275484581e-09
+  },
+  {
+   "id": "active_bound_quadratic",
+   "method": "L-BFGS-B",
+   "arm": "scipy",
+   "f": 1.125,
+   "gnorm_inf": 1.5,
+   "gnorm_projected_inf": 0.0
+  },
+  {
+   "id": "active_bound_quadratic",
+   "method": "L-BFGS-B",
+   "arm": "tsci-optimize",
+   "f": 1.125,
+   "gnorm_inf": 1.5,
+   "gnorm_projected_inf": 0.0
+  },
+  {
+   "id": "inactive_bounds_quadratic",
+   "method": "L-BFGS-B",
+   "arm": "scipy",
+   "f": 7.703719777548943e-33,
+   "gnorm_inf": 1.1102230246251565e-16,
+   "gnorm_projected_inf": 1.1102230246251565e-16
+  },
+  {
+   "id": "inactive_bounds_quadratic",
+   "method": "L-BFGS-B",
+   "arm": "tsci-optimize",
+   "f": 7.703719777548943e-33,
+   "gnorm_inf": 1.1102230246251565e-16,
+   "gnorm_projected_inf": 1.1102230246251565e-16
+  },
+  {
+   "id": "partial_bounds_quadratic",
+   "method": "L-BFGS-B",
+   "arm": "scipy",
+   "f": 6.162975822039155e-33,
+   "gnorm_inf": 1.1102230246251565e-16,
+   "gnorm_projected_inf": 1.1102230246251565e-16
+  },
+  {
+   "id": "partial_bounds_quadratic",
+   "method": "L-BFGS-B",
+   "arm": "tsci-optimize",
+   "f": 3.0814879110195774e-32,
+   "gnorm_inf": 2.220446049250313e-16,
+   "gnorm_projected_inf": 2.220446049250313e-16
+  },
+  {
+   "id": "start_outside_box",
+   "method": "L-BFGS-B",
+   "arm": "scipy",
+   "f": 0.0,
+   "gnorm_inf": 0.0,
+   "gnorm_projected_inf": 0.0
+  },
+  {
+   "id": "start_outside_box",
+   "method": "L-BFGS-B",
+   "arm": "tsci-optimize",
+   "f": 0.0,
+   "gnorm_inf": 0.0,
+   "gnorm_projected_inf": 0.0
+  }
+ ]
+}

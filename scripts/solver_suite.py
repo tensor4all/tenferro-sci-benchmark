@@ -23,6 +23,7 @@ import json
 import math
 import os
 import socket
+import struct
 import subprocess
 import sys
 import tempfile
@@ -225,6 +226,73 @@ def check_aa(suite: str, doc: dict) -> dict:
     return gates
 
 
+REPLAY_SIDECAR = "replay_gnorm_projected.json"
+
+
+def _bit_equal(a, b) -> bool:
+    if isinstance(a, bool) or isinstance(b, bool):
+        return False
+    if not isinstance(a, (int, float)) or not isinstance(b, (int, float)):
+        return False
+    return struct.pack(">d", float(a)) == struct.pack(">d", float(b))
+
+
+def load_replay_sidecar(run_dir: Path, doc: dict, bounded_runs: set[str]) -> dict:
+    """Read the replay sidecar of a minimize run and check every row against samples.json.
+
+    Every sidecar row must name a bounded L-BFGS-B row of the committed run, and its `f` and
+    `gnorm_inf` must equal that row's committed values bit for bit in both replicates; every
+    bounded row of samples.json must have a sidecar row. Any mismatch or missing row refuses."""
+    path = Path(run_dir) / REPLAY_SIDECAR
+    try:
+        side = json.loads(path.read_text())
+    except (OSError, ValueError) as exc:
+        raise SystemExit(f"refusing: unreadable replay sidecar {layout.rel(path)}: {exc}")
+    if not isinstance(side, dict):
+        raise SystemExit(f"refusing: replay sidecar {layout.rel(path)} is not a JSON object")
+    versions = side.get("versions")
+    if (not isinstance(versions, dict) or not versions
+            or not all(isinstance(k, str) and isinstance(v, str) and v for k, v in versions.items())):
+        raise SystemExit(f"refusing: replay sidecar {layout.rel(path)} has no tool versions")
+    side_rows = side.get("rows")
+    if not isinstance(side_rows, list) or not side_rows:
+        raise SystemExit(f"refusing: replay sidecar {layout.rel(path)} has no rows")
+    indexed = {}
+    for row in side_rows:
+        if not isinstance(row, dict) or not all(k in row for k in ("id", "method", "arm")):
+            raise SystemExit(f"refusing: replay sidecar {layout.rel(path)} has a row without id/method/arm")
+        key = _row_key(row)
+        if key in indexed:
+            raise SystemExit(f"refusing: replay sidecar {layout.rel(path)} has duplicate row {key}")
+        for field in ("f", "gnorm_inf", "gnorm_projected_inf"):
+            value = row.get(field)
+            if isinstance(value, bool) or not isinstance(value, (int, float)):
+                raise SystemExit(f"refusing: replay sidecar {layout.rel(path)} row {key} has no numeric {field}")
+        indexed[key] = row
+    samples = {}
+    for name in ("A", "B"):
+        for row in doc["replicates"][name]["rows"]:
+            samples.setdefault(_row_key(row), []).append((name, row))
+    expected = {key for key in samples if key[0] in bounded_runs}
+    if set(indexed) != expected:
+        missing = sorted(expected - set(indexed), key=repr)
+        extra = sorted(set(indexed) - expected, key=repr)
+        raise SystemExit(f"refusing: replay sidecar {layout.rel(path)} rows do not match the bounded rows "
+                         f"(missing {missing[:3]}, extra {extra[:3]})")
+    projected = {}
+    for key, srow in indexed.items():
+        matches = samples.get(key)
+        if not matches:
+            raise SystemExit(f"refusing: replay sidecar row {key} has no samples.json row")
+        for name, row in matches:
+            for field in ("f", "gnorm_inf"):
+                if not _bit_equal(srow[field], row.get(field)):
+                    raise SystemExit(f"refusing: replay sidecar row {key} {field} {srow[field]!r} is not bit-exact "
+                                     f"equal to samples.json replicate {name} {row.get(field)!r}")
+        projected[key] = srow["gnorm_projected_inf"]
+    return {"path": path, "versions": versions, "projected": projected}
+
+
 def smoke(suite: str) -> int:
     check_checkout()
     rows, versions = execute(suite, build_input(suite, SMOKE_TIMING))
@@ -370,8 +438,8 @@ def cell(suite: str, index: int, profile: str, out: Path, dry: bool) -> int:
     return 0
 
 
-SAME_IN_EVERY_CELL = ("profile", "cells", "tenferro_sci_rs", "harness", "binary_sha256", "hostname", "nproc",
-                      "cpu", "host", "versions")
+SAME_IN_EVERY_CELL = ("suite", "profile", "cells", "tenferro_sci_rs", "harness", "binary_sha256", "hostname",
+                      "nproc", "cpu", "host", "versions")
 
 
 def merge(cells: list[dict]) -> dict:
@@ -443,6 +511,8 @@ def render(run_dir: Path) -> tuple[str, str, Path]:
     suite, profile = record["suite_id"].split("/")[1], record["target_profile"]
     commit = record["tenferro_sci_rs"]["commit"]
     check_aa(suite, doc)
+    bounded_runs = set(declaration("minimize")["lbfgsb_runs"]) if suite == "minimize" else set()
+    replay = load_replay_sidecar(run_dir, doc, bounded_runs) if suite == "minimize" and (run_dir / REPLAY_SIDECAR).exists() else None
     b = {(r["id"], r.get("method"), r["arm"]): r for r in doc["replicates"]["B"]["rows"]}
     if suite == "minimize":
         head = ["problem", "method", "arm", "iterations", "evaluations (f / g)", "projected |g|inf",
@@ -461,8 +531,13 @@ def render(run_dir: Path) -> tuple[str, str, Path]:
         lines.append("For the bounded L-BFGS-B rows (SciPy and tsci-optimize) the stopping test is the projected "
                      "gradient norm; `projected |g|inf` is that norm and `final |g|inf (raw)` is the raw gradient "
                      "norm kept alongside (the projected norm equals the raw norm on unbounded rows).")
+        if replay is not None:
+            versions = ", ".join(f"{k} {v}" for k, v in replay["versions"].items())
+            lines.append("The `projected |g|inf` values of the bounded rows come from a deterministic replay of the "
+                         f"committed final iterates recorded in `{layout.rel(replay['path'])}` ({versions}), not from "
+                         "Slurm jobs 1528..1532; the publisher checks every sidecar row's `f` and `gnorm_inf` bit for bit "
+                         "against the committed `samples.json` row.")
     lines.append("")
-    bounded_runs = set(declaration("minimize")["lbfgsb_runs"]) if suite == "minimize" else set()
 
     def table_head():
         return [f"tenferro-sci-rs `{commit}`", "", "| " + " | ".join(h.replace("|", "\\|") for h in head) + " |", "|---" * len(head) + "|"]
@@ -478,8 +553,11 @@ def render(run_dir: Path) -> tuple[str, str, Path]:
         elif suite == "minimize":
             t = median(r["solve_ns"])
             if r["id"] in bounded_runs:
-                projected = (f"{r['gnorm_projected_inf']:.1e}" if "gnorm_projected_inf" in r
-                             else "not recorded")
+                if replay is not None:
+                    projected = f"{replay['projected'][(r['id'], r.get('method'), r['arm'])]:.1e}"
+                else:
+                    projected = (f"{r['gnorm_projected_inf']:.1e}" if "gnorm_projected_inf" in r
+                                 else "not recorded")
             else:
                 projected = f"{r['gnorm_inf']:.1e}"
             cells = [r["id"], r["method"], r["arm"], str(r["nit"]), f"{r['nfev']} / {r['njev']}",
