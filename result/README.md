@@ -5,6 +5,16 @@ Latest human-facing pages, one directory per `target_profile`: generated, never 
 read them. Historical versions are in git history; the records every page was generated from are
 under [`data/results/`](../data/results/) ([layout](../docs/results.md)).
 
+## `evo2-zen5-16c-smt-off` (AMD Ryzen AI MAX+ 395, 16 logical CPUs, SMT off, Slurm)
+
+The target profile of the `minimize` and `interpolate` suites; one cell per exclusive Slurm job.
+
+- [minimize](evo2-zen5-16c-smt-off/cpu/minimize.md): iterations, objective/gradient evaluations,
+  projected gradient norm and time per iteration of BFGS and L-BFGS-B against SciPy and argmin,
+  with its sidecar `minimize.summary.json`.
+- [interpolate](evo2-zen5-16c-smt-off/cpu/interpolate.md): AAA fit time and evaluation time per
+  point against SciPy, with its sidecar `interpolate.summary.json`.
+
 ## `zen3plus-cpu` (AMD Ryzen 9 6900HX, WSL2; timings are development measurements)
 
 Read first, the suites:
