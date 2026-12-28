@@ -23,11 +23,16 @@ version 1's timing method; `docs/protocol.md` is unchanged.
 
 ## Correction (2026-12-27): measured and published
 
-The pre-run notes above were written before the runs; the work they list as not done is complete.
-The profile `evo2-zen5-16c-smt-off` was added (one cell per exclusive Slurm job, pinned to CPU 8,
-boost off, performance governor), and the 2026-12-23 runs on it are recorded under
+The pre-run notes above were written before the runs. The first bullet is superseded: the profile
+`evo2-zen5-16c-smt-off` was added (one cell per exclusive Slurm job, pinned to CPU 8, boost off,
+performance governor), and the 2026-12-23 runs on it are recorded under
 `data/results/evo2-zen5-16c-smt-off/cpu/{minimize,interpolate}/` at the pin
 `74958ecdbc8c528b33e0b3f22476fa16cc287850`. Their pages are
 `result/evo2-zen5-16c-smt-off/cpu/{minimize,interpolate}.md` with the `.summary.json` sidecars,
 re-derived by `scripts/publish_results.py --check` and listed by `scripts/generate_readme_results.py`.
-The `specials` re-pin remains a separate follow-up, as recorded in issue #1's scope split.
+
+The second bullet's pin statement is also superseded: `pins/tenferro-sci-rs.rev` is now
+`74958ecdbc8c528b33e0b3f22476fa16cc287850` and the `specials` arm builds against `tsci-specials` at
+that pin. The published `specials` page, its switch points and its input sets still belong to
+b26ba74, which was never pushed, and have not been re-measured at the new pin. That re-pin remains a
+separate follow-up, as recorded in issue #1's scope split.
