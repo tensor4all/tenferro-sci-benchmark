@@ -15,7 +15,7 @@
 
 set -euo pipefail
 
-SCRIPT_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+SCRIPT_DIR=${P389_SCRIPT_DIR:-${SLURM_SUBMIT_DIR:-$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)}}
 SLOT=${P389_SLOT_ROOT:-$HOME/projects/workers/evo-w11/p389.2}
 WORK=${P389_WORK_DIR:-$HOME/work/p389.2-tenferro-sci396}
 CHECKOUTS=${P389_CHECKOUTS_DIR:-$SLOT/checkouts}

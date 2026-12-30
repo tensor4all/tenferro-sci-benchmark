@@ -28,10 +28,15 @@ cell-to-cell dependencies are `afterany`.
 
 ## Method / status
 
-Chain submitted on evo2 (2026-12-30): build 10164, cells 10165 (1T), 10166 (8T),
-10167 (16T), with `afterok` from the build and `afterany` between cells. Raw
-rows and logs live under `~/work/p389.2-tenferro-sci396` on evo2; the script
-checkout is `~/projects/workers/evo-w11/p389.2/probe`.
+First chain (build 10164, cells 10165-10167) failed at once: `run.sbatch`
+derived `SCRIPT_DIR` from `BASH_SOURCE`, which under Slurm points into the
+spool copy, not the submit directory. `run.sbatch` now prefers
+`SLURM_SUBMIT_DIR`; the rehearsal was rerun after the fix and passed.
+
+Chain resubmitted on evo2 (2026-12-30 22:51 JST): build 10198, cells 10199
+(1T), 10200 (8T), 10201 (16T), with `afterok` from the build and `afterany`
+between cells. Raw rows and logs live under `~/work/p389.2-tenferro-sci396`
+on evo2; the script checkout is `~/projects/workers/evo-w11/p389.2/probe`.
 
 Harvest from the evo slot:
 
