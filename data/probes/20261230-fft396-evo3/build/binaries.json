@@ -1,0 +1,41 @@
+{
+  "campaign": "p389.2-tenferro-sci396",
+  "base_sha": "007a9f120b63b2818297a179ea79026d8cded4f6",
+  "head_sha": "6520d13685561715af6cd42a776a68e33c71f83d",
+  "host": "EVO-X2",
+  "nproc_all": 16,
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "cargo": "cargo 1.100.0 (3acc79c0c 2026-11-05)",
+  "started_utc": "2026-12-30T20:57:59+00:00",
+  "finished_utc": "2026-12-30T20:58:20.108474+00:00",
+  "checkouts": "/home/shinaoka/work/p389.3-tenferro-sci396/slot/checkouts",
+  "target_root": "/home/shinaoka/work/p389.3-tenferro-sci396/slot/targets",
+  "binaries": {
+    "base": {
+      "revision": "007a9f120b63b2818297a179ea79026d8cded4f6",
+      "bins": {
+        "fft_cubes": {
+          "path": "/home/shinaoka/work/p389.3-tenferro-sci396/slot/targets/base/release/build/tenferro-fft/b7d0ebe90f089da9/out/fft_cubes-b7d0ebe90f089da9",
+          "sha256": "9041041200fbcea8b4a60bca490b87e0642bfd35639031c39b301b4f9f1e937a"
+        },
+        "strided_width": {
+          "path": "/home/shinaoka/work/p389.3-tenferro-sci396/slot/targets/base/release/build/tenferro-fft/be6a4bcd9a6d3f12/out/strided_width-be6a4bcd9a6d3f12",
+          "sha256": "af5ff32c9bb16a69cc04a672a2f82f0ab33ea066b4c53554d0741b9ee21b0715"
+        }
+      }
+    },
+    "head": {
+      "revision": "6520d13685561715af6cd42a776a68e33c71f83d",
+      "bins": {
+        "fft_cubes": {
+          "path": "/home/shinaoka/work/p389.3-tenferro-sci396/slot/targets/head/release/build/tenferro-fft/b7d0ebe90f089da9/out/fft_cubes-b7d0ebe90f089da9",
+          "sha256": "16ff849432f0727ccd892711e1ad9dbcb289809f6a3cafb60f337c646d052578"
+        },
+        "strided_width": {
+          "path": "/home/shinaoka/work/p389.3-tenferro-sci396/slot/targets/head/release/build/tenferro-fft/be6a4bcd9a6d3f12/out/strided_width-be6a4bcd9a6d3f12",
+          "sha256": "af5ff32c9bb16a69cc04a672a2f82f0ab33ea066b4c53554d0741b9ee21b0715"
+        }
+      }
+    }
+  }
+}

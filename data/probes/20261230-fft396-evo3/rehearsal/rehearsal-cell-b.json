@@ -1,0 +1,15 @@
+{
+  "kind": "rehearsal",
+  "cell_kind": "b",
+  "threads": 1,
+  "shape": "36864:192:1",
+  "dtype": "c32",
+  "cpu_set": "4",
+  "rounds": 7,
+  "outer_rounds": 6,
+  "host": "EVO-X1Pro",
+  "finished_utc": "2026-12-30T14:55:06.967782+00:00",
+  "outputs": [
+    "results/1T/strided_width/4k/rehearsal.json"
+  ]
+}

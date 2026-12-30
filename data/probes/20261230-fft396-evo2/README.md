@@ -58,9 +58,9 @@ folder `/home/shinaoka/work/p389.2-tenferro-sci396` (overridable with
 `P389_SCRIPT_DIR` for a rehearsal elsewhere), and the helper scripts are copied
 into that submit folder.
 
-Rehearsal with the repaired scripts ran on evo (host `shinaoka-EVO-X1Pro`),
-from the different folder `~/projects/workers/evo-w13/p389.2/rehearsal`
-(`P389_REHEARSAL=1 P389_SCRIPT_DIR=/home/shinaoka/projects/workers/evo-w13/p389.2/scripts
+Rehearsal with the repaired scripts ran on evo (host `EVO-X1Pro`),
+from the different folder `~/work/p389.2-rehearsal`
+(`P389_REHEARSAL=1 P389_SCRIPT_DIR=/home/shinaoka/work/p389.2-rehearsal/scripts
 P389_SLOT_ROOT=.../slot P389_WORK_DIR=.../work bash .../scripts/run.sbatch
 build|cell 1|cell 8|cell 16`): build and all three thread cells passed through
 their record files, `summarize.py` produced all 200 rehearsal keys with no bit
@@ -76,12 +76,12 @@ evo2.
 Harvest from the evo slot:
 
 ```sh
-mkdir -p ~/projects/workers/evo-w13/p389.2/harvest
+mkdir -p ~/work/p389.2-harvest
 ssh -o BatchMode=yes evo2 'tar -C "$HOME/work" -czf - p389.2-tenferro-sci396' \
-  | tar -C ~/projects/workers/evo-w13/p389.2/harvest -xzf -
+  | tar -C ~/work/p389.2-harvest -xzf -
 python3 data/probes/20261230-fft396-evo2/summarize.py \
-  ~/projects/workers/evo-w13/p389.2/harvest/p389.2-tenferro-sci396/results \
-  --out-dir ~/projects/workers/evo-w13/p389.2/harvest/p389.2-tenferro-sci396/summary
+  ~/work/p389.2-harvest/p389.2-tenferro-sci396/results \
+  --out-dir ~/work/p389.2-harvest/p389.2-tenferro-sci396/summary
 ```
 
 The rehearsal used small sizes (`sizes=24`, `rounds=1`, outer ABBA 3 rounds)

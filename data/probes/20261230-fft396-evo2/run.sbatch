@@ -16,7 +16,7 @@
 set -euo pipefail
 
 SCRIPT_DIR=${P389_SCRIPT_DIR:-/home/shinaoka/work/p389.2-tenferro-sci396}
-SLOT=${P389_SLOT_ROOT:-$HOME/projects/workers/evo-w11/p389.2}
+SLOT=${P389_SLOT_ROOT:-$HOME/work/p389.2-tenferro-sci396/slot}
 WORK=${P389_WORK_DIR:-$HOME/work/p389.2-tenferro-sci396}
 CHECKOUTS=${P389_CHECKOUTS_DIR:-$SLOT/checkouts}
 TARGET_ROOT=${P389_TARGET_ROOT:-$SLOT/targets}

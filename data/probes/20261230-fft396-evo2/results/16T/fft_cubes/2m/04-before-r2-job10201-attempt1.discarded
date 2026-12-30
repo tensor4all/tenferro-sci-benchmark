@@ -4,7 +4,7 @@
     "taskset",
     "-c",
     "0-15",
-    "/home/shinaoka/projects/workers/evo-w11/p389.2/targets/base/release/build/tenferro-fft/b7d0ebe90f089da9/out/fft_cubes-b7d0ebe90f089da9",
+    "/home/shinaoka/work/p389.2-tenferro-sci396/slot/targets/base/release/build/tenferro-fft/b7d0ebe90f089da9/out/fft_cubes-b7d0ebe90f089da9",
     "sizes=24,128,192,200,256",
     "dtypes=c64,c32",
     "threads=16",
