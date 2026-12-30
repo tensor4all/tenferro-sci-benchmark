@@ -1,0 +1,15 @@
+{
+  "reason": "post-window busy 0.100 on 0-15",
+  "argv": [
+    "taskset",
+    "-c",
+    "0-15",
+    "/home/shinaoka/projects/workers/evo-w11/p389.2/targets/base/release/build/tenferro-fft/b7d0ebe90f089da9/out/fft_cubes-b7d0ebe90f089da9",
+    "sizes=24,128,192,200,256",
+    "dtypes=c64,c32",
+    "threads=16",
+    "rounds=5"
+  ],
+  "stdout": "c64 n=24 threads=16  fft! 1.061/1.110  ifft! 1.566/1.604  fft 2.850/3.001  ifft 2.762/2.795  rfft 2.007/2.021  irfft 1.869/1.884  bits=37d825cb3999ce85\nc64 n=128 threads=16  fft! 11.114/11.595  ifft! 13.228/13.630  fft 14.569/14.765  ifft 14.170/14.985  rfft 8.449/8.662  irfft 10.627/10.895  bits=925c04bcc0184687\nc64 n=192 threads=16  fft! 7.840/8.013  ifft! 11.836/11.998  fft 13.984/14.113  ifft 13.634/14.057  rfft 5.181/5.234  irfft 7.815/7.899  bits=154bdbcaf2f1df0e\nc64 n=200 threads=16  fft! 0.939/0.942  ifft! 1.065/1.080  fft 2.812/2.848  ifft 2.834/2.879  rfft 1.601/1.614  irfft 1.332/1.337  bits=75e532808ffed794\nc64 n=256 threads=16  fft! 14.689/14.863  ifft! 20.060/20.334  fft 22.080/22.128  ifft 21.846/22.074  rfft 12.858/13.045  irfft 13.802/13.829  bits=44f4cb149235bbb3\nc32 n=24 threads=16  fft! 0.746/0.767  ifft! 1.169/1.183  fft 1.521/1.557  ifft 1.600/1.614  rfft 1.411/1.420  irfft 1.330/1.339  bits=8df25a55c15d917d\nc32 n=128 threads=16  fft! 6.916/7.042  ifft! 13.149/13.427  fft 14.081/14.991  ifft 13.311/14.958  rfft 9.315/9.792  irfft 11.013/11.394  bits=23d3ccd4322f80be\nc32 n=192 threads=16  fft! 3.859/3.874  ifft! 6.135/6.249  fft 7.391/7.534  ifft 7.245/7.302  rfft 3.520/3.548  irfft 2.295/2.320  bits=353b1ae44d153636\nc32 n=200 threads=16  fft! 0.595/0.603  ifft! 0.619/0.623  fft 1.161/1.172  ifft 1.207/1.214  rfft 0.798/0.799  irfft 0.826/0.830  bits=290f916f27be4dd7\nc32 n=256 threads=16  fft! 7.523/7.722  ifft! 14.756/14.893  fft 16.713/17.156  ifft 16.617/16.830  rfft 11.248/11.377  irfft 11.640/11.649  bits=36e97c9ef76b79eb\n",
+  "stderr": ""
+}

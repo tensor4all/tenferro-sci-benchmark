@@ -1,0 +1,80 @@
+{
+  "kind": "cell",
+  "finished_utc": "2026-12-30T14:29:38.168673+00:00",
+  "meta": {
+    "host": "EVO-X2",
+    "kernel": "7.0.0-44-generic",
+    "cpu_model": "AMD RYZEN AI MAX+ 395 w/ Radeon 8060S",
+    "nproc": 16,
+    "nproc_all": 16,
+    "boost": "0",
+    "governor": "performance",
+    "slurm_job_id": "10199",
+    "slurm_partition": "perf",
+    "cpu_set": "4",
+    "measured_cpus": [
+      4
+    ],
+    "observer_cpus": [
+      15
+    ],
+    "suite": "strided_width",
+    "threads": 1,
+    "page_mode": "4k",
+    "sizes": "128,192,200",
+    "dtypes": "c64,c32",
+    "rounds": 7,
+    "outer_rounds": 3,
+    "widths": "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16",
+    "axes": "1,2",
+    "before_sha": "af5ff32c9bb16a69cc04a672a2f82f0ab33ea066b4c53554d0741b9ee21b0715",
+    "after_sha": "af5ff32c9bb16a69cc04a672a2f82f0ab33ea066b4c53554d0741b9ee21b0715",
+    "script_sha": "1dd308176c44c26ee32ad898323d1c87fff06daca6531ef3eb21cc89e67ce3ee"
+  },
+  "passes": [
+    {
+      "side": "before",
+      "round": 1,
+      "rows": 192,
+      "file": "/home/shinaoka/work/p389.2-tenferro-sci396/results/1T/strided_width/4k/01-before-r1-job10199.json"
+    },
+    {
+      "side": "after",
+      "round": 1,
+      "rows": 192,
+      "file": "/home/shinaoka/work/p389.2-tenferro-sci396/results/1T/strided_width/4k/02-after-r1-job10199.json"
+    },
+    {
+      "side": "after",
+      "round": 2,
+      "rows": 192,
+      "file": "/home/shinaoka/work/p389.2-tenferro-sci396/results/1T/strided_width/4k/03-after-r2-job10199.json"
+    },
+    {
+      "side": "before",
+      "round": 2,
+      "rows": 192,
+      "file": "/home/shinaoka/work/p389.2-tenferro-sci396/results/1T/strided_width/4k/04-before-r2-job10199.json"
+    },
+    {
+      "side": "before",
+      "round": 3,
+      "rows": 192,
+      "file": "/home/shinaoka/work/p389.2-tenferro-sci396/results/1T/strided_width/4k/05-before-r3-job10199.json"
+    },
+    {
+      "side": "after",
+      "round": 3,
+      "rows": 192,
+      "file": "/home/shinaoka/work/p389.2-tenferro-sci396/results/1T/strided_width/4k/06-after-r3-job10199.json"
+    }
+  ],
+  "sequence": [
+    "before:r1",
+    "after:r1",
+    "after:r2",
+    "before:r2",
+    "before:r3",
+    "after:r3"
+  ]
+}

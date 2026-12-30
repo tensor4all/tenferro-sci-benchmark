@@ -26,6 +26,27 @@ CPU sets on evo2 (16 logical CPUs, SMT off, L3 domains 0-7 and 8-15):
 (`perf`, `--exclusive`), build job is the `afterok` parent of the cells and
 cell-to-cell dependencies are `afterany`.
 
+## Results (run 10198-10201)
+
+- BEFORE (base): `007a9f120b63b2818297a179ea79026d8cded4f6`
+- AFTER (head): `6520d13685561715af6cd42a776a68e33c71f83d`
+- Host `EVO-X2`, 16 logical CPUs (`nproc=16`, `nproc_all=16`, SMT off),
+  boost `0`, governor `performance`.
+- Slurm jobs: build `10198`; cells `10199` (1T, mean MHz 2980.8-2986.0,
+  max 2992.9), `10200` (8T, mean 2738.3-2952.5, max 3012.4), `10201`
+  (16T, mean 2583.8-2937.0, max 3015.4); one 2000.0 MHz sample occurs at
+  pass start in every cell. All jobs `perf`, `--exclusive`, no `--nice`.
+- `summary/summary.csv` and `summary/summary.json` hold **744 rows**
+  (**360 `fft_cubes`** + **384 `strided_width`**), each with 3 before and 3
+  after passes, host, nproc, MHz, CPU set and job ids; `summary/summary.md` is
+  the formatted table. Raw pass records are in `results/` (8 `cell.json`,
+  48 pass JSONs, 2 discarded attempts).
+- Bit matches: `fft_cubes` has **360/360 rows with `bits_match=true` (0
+  mismatches)**. **384 `strided_width` rows have `bits_match != true`**: all
+  384 have an empty `bits_match` because `strided_width` asserts bit equality
+  inside the bench process and prints no hash field; all passes completed with
+  the assertion passing.
+
 ## Method / status
 
 First chain (build 10164, cells 10165-10167) failed at once: the wrong line was
@@ -55,12 +76,12 @@ evo2.
 Harvest from the evo slot:
 
 ```sh
-mkdir -p ~/projects/workers/evo-w11/p389.2/harvest
+mkdir -p ~/projects/workers/evo-w13/p389.2/harvest
 ssh -o BatchMode=yes evo2 'tar -C "$HOME/work" -czf - p389.2-tenferro-sci396' \
-  | tar -C ~/projects/workers/evo-w11/p389.2/harvest -xzf -
+  | tar -C ~/projects/workers/evo-w13/p389.2/harvest -xzf -
 python3 data/probes/20261230-fft396-evo2/summarize.py \
-  ~/projects/workers/evo-w11/p389.2/harvest/p389.2-tenferro-sci396/results \
-  --out-dir ~/projects/workers/evo-w11/p389.2/harvest/p389.2-tenferro-sci396/summary
+  ~/projects/workers/evo-w13/p389.2/harvest/p389.2-tenferro-sci396/results \
+  --out-dir ~/projects/workers/evo-w13/p389.2/harvest/p389.2-tenferro-sci396/summary
 ```
 
 The rehearsal used small sizes (`sizes=24`, `rounds=1`, outer ABBA 3 rounds)
