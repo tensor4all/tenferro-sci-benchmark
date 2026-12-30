@@ -28,6 +28,17 @@ helper paths are absolute there). Scratch checkouts and targets live under
 Rehearsal on evo runs the same two real cell configurations with
 `P389_REHEARSAL=1` from a different folder before submission.
 
+- Rehearsal (host `shinaoka-EVO-X1Pro`, 2026-12-30): both real cells passed,
+  `rehearsal/rehearsal-cell-a.json` (16T, `128:128:128` c64, CPU set 4-11,
+  finished 14:51:36 UTC) and `rehearsal/rehearsal-cell-b.json` (1T,
+  `36864:192:1` c32, CPU set 4, finished 14:55:06 UTC), 6 outer ABBA rounds,
+  rounds=7, all 16 widths.
+- Submitted on evo2 (2026-12-30 23:55 UTC) from
+  `/home/shinaoka/work/p389.3-tenferro-sci396`: build `10252`, cell `a`
+  `10253` (`afterok:10252`), cell `b` `10254` (`afterok:10252,afterany:10253`),
+  all `perf`, `--exclusive`, 60 min limit. All three job ids were held
+  immediately (`scontrol hold`), see `jobs.tsv`.
+
 Harvest from the evo slot:
 
 ```sh
