@@ -1,0 +1,123 @@
+{
+  "kind": "cell",
+  "finished_utc": "2026-12-30T21:09:16.369987+00:00",
+  "meta": {
+    "host": "EVO-X2",
+    "kernel": "7.0.0-44-generic",
+    "cpu_model": "AMD RYZEN AI MAX+ 395 w/ Radeon 8060S",
+    "nproc": 16,
+    "nproc_all": 16,
+    "boost": "0",
+    "governor": "performance",
+    "slurm_job_id": "10254",
+    "slurm_partition": "perf",
+    "cpu_set": "4",
+    "measured_cpus": [
+      4
+    ],
+    "observer_cpus": [
+      15
+    ],
+    "suite": "strided_width",
+    "threads": 1,
+    "page_mode": "4k",
+    "sizes": "128",
+    "shapes": "36864:192:1",
+    "dtypes": "c32",
+    "rounds": 7,
+    "outer_rounds": 6,
+    "widths": "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16",
+    "axes": "1,2",
+    "before_sha": "af5ff32c9bb16a69cc04a672a2f82f0ab33ea066b4c53554d0741b9ee21b0715",
+    "after_sha": "af5ff32c9bb16a69cc04a672a2f82f0ab33ea066b4c53554d0741b9ee21b0715",
+    "script_sha": "ceb8773e2fcf59e6dad742cd7b666531e745818f35a55cc2072b229cd3d79167"
+  },
+  "passes": [
+    {
+      "side": "before",
+      "round": 1,
+      "rows": 16,
+      "file": "/home/shinaoka/work/p389.3-tenferro-sci396/results/1T/strided_width/4k/01-before-r1-job10254.json"
+    },
+    {
+      "side": "after",
+      "round": 1,
+      "rows": 16,
+      "file": "/home/shinaoka/work/p389.3-tenferro-sci396/results/1T/strided_width/4k/02-after-r1-job10254.json"
+    },
+    {
+      "side": "after",
+      "round": 2,
+      "rows": 16,
+      "file": "/home/shinaoka/work/p389.3-tenferro-sci396/results/1T/strided_width/4k/03-after-r2-job10254.json"
+    },
+    {
+      "side": "before",
+      "round": 2,
+      "rows": 16,
+      "file": "/home/shinaoka/work/p389.3-tenferro-sci396/results/1T/strided_width/4k/04-before-r2-job10254.json"
+    },
+    {
+      "side": "before",
+      "round": 3,
+      "rows": 16,
+      "file": "/home/shinaoka/work/p389.3-tenferro-sci396/results/1T/strided_width/4k/05-before-r3-job10254.json"
+    },
+    {
+      "side": "after",
+      "round": 3,
+      "rows": 16,
+      "file": "/home/shinaoka/work/p389.3-tenferro-sci396/results/1T/strided_width/4k/06-after-r3-job10254.json"
+    },
+    {
+      "side": "after",
+      "round": 4,
+      "rows": 16,
+      "file": "/home/shinaoka/work/p389.3-tenferro-sci396/results/1T/strided_width/4k/07-after-r4-job10254.json"
+    },
+    {
+      "side": "before",
+      "round": 4,
+      "rows": 16,
+      "file": "/home/shinaoka/work/p389.3-tenferro-sci396/results/1T/strided_width/4k/08-before-r4-job10254.json"
+    },
+    {
+      "side": "before",
+      "round": 5,
+      "rows": 16,
+      "file": "/home/shinaoka/work/p389.3-tenferro-sci396/results/1T/strided_width/4k/09-before-r5-job10254.json"
+    },
+    {
+      "side": "after",
+      "round": 5,
+      "rows": 16,
+      "file": "/home/shinaoka/work/p389.3-tenferro-sci396/results/1T/strided_width/4k/10-after-r5-job10254.json"
+    },
+    {
+      "side": "after",
+      "round": 6,
+      "rows": 16,
+      "file": "/home/shinaoka/work/p389.3-tenferro-sci396/results/1T/strided_width/4k/11-after-r6-job10254.json"
+    },
+    {
+      "side": "before",
+      "round": 6,
+      "rows": 16,
+      "file": "/home/shinaoka/work/p389.3-tenferro-sci396/results/1T/strided_width/4k/12-before-r6-job10254.json"
+    }
+  ],
+  "sequence": [
+    "before:r1",
+    "after:r1",
+    "after:r2",
+    "before:r2",
+    "before:r3",
+    "after:r3",
+    "after:r4",
+    "before:r4",
+    "before:r5",
+    "after:r5",
+    "after:r6",
+    "before:r6"
+  ]
+}
