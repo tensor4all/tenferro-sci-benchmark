@@ -28,5 +28,26 @@ cell-to-cell dependencies are `afterany`.
 
 ## Method / status
 
-Chain submitted on evo2 (2026-12-30). Results and harvest command are recorded
-in the handoff; raw rows live under `~/work/p389.2-tenferro-sci396` on evo2.
+Chain submitted on evo2 (2026-12-30): build 10164, cells 10165 (1T), 10166 (8T),
+10167 (16T), with `afterok` from the build and `afterany` between cells. Raw
+rows and logs live under `~/work/p389.2-tenferro-sci396` on evo2; the script
+checkout is `~/projects/workers/evo-w11/p389.2/probe`.
+
+Harvest from the evo slot:
+
+```sh
+mkdir -p ~/projects/workers/evo-w11/p389.2/harvest
+ssh -o BatchMode=yes evo2 'tar -C "$HOME/work" -czf - p389.2-tenferro-sci396' \
+  | tar -C ~/projects/workers/evo-w11/p389.2/harvest -xzf -
+python3 data/probes/20261230-fft396-evo2/summarize.py \
+  ~/projects/workers/evo-w11/p389.2/harvest/p389.2-tenferro-sci396/results \
+  --out-dir ~/projects/workers/evo-w11/p389.2/harvest/p389.2-tenferro-sci396/summary
+```
+
+The rehearsal ran on evo from `~/projects/workers/evo-w11/p389.2/rehearsal`
+with the same `run.sbatch` and small sizes (`sizes=24`, `rounds=1`, outer ABBA
+3 rounds) for all three thread cells and both suites; it passed, and
+`summarize.py` produced rows for all 200 rehearsal keys with no bit mismatch.
+
+campaign-toolkit issue: tensor4all/campaign-toolkit#222 (submit/submit_chain
+cannot express this before/after layout).
