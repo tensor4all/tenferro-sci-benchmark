@@ -26,7 +26,7 @@ if [[ ! -d "$source/.git" ]]; then
 fi
 git -C "$source" fetch --prune origin \
     +refs/heads/main:refs/remotes/origin/main \
-    +refs/heads/perf/fft-strided-block-394:refs/remotes/origin/perf/fft-strided-block-394
+    +refs/pull/396/head:refs/remotes/origin/pr396
 for sha in "$BASE_SHA" "$HEAD_SHA"; do
     git -C "$source" cat-file -e "$sha^{commit}" || {
         git -C "$source" fetch origin "$sha" || true

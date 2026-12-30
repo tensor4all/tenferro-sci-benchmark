@@ -87,7 +87,7 @@ def host_meta(cpu_set: str) -> dict:
 
 
 def check_host_power(meta: dict) -> None:
-    if "Ryzen AI MAX+ 395" not in meta["cpu_model"]:
+    if "ryzen ai max+ 395" not in meta["cpu_model"].lower():
         raise SystemExit(f"unexpected host CPU: {meta['cpu_model']!r}")
     if meta["nproc_all"] != 16:
         raise SystemExit(f"unexpected nproc_all {meta['nproc_all']} (expected 16)")
