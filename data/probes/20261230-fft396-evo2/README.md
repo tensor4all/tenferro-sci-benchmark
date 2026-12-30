@@ -28,15 +28,29 @@ cell-to-cell dependencies are `afterany`.
 
 ## Method / status
 
-First chain (build 10164, cells 10165-10167) failed at once: `run.sbatch`
-derived `SCRIPT_DIR` from `BASH_SOURCE`, which under Slurm points into the
-spool copy, not the submit directory. `run.sbatch` now prefers
-`SLURM_SUBMIT_DIR`; the rehearsal was rerun after the fix and passed.
+First chain (build 10164, cells 10165-10167) failed at once: the wrong line was
+`SCRIPT_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)`, which under Slurm
+resolved to the spool copy (`/var/spool/slurmd/job10164`) and so could not find
+`build_paired.sh`. The intermediate fix `446c7d6` used `SLURM_SUBMIT_DIR`;
+repair commit `25e0217` resolves helper scripts from the absolute submit
+folder `/home/shinaoka/work/p389.2-tenferro-sci396` (overridable with
+`P389_SCRIPT_DIR` for a rehearsal elsewhere), and the helper scripts are copied
+into that submit folder.
 
-Chain resubmitted on evo2 (2026-12-30 22:51 JST): build 10198, cells 10199
-(1T), 10200 (8T), 10201 (16T), with `afterok` from the build and `afterany`
-between cells. Raw rows and logs live under `~/work/p389.2-tenferro-sci396`
-on evo2; the script checkout is `~/projects/workers/evo-w11/p389.2/probe`.
+Rehearsal with the repaired scripts ran on evo (host `shinaoka-EVO-X1Pro`),
+from the different folder `~/projects/workers/evo-w13/p389.2/rehearsal`
+(`P389_REHEARSAL=1 P389_SCRIPT_DIR=/home/shinaoka/projects/workers/evo-w13/p389.2/scripts
+P389_SLOT_ROOT=.../slot P389_WORK_DIR=.../work bash .../scripts/run.sbatch
+build|cell 1|cell 8|cell 16`): build and all three thread cells passed through
+their record files, `summarize.py` produced all 200 rehearsal keys with no bit
+mismatch.
+
+Chain resubmitted on evo2 (2026-12-30 22:51 JST, before the absolute-path
+hardening): build 10198 COMPLETED 22:58, cells 10199 (1T) COMPLETED 23:29,
+10200 (8T) COMPLETED 23:35, 10201 (16T) COMPLETED 23:45, with `afterok` from
+the build and `afterany` between cells; all 8 cell records and 48 pass files
+are present. Raw rows and logs live under `~/work/p389.2-tenferro-sci396` on
+evo2.
 
 Harvest from the evo slot:
 
@@ -49,10 +63,9 @@ python3 data/probes/20261230-fft396-evo2/summarize.py \
   --out-dir ~/projects/workers/evo-w11/p389.2/harvest/p389.2-tenferro-sci396/summary
 ```
 
-The rehearsal ran on evo from `~/projects/workers/evo-w11/p389.2/rehearsal`
-with the same `run.sbatch` and small sizes (`sizes=24`, `rounds=1`, outer ABBA
-3 rounds) for all three thread cells and both suites; it passed, and
-`summarize.py` produced rows for all 200 rehearsal keys with no bit mismatch.
+The rehearsal used small sizes (`sizes=24`, `rounds=1`, outer ABBA 3 rounds)
+for all three thread cells and both suites, covering both strided shapes
+(`24:24:24`, `576:24:1`), both page modes and all dtypes/widths.
 
 campaign-toolkit issue: tensor4all/campaign-toolkit#222 (submit/submit_chain
 cannot express this before/after layout).
