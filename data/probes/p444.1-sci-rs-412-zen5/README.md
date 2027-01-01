@@ -52,5 +52,13 @@ conjugated/`dot_general` ratio.
 
 ## Jobs
 
-Pending submission (build job and two cell jobs, class B, `afterok` on the
-build; 4T cell `afterany` after 1T).
+Submitted on evo2 from the work folder (class B: nice 20000 + 100 x minutes,
+partition `perf`, `--exclusive`):
+
+- `10868` `B-p444.1-build` (nice 23000, 30 min, builds both commits with `-j4`)
+- `10869` `B-p444.1-cell-1t` (nice 22000, 20 min, `afterok:10868`)
+- `10870` `B-p444.1-cell-4t` (nice 22000, 20 min, `afterok:10868,afterany:10869`)
+
+At submission the class A job `10865` (`A-p441.2-t1`) was still running, so
+all three class B jobs were pending (build: Resources; cells: Dependency).
+Results and logs remain in `~/work/p444.1-sci-rs-412-zen5/` until harvest.
