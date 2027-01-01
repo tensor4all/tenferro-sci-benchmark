@@ -1,0 +1,14 @@
+{
+  "kind": "rehearsal",
+  "threads": 1,
+  "cpu_set": "0",
+  "observer_cpus": "8-15",
+  "host": "EVO-X1Pro",
+  "finished_utc": "2027-01-01T01:52:58.742772+00:00",
+  "outputs": [
+    "results/1T/lines/4k/base-vs-head-full-16/rehearsal.json",
+    "results/1T/lines/4k/base-vs-head-full-27/rehearsal.json",
+    "results/1T/lines/4k/head-full-vs-selected-16/rehearsal.json",
+    "results/1T/lines/4k/head-full-vs-selected-27/rehearsal.json"
+  ]
+}
