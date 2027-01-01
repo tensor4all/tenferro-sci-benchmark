@@ -1,0 +1,4 @@
+kind	cell	job_id	nice	limit	dependency
+build	build	10679	12500	00:25:00	none
+cell	1T	10680	14500	00:45:00	afterok:10679
+cell	8T	10681	13000	00:30:00	afterok:10679,afterany:10680

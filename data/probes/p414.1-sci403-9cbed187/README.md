@@ -41,7 +41,31 @@ and joined to every summary row. Job scripts start with
 `~/work/p414.1-sci403-9cbed187/`. Results stay under that folder, never in a
 slot.
 
-## Status
+## Submit / rehearsal
 
-Build and cells are submitted on evo2; harvest and summary rows follow in a
-harvest worker.
+Submit folder on evo2: `~/work/p414.1-sci403-9cbed187` (helper scripts copied
+there; all runs started from that folder; `sbatch --test-only` passed for the
+build and both cell commands).
+
+- Rehearsal on evo (host `shinaoka-EVO-X1Pro`, 2026-12-31/2027-01-01): built
+  both revisions with the same scripts and ran a 1T rehearsal cell covering
+  both suites (lines boxes 27,132 x dtypes c64,c32 x bands 1,4,16 x G->r/r->G
+  for head full-vs-selected and base-vs-head full; fft_cubes sizes 24,128 x
+  dtypes c64,c32 x 4k, 2 rounds); selected results matched the full transform
+  and record files were written (`rehearsal/rehearsal-cell-1T.json`).
+- Submitted on evo2 (2027-01-01 00:23 UTC) from the work folder:
+  build `10679` (nice 12500, 25 min limit), cell `1T` `10680` (nice 14500,
+  45 min limit, `afterok:10679`), cell `8T` `10681` (nice 13000, 30 min
+  limit, `afterok:10679,afterany:10680`); all `perf`, `--exclusive`.
+- First look after submission: `10679` RUNNING on `EVO-X2`; `10680` and
+  `10681` PENDING (Dependency). Build `binaries.json` and cell records are
+  written under the work folder; harvest and summary rows follow in a harvest
+  worker.
+
+Harvest from the evo slot:
+
+```sh
+mkdir -p ~/work/p414.1-harvest
+ssh -o BatchMode=yes evo2 'tar -C "$HOME/work" -czf - p414.1-sci403-9cbed187' \
+  | tar -C ~/work/p414.1-harvest -xzf -
+```
