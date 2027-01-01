@@ -77,12 +77,20 @@ on `400x60x60` pass. after/before improves on all four cells
 (`0.4142`, `0.8898`, `0.5529`, `0.8205`). Max abs difference is 0 on every
 pass.
 
+Idle gate: each pass required the 3 s pre/post idle check on the measured CPUs
+to report busy fraction <= 0.05. All 96 passes passed on `attempt == 1` (0
+discarded attempts); the observed maximum was `idle_busy_before` = 0.0033 and
+`idle_busy_after` = 0.0033.
+
+Recorded CPU MHz per pass (from the pass JSONs): 1T mean 2000.0-2988.3 MHz
+(max 2996.6), 4T mean 2000.0-2606.7 MHz (max 2994.7).
+
 ## Files
 
 - `results/{1T,4T}/einsum_conj/dc020e5a/{400x12x4,400x60x60}/`: 96 pass
-  JSON/stdout pairs (24 per cell/product) and the two `cell.json` records;
-  `argv` and build provenance paths sanitized from `/home/<user>/...` to
-  `~/work/...`.
+  JSON/stdout pairs (24 per cell/product); the two `cell.json` records live
+  at `results/{1T,4T}/einsum_conj/dc020e5a/cell.json`. `argv` and build
+  provenance paths sanitized from `/home/<user>/...` to `~/work/...`.
 - `logs/`: `build-10788.log` and the three Slurm stdout logs, sanitized the
   same way.
 - `jobs.tsv`: job ids, dependencies and states.
@@ -94,5 +102,7 @@ pass.
 
 The scripts already on this branch are the exact scripts that ran:
 `einsum_conj_probe.rs`, `build_paired.sh`, `einsum_paired.py`, `run.sbatch`.
+(`einsum_paired.py` keeps its recorded sha256; its docstring still names a
+runner-template `summarize.py` that is not part of this probe.)
 The work folder on evo2 was `~/work/p433.1-410-dc020e5a/` (results stayed
 there, never in a slot).
