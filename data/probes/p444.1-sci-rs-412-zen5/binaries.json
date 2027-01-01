@@ -1,0 +1,34 @@
+{
+  "campaign": "p444.1-sci-rs-412-zen5",
+  "base_sha": "c0dc690561c7ebba440fdfb0e65164b790d56b97",
+  "head_sha": "14b318f3c0b0e056f74145cdc8c684f0d8af501d",
+  "merge_base": "c0dc690561c7ebba440fdfb0e65164b790d56b97",
+  "host": "EVO-X2",
+  "nproc_all": 16,
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "cargo": "cargo 1.100.0 (3acc79c0c 2026-11-05)",
+  "started_utc": "2027-01-01T16:15:39+00:00",
+  "finished_utc": "2027-01-01T16:16:18.631558+00:00",
+  "checkouts": "~/work/p444.1-sci-rs-412-zen5/slot/checkouts",
+  "target_root": "~/work/p444.1-sci-rs-412-zen5/slot/targets",
+  "binaries": {
+    "base": {
+      "revision": "c0dc690561c7ebba440fdfb0e65164b790d56b97",
+      "bins": {
+        "einsum_conj_probe": {
+          "path": "~/work/p444.1-sci-rs-412-zen5/slot/targets/base/release/build/tenferro-einsum/386930597847b44d/out/einsum_conj_probe-386930597847b44d",
+          "sha256": "4232bcb5a6103c3e295b2579c2f9bb4cc5da0151b183f67d504f28c6252475f4"
+        }
+      }
+    },
+    "head": {
+      "revision": "14b318f3c0b0e056f74145cdc8c684f0d8af501d",
+      "bins": {
+        "einsum_conj_probe": {
+          "path": "~/work/p444.1-sci-rs-412-zen5/slot/targets/head/release/build/tenferro-einsum/386930597847b44d/out/einsum_conj_probe-386930597847b44d",
+          "sha256": "008d12490d8091d04b155c51e532dfd5769f9556e1795590d98dfb86e5f6285d"
+        }
+      }
+    }
+  }
+}
