@@ -202,7 +202,7 @@ def percentile(values: list[float], p: float) -> float | None:
 
 
 class FreqSampler:
-    def __init__(self, cpus: list[int], interval: float = 0.01):
+    def __init__(self, cpus: list[int], interval: float = 0.002):
         self.cpus = cpus
         self.interval = interval
         self.stop = threading.Event()

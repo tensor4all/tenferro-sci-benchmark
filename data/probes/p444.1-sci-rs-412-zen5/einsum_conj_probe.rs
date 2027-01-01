@@ -250,7 +250,12 @@ impl Arm {
     }
 }
 
-fn expected_conj_lhs(lhs: &Tensor, rhs: &Tensor, product: Product) -> Vec<Complex64> {
+fn expected_lhs(
+    lhs: &Tensor,
+    rhs: &Tensor,
+    product: Product,
+    conjugate_lhs: bool,
+) -> Vec<Complex64> {
     let a = lhs.as_slice::<Complex64>().expect("lhs slice");
     let b = rhs.as_slice::<Complex64>().expect("rhs slice");
     let mut out = vec![Complex64::new(0.0, 0.0); product.m * product.n];
@@ -258,7 +263,8 @@ fn expected_conj_lhs(lhs: &Tensor, rhs: &Tensor, product: Product) -> Vec<Comple
         for i in 0..product.m {
             let mut sum = Complex64::new(0.0, 0.0);
             for k in 0..product.k {
-                let av = a[k + product.k * i].conj();
+                let av = a[k + product.k * i];
+                let av = if conjugate_lhs { av.conj() } else { av };
                 let bv = b[k + product.k * j];
                 sum += av * bv;
             }
@@ -369,7 +375,7 @@ fn main() {
 
     let lhs = c64_tensor(&[product.k, product.m], 1);
     let rhs = c64_tensor(&[product.k, product.n], 2);
-    let expected = expected_conj_lhs(&lhs, &rhs, product);
+    let expected = expected_lhs(&lhs, &rhs, product, mode != Mode::EinsumPlain);
     let out_shape = vec![product.m, product.n];
     let mut out = Tensor::from_vec_col_major(
         out_shape.clone(),
