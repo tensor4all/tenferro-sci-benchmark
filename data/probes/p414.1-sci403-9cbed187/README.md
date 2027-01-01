@@ -1,7 +1,7 @@
 # FFT line-selection before/after on evo2 (tenferro-sci-rs#403, head 9cbed187)
 
 One-off paired diagnostic for tenferro-sci-rs PR #403 (line-selective
-in-place batched C2C FFT, Closes #402).
+in-place batched C2C FFT, for #402).
 
 - head (after): `9cbed187a98779ae7241f7030ebf62e0972d628d`
 - base (before, merge-base with origin/main):
@@ -55,7 +55,7 @@ Submit folder on evo2: `~/work/p414.1-sci403-9cbed187` (all runs started from
 that folder; `sbatch --test-only` passed for the build and both cell
 commands).
 
-- Rehearsal on evo (host `shinaoka-EVO-X1Pro`, 2026-12-31/2027-01-01): built
+- Rehearsal on evo (host `EVO-X1Pro`, 2026-12-31/2027-01-01): built
   both revisions with the same scripts and ran a 1T rehearsal cell covering
   both suites (lines boxes 27,132 x dtypes c64,c32 x bands 1,4,16 x G->r/r->G
   for head full-vs-selected and base-vs-head full; fft_cubes sizes 24,128 x
@@ -69,7 +69,7 @@ commands).
   `10684`-`10686`.
 - Final state: `10684`, `10685`, `10686` all `COMPLETED` with exit code
   `0:0`; build finished 2027-01-01T00:36:05 UTC, cell records finished
-  00:49 (1T) and 00:52 (8T).
+  00:49 (1T) and 00:56 (8T).
 
 ## Results (run 10684-10686)
 
@@ -85,16 +85,19 @@ commands).
   `c313d8facdc8a7d898d6c920a3287fb0fcc70ba0605bb62a10589ac25645a2b3`,
   head `fft_cubes`
   `2f6e38c4436af2e7cd3f84129de94e0afda4ab47d493b358cd4b6a6a86ebf54d`.
-- MHz per pass: 1T mean 2976.7-2977.8 (min 2000.0 pass-start sample, max
-  2992.8); 8T mean 2510.6-2850.2 (min 2000.0, max 3010.3).
+- MHz: per-pass mean 1T 2975.7-2982.5 (per-summary-row median
+  2976.7-2977.8; min 2000.0 pass-start sample, max 2992.8); 8T per-pass mean
+  2489.8-2854.0 (per-summary-row median 2510.6-2850.2; min 2000.0, max
+  3010.3).
 - Raw records: 8 `cell.json` and 64 pass JSONs under `results/`, 0 discarded
   attempts; `summary/summary.csv` and `summary/summary.json` hold **336
   rows** (96 `lines` + 240 `fft_cubes`), each with 4 before and 4 after
   passes, placements, host, nproc, MHz, CPU set, observer and job ids.
-- `lines` head-full-vs-selected: **48 rows**, max abs difference 7.081e-9
-  (c32 r->G) and 0 for c64; median selected/full ratio **0.671**, range
-  0.592-1.944. The 27^3 bands=4 rows at 8T are ~1.94x **slower** than full
-  (both dtypes, both directions); every other shape is faster than full.
+- `lines` head-full-vs-selected: **48 rows**, max abs diff 7.081e-9 (c32
+  r->G), 1.041e-17 (c64 r->G), and 0 for G->r in both dtypes; median
+  selected/full ratio **0.671**, range 0.592-1.944. The 27^3 bands=4 rows
+  at 8T are ~1.94x **slower** than full (both dtypes, both directions);
+  every other shape is faster than full.
 - `lines` base-vs-head-full (`lines: None` default path unchanged): **48
   rows**, median ratio **1.005**, range 0.987-1.028.
 - `fft_cubes` base-vs-head: **240 rows**, median ratio **1.001**, range

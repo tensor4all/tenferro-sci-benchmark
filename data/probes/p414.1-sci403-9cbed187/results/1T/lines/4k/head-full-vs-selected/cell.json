@@ -53,7 +53,7 @@
       "round": 1,
       "placement": 0,
       "rows": 24,
-      "file": "/home/shinaoka/work/p414.1-sci403-9cbed187/results/1T/lines/4k/head-full-vs-selected/01-before-full-r1-p0-job10685.json"
+      "file": "~/work/p414.1-sci403-9cbed187/results/1T/lines/4k/head-full-vs-selected/01-before-full-r1-p0-job10685.json"
     },
     {
       "arm": "after",
@@ -61,7 +61,7 @@
       "round": 1,
       "placement": 0,
       "rows": 24,
-      "file": "/home/shinaoka/work/p414.1-sci403-9cbed187/results/1T/lines/4k/head-full-vs-selected/02-after-selected-r1-p0-job10685.json"
+      "file": "~/work/p414.1-sci403-9cbed187/results/1T/lines/4k/head-full-vs-selected/02-after-selected-r1-p0-job10685.json"
     },
     {
       "arm": "after",
@@ -69,7 +69,7 @@
       "round": 2,
       "placement": 1,
       "rows": 24,
-      "file": "/home/shinaoka/work/p414.1-sci403-9cbed187/results/1T/lines/4k/head-full-vs-selected/03-after-selected-r2-p1-job10685.json"
+      "file": "~/work/p414.1-sci403-9cbed187/results/1T/lines/4k/head-full-vs-selected/03-after-selected-r2-p1-job10685.json"
     },
     {
       "arm": "before",
@@ -77,7 +77,7 @@
       "round": 2,
       "placement": 1,
       "rows": 24,
-      "file": "/home/shinaoka/work/p414.1-sci403-9cbed187/results/1T/lines/4k/head-full-vs-selected/04-before-full-r2-p1-job10685.json"
+      "file": "~/work/p414.1-sci403-9cbed187/results/1T/lines/4k/head-full-vs-selected/04-before-full-r2-p1-job10685.json"
     },
     {
       "arm": "before",
@@ -85,7 +85,7 @@
       "round": 3,
       "placement": 8,
       "rows": 24,
-      "file": "/home/shinaoka/work/p414.1-sci403-9cbed187/results/1T/lines/4k/head-full-vs-selected/05-before-full-r3-p8-job10685.json"
+      "file": "~/work/p414.1-sci403-9cbed187/results/1T/lines/4k/head-full-vs-selected/05-before-full-r3-p8-job10685.json"
     },
     {
       "arm": "after",
@@ -93,7 +93,7 @@
       "round": 3,
       "placement": 8,
       "rows": 24,
-      "file": "/home/shinaoka/work/p414.1-sci403-9cbed187/results/1T/lines/4k/head-full-vs-selected/06-after-selected-r3-p8-job10685.json"
+      "file": "~/work/p414.1-sci403-9cbed187/results/1T/lines/4k/head-full-vs-selected/06-after-selected-r3-p8-job10685.json"
     },
     {
       "arm": "after",
@@ -101,7 +101,7 @@
       "round": 4,
       "placement": 4096,
       "rows": 24,
-      "file": "/home/shinaoka/work/p414.1-sci403-9cbed187/results/1T/lines/4k/head-full-vs-selected/07-after-selected-r4-p4096-job10685.json"
+      "file": "~/work/p414.1-sci403-9cbed187/results/1T/lines/4k/head-full-vs-selected/07-after-selected-r4-p4096-job10685.json"
     },
     {
       "arm": "before",
@@ -109,7 +109,7 @@
       "round": 4,
       "placement": 4096,
       "rows": 24,
-      "file": "/home/shinaoka/work/p414.1-sci403-9cbed187/results/1T/lines/4k/head-full-vs-selected/08-before-full-r4-p4096-job10685.json"
+      "file": "~/work/p414.1-sci403-9cbed187/results/1T/lines/4k/head-full-vs-selected/08-before-full-r4-p4096-job10685.json"
     }
   ],
   "sequence": [
