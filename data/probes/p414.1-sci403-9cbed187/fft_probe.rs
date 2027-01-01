@@ -268,12 +268,7 @@ fn run_transform_c32(
     }
 }
 
-fn options_for(
-    case: &Case,
-    dir: &str,
-    side: &str,
-    #[cfg(probe_lines)] sticks: &[usize],
-) -> FftnOptions {
+fn options_for(case: &Case, dir: &str, side: &str, sticks: &[usize]) -> FftnOptions {
     let axes: Vec<isize> = if dir == "r->G" {
         // needed_output names the last executed axis (axis 0), so execute
         // [2, 1, 0]; the full arm keeps the existing [0, 1, 2] order.
@@ -285,6 +280,7 @@ fn options_for(
     } else {
         vec![0, 1, 2]
     };
+    #[allow(unused_mut)]
     let mut options = FftnOptions::default().axes(axes).norm(FftNorm::Forward);
     #[cfg(probe_lines)]
     if side == "selected" {
@@ -295,7 +291,7 @@ fn options_for(
         };
         options = options.lines(Some(lines));
     }
-    let _ = (case, side);
+    let _ = (case, side, sticks);
     options
 }
 
@@ -417,7 +413,7 @@ fn main() {
                         // Reference full transform (not timed).
                         if dtype == "c64" {
                             storage64[offset..offset + total_len].copy_from_slice(&input64);
-                            let opts = options_for(&case, dir, "full");
+                            let opts = options_for(&case, dir, "full", &case.sticks);
                             run_transform_c64(
                                 &mut executor,
                                 &mut engine,
@@ -430,7 +426,7 @@ fn main() {
                             );
                         } else {
                             storage32[offset..offset + total_len].copy_from_slice(&input32);
-                            let opts = options_for(&case, dir, "full");
+                            let opts = options_for(&case, dir, "full", &case.sticks);
                             run_transform_c32(
                                 &mut executor,
                                 &mut engine,
@@ -528,13 +524,7 @@ fn main() {
                         };
                         if dtype == "c64" {
                             storage64[offset..offset + total_len].copy_from_slice(&input64);
-                            let opts = options_for(
-                                &case,
-                                dir,
-                                &side,
-                                #[cfg(probe_lines)]
-                                &case.sticks,
-                            );
+                            let opts = options_for(&case, dir, &side, &case.sticks);
                             run_transform_c64(
                                 &mut executor,
                                 &mut engine,
@@ -547,13 +537,7 @@ fn main() {
                             );
                         } else {
                             storage32[offset..offset + total_len].copy_from_slice(&input32);
-                            let opts = options_for(
-                                &case,
-                                dir,
-                                &side,
-                                #[cfg(probe_lines)]
-                                &case.sticks,
-                            );
+                            let opts = options_for(&case, dir, &side, &case.sticks);
                             run_transform_c32(
                                 &mut executor,
                                 &mut engine,
@@ -606,7 +590,6 @@ fn main() {
                             case.name, dtype, bands, dir, side, diff, tol
                         );
                     }
-                    let _ = (base_addr, offset_bytes, shape, strides);
                 }
             }
         }

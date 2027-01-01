@@ -60,9 +60,9 @@ done
 
 # Same bench files on both sides: the existing fft_cubes bench (patched with
 # the placement pad argument) and the new fft_probe bench.
+cp "$CHECKOUTS/head/crates/tenferro-fft/benches/fft_cubes.rs" \
+   "$CHECKOUTS/base/crates/tenferro-fft/benches/fft_cubes.rs"
 for side in base head; do
-    cp "$CHECKOUTS/head/crates/tenferro-fft/benches/fft_cubes.rs" \
-       "$CHECKOUTS/$side/crates/tenferro-fft/benches/fft_cubes.rs"
     cp "$SCRIPT_DIR/fft_probe.rs" \
        "$CHECKOUTS/$side/crates/tenferro-fft/benches/fft_probe.rs"
 done

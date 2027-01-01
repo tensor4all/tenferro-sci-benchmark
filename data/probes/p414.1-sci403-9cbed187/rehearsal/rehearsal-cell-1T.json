@@ -1,0 +1,13 @@
+{
+  "kind": "rehearsal",
+  "threads": 1,
+  "cpu_set": "4",
+  "observer_cpus": "8-11",
+  "host": "shinaoka-EVO-X1Pro",
+  "finished_utc": "2027-01-01T00:23:05.777580+00:00",
+  "outputs": [
+    "results/1T/fft_cubes/4k/base-vs-head/rehearsal.json",
+    "results/1T/lines/4k/base-vs-head-full/rehearsal.json",
+    "results/1T/lines/4k/head-full-vs-selected/rehearsal.json"
+  ]
+}
