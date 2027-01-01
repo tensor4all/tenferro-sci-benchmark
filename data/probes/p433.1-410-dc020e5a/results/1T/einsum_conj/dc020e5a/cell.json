@@ -1,0 +1,357 @@
+{
+  "kind": "cell",
+  "finished_utc": "2027-01-01T09:21:28.525075+00:00",
+  "meta": {
+    "host": "EVO-X2",
+    "kernel": "7.0.0-44-generic",
+    "cpu_model": "AMD RYZEN AI MAX+ 395 w/ Radeon 8060S",
+    "nproc": 16,
+    "nproc_all": 16,
+    "boost": "0",
+    "governor": "performance",
+    "slurm_job_id": "10789",
+    "slurm_partition": "perf",
+    "cpu_set": "0",
+    "measured_cpus": [
+      0
+    ],
+    "observer_spec": "8-15",
+    "observer_cpus": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "suite": "einsum_conj",
+    "label": "dc020e5a",
+    "threads": 1,
+    "products": "400x12x4,400x60x60",
+    "outer_rounds": 4,
+    "iters_small": 2000,
+    "iters_wide": 500,
+    "warmup": 100,
+    "before_sha": "230c7b57cc625dd8fbd45a83a8253c216d792a2f80a686c439993e54c5d4c9dc",
+    "after_sha": "48c093a6fc64b13eff81fde611aeb2c3ca30bf9491ce9023a015992e11dc6199",
+    "script_sha": "b798b2c19d9d2a10a322812e6a889adf25f455f6cbb5f8e54cea9f2310055e93"
+  },
+  "passes": [
+    {
+      "arm": "before",
+      "product": "400x12x4",
+      "round": 1,
+      "file": "results/1T/einsum_conj/dc020e5a/400x12x4/01-before-r1-job10789.json"
+    },
+    {
+      "arm": "after",
+      "product": "400x12x4",
+      "round": 1,
+      "file": "results/1T/einsum_conj/dc020e5a/400x12x4/02-after-r1-job10789.json"
+    },
+    {
+      "arm": "ref",
+      "product": "400x12x4",
+      "round": 1,
+      "file": "results/1T/einsum_conj/dc020e5a/400x12x4/03-ref-r1-job10789.json"
+    },
+    {
+      "arm": "ref",
+      "product": "400x12x4",
+      "round": 1,
+      "file": "results/1T/einsum_conj/dc020e5a/400x12x4/04-ref-r1-job10789.json"
+    },
+    {
+      "arm": "after",
+      "product": "400x12x4",
+      "round": 1,
+      "file": "results/1T/einsum_conj/dc020e5a/400x12x4/05-after-r1-job10789.json"
+    },
+    {
+      "arm": "before",
+      "product": "400x12x4",
+      "round": 1,
+      "file": "results/1T/einsum_conj/dc020e5a/400x12x4/06-before-r1-job10789.json"
+    },
+    {
+      "arm": "ref",
+      "product": "400x12x4",
+      "round": 2,
+      "file": "results/1T/einsum_conj/dc020e5a/400x12x4/07-ref-r2-job10789.json"
+    },
+    {
+      "arm": "after",
+      "product": "400x12x4",
+      "round": 2,
+      "file": "results/1T/einsum_conj/dc020e5a/400x12x4/08-after-r2-job10789.json"
+    },
+    {
+      "arm": "before",
+      "product": "400x12x4",
+      "round": 2,
+      "file": "results/1T/einsum_conj/dc020e5a/400x12x4/09-before-r2-job10789.json"
+    },
+    {
+      "arm": "before",
+      "product": "400x12x4",
+      "round": 2,
+      "file": "results/1T/einsum_conj/dc020e5a/400x12x4/10-before-r2-job10789.json"
+    },
+    {
+      "arm": "after",
+      "product": "400x12x4",
+      "round": 2,
+      "file": "results/1T/einsum_conj/dc020e5a/400x12x4/11-after-r2-job10789.json"
+    },
+    {
+      "arm": "ref",
+      "product": "400x12x4",
+      "round": 2,
+      "file": "results/1T/einsum_conj/dc020e5a/400x12x4/12-ref-r2-job10789.json"
+    },
+    {
+      "arm": "before",
+      "product": "400x12x4",
+      "round": 3,
+      "file": "results/1T/einsum_conj/dc020e5a/400x12x4/13-before-r3-job10789.json"
+    },
+    {
+      "arm": "after",
+      "product": "400x12x4",
+      "round": 3,
+      "file": "results/1T/einsum_conj/dc020e5a/400x12x4/14-after-r3-job10789.json"
+    },
+    {
+      "arm": "ref",
+      "product": "400x12x4",
+      "round": 3,
+      "file": "results/1T/einsum_conj/dc020e5a/400x12x4/15-ref-r3-job10789.json"
+    },
+    {
+      "arm": "ref",
+      "product": "400x12x4",
+      "round": 3,
+      "file": "results/1T/einsum_conj/dc020e5a/400x12x4/16-ref-r3-job10789.json"
+    },
+    {
+      "arm": "after",
+      "product": "400x12x4",
+      "round": 3,
+      "file": "results/1T/einsum_conj/dc020e5a/400x12x4/17-after-r3-job10789.json"
+    },
+    {
+      "arm": "before",
+      "product": "400x12x4",
+      "round": 3,
+      "file": "results/1T/einsum_conj/dc020e5a/400x12x4/18-before-r3-job10789.json"
+    },
+    {
+      "arm": "ref",
+      "product": "400x12x4",
+      "round": 4,
+      "file": "results/1T/einsum_conj/dc020e5a/400x12x4/19-ref-r4-job10789.json"
+    },
+    {
+      "arm": "after",
+      "product": "400x12x4",
+      "round": 4,
+      "file": "results/1T/einsum_conj/dc020e5a/400x12x4/20-after-r4-job10789.json"
+    },
+    {
+      "arm": "before",
+      "product": "400x12x4",
+      "round": 4,
+      "file": "results/1T/einsum_conj/dc020e5a/400x12x4/21-before-r4-job10789.json"
+    },
+    {
+      "arm": "before",
+      "product": "400x12x4",
+      "round": 4,
+      "file": "results/1T/einsum_conj/dc020e5a/400x12x4/22-before-r4-job10789.json"
+    },
+    {
+      "arm": "after",
+      "product": "400x12x4",
+      "round": 4,
+      "file": "results/1T/einsum_conj/dc020e5a/400x12x4/23-after-r4-job10789.json"
+    },
+    {
+      "arm": "ref",
+      "product": "400x12x4",
+      "round": 4,
+      "file": "results/1T/einsum_conj/dc020e5a/400x12x4/24-ref-r4-job10789.json"
+    },
+    {
+      "arm": "before",
+      "product": "400x60x60",
+      "round": 1,
+      "file": "results/1T/einsum_conj/dc020e5a/400x60x60/01-before-r1-job10789.json"
+    },
+    {
+      "arm": "after",
+      "product": "400x60x60",
+      "round": 1,
+      "file": "results/1T/einsum_conj/dc020e5a/400x60x60/02-after-r1-job10789.json"
+    },
+    {
+      "arm": "ref",
+      "product": "400x60x60",
+      "round": 1,
+      "file": "results/1T/einsum_conj/dc020e5a/400x60x60/03-ref-r1-job10789.json"
+    },
+    {
+      "arm": "ref",
+      "product": "400x60x60",
+      "round": 1,
+      "file": "results/1T/einsum_conj/dc020e5a/400x60x60/04-ref-r1-job10789.json"
+    },
+    {
+      "arm": "after",
+      "product": "400x60x60",
+      "round": 1,
+      "file": "results/1T/einsum_conj/dc020e5a/400x60x60/05-after-r1-job10789.json"
+    },
+    {
+      "arm": "before",
+      "product": "400x60x60",
+      "round": 1,
+      "file": "results/1T/einsum_conj/dc020e5a/400x60x60/06-before-r1-job10789.json"
+    },
+    {
+      "arm": "ref",
+      "product": "400x60x60",
+      "round": 2,
+      "file": "results/1T/einsum_conj/dc020e5a/400x60x60/07-ref-r2-job10789.json"
+    },
+    {
+      "arm": "after",
+      "product": "400x60x60",
+      "round": 2,
+      "file": "results/1T/einsum_conj/dc020e5a/400x60x60/08-after-r2-job10789.json"
+    },
+    {
+      "arm": "before",
+      "product": "400x60x60",
+      "round": 2,
+      "file": "results/1T/einsum_conj/dc020e5a/400x60x60/09-before-r2-job10789.json"
+    },
+    {
+      "arm": "before",
+      "product": "400x60x60",
+      "round": 2,
+      "file": "results/1T/einsum_conj/dc020e5a/400x60x60/10-before-r2-job10789.json"
+    },
+    {
+      "arm": "after",
+      "product": "400x60x60",
+      "round": 2,
+      "file": "results/1T/einsum_conj/dc020e5a/400x60x60/11-after-r2-job10789.json"
+    },
+    {
+      "arm": "ref",
+      "product": "400x60x60",
+      "round": 2,
+      "file": "results/1T/einsum_conj/dc020e5a/400x60x60/12-ref-r2-job10789.json"
+    },
+    {
+      "arm": "before",
+      "product": "400x60x60",
+      "round": 3,
+      "file": "results/1T/einsum_conj/dc020e5a/400x60x60/13-before-r3-job10789.json"
+    },
+    {
+      "arm": "after",
+      "product": "400x60x60",
+      "round": 3,
+      "file": "results/1T/einsum_conj/dc020e5a/400x60x60/14-after-r3-job10789.json"
+    },
+    {
+      "arm": "ref",
+      "product": "400x60x60",
+      "round": 3,
+      "file": "results/1T/einsum_conj/dc020e5a/400x60x60/15-ref-r3-job10789.json"
+    },
+    {
+      "arm": "ref",
+      "product": "400x60x60",
+      "round": 3,
+      "file": "results/1T/einsum_conj/dc020e5a/400x60x60/16-ref-r3-job10789.json"
+    },
+    {
+      "arm": "after",
+      "product": "400x60x60",
+      "round": 3,
+      "file": "results/1T/einsum_conj/dc020e5a/400x60x60/17-after-r3-job10789.json"
+    },
+    {
+      "arm": "before",
+      "product": "400x60x60",
+      "round": 3,
+      "file": "results/1T/einsum_conj/dc020e5a/400x60x60/18-before-r3-job10789.json"
+    },
+    {
+      "arm": "ref",
+      "product": "400x60x60",
+      "round": 4,
+      "file": "results/1T/einsum_conj/dc020e5a/400x60x60/19-ref-r4-job10789.json"
+    },
+    {
+      "arm": "after",
+      "product": "400x60x60",
+      "round": 4,
+      "file": "results/1T/einsum_conj/dc020e5a/400x60x60/20-after-r4-job10789.json"
+    },
+    {
+      "arm": "before",
+      "product": "400x60x60",
+      "round": 4,
+      "file": "results/1T/einsum_conj/dc020e5a/400x60x60/21-before-r4-job10789.json"
+    },
+    {
+      "arm": "before",
+      "product": "400x60x60",
+      "round": 4,
+      "file": "results/1T/einsum_conj/dc020e5a/400x60x60/22-before-r4-job10789.json"
+    },
+    {
+      "arm": "after",
+      "product": "400x60x60",
+      "round": 4,
+      "file": "results/1T/einsum_conj/dc020e5a/400x60x60/23-after-r4-job10789.json"
+    },
+    {
+      "arm": "ref",
+      "product": "400x60x60",
+      "round": 4,
+      "file": "results/1T/einsum_conj/dc020e5a/400x60x60/24-ref-r4-job10789.json"
+    }
+  ],
+  "sequence": [
+    "before:r1",
+    "after:r1",
+    "ref:r1",
+    "ref:r1",
+    "after:r1",
+    "before:r1",
+    "ref:r2",
+    "after:r2",
+    "before:r2",
+    "before:r2",
+    "after:r2",
+    "ref:r2",
+    "before:r3",
+    "after:r3",
+    "ref:r3",
+    "ref:r3",
+    "after:r3",
+    "before:r3",
+    "ref:r4",
+    "after:r4",
+    "before:r4",
+    "before:r4",
+    "after:r4",
+    "ref:r4"
+  ]
+}
