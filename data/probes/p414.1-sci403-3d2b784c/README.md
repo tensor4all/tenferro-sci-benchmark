@@ -4,8 +4,20 @@ One-off paired diagnostic for tenferro-sci-rs PR #403 (line-selective
 in-place batched C2C FFT, for #402).
 
 The earlier `9cbed187` rows are already merged in
-tenferro-sci-benchmark#9 (merged 2027-01-01 11:16 at `052ca76d`). This is the
-**lines-only** campaign at the new head `3d2b784c`.
+tenferro-sci-benchmark#9 (merged 2027-01-01 11:16 at
+`052ca76d4ca5e5e2323921fa5dca88c301b0dea5`; campaign head
+`9cbed187a98779ae7241f7030ebf62e0972d628d`). This is the **lines-only**
+campaign at the new head `3d2b784c`.
+
+Campaign context relative to `9cbed187`:
+
+- The 16³ bands=8 cell at 8T (where the gate fails below) was **not** in the
+  `9cbed187` campaign (#9), which measured 27³ and 132³ at bands 1, 4, 16
+  only. It is a newly measured cell here, not a regression relative to
+  `9cbed187`.
+- `3d2b784c` is the regression fix for the 27³ bands=4 at 8T slowdown seen at
+  `9cbed187` (~1.94x slower than full there; now 0.777-0.937x at
+  `3d2b784c`).
 
 - head (after): `3d2b784c5de072d35afb7ce23579501810c3deec`
 - base (before, merge-base with origin/main):
@@ -93,7 +105,8 @@ commands).
   **0.677**, range 0.539-1.406; max abs diff 2.998e-8 (c32 r->G), 3.103e-17
   (c64 r->G), and 0 for G->r in both dtypes.
 - **Gate (no measured shape slower than full): FAILS.** At 8T the 16^3
-  bands=8 shape is **slower** than full in all four dtype/direction rows:
+  bands=8 shape (not in the `9cbed187` campaign; a newly measured cell) is
+  **slower** than full in all four dtype/direction rows:
   c32 G->r 0.0265 -> 0.0373 ms (ratio 1.406), c32 r->G 0.0295 -> 0.0392 ms
   (1.332), c64 G->r 0.0330 -> 0.0426 ms (1.292), c64 r->G 0.0359 -> 0.0436
   ms (1.214). All 27^3 rows are faster or equal: 1T ratios 0.577-0.643,
