@@ -1,0 +1,2 @@
+{"allocs":25,"bytes":2240,"engine_threads":1,"kind":"count","max_abs_diff":0.0,"max_single":1376,"mode":"einsum_conj","product":"400x60x60","threads":1}
+{"engine_threads":1,"iterations":500,"kind":"time","max_abs_diff":0.0,"max_ns":151965.0,"mean_ns":135378.626,"median_ns":134986.0,"min_ns":134165.0,"mode":"einsum_conj","p10_ns":134566.0,"p90_ns":137026.0,"product":"400x60x60","threads":1,"total_ns":67689313}

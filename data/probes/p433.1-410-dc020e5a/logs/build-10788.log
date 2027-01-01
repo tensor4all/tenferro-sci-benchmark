@@ -1,0 +1,34 @@
+Cloning into '~/work/p433.1-410-dc020e5a/slot/checkouts/source'...
+From https://github.com/tensor4all/tenferro-sci-rs
+ * [new ref]         refs/pull/411/head -> origin/pr411
+Cloning into '~/work/p433.1-410-dc020e5a/slot/checkouts/base'...
+done.
+HEAD is now at 3f04b99 chore(deps): bump actions/github-script from 7 to 9 (#406)
+HEAD is now at 3f04b99 chore(deps): bump actions/github-script from 7 to 9 (#406)
+Cloning into '~/work/p433.1-410-dc020e5a/slot/checkouts/head'...
+done.
+HEAD is now at dc020e5 fix(einsum): keep permuted overwrite on engine copy path
+HEAD is now at dc020e5 fix(einsum): keep permuted overwrite on engine copy path
+== build base 3f04b999a242e6ba9f91d4c25d9035fc453bbb55
+== build head dc020e5a40254b7a7f96b21d3114d0de25b0022e
+{
+  "base": {
+    "revision": "3f04b999a242e6ba9f91d4c25d9035fc453bbb55",
+    "bins": {
+      "einsum_conj_probe": {
+        "path": "~/work/p433.1-410-dc020e5a/slot/targets/base/release/build/tenferro-einsum/386930597847b44d/out/einsum_conj_probe-386930597847b44d",
+        "sha256": "230c7b57cc625dd8fbd45a83a8253c216d792a2f80a686c439993e54c5d4c9dc"
+      }
+    }
+  },
+  "head": {
+    "revision": "dc020e5a40254b7a7f96b21d3114d0de25b0022e",
+    "bins": {
+      "einsum_conj_probe": {
+        "path": "~/work/p433.1-410-dc020e5a/slot/targets/head/release/build/tenferro-einsum/386930597847b44d/out/einsum_conj_probe-386930597847b44d",
+        "sha256": "48c093a6fc64b13eff81fde611aeb2c3ca30bf9491ce9023a015992e11dc6199"
+      }
+    }
+  }
+}
+p433.1 build done host=EVO-X2

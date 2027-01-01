@@ -1,0 +1,4 @@
+kind	cell	job_id	dependency	state	exit_code	started_jst	finished_jst
+build	build	10788	none	COMPLETED	0:0	2027-01-01T18:15:42	2027-01-01T18:16:36
+cell	1T	10789	afterok:10788	COMPLETED	0:0	2027-01-01T18:16:36	2027-01-01T18:21:28
+cell	4T	10790	afterok:10788,afterany:10789	COMPLETED	0:0	2027-01-01T18:21:28	2027-01-01T18:26:19
