@@ -1,0 +1,344 @@
+{
+  "kind": "cell",
+  "finished_utc": "2027-01-01T16:24:22.053039+00:00",
+  "meta": {
+    "host": "EVO-X2",
+    "kernel": "7.0.0-44-generic",
+    "cpu_model": "AMD RYZEN AI MAX+ 395 w/ Radeon 8060S",
+    "nproc": 16,
+    "nproc_all": 16,
+    "cpus_allowed_list_before_pin": "0-15",
+    "boost": "0",
+    "governor": "performance",
+    "slurm_job_id": "10870",
+    "slurm_job_name": "B-p444.1-cell-4t",
+    "slurm_partition": "perf",
+    "cpu_set": "0-3",
+    "measured_cpus": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "observer_spec": "8-15",
+    "thread_env": {
+      "OMP_NUM_THREADS": "UNSET",
+      "OPENBLAS_NUM_THREADS": "UNSET",
+      "MKL_NUM_THREADS": "UNSET",
+      "RAYON_NUM_THREADS": "UNSET",
+      "RAYON_RS_NUM_THREADS": "UNSET",
+      "BLIS_NUM_THREADS": "UNSET",
+      "VECLIB_MAXIMUM_THREADS": "UNSET",
+      "NUMEXPR_NUM_THREADS": "UNSET",
+      "TENFERRO_NUM_THREADS": "UNSET"
+    },
+    "idle_window_seconds": 3.0,
+    "idle_max_busy": 0.05,
+    "observer_cpus": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "observer_cpus_allowed_list": "8-15",
+    "suite": "einsum_conj",
+    "label": "p444.1",
+    "threads": 4,
+    "products": "400x12x4",
+    "outer_rounds": 4,
+    "iters_small": 2000,
+    "iters_wide": 500,
+    "warmup": 100,
+    "before_sha": "4232bcb5a6103c3e295b2579c2f9bb4cc5da0151b183f67d504f28c6252475f4",
+    "after_sha": "008d12490d8091d04b155c51e532dfd5769f9556e1795590d98dfb86e5f6285d",
+    "script_sha": "a8bb64f8a330c2c1d263f3e48ddb4611d61156b7be8adcf3fd1d8ab324af9530"
+  },
+  "passes": [
+    {
+      "arm": "before_conj",
+      "product": "400x12x4",
+      "round": 1,
+      "file": "results/4T/einsum_conj/p444.1/400x12x4/01-before_conj-r1-job10870.json"
+    },
+    {
+      "arm": "after_conj",
+      "product": "400x12x4",
+      "round": 1,
+      "file": "results/4T/einsum_conj/p444.1/400x12x4/02-after_conj-r1-job10870.json"
+    },
+    {
+      "arm": "before_plain",
+      "product": "400x12x4",
+      "round": 1,
+      "file": "results/4T/einsum_conj/p444.1/400x12x4/03-before_plain-r1-job10870.json"
+    },
+    {
+      "arm": "after_plain",
+      "product": "400x12x4",
+      "round": 1,
+      "file": "results/4T/einsum_conj/p444.1/400x12x4/04-after_plain-r1-job10870.json"
+    },
+    {
+      "arm": "ref_conj",
+      "product": "400x12x4",
+      "round": 1,
+      "file": "results/4T/einsum_conj/p444.1/400x12x4/05-ref_conj-r1-job10870.json"
+    },
+    {
+      "arm": "ref_conj",
+      "product": "400x12x4",
+      "round": 1,
+      "file": "results/4T/einsum_conj/p444.1/400x12x4/06-ref_conj-r1-job10870.json"
+    },
+    {
+      "arm": "after_plain",
+      "product": "400x12x4",
+      "round": 1,
+      "file": "results/4T/einsum_conj/p444.1/400x12x4/07-after_plain-r1-job10870.json"
+    },
+    {
+      "arm": "before_plain",
+      "product": "400x12x4",
+      "round": 1,
+      "file": "results/4T/einsum_conj/p444.1/400x12x4/08-before_plain-r1-job10870.json"
+    },
+    {
+      "arm": "after_conj",
+      "product": "400x12x4",
+      "round": 1,
+      "file": "results/4T/einsum_conj/p444.1/400x12x4/09-after_conj-r1-job10870.json"
+    },
+    {
+      "arm": "before_conj",
+      "product": "400x12x4",
+      "round": 1,
+      "file": "results/4T/einsum_conj/p444.1/400x12x4/10-before_conj-r1-job10870.json"
+    },
+    {
+      "arm": "before_conj",
+      "product": "400x12x4",
+      "round": 2,
+      "file": "results/4T/einsum_conj/p444.1/400x12x4/11-before_conj-r2-job10870.json"
+    },
+    {
+      "arm": "after_conj",
+      "product": "400x12x4",
+      "round": 2,
+      "file": "results/4T/einsum_conj/p444.1/400x12x4/12-after_conj-r2-job10870.json"
+    },
+    {
+      "arm": "before_plain",
+      "product": "400x12x4",
+      "round": 2,
+      "file": "results/4T/einsum_conj/p444.1/400x12x4/13-before_plain-r2-job10870.json"
+    },
+    {
+      "arm": "after_plain",
+      "product": "400x12x4",
+      "round": 2,
+      "file": "results/4T/einsum_conj/p444.1/400x12x4/14-after_plain-r2-job10870.json"
+    },
+    {
+      "arm": "ref_conj",
+      "product": "400x12x4",
+      "round": 2,
+      "file": "results/4T/einsum_conj/p444.1/400x12x4/15-ref_conj-r2-job10870.json"
+    },
+    {
+      "arm": "ref_conj",
+      "product": "400x12x4",
+      "round": 2,
+      "file": "results/4T/einsum_conj/p444.1/400x12x4/16-ref_conj-r2-job10870.json"
+    },
+    {
+      "arm": "after_plain",
+      "product": "400x12x4",
+      "round": 2,
+      "file": "results/4T/einsum_conj/p444.1/400x12x4/17-after_plain-r2-job10870.json"
+    },
+    {
+      "arm": "before_plain",
+      "product": "400x12x4",
+      "round": 2,
+      "file": "results/4T/einsum_conj/p444.1/400x12x4/18-before_plain-r2-job10870.json"
+    },
+    {
+      "arm": "after_conj",
+      "product": "400x12x4",
+      "round": 2,
+      "file": "results/4T/einsum_conj/p444.1/400x12x4/19-after_conj-r2-job10870.json"
+    },
+    {
+      "arm": "before_conj",
+      "product": "400x12x4",
+      "round": 2,
+      "file": "results/4T/einsum_conj/p444.1/400x12x4/20-before_conj-r2-job10870.json"
+    },
+    {
+      "arm": "before_conj",
+      "product": "400x12x4",
+      "round": 3,
+      "file": "results/4T/einsum_conj/p444.1/400x12x4/21-before_conj-r3-job10870.json"
+    },
+    {
+      "arm": "after_conj",
+      "product": "400x12x4",
+      "round": 3,
+      "file": "results/4T/einsum_conj/p444.1/400x12x4/22-after_conj-r3-job10870.json"
+    },
+    {
+      "arm": "before_plain",
+      "product": "400x12x4",
+      "round": 3,
+      "file": "results/4T/einsum_conj/p444.1/400x12x4/23-before_plain-r3-job10870.json"
+    },
+    {
+      "arm": "after_plain",
+      "product": "400x12x4",
+      "round": 3,
+      "file": "results/4T/einsum_conj/p444.1/400x12x4/24-after_plain-r3-job10870.json"
+    },
+    {
+      "arm": "ref_conj",
+      "product": "400x12x4",
+      "round": 3,
+      "file": "results/4T/einsum_conj/p444.1/400x12x4/25-ref_conj-r3-job10870.json"
+    },
+    {
+      "arm": "ref_conj",
+      "product": "400x12x4",
+      "round": 3,
+      "file": "results/4T/einsum_conj/p444.1/400x12x4/26-ref_conj-r3-job10870.json"
+    },
+    {
+      "arm": "after_plain",
+      "product": "400x12x4",
+      "round": 3,
+      "file": "results/4T/einsum_conj/p444.1/400x12x4/27-after_plain-r3-job10870.json"
+    },
+    {
+      "arm": "before_plain",
+      "product": "400x12x4",
+      "round": 3,
+      "file": "results/4T/einsum_conj/p444.1/400x12x4/28-before_plain-r3-job10870.json"
+    },
+    {
+      "arm": "after_conj",
+      "product": "400x12x4",
+      "round": 3,
+      "file": "results/4T/einsum_conj/p444.1/400x12x4/29-after_conj-r3-job10870.json"
+    },
+    {
+      "arm": "before_conj",
+      "product": "400x12x4",
+      "round": 3,
+      "file": "results/4T/einsum_conj/p444.1/400x12x4/30-before_conj-r3-job10870.json"
+    },
+    {
+      "arm": "before_conj",
+      "product": "400x12x4",
+      "round": 4,
+      "file": "results/4T/einsum_conj/p444.1/400x12x4/31-before_conj-r4-job10870.json"
+    },
+    {
+      "arm": "after_conj",
+      "product": "400x12x4",
+      "round": 4,
+      "file": "results/4T/einsum_conj/p444.1/400x12x4/32-after_conj-r4-job10870.json"
+    },
+    {
+      "arm": "before_plain",
+      "product": "400x12x4",
+      "round": 4,
+      "file": "results/4T/einsum_conj/p444.1/400x12x4/33-before_plain-r4-job10870.json"
+    },
+    {
+      "arm": "after_plain",
+      "product": "400x12x4",
+      "round": 4,
+      "file": "results/4T/einsum_conj/p444.1/400x12x4/34-after_plain-r4-job10870.json"
+    },
+    {
+      "arm": "ref_conj",
+      "product": "400x12x4",
+      "round": 4,
+      "file": "results/4T/einsum_conj/p444.1/400x12x4/35-ref_conj-r4-job10870.json"
+    },
+    {
+      "arm": "ref_conj",
+      "product": "400x12x4",
+      "round": 4,
+      "file": "results/4T/einsum_conj/p444.1/400x12x4/36-ref_conj-r4-job10870.json"
+    },
+    {
+      "arm": "after_plain",
+      "product": "400x12x4",
+      "round": 4,
+      "file": "results/4T/einsum_conj/p444.1/400x12x4/37-after_plain-r4-job10870.json"
+    },
+    {
+      "arm": "before_plain",
+      "product": "400x12x4",
+      "round": 4,
+      "file": "results/4T/einsum_conj/p444.1/400x12x4/38-before_plain-r4-job10870.json"
+    },
+    {
+      "arm": "after_conj",
+      "product": "400x12x4",
+      "round": 4,
+      "file": "results/4T/einsum_conj/p444.1/400x12x4/39-after_conj-r4-job10870.json"
+    },
+    {
+      "arm": "before_conj",
+      "product": "400x12x4",
+      "round": 4,
+      "file": "results/4T/einsum_conj/p444.1/400x12x4/40-before_conj-r4-job10870.json"
+    }
+  ],
+  "sequence": [
+    "before_conj:r1",
+    "after_conj:r1",
+    "before_plain:r1",
+    "after_plain:r1",
+    "ref_conj:r1",
+    "ref_conj:r1",
+    "after_plain:r1",
+    "before_plain:r1",
+    "after_conj:r1",
+    "before_conj:r1",
+    "before_conj:r2",
+    "after_conj:r2",
+    "before_plain:r2",
+    "after_plain:r2",
+    "ref_conj:r2",
+    "ref_conj:r2",
+    "after_plain:r2",
+    "before_plain:r2",
+    "after_conj:r2",
+    "before_conj:r2",
+    "before_conj:r3",
+    "after_conj:r3",
+    "before_plain:r3",
+    "after_plain:r3",
+    "ref_conj:r3",
+    "ref_conj:r3",
+    "after_plain:r3",
+    "before_plain:r3",
+    "after_conj:r3",
+    "before_conj:r3",
+    "before_conj:r4",
+    "after_conj:r4",
+    "before_plain:r4",
+    "after_plain:r4",
+    "ref_conj:r4",
+    "ref_conj:r4",
+    "after_plain:r4",
+    "before_plain:r4",
+    "after_conj:r4",
+    "before_conj:r4"
+  ]
+}
