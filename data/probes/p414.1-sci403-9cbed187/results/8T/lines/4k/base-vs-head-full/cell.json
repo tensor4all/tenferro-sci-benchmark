@@ -1,0 +1,132 @@
+{
+  "kind": "cell",
+  "finished_utc": "2027-01-01T00:52:17.506372+00:00",
+  "meta": {
+    "host": "EVO-X2",
+    "kernel": "7.0.0-44-generic",
+    "cpu_model": "AMD RYZEN AI MAX+ 395 w/ Radeon 8060S",
+    "nproc": 16,
+    "nproc_all": 16,
+    "boost": "0",
+    "governor": "performance",
+    "slurm_job_id": "10686",
+    "slurm_partition": "perf",
+    "cpu_set": "0-7",
+    "measured_cpus": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "observer_spec": "8-15",
+    "observer_cpus": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "suite": "lines",
+    "label": "base-vs-head-full",
+    "threads": 8,
+    "page_mode": "4k",
+    "placement_list": "0,1,8,4096",
+    "boxes": "27,132",
+    "bands": "1,4,16",
+    "sizes": "",
+    "dtypes": "c64,c32",
+    "rounds": "",
+    "warmup": 1,
+    "iters27": 50,
+    "iters132": 5,
+    "outer_rounds": 4,
+    "before_sha": "472165e5f1364ec9bfcac8f32e68c30fe631ba7d71eb2df6f672f55173e6b420",
+    "after_sha": "3a684917a963eaa20f751c8302770325ad23ba5886386b814936c3be49ff9d4d",
+    "before_side": "full",
+    "after_side": "full",
+    "script_sha": "5767798b88bb5a5174389aa9ab9e3720a1a4cf4fa905961a4e280d77652416eb"
+  },
+  "passes": [
+    {
+      "arm": "before",
+      "side": "full",
+      "round": 1,
+      "placement": 0,
+      "rows": 24,
+      "file": "~/work/p414.1-sci403-9cbed187/results/8T/lines/4k/base-vs-head-full/01-before-full-r1-p0-job10686.json"
+    },
+    {
+      "arm": "after",
+      "side": "full",
+      "round": 1,
+      "placement": 0,
+      "rows": 24,
+      "file": "~/work/p414.1-sci403-9cbed187/results/8T/lines/4k/base-vs-head-full/02-after-full-r1-p0-job10686.json"
+    },
+    {
+      "arm": "after",
+      "side": "full",
+      "round": 2,
+      "placement": 1,
+      "rows": 24,
+      "file": "~/work/p414.1-sci403-9cbed187/results/8T/lines/4k/base-vs-head-full/03-after-full-r2-p1-job10686.json"
+    },
+    {
+      "arm": "before",
+      "side": "full",
+      "round": 2,
+      "placement": 1,
+      "rows": 24,
+      "file": "~/work/p414.1-sci403-9cbed187/results/8T/lines/4k/base-vs-head-full/04-before-full-r2-p1-job10686.json"
+    },
+    {
+      "arm": "before",
+      "side": "full",
+      "round": 3,
+      "placement": 8,
+      "rows": 24,
+      "file": "~/work/p414.1-sci403-9cbed187/results/8T/lines/4k/base-vs-head-full/05-before-full-r3-p8-job10686.json"
+    },
+    {
+      "arm": "after",
+      "side": "full",
+      "round": 3,
+      "placement": 8,
+      "rows": 24,
+      "file": "~/work/p414.1-sci403-9cbed187/results/8T/lines/4k/base-vs-head-full/06-after-full-r3-p8-job10686.json"
+    },
+    {
+      "arm": "after",
+      "side": "full",
+      "round": 4,
+      "placement": 4096,
+      "rows": 24,
+      "file": "~/work/p414.1-sci403-9cbed187/results/8T/lines/4k/base-vs-head-full/07-after-full-r4-p4096-job10686.json"
+    },
+    {
+      "arm": "before",
+      "side": "full",
+      "round": 4,
+      "placement": 4096,
+      "rows": 24,
+      "file": "~/work/p414.1-sci403-9cbed187/results/8T/lines/4k/base-vs-head-full/08-before-full-r4-p4096-job10686.json"
+    }
+  ],
+  "sequence": [
+    "before:full:r1",
+    "after:full:r1",
+    "after:full:r2",
+    "before:full:r2",
+    "before:full:r3",
+    "after:full:r3",
+    "after:full:r4",
+    "before:full:r4"
+  ]
+}

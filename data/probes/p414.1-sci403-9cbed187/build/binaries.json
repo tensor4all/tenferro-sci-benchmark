@@ -1,0 +1,42 @@
+{
+  "campaign": "p414.1-sci403-9cbed187",
+  "base_sha": "ab01521837b4596138753754346a9243c4f99bd3",
+  "head_sha": "9cbed187a98779ae7241f7030ebf62e0972d628d",
+  "merge_base": "ab01521837b4596138753754346a9243c4f99bd3",
+  "host": "EVO-X2",
+  "nproc_all": 16,
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "cargo": "cargo 1.100.0 (3acc79c0c 2026-11-05)",
+  "started_utc": "2027-01-01T00:28:35+00:00",
+  "finished_utc": "2027-01-01T00:36:05.292939+00:00",
+  "checkouts": "~/work/p414.1-sci403-9cbed187/slot/checkouts",
+  "target_root": "~/work/p414.1-sci403-9cbed187/slot/targets",
+  "binaries": {
+    "base": {
+      "revision": "ab01521837b4596138753754346a9243c4f99bd3",
+      "bins": {
+        "fft_cubes": {
+          "path": "~/work/p414.1-sci403-9cbed187/slot/targets/base/release/build/tenferro-fft/ce3ff2d7f07b3ede/out/fft_cubes-ce3ff2d7f07b3ede",
+          "sha256": "c313d8facdc8a7d898d6c920a3287fb0fcc70ba0605bb62a10589ac25645a2b3"
+        },
+        "fft_probe": {
+          "path": "~/work/p414.1-sci403-9cbed187/slot/targets/base/release/build/tenferro-fft/5a5b3fccfe61fff4/out/fft_probe-5a5b3fccfe61fff4",
+          "sha256": "472165e5f1364ec9bfcac8f32e68c30fe631ba7d71eb2df6f672f55173e6b420"
+        }
+      }
+    },
+    "head": {
+      "revision": "9cbed187a98779ae7241f7030ebf62e0972d628d",
+      "bins": {
+        "fft_cubes": {
+          "path": "~/work/p414.1-sci403-9cbed187/slot/targets/head/release/build/tenferro-fft/c90436bcf5c1787a/out/fft_cubes-c90436bcf5c1787a",
+          "sha256": "2f6e38c4436af2e7cd3f84129de94e0afda4ab47d493b358cd4b6a6a86ebf54d"
+        },
+        "fft_probe": {
+          "path": "~/work/p414.1-sci403-9cbed187/slot/targets/head/release/build/tenferro-fft/c2120eb0d37d3f11/out/fft_probe-c2120eb0d37d3f11",
+          "sha256": "3a684917a963eaa20f751c8302770325ad23ba5886386b814936c3be49ff9d4d"
+        }
+      }
+    }
+  }
+}

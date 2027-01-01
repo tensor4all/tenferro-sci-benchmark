@@ -1,0 +1,132 @@
+{
+  "kind": "cell",
+  "finished_utc": "2027-01-01T00:54:24.496198+00:00",
+  "meta": {
+    "host": "EVO-X2",
+    "kernel": "7.0.0-44-generic",
+    "cpu_model": "AMD RYZEN AI MAX+ 395 w/ Radeon 8060S",
+    "nproc": 16,
+    "nproc_all": 16,
+    "boost": "0",
+    "governor": "performance",
+    "slurm_job_id": "10686",
+    "slurm_partition": "perf",
+    "cpu_set": "0-7",
+    "measured_cpus": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "observer_spec": "8-15",
+    "observer_cpus": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "suite": "fft_cubes",
+    "label": "base-vs-head",
+    "threads": 8,
+    "page_mode": "4k",
+    "placement_list": "0,4096,65536,262144",
+    "boxes": "",
+    "bands": "",
+    "sizes": "24,128,192,200,256",
+    "dtypes": "c64,c32",
+    "rounds": 5,
+    "warmup": "",
+    "iters27": "",
+    "iters132": "",
+    "outer_rounds": 4,
+    "before_sha": "c313d8facdc8a7d898d6c920a3287fb0fcc70ba0605bb62a10589ac25645a2b3",
+    "after_sha": "2f6e38c4436af2e7cd3f84129de94e0afda4ab47d493b358cd4b6a6a86ebf54d",
+    "before_side": "full",
+    "after_side": "full",
+    "script_sha": "5767798b88bb5a5174389aa9ab9e3720a1a4cf4fa905961a4e280d77652416eb"
+  },
+  "passes": [
+    {
+      "arm": "before",
+      "side": "full",
+      "round": 1,
+      "placement": 0,
+      "rows": 60,
+      "file": "~/work/p414.1-sci403-9cbed187/results/8T/fft_cubes/4k/base-vs-head/01-before-full-r1-p0-job10686.json"
+    },
+    {
+      "arm": "after",
+      "side": "full",
+      "round": 1,
+      "placement": 0,
+      "rows": 60,
+      "file": "~/work/p414.1-sci403-9cbed187/results/8T/fft_cubes/4k/base-vs-head/02-after-full-r1-p0-job10686.json"
+    },
+    {
+      "arm": "after",
+      "side": "full",
+      "round": 2,
+      "placement": 4096,
+      "rows": 60,
+      "file": "~/work/p414.1-sci403-9cbed187/results/8T/fft_cubes/4k/base-vs-head/03-after-full-r2-p4096-job10686.json"
+    },
+    {
+      "arm": "before",
+      "side": "full",
+      "round": 2,
+      "placement": 4096,
+      "rows": 60,
+      "file": "~/work/p414.1-sci403-9cbed187/results/8T/fft_cubes/4k/base-vs-head/04-before-full-r2-p4096-job10686.json"
+    },
+    {
+      "arm": "before",
+      "side": "full",
+      "round": 3,
+      "placement": 65536,
+      "rows": 60,
+      "file": "~/work/p414.1-sci403-9cbed187/results/8T/fft_cubes/4k/base-vs-head/05-before-full-r3-p65536-job10686.json"
+    },
+    {
+      "arm": "after",
+      "side": "full",
+      "round": 3,
+      "placement": 65536,
+      "rows": 60,
+      "file": "~/work/p414.1-sci403-9cbed187/results/8T/fft_cubes/4k/base-vs-head/06-after-full-r3-p65536-job10686.json"
+    },
+    {
+      "arm": "after",
+      "side": "full",
+      "round": 4,
+      "placement": 262144,
+      "rows": 60,
+      "file": "~/work/p414.1-sci403-9cbed187/results/8T/fft_cubes/4k/base-vs-head/07-after-full-r4-p262144-job10686.json"
+    },
+    {
+      "arm": "before",
+      "side": "full",
+      "round": 4,
+      "placement": 262144,
+      "rows": 60,
+      "file": "~/work/p414.1-sci403-9cbed187/results/8T/fft_cubes/4k/base-vs-head/08-before-full-r4-p262144-job10686.json"
+    }
+  ],
+  "sequence": [
+    "before:full:r1",
+    "after:full:r1",
+    "after:full:r2",
+    "before:full:r2",
+    "before:full:r3",
+    "after:full:r3",
+    "after:full:r4",
+    "before:full:r4"
+  ]
+}

@@ -1,0 +1,10 @@
+c64 n=24 threads=1  fft! 3.712/4.021  ifft! 3.839/3.849  fft 5.184/6.023  ifft 6.203/6.242  rfft 4.013/4.112  irfft 4.198/4.215  bits=37d825cb3999ce85
+c64 n=128 threads=1  fft! 6.673/7.223  ifft! 6.258/6.298  fft 10.390/10.503  ifft 10.362/10.471  rfft 6.005/6.114  irfft 6.691/6.716  bits=925c04bcc0184687
+c64 n=192 threads=1  fft! 8.937/8.957  ifft! 9.321/9.382  fft 11.887/11.932  ifft 12.253/12.311  rfft 7.040/7.151  irfft 6.759/6.773  bits=154bdbcaf2f1df0e
+c64 n=200 threads=1  fft! 9.269/9.302  ifft! 9.794/9.806  fft 12.547/12.557  ifft 12.846/12.854  rfft 7.421/7.448  irfft 7.323/7.373  bits=75e532808ffed794
+c64 n=256 threads=1  fft! 14.156/14.273  ifft! 14.096/14.114  fft 16.273/16.517  ifft 16.274/16.491  rfft 9.759/9.932  irfft 9.551/9.865  bits=44f4cb149235bbb3
+c32 n=24 threads=1  fft! 2.443/2.448  ifft! 2.975/2.976  fft 2.792/3.190  ifft 3.551/3.626  rfft 2.693/2.751  irfft 3.185/3.196  bits=8df25a55c15d917d
+c32 n=128 threads=1  fft! 5.321/5.525  ifft! 5.125/5.147  fft 7.314/7.505  ifft 7.633/7.906  rfft 4.365/4.606  irfft 4.655/4.943  bits=23d3ccd4322f80be
+c32 n=192 threads=1  fft! 5.492/5.575  ifft! 5.956/6.035  fft 6.836/6.857  ifft 7.690/7.708  rfft 4.392/4.394  irfft 4.260/4.315  bits=353b1ae44d153636
+c32 n=200 threads=1  fft! 5.489/5.532  ifft! 5.968/5.983  fft 7.050/7.102  ifft 7.767/7.828  rfft 4.706/4.720  irfft 4.969/4.991  bits=290f916f27be4dd7
+c32 n=256 threads=1  fft! 8.028/8.094  ifft! 8.360/8.405  fft 9.305/9.444  ifft 9.541/9.686  rfft 5.868/5.875  irfft 6.594/6.625  bits=36e97c9ef76b79eb
