@@ -5,6 +5,7 @@ description = "Oracle, input sets and scorer of the specials benchmark campaign"
 requires-python = "==3.12.*"
 # Exact pins: the oracle's versions are part of every result (docs/protocol.md §3, §8).
 dependencies = [
+    "campaign-toolkit",
     "python-flint==0.9.0",  # Arb (FLINT 3), the primary oracle
     "gmpy2==2.3.2",         # MPFR 4.2.2, the second oracle
     "numpy==2.5.5",
@@ -12,6 +13,9 @@ dependencies = [
     "pyyaml==6.0.4",
     "pytest==9.2.0",
 ]
+
+[tool.uv.sources]
+campaign-toolkit = { git = "https://github.com/tensor4all/campaign-toolkit", rev = "5e43c792d7a07f8804593021f32e23e1ed43b2c1" }
 
 [tool.uv]
 package = false

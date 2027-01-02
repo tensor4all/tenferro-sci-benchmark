@@ -69,13 +69,22 @@ record; they have not been re-derived or re-measured at the current pin.
 A formal measurement is one cell (a problem and method, or an AAA case) per exclusive Slurm job:
 
 ```sh
-# on evo2, <campaign dir> outside any worker slot, holding repo/ (a clean checkout of this repository)
-<campaign dir>/repo/scripts/evo2/submit.sh <campaign dir> 27 15      # build, dry run, cells, collect
+# on the selected bench host (default evo2), <campaign dir> outside any worker slot, holding repo/
+# (a clean checkout of this repository) under the host's work root
+<campaign dir>/repo/scripts/evo2/submit.sh [--host <name>] <campaign dir> 27 15  # build, dry run, cells, collect
 # then copy <campaign dir>/repo/data/results/evo2-zen5-16c-smt-off/ into a checkout and publish
 uv run --python 3.12 python -I scripts/publish_results.py minimize --run <run directory>
 uv run --python 3.12 python -I scripts/publish_results.py interpolate --run <run directory>
 uv run --python 3.12 python -I scripts/generate_readme_results.py
 ```
+
+Bench host settings (expected hostname and work root) come from
+[`campaign_toolkit/hosts.yaml`](https://github.com/tensor4all/campaign-toolkit): `evo2` is the
+default, `scripts/evo2/submit.sh` takes `--host <name>`, refuses to run when the local hostname
+does not match the entry, and requires `<campaign dir>` under the host's work root. Weekly runs
+stay on `evo2`; the hardware profile `evo2-zen5-16c-smt-off` and the job names do not change with
+the host. To add a host, follow "Add a bench host" in the toolkit README; no host address or key
+belongs in this repository.
 
 A cell refuses a host that is not the profile's CPU, has boost on or another governor, is not pinned
 to one CPU or is not quiet; it runs A and B and is kept only if both isolation self-checks are CLEAN.
@@ -206,4 +215,5 @@ uv run --python 3.12 python -I -m pytest tests/harness   # the C++ and Julia har
 - [docs/protocol.md](docs/protocol.md), [docs/timing-policy.md](docs/timing-policy.md),
   [docs/arm-contract.md](docs/arm-contract.md), [docs/results.md](docs/results.md).
 - Moving the recording onto [campaign-toolkit](https://github.com/tensor4all/campaign-toolkit) is an
-  open item (the toolkit is built around timing; this campaign also records accuracy).
+  open item (the toolkit is built around timing; this campaign also records accuracy); the bench
+  host table is used through the toolkit.
