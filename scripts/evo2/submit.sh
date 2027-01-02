@@ -1,16 +1,56 @@
 #!/usr/bin/env bash
-# Submits a campaign of the minimize and interpolate suites on evo2: build, dry run, one job per
-# cell (only after a successful dry run, one after another), then one collect job per suite.
+# Submits a campaign of the minimize and interpolate suites on a bench host (default evo2):
+# build, dry run, one job per cell (only after a successful dry run, one after another), then
+# one collect job per suite.
 #
-#   scripts/evo2/submit.sh <campaign dir> <minimize cells> <interpolate cells>
+#   scripts/evo2/submit.sh [--host NAME] <campaign dir> <minimize cells> <interpolate cells>
 #
-# <campaign dir> holds repo/ (a clean checkout of this repository); cells/ and logs/ are made in it.
-# `scripts/solver_suite.py cells <suite>` prints the cell counts; collect refuses a wrong one.
-# Prints "<job id> <step>" per job.
+# --host selects an entry from campaign_toolkit/hosts.yaml (default: the table default, evo2);
+# the local hostname is checked against that entry and <campaign dir> must lie under the host's
+# work root. <campaign dir> holds repo/ (a clean checkout of this repository); cells/ and logs/
+# are made in it. `scripts/solver_suite.py cells <suite>` prints the cell counts; collect refuses
+# a wrong one. Prints "<job id> <step>" per job.
 set -euo pipefail
-work=$(cd "$1" && pwd)
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+# shellcheck source=scripts/evo2/host_env.sh
+source "$SCRIPT_DIR/host_env.sh"
+
+host_arg="${BENCH_HOST:-}"
+while (( $# > 0 )); do
+    case "$1" in
+        --host) [[ $# -ge 2 && -n "$2" ]] || { echo "ERROR: --host needs a host name" >&2; exit 2; }
+                host_arg="$2"; shift 2 ;;
+        --host=*) host_arg="${1#*=}"; shift ;;
+        -h|--help) sed -n '2,14p' "$0"; exit 0 ;;
+        -*) echo "ERROR: unknown argument '$1'" >&2; exit 2 ;;
+        *) break ;;
+    esac
+done
+[[ $# -eq 3 ]] || { echo "usage: scripts/evo2/submit.sh [--host NAME] <campaign dir> <minimize cells> <interpolate cells>" >&2; exit 2; }
+
+evo2_resolve_host "$host_arg" || exit $?
+observed_hostname="$(hostname)" || { echo "ERROR: cannot read the local hostname" >&2; exit 2; }
+evo2_check_hostname "$RESOLVED_HOST_NAME" "$observed_hostname" || {
+    echo "ERROR: refusing to submit on $observed_hostname: host '$RESOLVED_HOST_NAME' expects '$RESOLVED_EXPECTED_HOSTNAME'" >&2
+    exit 2
+}
+
+work=$(cd "$1" && pwd -P)
+work_root="$RESOLVED_WORK_ROOT_EXPANDED"
+if [[ -z "$work_root" || "$work_root" == "~"* || "$work_root" == *'$HOME'* ]]; then
+    echo "ERROR: host '$RESOLVED_HOST_NAME' work root '$RESOLVED_WORK_ROOT' cannot be expanded (HOME unset?)" >&2
+    exit 2
+fi
+work_root="$(realpath -m -- "$work_root")"
+if [[ "$work" != "$work_root/"* ]]; then
+    echo "ERROR: campaign dir $work must be under the $RESOLVED_HOST_NAME work root $work_root ($RESOLVED_WORK_ROOT)" >&2
+    exit 2
+fi
 repo=$work/repo
 mkdir -p "$work/cells" "$work/logs"
+
+# The job script runs on the same host; pass the selected host entry through Slurm.
+export BENCH_HOST="$RESOLVED_HOST_NAME"
 
 submit() { # name time dependency args...
     local name=$1 limit=$2 dep=$3
