@@ -21,20 +21,20 @@ CPU=8
 cd "$1"
 step=$2
 shift 2
-# shellcheck source=scripts/evo2/host_env.sh
-source "$PWD/scripts/evo2/host_env.sh"
 
 guard() {
     local boost governors observed
-    evo2_resolve_host "${BENCH_HOST:-}" || exit $?
+    local -a host_args=()
+    [[ -n "${BENCH_HOST:-}" ]] && host_args=(--host "$BENCH_HOST")
     boost=$(cat /sys/devices/system/cpu/cpufreq/boost)
     governors=$(cat /sys/devices/system/cpu/cpu[0-9]*/cpufreq/scaling_governor | sort -u)
     [ "$boost" = 0 ] || { echo "guard: boost is on" >&2; exit 1; }
     [ "$governors" = performance ] || { echo "guard: governors: $governors" >&2; exit 1; }
     [ "$(nproc --all)" = 16 ] || { echo "guard: $(nproc --all) logical CPUs" >&2; exit 1; }
     observed="$(hostname)" || { echo "guard: cannot read the hostname" >&2; exit 1; }
-    evo2_check_hostname "$RESOLVED_HOST_NAME" "$observed" >/dev/null 2>&1 \
-        || { echo "guard: hostname $observed is not '$RESOLVED_HOST_NAME' (expected '$RESOLVED_EXPECTED_HOSTNAME')" >&2; exit 1; }
+    uv run --python 3.12 python -I -m campaign_toolkit.hosts "${host_args[@]}" \
+        --check-hostname "$observed" >/dev/null \
+        || { echo "guard: hostname $observed does not match bench host '${BENCH_HOST:-default}' in campaign_toolkit/hosts.yaml" >&2; exit 1; }
 }
 
 suite() { uv run --python 3.12 python -I scripts/solver_suite.py "$@"; }

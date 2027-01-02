@@ -41,6 +41,13 @@ if [[ -z "$work_root" || "$work_root" == "~"* || "$work_root" == *'$HOME'* ]]; t
     echo "ERROR: host '$RESOLVED_HOST_NAME' work root '$RESOLVED_WORK_ROOT' cannot be expanded (HOME unset?)" >&2
     exit 2
 fi
+if [[ "$work_root" != /* ]]; then
+    [[ -n "${HOME:-}" ]] || {
+        echo "ERROR: HOME is not set; cannot resolve relative host work root '$RESOLVED_WORK_ROOT'" >&2
+        exit 2
+    }
+    work_root="$HOME/$work_root"
+fi
 work_root="$(realpath -m -- "$work_root")"
 if [[ "$work" != "$work_root/"* ]]; then
     echo "ERROR: campaign dir $work must be under the $RESOLVED_HOST_NAME work root $work_root ($RESOLVED_WORK_ROOT)" >&2
@@ -56,6 +63,7 @@ submit() { # name time dependency args...
     local name=$1 limit=$2 dep=$3
     shift 3
     sbatch --parsable --job-name="$name" --time="$limit" ${dep:+--dependency="$dep" --kill-on-invalid-dep=yes} \
+        --export=ALL,BENCH_HOST="$RESOLVED_HOST_NAME" \
         --output="$work/logs/%j-$name.log" "$repo/scripts/evo2/job.sbatch" "$repo" "$@"
 }
 
